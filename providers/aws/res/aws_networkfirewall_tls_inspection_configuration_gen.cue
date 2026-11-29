@@ -4,9 +4,9 @@ aws_networkfirewall_tls_inspection_configuration: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_networkfirewall_tls_inspection_configuration")
 	close({
-		timeouts?: #timeouts
+		timeouts?:                     #timeouts
 		tls_inspection_configuration?: matchN(1, [#tls_inspection_configuration, [...#tls_inspection_configuration]])
-		arn?: string
+		arn?:                          string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -62,48 +62,86 @@ aws_networkfirewall_tls_inspection_configuration: {
 	})
 
 	#tls_inspection_configuration: close({
-		server_certificate_configuration?: matchN(1, [_#defs."/$defs/tls_inspection_configuration/$defs/server_certificate_configuration", [..._#defs."/$defs/tls_inspection_configuration/$defs/server_certificate_configuration"]])
+		server_certificate_configuration?: matchN(1, [
+			_#defs."/$defs/tls_inspection_configuration/$defs/server_certificate_configuration",
+			[..._#defs."/$defs/tls_inspection_configuration/$defs/server_certificate_configuration"],
+		])
 	})
 
 	_#defs: "/$defs/tls_inspection_configuration/$defs/server_certificate_configuration": close({
-		check_certificate_revocation_status?: matchN(1, [_#defs."/$defs/tls_inspection_configuration/$defs/server_certificate_configuration/$defs/check_certificate_revocation_status", [..._#defs."/$defs/tls_inspection_configuration/$defs/server_certificate_configuration/$defs/check_certificate_revocation_status"]])
-		scope?: matchN(1, [_#defs."/$defs/tls_inspection_configuration/$defs/server_certificate_configuration/$defs/scope", [..._#defs."/$defs/tls_inspection_configuration/$defs/server_certificate_configuration/$defs/scope"]])
-		server_certificate?: matchN(1, [_#defs."/$defs/tls_inspection_configuration/$defs/server_certificate_configuration/$defs/server_certificate", [..._#defs."/$defs/tls_inspection_configuration/$defs/server_certificate_configuration/$defs/server_certificate"]])
+		check_certificate_revocation_status?: matchN(1, [
+			_#defs."/$defs/tls_inspection_configuration/$defs/server_certificate_configuration/$defs/check_certificate_revocation_status",
+			[
+				..._#defs."/$defs/tls_inspection_configuration/$defs/server_certificate_configuration/$defs/check_certificate_revocation_status"
+			],
+		])
+		scope?: matchN(1, [
+			_#defs."/$defs/tls_inspection_configuration/$defs/server_certificate_configuration/$defs/scope",
+			[..._#defs."/$defs/tls_inspection_configuration/$defs/server_certificate_configuration/$defs/scope"],
+		])
+		server_certificate?: matchN(1, [
+			_#defs."/$defs/tls_inspection_configuration/$defs/server_certificate_configuration/$defs/server_certificate",
+			[
+				..._#defs."/$defs/tls_inspection_configuration/$defs/server_certificate_configuration/$defs/server_certificate"
+			],
+		])
 		certificate_authority_arn?: string
 	})
 
-	_#defs: "/$defs/tls_inspection_configuration/$defs/server_certificate_configuration/$defs/check_certificate_revocation_status": close({
-		revoked_status_action?: string
-		unknown_status_action?: string
-	})
+	_#defs:
+		"/$defs/tls_inspection_configuration/$defs/server_certificate_configuration/$defs/check_certificate_revocation_status": close({
+			revoked_status_action?: string
+			unknown_status_action?: string
+		})
 
 	_#defs: "/$defs/tls_inspection_configuration/$defs/server_certificate_configuration/$defs/scope": close({
-		destination?: matchN(1, [_#defs."/$defs/tls_inspection_configuration/$defs/server_certificate_configuration/$defs/scope/$defs/destination", [..._#defs."/$defs/tls_inspection_configuration/$defs/server_certificate_configuration/$defs/scope/$defs/destination"]])
-		destination_ports?: matchN(1, [_#defs."/$defs/tls_inspection_configuration/$defs/server_certificate_configuration/$defs/scope/$defs/destination_ports", [..._#defs."/$defs/tls_inspection_configuration/$defs/server_certificate_configuration/$defs/scope/$defs/destination_ports"]])
-		source?: matchN(1, [_#defs."/$defs/tls_inspection_configuration/$defs/server_certificate_configuration/$defs/scope/$defs/source", [..._#defs."/$defs/tls_inspection_configuration/$defs/server_certificate_configuration/$defs/scope/$defs/source"]])
-		source_ports?: matchN(1, [_#defs."/$defs/tls_inspection_configuration/$defs/server_certificate_configuration/$defs/scope/$defs/source_ports", [..._#defs."/$defs/tls_inspection_configuration/$defs/server_certificate_configuration/$defs/scope/$defs/source_ports"]])
+		destination?: matchN(1, [
+			_#defs."/$defs/tls_inspection_configuration/$defs/server_certificate_configuration/$defs/scope/$defs/destination",
+			[
+				..._#defs."/$defs/tls_inspection_configuration/$defs/server_certificate_configuration/$defs/scope/$defs/destination"
+			],
+		])
+		destination_ports?: matchN(1, [
+			_#defs."/$defs/tls_inspection_configuration/$defs/server_certificate_configuration/$defs/scope/$defs/destination_ports",
+			[
+				..._#defs."/$defs/tls_inspection_configuration/$defs/server_certificate_configuration/$defs/scope/$defs/destination_ports"
+			],
+		])
+		source?: matchN(1, [
+			_#defs."/$defs/tls_inspection_configuration/$defs/server_certificate_configuration/$defs/scope/$defs/source",
+			[
+				..._#defs."/$defs/tls_inspection_configuration/$defs/server_certificate_configuration/$defs/scope/$defs/source"
+			],
+		])
+		source_ports?: matchN(1, [
+			_#defs."/$defs/tls_inspection_configuration/$defs/server_certificate_configuration/$defs/scope/$defs/source_ports",
+			[
+				..._#defs."/$defs/tls_inspection_configuration/$defs/server_certificate_configuration/$defs/scope/$defs/source_ports"
+			],
+		])
 		protocols!: [...number]
 	})
 
-	_#defs: "/$defs/tls_inspection_configuration/$defs/server_certificate_configuration/$defs/scope/$defs/destination": close({
-		address_definition!: string
-	})
+	_#defs: "/$defs/tls_inspection_configuration/$defs/server_certificate_configuration/$defs/scope/$defs/destination": close(
+		{address_definition!: string},
+	)
 
-	_#defs: "/$defs/tls_inspection_configuration/$defs/server_certificate_configuration/$defs/scope/$defs/destination_ports": close({
-		from_port!: number
-		to_port!:   number
-	})
+	_#defs:
+		"/$defs/tls_inspection_configuration/$defs/server_certificate_configuration/$defs/scope/$defs/destination_ports": close({
+			from_port!: number
+			to_port!:   number
+		})
 
-	_#defs: "/$defs/tls_inspection_configuration/$defs/server_certificate_configuration/$defs/scope/$defs/source": close({
-		address_definition!: string
-	})
+	_#defs: "/$defs/tls_inspection_configuration/$defs/server_certificate_configuration/$defs/scope/$defs/source": close(
+		{address_definition!: string},
+	)
 
 	_#defs: "/$defs/tls_inspection_configuration/$defs/server_certificate_configuration/$defs/scope/$defs/source_ports": close({
 		from_port!: number
 		to_port!:   number
 	})
 
-	_#defs: "/$defs/tls_inspection_configuration/$defs/server_certificate_configuration/$defs/server_certificate": close({
-		resource_arn?: string
-	})
+	_#defs: "/$defs/tls_inspection_configuration/$defs/server_certificate_configuration/$defs/server_certificate": close(
+		{resource_arn?: string},
+	)
 }

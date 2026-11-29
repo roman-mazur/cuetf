@@ -19,10 +19,10 @@ aws_db_proxy_endpoint: {
 		is_default?:             bool
 		tags?: [string]:     string
 		tags_all?: [string]: string
-		target_role?: string
-		vpc_id?:      string
+		target_role?:            string
+		vpc_id?:                 string
 		vpc_security_group_ids?: [...string]
-		vpc_subnet_ids!: [...string]
+		vpc_subnet_ids!:         [...string]
 	})
 
 	#timeouts: close({

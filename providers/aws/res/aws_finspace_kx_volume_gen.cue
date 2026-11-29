@@ -5,8 +5,8 @@ aws_finspace_kx_volume: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_finspace_kx_volume")
 	close({
 		nas1_configuration?: matchN(1, [#nas1_configuration, [...#nas1_configuration]])
-		timeouts?: #timeouts
-		arn?:      string
+		timeouts?:           #timeouts
+		arn?:                string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -18,7 +18,7 @@ aws_finspace_kx_volume: {
 			cluster_status?: string
 			cluster_type?:   string
 		})]
-		availability_zones!: [...string]
+		availability_zones!:      [...string]
 		az_mode!:                 string
 		created_timestamp?:       string
 		description?:             string

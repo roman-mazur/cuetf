@@ -27,8 +27,8 @@ aws_connect_user: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?:             string
-		routing_profile_id?: string
+		region?:               string
+		routing_profile_id?:   string
 		security_profile_ids?: [...string]
 		tags?: [string]: string
 		user_id?: string

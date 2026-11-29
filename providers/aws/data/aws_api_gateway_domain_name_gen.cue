@@ -15,7 +15,7 @@ aws_api_gateway_domain_name: {
 		endpoint_access_mode?:    string
 		endpoint_configuration?: [...close({
 			ip_address_type?: string
-			types?: [...string]
+			types?:           [...string]
 		})]
 		id?:     string
 		policy?: string

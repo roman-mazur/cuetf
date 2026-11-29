@@ -7,8 +7,8 @@ aws_apigatewayv2_integration: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_apigatewayv2_integration")
 	close({
 		response_parameters?: matchN(1, [#response_parameters, [...#response_parameters]])
-		tls_config?: matchN(1, [#tls_config, list.MaxItems(1) & [...#tls_config]])
-		api_id!: string
+		tls_config?:          matchN(1, [#tls_config, list.MaxItems(1) & [...#tls_config]])
+		api_id!:              string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -39,7 +39,5 @@ aws_apigatewayv2_integration: {
 		status_code!: string
 	})
 
-	#tls_config: close({
-		server_name_to_verify?: string
-	})
+	#tls_config: close({server_name_to_verify?: string})
 }

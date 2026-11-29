@@ -7,7 +7,7 @@ aws_gamelift_script: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_gamelift_script")
 	close({
 		storage_location?: matchN(1, [#storage_location, list.MaxItems(1) & [...#storage_location]])
-		arn?: string
+		arn?:              string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

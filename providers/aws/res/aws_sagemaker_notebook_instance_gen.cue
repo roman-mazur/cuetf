@@ -6,7 +6,10 @@ aws_sagemaker_notebook_instance: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_sagemaker_notebook_instance")
 	close({
-		instance_metadata_service_configuration?: matchN(1, [#instance_metadata_service_configuration, list.MaxItems(1) & [...#instance_metadata_service_configuration]])
+		instance_metadata_service_configuration?: matchN(1, [
+			#instance_metadata_service_configuration,
+			list.MaxItems(1) & [...#instance_metadata_service_configuration],
+		])
 		additional_code_repositories?: [...string]
 
 		// Region where this resource will be
@@ -26,15 +29,13 @@ aws_sagemaker_notebook_instance: {
 		platform_identifier?:     string
 		role_arn!:                string
 		root_access?:             string
-		security_groups?: [...string]
-		subnet_id?: string
+		security_groups?:         [...string]
+		subnet_id?:               string
 		tags?: [string]:     string
 		tags_all?: [string]: string
 		url?:         string
 		volume_size?: number
 	})
 
-	#instance_metadata_service_configuration: close({
-		minimum_instance_metadata_service_version?: string
-	})
+	#instance_metadata_service_configuration: close({minimum_instance_metadata_service_version?: string})
 }

@@ -7,7 +7,7 @@ aws_iot_thing_group: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_iot_thing_group")
 	close({
 		properties?: matchN(1, [#properties, list.MaxItems(1) & [...#properties]])
-		arn?: string
+		arn?:        string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -31,11 +31,12 @@ aws_iot_thing_group: {
 	})
 
 	#properties: close({
-		attribute_payload?: matchN(1, [_#defs."/$defs/properties/$defs/attribute_payload", list.MaxItems(1) & [..._#defs."/$defs/properties/$defs/attribute_payload"]])
+		attribute_payload?: matchN(1, [
+			_#defs."/$defs/properties/$defs/attribute_payload",
+			list.MaxItems(1) & [..._#defs."/$defs/properties/$defs/attribute_payload"],
+		])
 		description?: string
 	})
 
-	_#defs: "/$defs/properties/$defs/attribute_payload": close({
-		attributes?: [string]: string
-	})
+	_#defs: "/$defs/properties/$defs/attribute_payload": close({attributes?: [string]: string})
 }

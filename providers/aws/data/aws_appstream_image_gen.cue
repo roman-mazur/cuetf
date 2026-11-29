@@ -15,13 +15,13 @@ aws_appstream_image: {
 				s3_bucket?: string
 				s3_key?:    string
 			})]
-			icon_url?: string
+			icon_url?:          string
 			instance_families?: [...string]
 			launch_parameters?: string
 			launch_path?:       string
 			metadata?: [string]: string
-			name?: string
-			platforms?: [...string]
+			name?:              string
+			platforms?:         [...string]
 			working_directory?: string
 		})]
 		appstream_agent_version?: string

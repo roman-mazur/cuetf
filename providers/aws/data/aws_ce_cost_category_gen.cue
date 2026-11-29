@@ -19,221 +19,221 @@ aws_ce_cost_category: {
 				and?: [...close({
 					and?: [...close({
 						cost_category?: [...close({
-							key?: string
+							key?:           string
 							match_options?: [...string]
-							values?: [...string]
+							values?:        [...string]
 						})]
 						dimension?: [...close({
-							key?: string
+							key?:           string
 							match_options?: [...string]
-							values?: [...string]
+							values?:        [...string]
 						})]
 						tags?: [...close({
-							key?: string
+							key?:           string
 							match_options?: [...string]
-							values?: [...string]
+							values?:        [...string]
 						})]
 					})]
 					cost_category?: [...close({
-						key?: string
+						key?:           string
 						match_options?: [...string]
-						values?: [...string]
+						values?:        [...string]
 					})]
 					dimension?: [...close({
-						key?: string
+						key?:           string
 						match_options?: [...string]
-						values?: [...string]
+						values?:        [...string]
 					})]
 					not?: [...close({
 						cost_category?: [...close({
-							key?: string
+							key?:           string
 							match_options?: [...string]
-							values?: [...string]
+							values?:        [...string]
 						})]
 						dimension?: [...close({
-							key?: string
+							key?:           string
 							match_options?: [...string]
-							values?: [...string]
+							values?:        [...string]
 						})]
 						tags?: [...close({
-							key?: string
+							key?:           string
 							match_options?: [...string]
-							values?: [...string]
+							values?:        [...string]
 						})]
 					})]
 					or?: [...close({
 						cost_category?: [...close({
-							key?: string
+							key?:           string
 							match_options?: [...string]
-							values?: [...string]
+							values?:        [...string]
 						})]
 						dimension?: [...close({
-							key?: string
+							key?:           string
 							match_options?: [...string]
-							values?: [...string]
+							values?:        [...string]
 						})]
 						tags?: [...close({
-							key?: string
+							key?:           string
 							match_options?: [...string]
-							values?: [...string]
+							values?:        [...string]
 						})]
 					})]
 					tags?: [...close({
-						key?: string
+						key?:           string
 						match_options?: [...string]
-						values?: [...string]
+						values?:        [...string]
 					})]
 				})]
 				cost_category?: [...close({
-					key?: string
+					key?:           string
 					match_options?: [...string]
-					values?: [...string]
+					values?:        [...string]
 				})]
 				dimension?: [...close({
-					key?: string
+					key?:           string
 					match_options?: [...string]
-					values?: [...string]
+					values?:        [...string]
 				})]
 				not?: [...close({
 					and?: [...close({
 						cost_category?: [...close({
-							key?: string
+							key?:           string
 							match_options?: [...string]
-							values?: [...string]
+							values?:        [...string]
 						})]
 						dimension?: [...close({
-							key?: string
+							key?:           string
 							match_options?: [...string]
-							values?: [...string]
+							values?:        [...string]
 						})]
 						tags?: [...close({
-							key?: string
+							key?:           string
 							match_options?: [...string]
-							values?: [...string]
+							values?:        [...string]
 						})]
 					})]
 					cost_category?: [...close({
-						key?: string
+						key?:           string
 						match_options?: [...string]
-						values?: [...string]
+						values?:        [...string]
 					})]
 					dimension?: [...close({
-						key?: string
+						key?:           string
 						match_options?: [...string]
-						values?: [...string]
+						values?:        [...string]
 					})]
 					not?: [...close({
 						cost_category?: [...close({
-							key?: string
+							key?:           string
 							match_options?: [...string]
-							values?: [...string]
+							values?:        [...string]
 						})]
 						dimension?: [...close({
-							key?: string
+							key?:           string
 							match_options?: [...string]
-							values?: [...string]
+							values?:        [...string]
 						})]
 						tags?: [...close({
-							key?: string
+							key?:           string
 							match_options?: [...string]
-							values?: [...string]
+							values?:        [...string]
 						})]
 					})]
 					or?: [...close({
 						cost_category?: [...close({
-							key?: string
+							key?:           string
 							match_options?: [...string]
-							values?: [...string]
+							values?:        [...string]
 						})]
 						dimension?: [...close({
-							key?: string
+							key?:           string
 							match_options?: [...string]
-							values?: [...string]
+							values?:        [...string]
 						})]
 						tags?: [...close({
-							key?: string
+							key?:           string
 							match_options?: [...string]
-							values?: [...string]
+							values?:        [...string]
 						})]
 					})]
 					tags?: [...close({
-						key?: string
+						key?:           string
 						match_options?: [...string]
-						values?: [...string]
+						values?:        [...string]
 					})]
 				})]
 				or?: [...close({
 					and?: [...close({
 						cost_category?: [...close({
-							key?: string
+							key?:           string
 							match_options?: [...string]
-							values?: [...string]
+							values?:        [...string]
 						})]
 						dimension?: [...close({
-							key?: string
+							key?:           string
 							match_options?: [...string]
-							values?: [...string]
+							values?:        [...string]
 						})]
 						tags?: [...close({
-							key?: string
+							key?:           string
 							match_options?: [...string]
-							values?: [...string]
+							values?:        [...string]
 						})]
 					})]
 					cost_category?: [...close({
-						key?: string
+						key?:           string
 						match_options?: [...string]
-						values?: [...string]
+						values?:        [...string]
 					})]
 					dimension?: [...close({
-						key?: string
+						key?:           string
 						match_options?: [...string]
-						values?: [...string]
+						values?:        [...string]
 					})]
 					not?: [...close({
 						cost_category?: [...close({
-							key?: string
+							key?:           string
 							match_options?: [...string]
-							values?: [...string]
+							values?:        [...string]
 						})]
 						dimension?: [...close({
-							key?: string
+							key?:           string
 							match_options?: [...string]
-							values?: [...string]
+							values?:        [...string]
 						})]
 						tags?: [...close({
-							key?: string
+							key?:           string
 							match_options?: [...string]
-							values?: [...string]
+							values?:        [...string]
 						})]
 					})]
 					or?: [...close({
 						cost_category?: [...close({
-							key?: string
+							key?:           string
 							match_options?: [...string]
-							values?: [...string]
+							values?:        [...string]
 						})]
 						dimension?: [...close({
-							key?: string
+							key?:           string
 							match_options?: [...string]
-							values?: [...string]
+							values?:        [...string]
 						})]
 						tags?: [...close({
-							key?: string
+							key?:           string
 							match_options?: [...string]
-							values?: [...string]
+							values?:        [...string]
 						})]
 					})]
 					tags?: [...close({
-						key?: string
+						key?:           string
 						match_options?: [...string]
-						values?: [...string]
+						values?:        [...string]
 					})]
 				})]
 				tags?: [...close({
-					key?: string
+					key?:           string
 					match_options?: [...string]
-					values?: [...string]
+					values?:        [...string]
 				})]
 			})]
 			type?:  string
@@ -243,10 +243,10 @@ aws_ce_cost_category: {
 		split_charge_rule?: [...close({
 			method?: string
 			parameter?: [...close({
-				type?: string
+				type?:   string
 				values?: [...string]
 			})]
-			source?: string
+			source?:  string
 			targets?: [...string]
 		})]
 		tags?: [string]: string

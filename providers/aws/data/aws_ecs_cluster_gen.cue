@@ -16,9 +16,7 @@ aws_ecs_cluster: {
 		region?:                               string
 		registered_container_instances_count?: number
 		running_tasks_count?:                  number
-		service_connect_defaults?: [...close({
-			namespace?: string
-		})]
+		service_connect_defaults?:             [...close({namespace?: string})]
 		setting?: [...close({
 			name?:  string
 			value?: string

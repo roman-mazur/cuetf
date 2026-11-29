@@ -4,8 +4,8 @@ aws_db_cluster_snapshot: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_db_cluster_snapshot")
 	close({
-		allocated_storage?: number
-		availability_zones?: [...string]
+		allocated_storage?:              number
+		availability_zones?:             [...string]
 		db_cluster_identifier?:          string
 		db_cluster_snapshot_arn?:        string
 		db_cluster_snapshot_identifier?: string

@@ -8,7 +8,7 @@ aws_vpn_connection: {
 	close({
 		tunnel1_log_options?: matchN(1, [#tunnel1_log_options, list.MaxItems(1) & [...#tunnel1_log_options]])
 		tunnel2_log_options?: matchN(1, [#tunnel2_log_options, list.MaxItems(1) & [...#tunnel2_log_options]])
-		arn?: string
+		arn?:                 string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -46,16 +46,16 @@ aws_vpn_connection: {
 		tunnel1_dpd_timeout_action?:              string
 		tunnel1_dpd_timeout_seconds?:             number
 		tunnel1_enable_tunnel_lifecycle_control?: bool
-		tunnel1_ike_versions?: [...string]
-		tunnel1_inside_cidr?:      string
-		tunnel1_inside_ipv6_cidr?: string
-		tunnel1_phase1_dh_group_numbers?: [...number]
-		tunnel1_phase1_encryption_algorithms?: [...string]
-		tunnel1_phase1_integrity_algorithms?: [...string]
-		tunnel1_phase1_lifetime_seconds?: number
-		tunnel1_phase2_dh_group_numbers?: [...number]
-		tunnel1_phase2_encryption_algorithms?: [...string]
-		tunnel1_phase2_integrity_algorithms?: [...string]
+		tunnel1_ike_versions?:                    [...string]
+		tunnel1_inside_cidr?:                     string
+		tunnel1_inside_ipv6_cidr?:                string
+		tunnel1_phase1_dh_group_numbers?:         [...number]
+		tunnel1_phase1_encryption_algorithms?:    [...string]
+		tunnel1_phase1_integrity_algorithms?:     [...string]
+		tunnel1_phase1_lifetime_seconds?:         number
+		tunnel1_phase2_dh_group_numbers?:         [...number]
+		tunnel1_phase2_encryption_algorithms?:    [...string]
+		tunnel1_phase2_integrity_algorithms?:     [...string]
 		tunnel1_phase2_lifetime_seconds?:         number
 		tunnel1_preshared_key?:                   string
 		tunnel1_rekey_fuzz_percentage?:           number
@@ -70,26 +70,26 @@ aws_vpn_connection: {
 		tunnel2_dpd_timeout_action?:              string
 		tunnel2_dpd_timeout_seconds?:             number
 		tunnel2_enable_tunnel_lifecycle_control?: bool
-		tunnel2_ike_versions?: [...string]
-		tunnel2_inside_cidr?:      string
-		tunnel2_inside_ipv6_cidr?: string
-		tunnel2_phase1_dh_group_numbers?: [...number]
-		tunnel2_phase1_encryption_algorithms?: [...string]
-		tunnel2_phase1_integrity_algorithms?: [...string]
-		tunnel2_phase1_lifetime_seconds?: number
-		tunnel2_phase2_dh_group_numbers?: [...number]
-		tunnel2_phase2_encryption_algorithms?: [...string]
-		tunnel2_phase2_integrity_algorithms?: [...string]
-		tunnel2_phase2_lifetime_seconds?:   number
-		tunnel2_preshared_key?:             string
-		tunnel2_rekey_fuzz_percentage?:     number
-		tunnel2_rekey_margin_time_seconds?: number
-		tunnel2_replay_window_size?:        number
-		tunnel2_startup_action?:            string
-		tunnel2_vgw_inside_address?:        string
-		tunnel_bandwidth?:                  string
-		tunnel_inside_ip_version?:          string
-		type!:                              string
+		tunnel2_ike_versions?:                    [...string]
+		tunnel2_inside_cidr?:                     string
+		tunnel2_inside_ipv6_cidr?:                string
+		tunnel2_phase1_dh_group_numbers?:         [...number]
+		tunnel2_phase1_encryption_algorithms?:    [...string]
+		tunnel2_phase1_integrity_algorithms?:     [...string]
+		tunnel2_phase1_lifetime_seconds?:         number
+		tunnel2_phase2_dh_group_numbers?:         [...number]
+		tunnel2_phase2_encryption_algorithms?:    [...string]
+		tunnel2_phase2_integrity_algorithms?:     [...string]
+		tunnel2_phase2_lifetime_seconds?:         number
+		tunnel2_preshared_key?:                   string
+		tunnel2_rekey_fuzz_percentage?:           number
+		tunnel2_rekey_margin_time_seconds?:       number
+		tunnel2_replay_window_size?:              number
+		tunnel2_startup_action?:                  string
+		tunnel2_vgw_inside_address?:              string
+		tunnel_bandwidth?:                        string
+		tunnel_inside_ip_version?:                string
+		type!:                                    string
 		vgw_telemetry?: [...close({
 			accepted_route_count?: number
 			certificate_arn?:      string
@@ -103,11 +103,17 @@ aws_vpn_connection: {
 	})
 
 	#tunnel1_log_options: close({
-		cloudwatch_log_options?: matchN(1, [_#defs."/$defs/tunnel1_log_options/$defs/cloudwatch_log_options", list.MaxItems(1) & [..._#defs."/$defs/tunnel1_log_options/$defs/cloudwatch_log_options"]])
+		cloudwatch_log_options?: matchN(1, [
+			_#defs."/$defs/tunnel1_log_options/$defs/cloudwatch_log_options",
+			list.MaxItems(1) & [..._#defs."/$defs/tunnel1_log_options/$defs/cloudwatch_log_options"],
+		])
 	})
 
 	#tunnel2_log_options: close({
-		cloudwatch_log_options?: matchN(1, [_#defs."/$defs/tunnel2_log_options/$defs/cloudwatch_log_options", list.MaxItems(1) & [..._#defs."/$defs/tunnel2_log_options/$defs/cloudwatch_log_options"]])
+		cloudwatch_log_options?: matchN(1, [
+			_#defs."/$defs/tunnel2_log_options/$defs/cloudwatch_log_options",
+			list.MaxItems(1) & [..._#defs."/$defs/tunnel2_log_options/$defs/cloudwatch_log_options"],
+		])
 	})
 
 	_#defs: "/$defs/tunnel1_log_options/$defs/cloudwatch_log_options": close({

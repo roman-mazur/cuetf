@@ -4,7 +4,7 @@ aws_resiliencehub_resiliency_policy: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_resiliencehub_resiliency_policy")
 	close({
-		policy?: matchN(1, [#policy, [...#policy]])
+		policy?:   matchN(1, [#policy, [...#policy]])
 		timeouts?: #timeouts
 		arn?:      string
 
@@ -35,9 +35,9 @@ aws_resiliencehub_resiliency_policy: {
 	})
 
 	#policy: close({
-		az?: matchN(1, [_#defs."/$defs/policy/$defs/az", [..._#defs."/$defs/policy/$defs/az"]])
+		az?:       matchN(1, [_#defs."/$defs/policy/$defs/az", [..._#defs."/$defs/policy/$defs/az"]])
 		hardware?: matchN(1, [_#defs."/$defs/policy/$defs/hardware", [..._#defs."/$defs/policy/$defs/hardware"]])
-		region?: matchN(1, [_#defs."/$defs/policy/$defs/region", [..._#defs."/$defs/policy/$defs/region"]])
+		region?:   matchN(1, [_#defs."/$defs/policy/$defs/region", [..._#defs."/$defs/policy/$defs/region"]])
 		software?: matchN(1, [_#defs."/$defs/policy/$defs/software", [..._#defs."/$defs/policy/$defs/software"]])
 	})
 

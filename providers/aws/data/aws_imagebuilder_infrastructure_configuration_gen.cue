@@ -14,8 +14,8 @@ aws_imagebuilder_infrastructure_configuration: {
 			http_tokens?:                 string
 		})]
 		instance_profile_name?: string
-		instance_types?: [...string]
-		key_pair?: string
+		instance_types?:        [...string]
+		key_pair?:              string
 		logging?: [...close({
 			s3_logs?: [...close({
 				s3_bucket_name?: string
@@ -37,8 +37,8 @@ aws_imagebuilder_infrastructure_configuration: {
 		region?: string
 		resource_tags?: [string]: string
 		security_group_ids?: [...string]
-		sns_topic_arn?: string
-		subnet_id?:     string
+		sns_topic_arn?:      string
+		subnet_id?:          string
 		tags?: [string]: string
 		terminate_instance_on_failure?: bool
 	})

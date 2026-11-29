@@ -18,24 +18,24 @@ aws_redshift_cluster: {
 			private_ip_address?: string
 			public_ip_address?:  string
 		})]
-		cluster_parameter_group_name?: string
-		cluster_public_key?:           string
-		cluster_revision_number?:      string
-		cluster_subnet_group_name?:    string
-		cluster_type?:                 string
-		cluster_version?:              string
-		database_name?:                string
-		default_iam_role_arn?:         string
-		elastic_ip?:                   string
-		enable_logging?:               bool
-		encrypted?:                    bool
-		endpoint?:                     string
-		enhanced_vpc_routing?:         bool
-		iam_roles?: [...string]
-		id?:                   string
-		kms_key_id?:           string
-		log_destination_type?: string
-		log_exports?: [...string]
+		cluster_parameter_group_name?:     string
+		cluster_public_key?:               string
+		cluster_revision_number?:          string
+		cluster_subnet_group_name?:        string
+		cluster_type?:                     string
+		cluster_version?:                  string
+		database_name?:                    string
+		default_iam_role_arn?:             string
+		elastic_ip?:                       string
+		enable_logging?:                   bool
+		encrypted?:                        bool
+		endpoint?:                         string
+		enhanced_vpc_routing?:             bool
+		iam_roles?:                        [...string]
+		id?:                               string
+		kms_key_id?:                       string
+		log_destination_type?:             string
+		log_exports?:                      [...string]
 		maintenance_track_name?:           string
 		manual_snapshot_retention_period?: number
 		master_username?:                  string
@@ -53,7 +53,7 @@ aws_redshift_cluster: {
 		region?:        string
 		s3_key_prefix?: string
 		tags?: [string]: string
-		vpc_id?: string
+		vpc_id?:                 string
 		vpc_security_group_ids?: [...string]
 	})
 }

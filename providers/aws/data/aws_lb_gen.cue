@@ -43,18 +43,16 @@ aws_lb: {
 			enabled?: bool
 			prefix?:  string
 		})]
-		id?:              string
-		idle_timeout?:    number
-		internal?:        bool
-		ip_address_type?: string
-		ipam_pools?: [...close({
-			ipv4_ipam_pool_id?: string
-		})]
+		id?:                                     string
+		idle_timeout?:                           number
+		internal?:                               bool
+		ip_address_type?:                        string
+		ipam_pools?:                             [...close({ipv4_ipam_pool_id?: string})]
 		load_balancer_type?:                     string
 		name?:                                   string
 		preserve_host_header?:                   bool
 		secondary_ips_auto_assigned_per_subnet?: number
-		security_groups?: [...string]
+		security_groups?:                        [...string]
 		subnet_mapping?: [...close({
 			allocation_id?:        string
 			ipv6_address?:         string
@@ -69,7 +67,5 @@ aws_lb: {
 		zone_id?:                    string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

@@ -6,9 +6,9 @@ aws_networkmanager_links: {
 	close({
 		global_network_id!: string
 		id?:                string
-		ids?: [...string]
-		provider_name?: string
-		site_id?:       string
+		ids?:               [...string]
+		provider_name?:     string
+		site_id?:           string
 		tags?: [string]: string
 		type?: string
 	})

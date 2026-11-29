@@ -16,7 +16,5 @@ aws_macie2_invitation_accepter: {
 		invitation_id?: string
 	})
 
-	#timeouts: close({
-		create?: string
-	})
+	#timeouts: close({create?: string})
 }

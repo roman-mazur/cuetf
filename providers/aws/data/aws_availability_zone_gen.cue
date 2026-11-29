@@ -4,7 +4,7 @@ aws_availability_zone: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_availability_zone")
 	close({
-		filter?: matchN(1, [#filter, [...#filter]])
+		filter?:                 matchN(1, [#filter, [...#filter]])
 		timeouts?:               #timeouts
 		all_availability_zones?: bool
 
@@ -28,11 +28,9 @@ aws_availability_zone: {
 	})
 
 	#filter: close({
-		name!: string
+		name!:   string
 		values!: [...string]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

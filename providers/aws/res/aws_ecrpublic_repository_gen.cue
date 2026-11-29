@@ -7,8 +7,8 @@ aws_ecrpublic_repository: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_ecrpublic_repository")
 	close({
 		catalog_data?: matchN(1, [#catalog_data, list.MaxItems(1) & [...#catalog_data]])
-		timeouts?: #timeouts
-		arn?:      string
+		timeouts?:     #timeouts
+		arn?:          string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -25,15 +25,13 @@ aws_ecrpublic_repository: {
 	})
 
 	#catalog_data: close({
-		about_text?: string
-		architectures?: [...string]
-		description?:     string
-		logo_image_blob?: string
+		about_text?:        string
+		architectures?:     [...string]
+		description?:       string
+		logo_image_blob?:   string
 		operating_systems?: [...string]
-		usage_text?: string
+		usage_text?:        string
 	})
 
-	#timeouts: close({
-		delete?: string
-	})
+	#timeouts: close({delete?: string})
 }

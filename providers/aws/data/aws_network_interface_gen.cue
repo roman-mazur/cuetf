@@ -4,7 +4,7 @@ aws_network_interface: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_network_interface")
 	close({
-		filter?: matchN(1, [#filter, [...#filter]])
+		filter?:   matchN(1, [#filter, [...#filter]])
 		timeouts?: #timeouts
 		arn?:      string
 
@@ -32,33 +32,29 @@ aws_network_interface: {
 		availability_zone?: string
 		description?:       string
 		ena_srd_specification?: [...close({
-			ena_srd_enabled?: bool
-			ena_srd_udp_specification?: [...close({
-				ena_srd_udp_enabled?: bool
-			})]
+			ena_srd_enabled?:           bool
+			ena_srd_udp_specification?: [...close({ena_srd_udp_enabled?: bool})]
 		})]
-		id?:             string
-		interface_type?: string
-		ipv6_addresses?: [...string]
+		id?:               string
+		interface_type?:   string
+		ipv6_addresses?:   [...string]
 		mac_address?:      string
 		outpost_arn?:      string
 		owner_id?:         string
 		private_dns_name?: string
 		private_ip?:       string
-		private_ips?: [...string]
-		requester_id?: string
-		security_groups?: [...string]
-		subnet_id?: string
+		private_ips?:      [...string]
+		requester_id?:     string
+		security_groups?:  [...string]
+		subnet_id?:        string
 		tags?: [string]: string
 		vpc_id?: string
 	})
 
 	#filter: close({
-		name!: string
+		name!:   string
 		values!: [...string]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

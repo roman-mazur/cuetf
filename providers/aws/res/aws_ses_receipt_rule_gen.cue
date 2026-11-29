@@ -5,24 +5,24 @@ aws_ses_receipt_rule: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_ses_receipt_rule")
 	close({
 		add_header_action?: matchN(1, [#add_header_action, [...#add_header_action]])
-		bounce_action?: matchN(1, [#bounce_action, [...#bounce_action]])
-		lambda_action?: matchN(1, [#lambda_action, [...#lambda_action]])
-		s3_action?: matchN(1, [#s3_action, [...#s3_action]])
-		sns_action?: matchN(1, [#sns_action, [...#sns_action]])
-		stop_action?: matchN(1, [#stop_action, [...#stop_action]])
-		workmail_action?: matchN(1, [#workmail_action, [...#workmail_action]])
-		after?: string
+		bounce_action?:     matchN(1, [#bounce_action, [...#bounce_action]])
+		lambda_action?:     matchN(1, [#lambda_action, [...#lambda_action]])
+		s3_action?:         matchN(1, [#s3_action, [...#s3_action]])
+		sns_action?:        matchN(1, [#sns_action, [...#sns_action]])
+		stop_action?:       matchN(1, [#stop_action, [...#stop_action]])
+		workmail_action?:   matchN(1, [#workmail_action, [...#workmail_action]])
+		after?:             string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?:  string
-		arn?:     string
-		enabled?: bool
-		id?:      string
-		name!:    string
-		recipients?: [...string]
+		region?:        string
+		arn?:           string
+		enabled?:       bool
+		id?:            string
+		name!:          string
+		recipients?:    [...string]
 		rule_set_name!: string
 		scan_enabled?:  bool
 		tls_policy?:    string

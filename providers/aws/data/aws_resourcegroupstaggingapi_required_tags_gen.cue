@@ -11,8 +11,8 @@ aws_resourcegroupstaggingapi_required_tags: {
 		region?: string
 		required_tags?: [...close({
 			cloud_formation_resource_types?: [...string]
-			reporting_tag_keys?: [...string]
-			resource_type?: string
+			reporting_tag_keys?:             [...string]
+			resource_type?:                  string
 		})]
 	})
 }

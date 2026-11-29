@@ -6,7 +6,10 @@ aws_fsx_ontap_storage_virtual_machine: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_fsx_ontap_storage_virtual_machine")
 	close({
-		active_directory_configuration?: matchN(1, [#active_directory_configuration, list.MaxItems(1) & [...#active_directory_configuration]])
+		active_directory_configuration?: matchN(1, [
+			#active_directory_configuration,
+			list.MaxItems(1) & [...#active_directory_configuration],
+		])
 		timeouts?: #timeouts
 		arn?:      string
 
@@ -17,19 +20,19 @@ aws_fsx_ontap_storage_virtual_machine: {
 		region?: string
 		endpoints?: [...close({
 			iscsi?: [...close({
-				dns_name?: string
+				dns_name?:     string
 				ip_addresses?: [...string]
 			})]
 			management?: [...close({
-				dns_name?: string
+				dns_name?:     string
 				ip_addresses?: [...string]
 			})]
 			nfs?: [...close({
-				dns_name?: string
+				dns_name?:     string
 				ip_addresses?: [...string]
 			})]
 			smb?: [...close({
-				dns_name?: string
+				dns_name?:     string
 				ip_addresses?: [...string]
 			})]
 		})]
@@ -45,7 +48,12 @@ aws_fsx_ontap_storage_virtual_machine: {
 	})
 
 	#active_directory_configuration: close({
-		self_managed_active_directory_configuration?: matchN(1, [_#defs."/$defs/active_directory_configuration/$defs/self_managed_active_directory_configuration", list.MaxItems(1) & [..._#defs."/$defs/active_directory_configuration/$defs/self_managed_active_directory_configuration"]])
+		self_managed_active_directory_configuration?: matchN(1, [
+			_#defs."/$defs/active_directory_configuration/$defs/self_managed_active_directory_configuration",
+			list.MaxItems(1) & [
+				..._#defs."/$defs/active_directory_configuration/$defs/self_managed_active_directory_configuration"
+			],
+		])
 		netbios_name?: string
 	})
 
@@ -56,7 +64,7 @@ aws_fsx_ontap_storage_virtual_machine: {
 	})
 
 	_#defs: "/$defs/active_directory_configuration/$defs/self_managed_active_directory_configuration": close({
-		dns_ips!: [...string]
+		dns_ips!:                                [...string]
 		domain_name!:                            string
 		file_system_administrators_group?:       string
 		organizational_unit_distinguished_name?: string

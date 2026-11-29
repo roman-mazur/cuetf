@@ -7,9 +7,15 @@ aws_sagemaker_endpoint_configuration: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_sagemaker_endpoint_configuration")
 	close({
 		async_inference_config?: matchN(1, [#async_inference_config, list.MaxItems(1) & [...#async_inference_config]])
-		data_capture_config?: matchN(1, [#data_capture_config, list.MaxItems(1) & [...#data_capture_config]])
-		production_variants!: matchN(1, [#production_variants, list.MaxItems(10) & [_, ...] & [...#production_variants]])
-		shadow_production_variants?: matchN(1, [#shadow_production_variants, list.MaxItems(10) & [...#shadow_production_variants]])
+		data_capture_config?:    matchN(1, [#data_capture_config, list.MaxItems(1) & [...#data_capture_config]])
+		production_variants!: matchN(1, [
+			#production_variants,
+			list.MaxItems(10) & list.MinItems(1) & [...#production_variants],
+		])
+		shadow_production_variants?: matchN(1, [
+			#shadow_production_variants,
+			list.MaxItems(10) & [...#shadow_production_variants],
+		])
 		arn?: string
 
 		// Region where this resource will be
@@ -27,13 +33,25 @@ aws_sagemaker_endpoint_configuration: {
 	})
 
 	#async_inference_config: close({
-		client_config?: matchN(1, [_#defs."/$defs/async_inference_config/$defs/client_config", list.MaxItems(1) & [..._#defs."/$defs/async_inference_config/$defs/client_config"]])
-		output_config!: matchN(1, [_#defs."/$defs/async_inference_config/$defs/output_config", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/async_inference_config/$defs/output_config"]])
+		client_config?: matchN(1, [
+			_#defs."/$defs/async_inference_config/$defs/client_config",
+			list.MaxItems(1) & [..._#defs."/$defs/async_inference_config/$defs/client_config"],
+		])
+		output_config!: matchN(1, [
+			_#defs."/$defs/async_inference_config/$defs/output_config",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/async_inference_config/$defs/output_config"],
+		])
 	})
 
 	#data_capture_config: close({
-		capture_content_type_header?: matchN(1, [_#defs."/$defs/data_capture_config/$defs/capture_content_type_header", list.MaxItems(1) & [..._#defs."/$defs/data_capture_config/$defs/capture_content_type_header"]])
-		capture_options!: matchN(1, [_#defs."/$defs/data_capture_config/$defs/capture_options", list.MaxItems(2) & [_, ...] & [..._#defs."/$defs/data_capture_config/$defs/capture_options"]])
+		capture_content_type_header?: matchN(1, [
+			_#defs."/$defs/data_capture_config/$defs/capture_content_type_header",
+			list.MaxItems(1) & [..._#defs."/$defs/data_capture_config/$defs/capture_content_type_header"],
+		])
+		capture_options!: matchN(1, [
+			_#defs."/$defs/data_capture_config/$defs/capture_options",
+			list.MaxItems(2) & list.MinItems(1) & [..._#defs."/$defs/data_capture_config/$defs/capture_options"],
+		])
 		destination_s3_uri!:          string
 		enable_capture?:              bool
 		initial_sampling_percentage!: number
@@ -41,11 +59,26 @@ aws_sagemaker_endpoint_configuration: {
 	})
 
 	#production_variants: close({
-		capacity_reservation_config?: matchN(1, [_#defs."/$defs/production_variants/$defs/capacity_reservation_config", list.MaxItems(1) & [..._#defs."/$defs/production_variants/$defs/capacity_reservation_config"]])
-		core_dump_config?: matchN(1, [_#defs."/$defs/production_variants/$defs/core_dump_config", list.MaxItems(1) & [..._#defs."/$defs/production_variants/$defs/core_dump_config"]])
-		managed_instance_scaling?: matchN(1, [_#defs."/$defs/production_variants/$defs/managed_instance_scaling", list.MaxItems(1) & [..._#defs."/$defs/production_variants/$defs/managed_instance_scaling"]])
-		routing_config?: matchN(1, [_#defs."/$defs/production_variants/$defs/routing_config", [..._#defs."/$defs/production_variants/$defs/routing_config"]])
-		serverless_config?: matchN(1, [_#defs."/$defs/production_variants/$defs/serverless_config", list.MaxItems(1) & [..._#defs."/$defs/production_variants/$defs/serverless_config"]])
+		capacity_reservation_config?: matchN(1, [
+			_#defs."/$defs/production_variants/$defs/capacity_reservation_config",
+			list.MaxItems(1) & [..._#defs."/$defs/production_variants/$defs/capacity_reservation_config"],
+		])
+		core_dump_config?: matchN(1, [
+			_#defs."/$defs/production_variants/$defs/core_dump_config",
+			list.MaxItems(1) & [..._#defs."/$defs/production_variants/$defs/core_dump_config"],
+		])
+		managed_instance_scaling?: matchN(1, [
+			_#defs."/$defs/production_variants/$defs/managed_instance_scaling",
+			list.MaxItems(1) & [..._#defs."/$defs/production_variants/$defs/managed_instance_scaling"],
+		])
+		routing_config?: matchN(1, [
+			_#defs."/$defs/production_variants/$defs/routing_config",
+			[..._#defs."/$defs/production_variants/$defs/routing_config"],
+		])
+		serverless_config?: matchN(1, [
+			_#defs."/$defs/production_variants/$defs/serverless_config",
+			list.MaxItems(1) & [..._#defs."/$defs/production_variants/$defs/serverless_config"],
+		])
 		accelerator_type?:                                  string
 		container_startup_health_check_timeout_in_seconds?: number
 		enable_ssm_access?:                                 bool
@@ -60,11 +93,26 @@ aws_sagemaker_endpoint_configuration: {
 	})
 
 	#shadow_production_variants: close({
-		capacity_reservation_config?: matchN(1, [_#defs."/$defs/shadow_production_variants/$defs/capacity_reservation_config", list.MaxItems(1) & [..._#defs."/$defs/shadow_production_variants/$defs/capacity_reservation_config"]])
-		core_dump_config?: matchN(1, [_#defs."/$defs/shadow_production_variants/$defs/core_dump_config", list.MaxItems(1) & [..._#defs."/$defs/shadow_production_variants/$defs/core_dump_config"]])
-		managed_instance_scaling?: matchN(1, [_#defs."/$defs/shadow_production_variants/$defs/managed_instance_scaling", list.MaxItems(1) & [..._#defs."/$defs/shadow_production_variants/$defs/managed_instance_scaling"]])
-		routing_config?: matchN(1, [_#defs."/$defs/shadow_production_variants/$defs/routing_config", [..._#defs."/$defs/shadow_production_variants/$defs/routing_config"]])
-		serverless_config?: matchN(1, [_#defs."/$defs/shadow_production_variants/$defs/serverless_config", list.MaxItems(1) & [..._#defs."/$defs/shadow_production_variants/$defs/serverless_config"]])
+		capacity_reservation_config?: matchN(1, [
+			_#defs."/$defs/shadow_production_variants/$defs/capacity_reservation_config",
+			list.MaxItems(1) & [..._#defs."/$defs/shadow_production_variants/$defs/capacity_reservation_config"],
+		])
+		core_dump_config?: matchN(1, [
+			_#defs."/$defs/shadow_production_variants/$defs/core_dump_config",
+			list.MaxItems(1) & [..._#defs."/$defs/shadow_production_variants/$defs/core_dump_config"],
+		])
+		managed_instance_scaling?: matchN(1, [
+			_#defs."/$defs/shadow_production_variants/$defs/managed_instance_scaling",
+			list.MaxItems(1) & [..._#defs."/$defs/shadow_production_variants/$defs/managed_instance_scaling"],
+		])
+		routing_config?: matchN(1, [
+			_#defs."/$defs/shadow_production_variants/$defs/routing_config",
+			[..._#defs."/$defs/shadow_production_variants/$defs/routing_config"],
+		])
+		serverless_config?: matchN(1, [
+			_#defs."/$defs/shadow_production_variants/$defs/serverless_config",
+			list.MaxItems(1) & [..._#defs."/$defs/shadow_production_variants/$defs/serverless_config"],
+		])
 		accelerator_type?:                                  string
 		container_startup_health_check_timeout_in_seconds?: number
 		enable_ssm_access?:                                 bool
@@ -78,31 +126,32 @@ aws_sagemaker_endpoint_configuration: {
 		volume_size_in_gb?:                                 number
 	})
 
-	_#defs: "/$defs/async_inference_config/$defs/client_config": close({
-		max_concurrent_invocations_per_instance?: number
-	})
+	_#defs: "/$defs/async_inference_config/$defs/client_config": close(
+		{max_concurrent_invocations_per_instance?: number},
+	)
 
 	_#defs: "/$defs/async_inference_config/$defs/output_config": close({
-		notification_config?: matchN(1, [_#defs."/$defs/async_inference_config/$defs/output_config/$defs/notification_config", list.MaxItems(1) & [..._#defs."/$defs/async_inference_config/$defs/output_config/$defs/notification_config"]])
+		notification_config?: matchN(1, [
+			_#defs."/$defs/async_inference_config/$defs/output_config/$defs/notification_config",
+			list.MaxItems(1) & [..._#defs."/$defs/async_inference_config/$defs/output_config/$defs/notification_config"],
+		])
 		kms_key_id?:      string
 		s3_failure_path?: string
 		s3_output_path!:  string
 	})
 
 	_#defs: "/$defs/async_inference_config/$defs/output_config/$defs/notification_config": close({
-		error_topic?: string
+		error_topic?:                   string
 		include_inference_response_in?: [...string]
-		success_topic?: string
+		success_topic?:                 string
 	})
 
 	_#defs: "/$defs/data_capture_config/$defs/capture_content_type_header": close({
-		csv_content_types?: [...string]
+		csv_content_types?:  [...string]
 		json_content_types?: [...string]
 	})
 
-	_#defs: "/$defs/data_capture_config/$defs/capture_options": close({
-		capture_mode!: string
-	})
+	_#defs: "/$defs/data_capture_config/$defs/capture_options": close({capture_mode!: string})
 
 	_#defs: "/$defs/production_variants/$defs/capacity_reservation_config": close({
 		capacity_reservation_preference?: string
@@ -120,9 +169,7 @@ aws_sagemaker_endpoint_configuration: {
 		status?:             string
 	})
 
-	_#defs: "/$defs/production_variants/$defs/routing_config": close({
-		routing_strategy!: string
-	})
+	_#defs: "/$defs/production_variants/$defs/routing_config": close({routing_strategy!: string})
 
 	_#defs: "/$defs/production_variants/$defs/serverless_config": close({
 		max_concurrency!:         number
@@ -146,9 +193,7 @@ aws_sagemaker_endpoint_configuration: {
 		status?:             string
 	})
 
-	_#defs: "/$defs/shadow_production_variants/$defs/routing_config": close({
-		routing_strategy!: string
-	})
+	_#defs: "/$defs/shadow_production_variants/$defs/routing_config": close({routing_strategy!: string})
 
 	_#defs: "/$defs/shadow_production_variants/$defs/serverless_config": close({
 		max_concurrency!:         number

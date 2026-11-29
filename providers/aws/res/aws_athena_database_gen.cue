@@ -7,7 +7,10 @@ aws_athena_database: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_athena_database")
 	close({
 		acl_configuration?: matchN(1, [#acl_configuration, list.MaxItems(1) & [...#acl_configuration]])
-		encryption_configuration?: matchN(1, [#encryption_configuration, list.MaxItems(1) & [...#encryption_configuration]])
+		encryption_configuration?: matchN(1, [
+			#encryption_configuration,
+			list.MaxItems(1) & [...#encryption_configuration],
+		])
 		bucket?: string
 
 		// Region where this resource will be
@@ -24,9 +27,7 @@ aws_athena_database: {
 		workgroup?: string
 	})
 
-	#acl_configuration: close({
-		s3_acl_option!: string
-	})
+	#acl_configuration: close({s3_acl_option!: string})
 
 	#encryption_configuration: close({
 		encryption_option!: string

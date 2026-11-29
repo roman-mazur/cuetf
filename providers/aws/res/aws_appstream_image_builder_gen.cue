@@ -6,9 +6,9 @@ aws_appstream_image_builder: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_appstream_image_builder")
 	close({
-		access_endpoint?: matchN(1, [#access_endpoint, list.MaxItems(4) & [...#access_endpoint]])
-		domain_join_info?: matchN(1, [#domain_join_info, list.MaxItems(1) & [...#domain_join_info]])
-		vpc_config?: matchN(1, [#vpc_config, list.MaxItems(1) & [...#vpc_config]])
+		access_endpoint?:         matchN(1, [#access_endpoint, list.MaxItems(4) & [...#access_endpoint]])
+		domain_join_info?:        matchN(1, [#domain_join_info, list.MaxItems(1) & [...#domain_join_info]])
+		vpc_config?:              matchN(1, [#vpc_config, list.MaxItems(1) & [...#vpc_config]])
 		appstream_agent_version?: string
 
 		// Region where this resource will be
@@ -44,6 +44,6 @@ aws_appstream_image_builder: {
 
 	#vpc_config: close({
 		security_group_ids?: [...string]
-		subnet_ids?: [...string]
+		subnet_ids?:         [...string]
 	})
 }

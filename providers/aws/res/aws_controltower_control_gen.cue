@@ -5,8 +5,8 @@ aws_controltower_control: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_controltower_control")
 	close({
 		parameters?: matchN(1, [#parameters, [...#parameters]])
-		timeouts?: #timeouts
-		arn?:      string
+		timeouts?:   #timeouts
+		arn?:        string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

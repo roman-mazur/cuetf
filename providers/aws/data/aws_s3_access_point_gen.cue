@@ -27,8 +27,6 @@ aws_s3_access_point: {
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
 		region?: string
 		tags?: [string]: string
-		vpc_configuration?: [...close({
-			vpc_id?: string
-		})]
+		vpc_configuration?: [...close({vpc_id?: string})]
 	})
 }

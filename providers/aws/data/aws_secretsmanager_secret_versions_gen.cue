@@ -18,7 +18,7 @@ aws_secretsmanager_secret_versions: {
 			created_time?:       string
 			last_accessed_date?: string
 			version_id?:         string
-			version_stages?: [...string]
+			version_stages?:     [...string]
 		})]
 	})
 }

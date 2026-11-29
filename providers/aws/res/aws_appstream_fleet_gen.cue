@@ -6,10 +6,10 @@ aws_appstream_fleet: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_appstream_fleet")
 	close({
-		compute_capacity!: matchN(1, [#compute_capacity, list.MaxItems(1) & [_, ...] & [...#compute_capacity]])
+		compute_capacity!: matchN(1, [#compute_capacity, list.MaxItems(1) & list.MinItems(1) & [...#compute_capacity]])
 		domain_join_info?: matchN(1, [#domain_join_info, list.MaxItems(1) & [...#domain_join_info]])
-		vpc_config?: matchN(1, [#vpc_config, list.MaxItems(1) & [...#vpc_config]])
-		arn?: string
+		vpc_config?:       matchN(1, [#vpc_config, list.MaxItems(1) & [...#vpc_config]])
+		arn?:              string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -52,6 +52,6 @@ aws_appstream_fleet: {
 
 	#vpc_config: close({
 		security_group_ids?: [...string]
-		subnet_ids?: [...string]
+		subnet_ids?:         [...string]
 	})
 }

@@ -5,7 +5,7 @@ aws_lambda_function_scaling_config: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_lambda_function_scaling_config")
 	close({
 		function_scaling_config?: matchN(1, [#function_scaling_config, [...#function_scaling_config]])
-		timeouts?: #timeouts
+		timeouts?:                #timeouts
 
 		// ARN of the Lambda function.
 		function_arn?: string

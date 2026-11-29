@@ -4,7 +4,7 @@ aws_m2_application: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_m2_application")
 	close({
-		definition?: matchN(1, [#definition, [...#definition]])
+		definition?:     matchN(1, [#definition, [...#definition]])
 		timeouts?:       #timeouts
 		application_id?: string
 

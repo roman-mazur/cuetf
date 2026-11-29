@@ -5,8 +5,8 @@ aws_cloudwatch_alarm_mute_rule: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_cloudwatch_alarm_mute_rule")
 	close({
 		mute_targets?: matchN(1, [#mute_targets, [...#mute_targets]])
-		rule?: matchN(1, [#rule, [...#rule]])
-		arn?: string
+		rule?:         matchN(1, [#rule, [...#rule]])
+		arn?:          string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -24,13 +24,11 @@ aws_cloudwatch_alarm_mute_rule: {
 		tags_all?: [string]: string
 	})
 
-	#mute_targets: close({
-		alarm_names!: [...string]
-	})
+	#mute_targets: close({alarm_names!: [...string]})
 
-	#rule: close({
-		schedule?: matchN(1, [_#defs."/$defs/rule/$defs/schedule", [..._#defs."/$defs/rule/$defs/schedule"]])
-	})
+	#rule: close(
+		{schedule?: matchN(1, [_#defs."/$defs/rule/$defs/schedule", [..._#defs."/$defs/rule/$defs/schedule"]])},
+	)
 
 	_#defs: "/$defs/rule/$defs/schedule": close({
 		duration!:   string

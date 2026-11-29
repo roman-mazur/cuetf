@@ -4,10 +4,10 @@ aws_prometheus_anomaly_detector: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_prometheus_anomaly_detector")
 	close({
-		configuration?: matchN(1, [#configuration, [...#configuration]])
+		configuration?:       matchN(1, [#configuration, [...#configuration]])
 		missing_data_action?: matchN(1, [#missing_data_action, [...#missing_data_action]])
-		timeouts?: #timeouts
-		alias!:    string
+		timeouts?:            #timeouts
+		alias!:               string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -25,7 +25,10 @@ aws_prometheus_anomaly_detector: {
 	})
 
 	#configuration: close({
-		random_cut_forest?: matchN(1, [_#defs."/$defs/configuration/$defs/random_cut_forest", [..._#defs."/$defs/configuration/$defs/random_cut_forest"]])
+		random_cut_forest?: matchN(1, [
+			_#defs."/$defs/configuration/$defs/random_cut_forest",
+			[..._#defs."/$defs/configuration/$defs/random_cut_forest"],
+		])
 	})
 
 	#missing_data_action: close({
@@ -56,8 +59,14 @@ aws_prometheus_anomaly_detector: {
 	})
 
 	_#defs: "/$defs/configuration/$defs/random_cut_forest": close({
-		ignore_near_expected_from_above?: matchN(1, [_#defs."/$defs/configuration/$defs/random_cut_forest/$defs/ignore_near_expected_from_above", [..._#defs."/$defs/configuration/$defs/random_cut_forest/$defs/ignore_near_expected_from_above"]])
-		ignore_near_expected_from_below?: matchN(1, [_#defs."/$defs/configuration/$defs/random_cut_forest/$defs/ignore_near_expected_from_below", [..._#defs."/$defs/configuration/$defs/random_cut_forest/$defs/ignore_near_expected_from_below"]])
+		ignore_near_expected_from_above?: matchN(1, [
+			_#defs."/$defs/configuration/$defs/random_cut_forest/$defs/ignore_near_expected_from_above",
+			[..._#defs."/$defs/configuration/$defs/random_cut_forest/$defs/ignore_near_expected_from_above"],
+		])
+		ignore_near_expected_from_below?: matchN(1, [
+			_#defs."/$defs/configuration/$defs/random_cut_forest/$defs/ignore_near_expected_from_below",
+			[..._#defs."/$defs/configuration/$defs/random_cut_forest/$defs/ignore_near_expected_from_below"],
+		])
 		query!:        string
 		sample_size?:  number
 		shingle_size?: number

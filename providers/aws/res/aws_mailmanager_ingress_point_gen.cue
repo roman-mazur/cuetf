@@ -5,9 +5,9 @@ aws_mailmanager_ingress_point: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_mailmanager_ingress_point")
 	close({
 		ingress_point_configuration?: matchN(1, [#ingress_point_configuration, [...#ingress_point_configuration]])
-		network_configuration?: matchN(1, [#network_configuration, [...#network_configuration]])
-		timeouts?: #timeouts
-		a_record?: string
+		network_configuration?:       matchN(1, [#network_configuration, [...#network_configuration]])
+		timeouts?:                    #timeouts
+		a_record?:                    string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -30,15 +30,24 @@ aws_mailmanager_ingress_point: {
 	})
 
 	#ingress_point_configuration: close({
-		tls_auth_configuration?: matchN(1, [_#defs."/$defs/ingress_point_configuration/$defs/tls_auth_configuration", [..._#defs."/$defs/ingress_point_configuration/$defs/tls_auth_configuration"]])
+		tls_auth_configuration?: matchN(1, [
+			_#defs."/$defs/ingress_point_configuration/$defs/tls_auth_configuration",
+			[..._#defs."/$defs/ingress_point_configuration/$defs/tls_auth_configuration"],
+		])
 		secret_arn?:               string
 		smtp_password_wo?:         string
 		smtp_password_wo_version?: number
 	})
 
 	#network_configuration: close({
-		private_network_configuration?: matchN(1, [_#defs."/$defs/network_configuration/$defs/private_network_configuration", [..._#defs."/$defs/network_configuration/$defs/private_network_configuration"]])
-		public_network_configuration?: matchN(1, [_#defs."/$defs/network_configuration/$defs/public_network_configuration", [..._#defs."/$defs/network_configuration/$defs/public_network_configuration"]])
+		private_network_configuration?: matchN(1, [
+			_#defs."/$defs/network_configuration/$defs/private_network_configuration",
+			[..._#defs."/$defs/network_configuration/$defs/private_network_configuration"],
+		])
+		public_network_configuration?: matchN(1, [
+			_#defs."/$defs/network_configuration/$defs/public_network_configuration",
+			[..._#defs."/$defs/network_configuration/$defs/public_network_configuration"],
+		])
 	})
 
 	#timeouts: close({
@@ -64,7 +73,10 @@ aws_mailmanager_ingress_point: {
 	})
 
 	_#defs: "/$defs/ingress_point_configuration/$defs/tls_auth_configuration": close({
-		trust_store?: matchN(1, [_#defs."/$defs/ingress_point_configuration/$defs/tls_auth_configuration/$defs/trust_store", [..._#defs."/$defs/ingress_point_configuration/$defs/tls_auth_configuration/$defs/trust_store"]])
+		trust_store?: matchN(1, [
+			_#defs."/$defs/ingress_point_configuration/$defs/tls_auth_configuration/$defs/trust_store",
+			[..._#defs."/$defs/ingress_point_configuration/$defs/tls_auth_configuration/$defs/trust_store"],
+		])
 	})
 
 	_#defs: "/$defs/ingress_point_configuration/$defs/tls_auth_configuration/$defs/trust_store": close({
@@ -73,11 +85,7 @@ aws_mailmanager_ingress_point: {
 		kms_key_arn?: string
 	})
 
-	_#defs: "/$defs/network_configuration/$defs/private_network_configuration": close({
-		vpc_endpoint_id!: string
-	})
+	_#defs: "/$defs/network_configuration/$defs/private_network_configuration": close({vpc_endpoint_id!: string})
 
-	_#defs: "/$defs/network_configuration/$defs/public_network_configuration": close({
-		ip_type!: string
-	})
+	_#defs: "/$defs/network_configuration/$defs/public_network_configuration": close({ip_type!: string})
 }

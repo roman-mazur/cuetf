@@ -15,7 +15,5 @@ aws_ec2_serial_console_access: {
 		id?:     string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

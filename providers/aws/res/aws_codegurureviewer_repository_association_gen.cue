@@ -7,9 +7,9 @@ aws_codegurureviewer_repository_association: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_codegurureviewer_repository_association")
 	close({
 		kms_key_details?: matchN(1, [#kms_key_details, list.MaxItems(1) & [...#kms_key_details]])
-		repository!: matchN(1, [#repository, list.MaxItems(1) & [_, ...] & [...#repository]])
-		timeouts?: #timeouts
-		arn?:      string
+		repository!:      matchN(1, [#repository, list.MaxItems(1) & list.MinItems(1) & [...#repository]])
+		timeouts?:        #timeouts
+		arn?:             string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -41,10 +41,22 @@ aws_codegurureviewer_repository_association: {
 	})
 
 	#repository: close({
-		bitbucket?: matchN(1, [_#defs."/$defs/repository/$defs/bitbucket", list.MaxItems(1) & [..._#defs."/$defs/repository/$defs/bitbucket"]])
-		codecommit?: matchN(1, [_#defs."/$defs/repository/$defs/codecommit", list.MaxItems(1) & [..._#defs."/$defs/repository/$defs/codecommit"]])
-		github_enterprise_server?: matchN(1, [_#defs."/$defs/repository/$defs/github_enterprise_server", list.MaxItems(1) & [..._#defs."/$defs/repository/$defs/github_enterprise_server"]])
-		s3_bucket?: matchN(1, [_#defs."/$defs/repository/$defs/s3_bucket", list.MaxItems(1) & [..._#defs."/$defs/repository/$defs/s3_bucket"]])
+		bitbucket?: matchN(1, [
+			_#defs."/$defs/repository/$defs/bitbucket",
+			list.MaxItems(1) & [..._#defs."/$defs/repository/$defs/bitbucket"],
+		])
+		codecommit?: matchN(1, [
+			_#defs."/$defs/repository/$defs/codecommit",
+			list.MaxItems(1) & [..._#defs."/$defs/repository/$defs/codecommit"],
+		])
+		github_enterprise_server?: matchN(1, [
+			_#defs."/$defs/repository/$defs/github_enterprise_server",
+			list.MaxItems(1) & [..._#defs."/$defs/repository/$defs/github_enterprise_server"],
+		])
+		s3_bucket?: matchN(1, [
+			_#defs."/$defs/repository/$defs/s3_bucket",
+			list.MaxItems(1) & [..._#defs."/$defs/repository/$defs/s3_bucket"],
+		])
 	})
 
 	#timeouts: close({
@@ -59,9 +71,7 @@ aws_codegurureviewer_repository_association: {
 		owner!:          string
 	})
 
-	_#defs: "/$defs/repository/$defs/codecommit": close({
-		name!: string
-	})
+	_#defs: "/$defs/repository/$defs/codecommit": close({name!: string})
 
 	_#defs: "/$defs/repository/$defs/github_enterprise_server": close({
 		connection_arn!: string

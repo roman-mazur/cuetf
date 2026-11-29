@@ -5,9 +5,9 @@ aws_qbusiness_application: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_qbusiness_application")
 	close({
 		attachments_configuration?: matchN(1, [#attachments_configuration, [...#attachments_configuration]])
-		encryption_configuration?: matchN(1, [#encryption_configuration, [...#encryption_configuration]])
-		timeouts?: #timeouts
-		arn?:      string
+		encryption_configuration?:  matchN(1, [#encryption_configuration, [...#encryption_configuration]])
+		timeouts?:                  #timeouts
+		arn?:                       string
 
 		// A description of the Amazon Q application.
 		description?: string

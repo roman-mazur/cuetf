@@ -4,11 +4,11 @@ aws_opensearch_application: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_opensearch_application")
 	close({
-		app_config?: matchN(1, [#app_config, [...#app_config]])
-		data_source?: matchN(1, [#data_source, [...#data_source]])
+		app_config?:                  matchN(1, [#app_config, [...#app_config]])
+		data_source?:                 matchN(1, [#data_source, [...#data_source]])
 		iam_identity_center_options?: matchN(1, [#iam_identity_center_options, [...#iam_identity_center_options]])
-		timeouts?: #timeouts
-		arn?:      string
+		timeouts?:                    #timeouts
+		arn?:                         string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

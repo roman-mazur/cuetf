@@ -14,7 +14,5 @@ aws_cloudwatch_resource_metrics_configuration: {
 		resource_arn!: string
 	})
 
-	#metric_selection: close({
-		include_metrics!: [...string]
-	})
+	#metric_selection: close({include_metrics!: [...string]})
 }

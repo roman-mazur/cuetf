@@ -7,9 +7,7 @@ aws_vpclattice_listener: {
 		arn?:        string
 		created_at?: string
 		default_action?: [...close({
-			fixed_response?: [...close({
-				status_code?: number
-			})]
+			fixed_response?: [...close({status_code?: number})]
 			forward?: [...close({
 				target_groups?: [...close({
 					target_group_identifier?: string

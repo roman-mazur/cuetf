@@ -18,6 +18,6 @@ aws_transcribe_vocabulary_filter: {
 		tags_all?: [string]: string
 		vocabulary_filter_file_uri?: string
 		vocabulary_filter_name!:     string
-		words?: [...string]
+		words?:                      [...string]
 	})
 }

@@ -11,7 +11,5 @@ aws_networkmanager_core_network_policy_attachment: {
 		state?:           string
 	})
 
-	#timeouts: close({
-		update?: string
-	})
+	#timeouts: close({update?: string})
 }

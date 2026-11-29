@@ -11,18 +11,18 @@ aws_dx_public_virtual_interface: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?:           string
-		amazon_address?:   string
-		amazon_side_asn?:  string
-		arn?:              string
-		aws_device?:       string
-		bgp_asn!:          number
-		bgp_auth_key?:     string
-		connection_id!:    string
-		customer_address?: string
-		id?:               string
-		name!:             string
-		rate_limit?:       string
+		region?:                string
+		amazon_address?:        string
+		amazon_side_asn?:       string
+		arn?:                   string
+		aws_device?:            string
+		bgp_asn!:               number
+		bgp_auth_key?:          string
+		connection_id!:         string
+		customer_address?:      string
+		id?:                    string
+		name!:                  string
+		rate_limit?:            string
 		route_filter_prefixes!: [...string]
 		tags?: [string]:     string
 		tags_all?: [string]: string

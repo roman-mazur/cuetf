@@ -4,7 +4,7 @@ aws_ecr_repository_creation_template: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_ecr_repository_creation_template")
 	close({
-		applied_for?: [...string]
+		applied_for?:     [...string]
 		custom_role_arn?: string
 		description?:     string
 		encryption_configuration?: [...close({

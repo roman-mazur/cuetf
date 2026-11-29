@@ -12,7 +12,7 @@ aws_arcregionswitch_plan: {
 		primary_region?:                  string
 		recovery_approach?:               string
 		recovery_time_objective_minutes?: number
-		regions?: [...string]
+		regions?:                         [...string]
 		tags?: [string]: string
 		updated_at?: string
 		version?:    string

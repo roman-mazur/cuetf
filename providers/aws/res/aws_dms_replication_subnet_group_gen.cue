@@ -14,7 +14,7 @@ aws_dms_replication_subnet_group: {
 		replication_subnet_group_arn?:         string
 		replication_subnet_group_description!: string
 		replication_subnet_group_id!:          string
-		subnet_ids!: [...string]
+		subnet_ids!:                           [...string]
 		tags?: [string]:     string
 		tags_all?: [string]: string
 		vpc_id?: string

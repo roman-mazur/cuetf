@@ -12,12 +12,10 @@ aws_vpc_ipam: {
 		id!:                                        string
 		ipam_region?:                               string
 		metered_account?:                           string
-		operating_regions?: [...close({
-			region_name?: string
-		})]
-		owner_id?:                 string
-		private_default_scope_id?: string
-		public_default_scope_id?:  string
+		operating_regions?:                         [...close({region_name?: string})]
+		owner_id?:                                  string
+		private_default_scope_id?:                  string
+		public_default_scope_id?:                   string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

@@ -4,8 +4,9 @@ aws_lambda_function: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_lambda_function")
 	close({
-		architectures?: [...string]
-		arn?: string
+		accelerator_config?: [...close({accelerator_memory_size?: number})]
+		architectures?:      [...string]
+		arn?:                string
 		capacity_provider_config?: [...close({
 			lambda_managed_instances_capacity_provider_config?: [...close({
 				capacity_provider_arn?:                     string
@@ -15,21 +16,15 @@ aws_lambda_function: {
 		})]
 		code_sha256?:             string
 		code_signing_config_arn?: string
-		dead_letter_config?: [...close({
-			target_arn?: string
-		})]
-		description?: string
+		dead_letter_config?:      [...close({target_arn?: string})]
+		description?:             string
 		durable_config?: [...close({
 			execution_timeout?: number
 			kms_key_arn?:       string
 			retention_period?:  number
 		})]
-		environment?: [...close({
-			variables?: [string]: string
-		})]
-		ephemeral_storage?: [...close({
-			size?: number
-		})]
+		environment?:       [...close({variables?: [string]: string})]
+		ephemeral_storage?: [...close({size?: number})]
 		file_system_config?: [...close({
 			arn?:              string
 			local_mount_path?: string
@@ -41,7 +36,7 @@ aws_lambda_function: {
 		invoke_arn?:    string
 		kms_key_arn?:   string
 		last_modified?: string
-		layers?: [...string]
+		layers?:        [...string]
 		logging_config?: [...close({
 			application_log_level?: string
 			log_format?:            string
@@ -67,19 +62,15 @@ aws_lambda_function: {
 		source_code_size?:               number
 		source_kms_key_arn?:             string
 		tags?: [string]: string
-		tenancy_config?: [...close({
-			tenant_isolation_mode?: string
-		})]
-		timeout?: number
-		tracing_config?: [...close({
-			mode?: string
-		})]
-		version?: string
+		tenancy_config?: [...close({tenant_isolation_mode?: string})]
+		timeout?:        number
+		tracing_config?: [...close({mode?: string})]
+		version?:        string
 		vpc_config?: [...close({
 			ipv6_allowed_for_dual_stack?: bool
-			security_group_ids?: [...string]
-			subnet_ids?: [...string]
-			vpc_id?: string
+			security_group_ids?:          [...string]
+			subnet_ids?:                  [...string]
+			vpc_id?:                      string
 		})]
 	})
 }

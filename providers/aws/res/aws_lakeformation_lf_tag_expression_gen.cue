@@ -23,7 +23,7 @@ aws_lakeformation_lf_tag_expression: {
 	})
 
 	#expression: close({
-		tag_key!: string
+		tag_key!:    string
 		tag_values!: [...string]
 	})
 }

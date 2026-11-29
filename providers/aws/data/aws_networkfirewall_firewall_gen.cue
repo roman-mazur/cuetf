@@ -6,12 +6,10 @@ aws_networkfirewall_firewall: {
 	close({
 		arn?:                                 string
 		availability_zone_change_protection?: bool
-		availability_zone_mapping?: [...close({
-			availability_zone_id?: string
-		})]
-		delete_protection?: bool
-		description?:       string
-		enabled_analysis_types?: [...string]
+		availability_zone_mapping?:           [...close({availability_zone_id?: string})]
+		delete_protection?:                   bool
+		description?:                         string
+		enabled_analysis_types?:              [...string]
 		encryption_configuration?: [...close({
 			key_id?: string
 			type?:   string
@@ -22,10 +20,8 @@ aws_networkfirewall_firewall: {
 			capacity_usage_summary?: [...close({
 				cidrs?: [...close({
 					available_cidr_count?: number
-					ip_set_references?: [...close({
-						resolved_cidr_count?: number
-					})]
-					utilized_cidr_count?: number
+					ip_set_references?:    [...close({resolved_cidr_count?: number})]
+					utilized_cidr_count?:  number
 				})]
 			})]
 			configuration_sync_state_summary?: string
@@ -45,8 +41,10 @@ aws_networkfirewall_firewall: {
 				transit_gateway_attachment_status?: string
 			})]
 		})]
-		id?:   string
-		name?: string
+		firewall_type?:              string
+		id?:                         string
+		igw_firewall_configuration?: [...close({enforcement_mode?: string})]
+		name?:                       string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -54,9 +52,7 @@ aws_networkfirewall_firewall: {
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
 		region?:                   string
 		subnet_change_protection?: bool
-		subnet_mapping?: [...close({
-			subnet_id?: string
-		})]
+		subnet_mapping?:           [...close({subnet_id?: string})]
 		tags?: [string]: string
 		transit_gateway_id?:               string
 		transit_gateway_owner_account_id?: string

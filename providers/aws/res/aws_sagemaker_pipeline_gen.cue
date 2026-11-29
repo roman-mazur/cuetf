@@ -6,8 +6,14 @@ aws_sagemaker_pipeline: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_sagemaker_pipeline")
 	close({
-		parallelism_configuration?: matchN(1, [#parallelism_configuration, list.MaxItems(1) & [...#parallelism_configuration]])
-		pipeline_definition_s3_location?: matchN(1, [#pipeline_definition_s3_location, list.MaxItems(1) & [...#pipeline_definition_s3_location]])
+		parallelism_configuration?: matchN(1, [
+			#parallelism_configuration,
+			list.MaxItems(1) & [...#parallelism_configuration],
+		])
+		pipeline_definition_s3_location?: matchN(1, [
+			#pipeline_definition_s3_location,
+			list.MaxItems(1) & [...#pipeline_definition_s3_location],
+		])
 		arn?: string
 
 		// Region where this resource will be
@@ -25,9 +31,7 @@ aws_sagemaker_pipeline: {
 		tags_all?: [string]: string
 	})
 
-	#parallelism_configuration: close({
-		max_parallel_execution_steps!: number
-	})
+	#parallelism_configuration: close({max_parallel_execution_steps!: number})
 
 	#pipeline_definition_s3_location: close({
 		bucket!:     string

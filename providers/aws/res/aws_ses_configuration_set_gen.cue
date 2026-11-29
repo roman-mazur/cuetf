@@ -8,7 +8,7 @@ aws_ses_configuration_set: {
 	close({
 		delivery_options?: matchN(1, [#delivery_options, list.MaxItems(1) & [...#delivery_options]])
 		tracking_options?: matchN(1, [#tracking_options, list.MaxItems(1) & [...#tracking_options]])
-		arn?: string
+		arn?:              string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -22,11 +22,7 @@ aws_ses_configuration_set: {
 		sending_enabled?:            bool
 	})
 
-	#delivery_options: close({
-		tls_policy?: string
-	})
+	#delivery_options: close({tls_policy?: string})
 
-	#tracking_options: close({
-		custom_redirect_domain?: string
-	})
+	#tracking_options: close({custom_redirect_domain?: string})
 }

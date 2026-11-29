@@ -6,13 +6,13 @@ aws_datasync_task: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_datasync_task")
 	close({
-		excludes?: matchN(1, [#excludes, list.MaxItems(1) & [...#excludes]])
-		includes?: matchN(1, [#includes, list.MaxItems(1) & [...#includes]])
-		options?: matchN(1, [#options, list.MaxItems(1) & [...#options]])
-		schedule?: matchN(1, [#schedule, list.MaxItems(1) & [...#schedule]])
+		excludes?:           matchN(1, [#excludes, list.MaxItems(1) & [...#excludes]])
+		includes?:           matchN(1, [#includes, list.MaxItems(1) & [...#includes]])
+		options?:            matchN(1, [#options, list.MaxItems(1) & [...#options]])
+		schedule?:           matchN(1, [#schedule, list.MaxItems(1) & [...#schedule]])
 		task_report_config?: matchN(1, [#task_report_config, list.MaxItems(1) & [...#task_report_config]])
-		timeouts?: #timeouts
-		arn?:      string
+		timeouts?:           #timeouts
+		arn?:                string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -63,16 +63,20 @@ aws_datasync_task: {
 	})
 
 	#task_report_config: close({
-		report_overrides?: matchN(1, [_#defs."/$defs/task_report_config/$defs/report_overrides", list.MaxItems(1) & [..._#defs."/$defs/task_report_config/$defs/report_overrides"]])
-		s3_destination!: matchN(1, [_#defs."/$defs/task_report_config/$defs/s3_destination", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/task_report_config/$defs/s3_destination"]])
+		report_overrides?: matchN(1, [
+			_#defs."/$defs/task_report_config/$defs/report_overrides",
+			list.MaxItems(1) & [..._#defs."/$defs/task_report_config/$defs/report_overrides"],
+		])
+		s3_destination!: matchN(1, [
+			_#defs."/$defs/task_report_config/$defs/s3_destination",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/task_report_config/$defs/s3_destination"],
+		])
 		output_type?:          string
 		report_level?:         string
 		s3_object_versioning?: string
 	})
 
-	#timeouts: close({
-		create?: string
-	})
+	#timeouts: close({create?: string})
 
 	_#defs: "/$defs/task_report_config/$defs/report_overrides": close({
 		deleted_override?:     string

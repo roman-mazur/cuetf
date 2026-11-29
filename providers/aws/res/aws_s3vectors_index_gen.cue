@@ -5,7 +5,7 @@ aws_s3vectors_index: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_s3vectors_index")
 	close({
 		metadata_configuration?: matchN(1, [#metadata_configuration, [...#metadata_configuration]])
-		creation_time?: string
+		creation_time?:          string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -26,7 +26,5 @@ aws_s3vectors_index: {
 		vector_bucket_name!: string
 	})
 
-	#metadata_configuration: close({
-		non_filterable_metadata_keys!: [...string]
-	})
+	#metadata_configuration: close({non_filterable_metadata_keys!: [...string]})
 }

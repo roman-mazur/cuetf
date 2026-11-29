@@ -4,10 +4,10 @@ aws_outposts_capacity_task: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_outposts_capacity_task")
 	close({
-		instance_pool?: matchN(1, [#instance_pool, [...#instance_pool]])
+		instance_pool?:        matchN(1, [#instance_pool, [...#instance_pool]])
 		instances_to_exclude?: matchN(1, [#instances_to_exclude, [...#instances_to_exclude]])
-		timeouts?: #timeouts
-		asset_id?: string
+		timeouts?:             #timeouts
+		asset_id?:             string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -29,9 +29,7 @@ aws_outposts_capacity_task: {
 		instance_type!: string
 	})
 
-	#instances_to_exclude: close({
-		instances!: [...string]
-	})
+	#instances_to_exclude: close({instances!: [...string]})
 
 	#timeouts: close({
 		// A string that can be [parsed as a

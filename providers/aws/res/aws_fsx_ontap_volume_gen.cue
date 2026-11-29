@@ -8,9 +8,9 @@ aws_fsx_ontap_volume: {
 	close({
 		aggregate_configuration?: matchN(1, [#aggregate_configuration, list.MaxItems(1) & [...#aggregate_configuration]])
 		snaplock_configuration?: matchN(1, [#snaplock_configuration, list.MaxItems(1) & [...#snaplock_configuration]])
-		tiering_policy?: matchN(1, [#tiering_policy, list.MaxItems(1) & [...#tiering_policy]])
-		timeouts?: #timeouts
-		arn?:      string
+		tiering_policy?:         matchN(1, [#tiering_policy, list.MaxItems(1) & [...#tiering_policy]])
+		timeouts?:               #timeouts
+		arn?:                    string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -41,14 +41,20 @@ aws_fsx_ontap_volume: {
 	})
 
 	#aggregate_configuration: close({
-		aggregates?: [...string]
+		aggregates?:                 [...string]
 		constituents_per_aggregate?: number
 		total_constituents?:         number
 	})
 
 	#snaplock_configuration: close({
-		autocommit_period?: matchN(1, [_#defs."/$defs/snaplock_configuration/$defs/autocommit_period", list.MaxItems(1) & [..._#defs."/$defs/snaplock_configuration/$defs/autocommit_period"]])
-		retention_period?: matchN(1, [_#defs."/$defs/snaplock_configuration/$defs/retention_period", list.MaxItems(1) & [..._#defs."/$defs/snaplock_configuration/$defs/retention_period"]])
+		autocommit_period?: matchN(1, [
+			_#defs."/$defs/snaplock_configuration/$defs/autocommit_period",
+			list.MaxItems(1) & [..._#defs."/$defs/snaplock_configuration/$defs/autocommit_period"],
+		])
+		retention_period?: matchN(1, [
+			_#defs."/$defs/snaplock_configuration/$defs/retention_period",
+			list.MaxItems(1) & [..._#defs."/$defs/snaplock_configuration/$defs/retention_period"],
+		])
 		audit_log_volume?:           bool
 		privileged_delete?:          string
 		snaplock_type!:              string
@@ -72,9 +78,24 @@ aws_fsx_ontap_volume: {
 	})
 
 	_#defs: "/$defs/snaplock_configuration/$defs/retention_period": close({
-		default_retention?: matchN(1, [_#defs."/$defs/snaplock_configuration/$defs/retention_period/$defs/default_retention", list.MaxItems(1) & [..._#defs."/$defs/snaplock_configuration/$defs/retention_period/$defs/default_retention"]])
-		maximum_retention?: matchN(1, [_#defs."/$defs/snaplock_configuration/$defs/retention_period/$defs/maximum_retention", list.MaxItems(1) & [..._#defs."/$defs/snaplock_configuration/$defs/retention_period/$defs/maximum_retention"]])
-		minimum_retention?: matchN(1, [_#defs."/$defs/snaplock_configuration/$defs/retention_period/$defs/minimum_retention", list.MaxItems(1) & [..._#defs."/$defs/snaplock_configuration/$defs/retention_period/$defs/minimum_retention"]])
+		default_retention?: matchN(1, [
+			_#defs."/$defs/snaplock_configuration/$defs/retention_period/$defs/default_retention",
+			list.MaxItems(1) & [
+				..._#defs."/$defs/snaplock_configuration/$defs/retention_period/$defs/default_retention"
+			],
+		])
+		maximum_retention?: matchN(1, [
+			_#defs."/$defs/snaplock_configuration/$defs/retention_period/$defs/maximum_retention",
+			list.MaxItems(1) & [
+				..._#defs."/$defs/snaplock_configuration/$defs/retention_period/$defs/maximum_retention"
+			],
+		])
+		minimum_retention?: matchN(1, [
+			_#defs."/$defs/snaplock_configuration/$defs/retention_period/$defs/minimum_retention",
+			list.MaxItems(1) & [
+				..._#defs."/$defs/snaplock_configuration/$defs/retention_period/$defs/minimum_retention"
+			],
+		])
 	})
 
 	_#defs: "/$defs/snaplock_configuration/$defs/retention_period/$defs/default_retention": close({

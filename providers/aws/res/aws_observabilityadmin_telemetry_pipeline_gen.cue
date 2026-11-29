@@ -5,8 +5,8 @@ aws_observabilityadmin_telemetry_pipeline: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_observabilityadmin_telemetry_pipeline")
 	close({
 		configuration?: matchN(1, [#configuration, [...#configuration]])
-		timeouts?: #timeouts
-		arn?:      string
+		timeouts?:      #timeouts
+		arn?:           string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -18,9 +18,7 @@ aws_observabilityadmin_telemetry_pipeline: {
 		tags_all?: [string]: string
 	})
 
-	#configuration: close({
-		body!: string
-	})
+	#configuration: close({body!: string})
 
 	#timeouts: close({
 		// A string that can be [parsed as a

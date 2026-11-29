@@ -38,11 +38,11 @@ aws_elasticache_serverless_cache: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?: string
-		security_group_ids?: [...string]
+		region?:                   string
+		security_group_ids?:       [...string]
 		snapshot_retention_limit?: number
 		status?:                   string
-		subnet_ids?: [...string]
-		user_group_id?: string
+		subnet_ids?:               [...string]
+		user_group_id?:            string
 	})
 }

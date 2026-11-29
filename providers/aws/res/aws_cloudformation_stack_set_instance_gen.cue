@@ -6,10 +6,10 @@ aws_cloudformation_stack_set_instance: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_cloudformation_stack_set_instance")
 	close({
-		deployment_targets?: matchN(1, [#deployment_targets, list.MaxItems(1) & [...#deployment_targets]])
+		deployment_targets?:    matchN(1, [#deployment_targets, list.MaxItems(1) & [...#deployment_targets]])
 		operation_preferences?: matchN(1, [#operation_preferences, list.MaxItems(1) & [...#operation_preferences]])
-		timeouts?:   #timeouts
-		account_id?: string
+		timeouts?:              #timeouts
+		account_id?:            string
 
 		// List of stack instances created from an organizational unit deployment
 		// target. This will only be populated when `deployment_targets` is set.
@@ -29,9 +29,9 @@ aws_cloudformation_stack_set_instance: {
 	})
 
 	#deployment_targets: close({
-		account_filter_type?: string
-		accounts?: [...string]
-		accounts_url?: string
+		account_filter_type?:     string
+		accounts?:                [...string]
+		accounts_url?:            string
 		organizational_unit_ids?: [...string]
 	})
 
@@ -42,7 +42,7 @@ aws_cloudformation_stack_set_instance: {
 		max_concurrent_count?:         number
 		max_concurrent_percentage?:    number
 		region_concurrency_type?:      string
-		region_order?: [...string]
+		region_order?:                 [...string]
 	})
 
 	#timeouts: close({

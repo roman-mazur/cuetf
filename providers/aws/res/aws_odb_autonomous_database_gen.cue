@@ -5,14 +5,17 @@ aws_odb_autonomous_database: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_odb_autonomous_database")
 	close({
 		admin_password_source?: matchN(1, [#admin_password_source, [...#admin_password_source]])
-		customer_contacts_to_send_to_oci?: matchN(1, [#customer_contacts_to_send_to_oci, [...#customer_contacts_to_send_to_oci]])
-		db_tools_details?: matchN(1, [#db_tools_details, [...#db_tools_details]])
+		customer_contacts_to_send_to_oci?: matchN(1, [
+			#customer_contacts_to_send_to_oci,
+			[...#customer_contacts_to_send_to_oci],
+		])
+		db_tools_details?:          matchN(1, [#db_tools_details, [...#db_tools_details]])
 		long_term_backup_schedule?: matchN(1, [#long_term_backup_schedule, [...#long_term_backup_schedule]])
-		resource_pool_summary?: matchN(1, [#resource_pool_summary, [...#resource_pool_summary]])
-		scheduled_operations?: matchN(1, [#scheduled_operations, [...#scheduled_operations]])
-		source_configuration?: matchN(1, [#source_configuration, [...#source_configuration]])
-		timeouts?: #timeouts
-		transportable_tablespace?: matchN(1, [#transportable_tablespace, [...#transportable_tablespace]])
+		resource_pool_summary?:     matchN(1, [#resource_pool_summary, [...#resource_pool_summary]])
+		scheduled_operations?:      matchN(1, [#scheduled_operations, [...#scheduled_operations]])
+		source_configuration?:      matchN(1, [#source_configuration, [...#source_configuration]])
+		timeouts?:                  #timeouts
+		transportable_tablespace?:  matchN(1, [#transportable_tablespace, [...#transportable_tablespace]])
 
 		// Actual amount of data storage currently in use, in TB.
 		actual_used_data_storage_size_in_tbs?: number
@@ -33,7 +36,7 @@ aws_odb_autonomous_database: {
 
 		// IP addresses allowed to access the Autonomous Database.
 		allowlisted_ips?: [...string]
-		arn?: string
+		arn?:             string
 
 		// Frequency at which a refreshable clone is automatically refreshed, in seconds.
 		auto_refresh_frequency_in_seconds?: number
@@ -209,7 +212,10 @@ aws_odb_autonomous_database: {
 	})
 
 	#admin_password_source: close({
-		customer_managed_aws_secret?: matchN(1, [_#defs."/$defs/admin_password_source/$defs/customer_managed_aws_secret", [..._#defs."/$defs/admin_password_source/$defs/customer_managed_aws_secret"]])
+		customer_managed_aws_secret?: matchN(1, [
+			_#defs."/$defs/admin_password_source/$defs/customer_managed_aws_secret",
+			[..._#defs."/$defs/admin_password_source/$defs/customer_managed_aws_secret"],
+		])
 	})
 
 	#customer_contacts_to_send_to_oci: close({
@@ -277,12 +283,30 @@ aws_odb_autonomous_database: {
 	})
 
 	#source_configuration: close({
-		clone_to_refreshable?: matchN(1, [_#defs."/$defs/source_configuration/$defs/clone_to_refreshable", [..._#defs."/$defs/source_configuration/$defs/clone_to_refreshable"]])
-		cross_region_data_guard?: matchN(1, [_#defs."/$defs/source_configuration/$defs/cross_region_data_guard", [..._#defs."/$defs/source_configuration/$defs/cross_region_data_guard"]])
-		cross_region_disaster_recovery?: matchN(1, [_#defs."/$defs/source_configuration/$defs/cross_region_disaster_recovery", [..._#defs."/$defs/source_configuration/$defs/cross_region_disaster_recovery"]])
-		database_clone?: matchN(1, [_#defs."/$defs/source_configuration/$defs/database_clone", [..._#defs."/$defs/source_configuration/$defs/database_clone"]])
-		point_in_time_restore?: matchN(1, [_#defs."/$defs/source_configuration/$defs/point_in_time_restore", [..._#defs."/$defs/source_configuration/$defs/point_in_time_restore"]])
-		restore_from_backup?: matchN(1, [_#defs."/$defs/source_configuration/$defs/restore_from_backup", [..._#defs."/$defs/source_configuration/$defs/restore_from_backup"]])
+		clone_to_refreshable?: matchN(1, [
+			_#defs."/$defs/source_configuration/$defs/clone_to_refreshable",
+			[..._#defs."/$defs/source_configuration/$defs/clone_to_refreshable"],
+		])
+		cross_region_data_guard?: matchN(1, [
+			_#defs."/$defs/source_configuration/$defs/cross_region_data_guard",
+			[..._#defs."/$defs/source_configuration/$defs/cross_region_data_guard"],
+		])
+		cross_region_disaster_recovery?: matchN(1, [
+			_#defs."/$defs/source_configuration/$defs/cross_region_disaster_recovery",
+			[..._#defs."/$defs/source_configuration/$defs/cross_region_disaster_recovery"],
+		])
+		database_clone?: matchN(1, [
+			_#defs."/$defs/source_configuration/$defs/database_clone",
+			[..._#defs."/$defs/source_configuration/$defs/database_clone"],
+		])
+		point_in_time_restore?: matchN(1, [
+			_#defs."/$defs/source_configuration/$defs/point_in_time_restore",
+			[..._#defs."/$defs/source_configuration/$defs/point_in_time_restore"],
+		])
+		restore_from_backup?: matchN(1, [
+			_#defs."/$defs/source_configuration/$defs/restore_from_backup",
+			[..._#defs."/$defs/source_configuration/$defs/restore_from_backup"],
+		])
 	})
 
 	#timeouts: close({

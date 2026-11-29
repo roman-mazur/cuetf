@@ -4,8 +4,8 @@ aws_datazone_environment: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_datazone_environment")
 	close({
-		timeouts?: #timeouts
-		user_parameters?: matchN(1, [#user_parameters, [...#user_parameters]])
+		timeouts?:           #timeouts
+		user_parameters?:    matchN(1, [#user_parameters, [...#user_parameters]])
 		account_identifier?: string
 
 		// Region where this resource will be
@@ -19,8 +19,8 @@ aws_datazone_environment: {
 		created_by?:           string
 		description?:          string
 		domain_identifier!:    string
-		glossary_terms?: [...string]
-		id?: string
+		glossary_terms?:       [...string]
+		id?:                   string
 		last_deployment?: [...close({
 			deployment_id?:     string
 			deployment_status?: string
@@ -30,7 +30,7 @@ aws_datazone_environment: {
 				message?: string
 			})]
 			is_deployment_complete?: bool
-			messages?: [...string]
+			messages?:               [...string]
 		})]
 		name!:                 string
 		profile_identifier!:   string

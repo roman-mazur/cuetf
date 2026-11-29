@@ -7,7 +7,7 @@ aws_apprunner_observability_configuration: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_apprunner_observability_configuration")
 	close({
 		trace_configuration?: matchN(1, [#trace_configuration, list.MaxItems(1) & [...#trace_configuration]])
-		arn?: string
+		arn?:                 string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -23,7 +23,5 @@ aws_apprunner_observability_configuration: {
 		tags_all?: [string]: string
 	})
 
-	#trace_configuration: close({
-		vendor?: string
-	})
+	#trace_configuration: close({vendor?: string})
 }

@@ -7,8 +7,8 @@ aws_kinesis_stream: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_kinesis_stream")
 	close({
 		stream_mode_details?: matchN(1, [#stream_mode_details, list.MaxItems(1) & [...#stream_mode_details]])
-		timeouts?: #timeouts
-		arn?:      string
+		timeouts?:            #timeouts
+		arn?:                 string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -23,15 +23,13 @@ aws_kinesis_stream: {
 		name!:                      string
 		retention_period?:          number
 		shard_count?:               number
-		shard_level_metrics?: [...string]
+		shard_level_metrics?:       [...string]
 		tags?: [string]:     string
 		tags_all?: [string]: string
 		warm_throughput_mib_ps?: number
 	})
 
-	#stream_mode_details: close({
-		stream_mode!: string
-	})
+	#stream_mode_details: close({stream_mode!: string})
 
 	#timeouts: close({
 		create?: string

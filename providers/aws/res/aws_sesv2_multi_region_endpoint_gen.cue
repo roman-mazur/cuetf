@@ -4,7 +4,7 @@ aws_sesv2_multi_region_endpoint: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_sesv2_multi_region_endpoint")
 	close({
-		details?: matchN(1, [#details, [...#details]])
+		details?:  matchN(1, [#details, [...#details]])
 		timeouts?: #timeouts
 		arn?:      string
 
@@ -15,15 +15,16 @@ aws_sesv2_multi_region_endpoint: {
 		region?:        string
 		endpoint_id?:   string
 		endpoint_name!: string
-		routes?: [...close({
-			region?: string
-		})]
+		routes?:        [...close({region?: string})]
 		tags?: [string]:     string
 		tags_all?: [string]: string
 	})
 
 	#details: close({
-		routes_details?: matchN(1, [_#defs."/$defs/details/$defs/routes_details", [..._#defs."/$defs/details/$defs/routes_details"]])
+		routes_details?: matchN(1, [
+			_#defs."/$defs/details/$defs/routes_details",
+			[..._#defs."/$defs/details/$defs/routes_details"],
+		])
 	})
 
 	#timeouts: close({
@@ -42,7 +43,5 @@ aws_sesv2_multi_region_endpoint: {
 		delete?: string
 	})
 
-	_#defs: "/$defs/details/$defs/routes_details": close({
-		region!: string
-	})
+	_#defs: "/$defs/details/$defs/routes_details": close({region!: string})
 }

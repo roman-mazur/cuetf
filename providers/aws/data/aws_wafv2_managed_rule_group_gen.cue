@@ -4,15 +4,11 @@ aws_wafv2_managed_rule_group: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_wafv2_managed_rule_group")
 	close({
-		available_labels?: [...close({
-			name?: string
-		})]
-		capacity?: number
-		consumed_labels?: [...close({
-			name?: string
-		})]
-		label_namespace?: string
-		name!:            string
+		available_labels?: [...close({name?: string})]
+		capacity?:         number
+		consumed_labels?:  [...close({name?: string})]
+		label_namespace?:  string
+		name!:             string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

@@ -10,16 +10,20 @@ aws_pinpointsmsvoicev2_protect_configuration: {
 		deletion_protection_enabled?: bool
 		id?:                          string
 		mms_country_rules?: [string]: string
+		mms_default_status?: string
 		rcs_country_rules?: [string]: string
+		rcs_default_status?: string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
 		region?: string
-		sms_country_rules?: [string]:   string
+		sms_country_rules?: [string]: string
+		sms_default_status?: string
 		tags?: [string]:                string
 		tags_all?: [string]:            string
 		voice_country_rules?: [string]: string
+		voice_default_status?: string
 	})
 }

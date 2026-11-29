@@ -22,10 +22,8 @@ aws_appmesh_gateway_route: {
 			grpc_route?: [...close({
 				action?: [...close({
 					target?: [...close({
-						port?: number
-						virtual_service?: [...close({
-							virtual_service_name?: string
-						})]
+						port?:            number
+						virtual_service?: [...close({virtual_service_name?: string})]
 					})]
 				})]
 				match?: [...close({
@@ -36,22 +34,16 @@ aws_appmesh_gateway_route: {
 			http2_route?: [...close({
 				action?: [...close({
 					rewrite?: [...close({
-						hostname?: [...close({
-							default_target_hostname?: string
-						})]
-						path?: [...close({
-							exact?: string
-						})]
+						hostname?: [...close({default_target_hostname?: string})]
+						path?:     [...close({exact?: string})]
 						prefix?: [...close({
 							default_prefix?: string
 							value?:          string
 						})]
 					})]
 					target?: [...close({
-						port?: number
-						virtual_service?: [...close({
-							virtual_service_name?: string
-						})]
+						port?:            number
+						virtual_service?: [...close({virtual_service_name?: string})]
 					})]
 				})]
 				match?: [...close({
@@ -80,32 +72,24 @@ aws_appmesh_gateway_route: {
 					port?:   number
 					prefix?: string
 					query_parameter?: [...close({
-						match?: [...close({
-							exact?: string
-						})]
-						name?: string
+						match?: [...close({exact?: string})]
+						name?:  string
 					})]
 				})]
 			})]
 			http_route?: [...close({
 				action?: [...close({
 					rewrite?: [...close({
-						hostname?: [...close({
-							default_target_hostname?: string
-						})]
-						path?: [...close({
-							exact?: string
-						})]
+						hostname?: [...close({default_target_hostname?: string})]
+						path?:     [...close({exact?: string})]
 						prefix?: [...close({
 							default_prefix?: string
 							value?:          string
 						})]
 					})]
 					target?: [...close({
-						port?: number
-						virtual_service?: [...close({
-							virtual_service_name?: string
-						})]
+						port?:            number
+						virtual_service?: [...close({virtual_service_name?: string})]
 					})]
 				})]
 				match?: [...close({
@@ -134,10 +118,8 @@ aws_appmesh_gateway_route: {
 					port?:   number
 					prefix?: string
 					query_parameter?: [...close({
-						match?: [...close({
-							exact?: string
-						})]
-						name?: string
+						match?: [...close({exact?: string})]
+						name?:  string
 					})]
 				})]
 			})]

@@ -4,9 +4,9 @@ aws_networksecuritymanager_policy: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_networksecuritymanager_policy")
 	close({
-		configuration?: matchN(1, [#configuration, [...#configuration]])
+		configuration?:    matchN(1, [#configuration, [...#configuration]])
 		template_or_rule?: matchN(1, [#template_or_rule, [...#template_or_rule]])
-		arn?: string
+		arn?:              string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -23,7 +23,14 @@ aws_networksecuritymanager_policy: {
 	})
 
 	#configuration: close({
-		waf_config?: matchN(1, [_#defs."/$defs/configuration/$defs/waf_config", [..._#defs."/$defs/configuration/$defs/waf_config"]])
+		igw_firewall_config?: matchN(1, [
+			_#defs."/$defs/configuration/$defs/igw_firewall_config",
+			[..._#defs."/$defs/configuration/$defs/igw_firewall_config"],
+		])
+		waf_config?: matchN(1, [
+			_#defs."/$defs/configuration/$defs/waf_config",
+			[..._#defs."/$defs/configuration/$defs/waf_config"],
+		])
 		remediation_enabled!: bool
 		resources_clean_up!:  bool
 	})
@@ -31,6 +38,19 @@ aws_networksecuritymanager_policy: {
 	#template_or_rule: close({
 		rule_identifier?:     string
 		template_identifier?: string
+	})
+
+	_#defs: "/$defs/configuration/$defs/igw_firewall_config": close({
+		subnet_connectivity_override?: matchN(1, [
+			_#defs."/$defs/configuration/$defs/igw_firewall_config/$defs/subnet_connectivity_override",
+			[..._#defs."/$defs/configuration/$defs/igw_firewall_config/$defs/subnet_connectivity_override"],
+		])
+		default_subnet_connectivity!: string
+	})
+
+	_#defs: "/$defs/configuration/$defs/igw_firewall_config/$defs/subnet_connectivity_override": close({
+		connectivity_type!: string
+		scope_arn!:         [...string]
 	})
 
 	_#defs: "/$defs/configuration/$defs/waf_config": close({

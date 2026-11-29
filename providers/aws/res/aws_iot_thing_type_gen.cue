@@ -7,7 +7,7 @@ aws_iot_thing_type: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_iot_thing_type")
 	close({
 		properties?: matchN(1, [#properties, list.MaxItems(1) & [...#properties]])
-		arn?: string
+		arn?:        string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -22,7 +22,7 @@ aws_iot_thing_type: {
 	})
 
 	#properties: close({
-		description?: string
+		description?:           string
 		searchable_attributes?: [...string]
 	})
 }

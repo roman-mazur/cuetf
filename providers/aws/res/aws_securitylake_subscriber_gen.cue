@@ -4,10 +4,10 @@ aws_securitylake_subscriber: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_securitylake_subscriber")
 	close({
-		source?: matchN(1, [#source, [...#source]])
+		source?:              matchN(1, [#source, [...#source]])
 		subscriber_identity?: matchN(1, [#subscriber_identity, [...#subscriber_identity]])
-		timeouts?:    #timeouts
-		access_type?: string
+		timeouts?:            #timeouts
+		access_type?:         string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -29,8 +29,14 @@ aws_securitylake_subscriber: {
 	})
 
 	#source: close({
-		aws_log_source_resource?: matchN(1, [_#defs."/$defs/source/$defs/aws_log_source_resource", [..._#defs."/$defs/source/$defs/aws_log_source_resource"]])
-		custom_log_source_resource?: matchN(1, [_#defs."/$defs/source/$defs/custom_log_source_resource", [..._#defs."/$defs/source/$defs/custom_log_source_resource"]])
+		aws_log_source_resource?: matchN(1, [
+			_#defs."/$defs/source/$defs/aws_log_source_resource",
+			[..._#defs."/$defs/source/$defs/aws_log_source_resource"],
+		])
+		custom_log_source_resource?: matchN(1, [
+			_#defs."/$defs/source/$defs/custom_log_source_resource",
+			[..._#defs."/$defs/source/$defs/custom_log_source_resource"],
+		])
 	})
 
 	#subscriber_identity: close({

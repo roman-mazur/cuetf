@@ -4,7 +4,7 @@ aws_networkflowmonitor_scope: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_networkflowmonitor_scope")
 	close({
-		target?: matchN(1, [#target, [...#target]])
+		target?:   matchN(1, [#target, [...#target]])
 		timeouts?: #timeouts
 
 		// Region where this resource will be
@@ -19,7 +19,10 @@ aws_networkflowmonitor_scope: {
 	})
 
 	#target: close({
-		target_identifier?: matchN(1, [_#defs."/$defs/target/$defs/target_identifier", [..._#defs."/$defs/target/$defs/target_identifier"]])
+		target_identifier?: matchN(1, [
+			_#defs."/$defs/target/$defs/target_identifier",
+			[..._#defs."/$defs/target/$defs/target_identifier"],
+		])
 		region!: string
 	})
 
@@ -46,11 +49,12 @@ aws_networkflowmonitor_scope: {
 	})
 
 	_#defs: "/$defs/target/$defs/target_identifier": close({
-		target_id?: matchN(1, [_#defs."/$defs/target/$defs/target_identifier/$defs/target_id", [..._#defs."/$defs/target/$defs/target_identifier/$defs/target_id"]])
+		target_id?: matchN(1, [
+			_#defs."/$defs/target/$defs/target_identifier/$defs/target_id",
+			[..._#defs."/$defs/target/$defs/target_identifier/$defs/target_id"],
+		])
 		target_type!: string
 	})
 
-	_#defs: "/$defs/target/$defs/target_identifier/$defs/target_id": close({
-		account_id!: string
-	})
+	_#defs: "/$defs/target/$defs/target_identifier/$defs/target_id": close({account_id!: string})
 }

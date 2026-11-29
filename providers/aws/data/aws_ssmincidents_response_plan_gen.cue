@@ -10,27 +10,25 @@ aws_ssmincidents_response_plan: {
 				document_version?: string
 				dynamic_parameters?: [string]: string
 				parameter?: [...close({
-					name?: string
+					name?:   string
 					values?: [...string]
 				})]
 				role_arn?:       string
 				target_account?: string
 			})]
 		})]
-		arn!: string
+		arn!:          string
 		chat_channel?: [...string]
 		display_name?: string
-		engagements?: [...string]
-		id?: string
+		engagements?:  [...string]
+		id?:           string
 		incident_template?: [...close({
 			dedupe_string?: string
 			impact?:        number
 			incident_tags?: [string]: string
-			notification_target?: [...close({
-				sns_topic_arn?: string
-			})]
-			summary?: string
-			title?:   string
+			notification_target?: [...close({sns_topic_arn?: string})]
+			summary?:             string
+			title?:               string
 		})]
 		integration?: [...close({
 			pagerduty?: [...close({

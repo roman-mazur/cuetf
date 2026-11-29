@@ -1,12 +1,14 @@
 package res
 
+import "list"
+
 aws_appconfig_extension: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_appconfig_extension")
 	close({
-		action_point!: matchN(1, [#action_point, [_, ...] & [...#action_point]])
-		parameter?: matchN(1, [#parameter, [...#parameter]])
-		arn?: string
+		action_point!: matchN(1, [#action_point, list.MinItems(1) & [...#action_point]])
+		parameter?:    matchN(1, [#parameter, [...#parameter]])
+		arn?:          string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -22,7 +24,10 @@ aws_appconfig_extension: {
 	})
 
 	#action_point: close({
-		action!: matchN(1, [_#defs."/$defs/action_point/$defs/action", [_, ...] & [..._#defs."/$defs/action_point/$defs/action"]])
+		action!: matchN(1, [
+			_#defs."/$defs/action_point/$defs/action",
+			list.MinItems(1) & [..._#defs."/$defs/action_point/$defs/action"],
+		])
 		point!: string
 	})
 

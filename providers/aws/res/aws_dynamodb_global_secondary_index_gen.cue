@@ -4,12 +4,12 @@ aws_dynamodb_global_secondary_index: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_dynamodb_global_secondary_index")
 	close({
-		key_schema?: matchN(1, [#key_schema, [...#key_schema]])
-		on_demand_throughput?: matchN(1, [#on_demand_throughput, [...#on_demand_throughput]])
-		projection?: matchN(1, [#projection, [...#projection]])
+		key_schema?:             matchN(1, [#key_schema, [...#key_schema]])
+		on_demand_throughput?:   matchN(1, [#on_demand_throughput, [...#on_demand_throughput]])
+		projection?:             matchN(1, [#projection, [...#projection]])
 		provisioned_throughput?: matchN(1, [#provisioned_throughput, [...#provisioned_throughput]])
-		timeouts?: #timeouts
-		arn?:      string
+		timeouts?:               #timeouts
+		arn?:                    string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -37,7 +37,7 @@ aws_dynamodb_global_secondary_index: {
 
 	#projection: close({
 		non_key_attributes?: [...string]
-		projection_type!: string
+		projection_type!:    string
 	})
 
 	#provisioned_throughput: close({

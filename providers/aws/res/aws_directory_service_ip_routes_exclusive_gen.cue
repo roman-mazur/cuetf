@@ -4,7 +4,7 @@ aws_directory_service_ip_routes_exclusive: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_directory_service_ip_routes_exclusive")
 	close({
-		ip_route?: matchN(1, [#ip_route, [...#ip_route]])
+		ip_route?:     matchN(1, [#ip_route, [...#ip_route]])
 		timeouts?:     #timeouts
 		directory_id!: string
 

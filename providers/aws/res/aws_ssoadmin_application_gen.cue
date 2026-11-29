@@ -4,7 +4,7 @@ aws_ssoadmin_application: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_ssoadmin_application")
 	close({
-		portal_options?: matchN(1, [#portal_options, [...#portal_options]])
+		portal_options?:      matchN(1, [#portal_options, [...#portal_options]])
 		application_account?: string
 
 		// Region where this resource will be
@@ -24,7 +24,10 @@ aws_ssoadmin_application: {
 	})
 
 	#portal_options: close({
-		sign_in_options?: matchN(1, [_#defs."/$defs/portal_options/$defs/sign_in_options", [..._#defs."/$defs/portal_options/$defs/sign_in_options"]])
+		sign_in_options?: matchN(1, [
+			_#defs."/$defs/portal_options/$defs/sign_in_options",
+			[..._#defs."/$defs/portal_options/$defs/sign_in_options"],
+		])
 		visibility?: string
 	})
 

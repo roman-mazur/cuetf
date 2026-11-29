@@ -5,7 +5,7 @@ aws_mailmanager_relay: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_mailmanager_relay")
 	close({
 		authentication?: matchN(1, [#authentication, [...#authentication]])
-		arn?: string
+		arn?:            string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -23,7 +23,10 @@ aws_mailmanager_relay: {
 	})
 
 	#authentication: close({
-		no_authentication?: matchN(1, [_#defs."/$defs/authentication/$defs/no_authentication", [..._#defs."/$defs/authentication/$defs/no_authentication"]])
+		no_authentication?: matchN(1, [
+			_#defs."/$defs/authentication/$defs/no_authentication",
+			[..._#defs."/$defs/authentication/$defs/no_authentication"],
+		])
 		secret_arn?: string
 	})
 

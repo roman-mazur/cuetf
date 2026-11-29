@@ -7,10 +7,13 @@ aws_gamelift_game_server_group: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_gamelift_game_server_group")
 	close({
 		auto_scaling_policy?: matchN(1, [#auto_scaling_policy, list.MaxItems(1) & [...#auto_scaling_policy]])
-		instance_definition!: matchN(1, [#instance_definition, list.MaxItems(20) & [_, _, ...] & [...#instance_definition]])
-		launch_template!: matchN(1, [#launch_template, list.MaxItems(1) & [_, ...] & [...#launch_template]])
-		timeouts?: #timeouts
-		arn?:      string
+		instance_definition!: matchN(1, [
+			#instance_definition,
+			list.MaxItems(20) & list.MinItems(2) & [...#instance_definition],
+		])
+		launch_template!: matchN(1, [#launch_template, list.MaxItems(1) & list.MinItems(1) & [...#launch_template]])
+		timeouts?:        #timeouts
+		arn?:             string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -31,7 +34,12 @@ aws_gamelift_game_server_group: {
 	})
 
 	#auto_scaling_policy: close({
-		target_tracking_configuration!: matchN(1, [_#defs."/$defs/auto_scaling_policy/$defs/target_tracking_configuration", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/auto_scaling_policy/$defs/target_tracking_configuration"]])
+		target_tracking_configuration!: matchN(1, [
+			_#defs."/$defs/auto_scaling_policy/$defs/target_tracking_configuration",
+			list.MaxItems(1) & list.MinItems(1) & [
+				..._#defs."/$defs/auto_scaling_policy/$defs/target_tracking_configuration"
+			],
+		])
 		estimated_instance_warmup?: number
 	})
 
@@ -51,7 +59,5 @@ aws_gamelift_game_server_group: {
 		delete?: string
 	})
 
-	_#defs: "/$defs/auto_scaling_policy/$defs/target_tracking_configuration": close({
-		target_value!: number
-	})
+	_#defs: "/$defs/auto_scaling_policy/$defs/target_tracking_configuration": close({target_value!: number})
 }

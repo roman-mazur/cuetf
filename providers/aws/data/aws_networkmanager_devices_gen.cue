@@ -6,8 +6,8 @@ aws_networkmanager_devices: {
 	close({
 		global_network_id!: string
 		id?:                string
-		ids?: [...string]
-		site_id?: string
+		ids?:               [...string]
+		site_id?:           string
 		tags?: [string]: string
 	})
 }

@@ -21,7 +21,5 @@ aws_backup_vault: {
 		tags_all?: [string]: string
 	})
 
-	#timeouts: close({
-		delete?: string
-	})
+	#timeouts: close({delete?: string})
 }

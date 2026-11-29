@@ -7,8 +7,8 @@ aws_vpc_ipam_pool: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_vpc_ipam_pool")
 	close({
 		source_resource?: matchN(1, [#source_resource, list.MaxItems(1) & [...#source_resource]])
-		timeouts?:       #timeouts
-		address_family!: string
+		timeouts?:        #timeouts
+		address_family!:  string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

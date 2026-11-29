@@ -8,8 +8,8 @@ aws_codebuild_fleet: {
 	close({
 		compute_configuration?: matchN(1, [#compute_configuration, list.MaxItems(1) & [...#compute_configuration]])
 		scaling_configuration?: matchN(1, [#scaling_configuration, list.MaxItems(1) & [...#scaling_configuration]])
-		vpc_config?: matchN(1, [#vpc_config, [...#vpc_config]])
-		arn?: string
+		vpc_config?:            matchN(1, [#vpc_config, [...#vpc_config]])
+		arn?:                   string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -44,7 +44,10 @@ aws_codebuild_fleet: {
 	})
 
 	#scaling_configuration: close({
-		target_tracking_scaling_configs?: matchN(1, [_#defs."/$defs/scaling_configuration/$defs/target_tracking_scaling_configs", [..._#defs."/$defs/scaling_configuration/$defs/target_tracking_scaling_configs"]])
+		target_tracking_scaling_configs?: matchN(1, [
+			_#defs."/$defs/scaling_configuration/$defs/target_tracking_scaling_configs",
+			[..._#defs."/$defs/scaling_configuration/$defs/target_tracking_scaling_configs"],
+		])
 		desired_capacity?: number
 		max_capacity?:     number
 		scaling_type?:     string
@@ -52,8 +55,8 @@ aws_codebuild_fleet: {
 
 	#vpc_config: close({
 		security_group_ids!: [...string]
-		subnets!: [...string]
-		vpc_id!: string
+		subnets!:            [...string]
+		vpc_id!:             string
 	})
 
 	_#defs: "/$defs/scaling_configuration/$defs/target_tracking_scaling_configs": close({

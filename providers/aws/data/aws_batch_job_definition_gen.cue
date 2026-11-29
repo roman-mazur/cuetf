@@ -10,7 +10,7 @@ aws_batch_job_definition: {
 		eks_properties?: [...close({
 			pod_properties?: [...close({
 				containers?: [...close({
-					args?: [...string]
+					args?:    [...string]
 					command?: [...string]
 					env?: [...close({
 						name?:  string
@@ -37,13 +37,11 @@ aws_batch_job_definition: {
 						read_only?:  bool
 					})]
 				})]
-				dns_policy?:   string
-				host_network?: bool
-				image_pull_secrets?: [...close({
-					name?: string
-				})]
+				dns_policy?:         string
+				host_network?:       bool
+				image_pull_secrets?: [...close({name?: string})]
 				init_containers?: [...close({
-					args?: [...string]
+					args?:    [...string]
 					command?: [...string]
 					env?: [...close({
 						name?:  string
@@ -70,9 +68,7 @@ aws_batch_job_definition: {
 						read_only?:  bool
 					})]
 				})]
-				metadata?: [...close({
-					labels?: [string]: string
-				})]
+				metadata?:                [...close({labels?: [string]: string})]
 				service_account_name?:    string
 				share_process_namespace?: bool
 				volumes?: [...close({
@@ -80,10 +76,8 @@ aws_batch_job_definition: {
 						medium?:     string
 						size_limit?: string
 					})]
-					host_path?: [...close({
-						path?: string
-					})]
-					name?: string
+					host_path?: [...close({path?: string})]
+					name?:      string
 					secret?: [...close({
 						optional?:    bool
 						secret_name?: string
@@ -102,21 +96,17 @@ aws_batch_job_definition: {
 						name?:  string
 						value?: string
 					})]
-					ephemeral_storage?: [...close({
-						size_in_gib?: number
-					})]
-					execution_role_arn?: string
-					fargate_platform_configuration?: [...close({
-						platform_version?: string
-					})]
-					image?:         string
-					instance_type?: string
-					job_role_arn?:  string
+					ephemeral_storage?:              [...close({size_in_gib?: number})]
+					execution_role_arn?:             string
+					fargate_platform_configuration?: [...close({platform_version?: string})]
+					image?:                          string
+					instance_type?:                  string
+					job_role_arn?:                   string
 					linux_parameters?: [...close({
 						devices?: [...close({
 							container_path?: string
 							host_path?:      string
-							permissions?: [...string]
+							permissions?:    [...string]
 						})]
 						init_process_enabled?: bool
 						max_swap?:             number
@@ -124,8 +114,8 @@ aws_batch_job_definition: {
 						swappiness?:           number
 						tmpfs?: [...close({
 							container_path?: string
-							mount_options?: [...string]
-							size?: number
+							mount_options?:  [...string]
+							size?:           number
 						})]
 					})]
 					log_configuration?: [...close({
@@ -141,9 +131,7 @@ aws_batch_job_definition: {
 						read_only?:      bool
 						source_volume?:  string
 					})]
-					network_configuration?: [...close({
-						assign_public_ip?: bool
-					})]
+					network_configuration?:    [...close({assign_public_ip?: bool})]
 					privileged?:               bool
 					readonly_root_filesystem?: bool
 					resource_requirements?: [...close({
@@ -175,9 +163,7 @@ aws_batch_job_definition: {
 							transit_encryption?:      string
 							transit_encryption_port?: number
 						})]
-						host?: [...close({
-							source_path?: string
-						})]
+						host?: [...close({source_path?: string})]
 						name?: string
 					})]
 				})]
@@ -204,9 +190,7 @@ aws_batch_job_definition: {
 		scheduling_priority?: number
 		status?:              string
 		tags?: [string]: string
-		timeout?: [...close({
-			attempt_duration_seconds?: number
-		})]
-		type?: string
+		timeout?: [...close({attempt_duration_seconds?: number})]
+		type?:    string
 	})
 }

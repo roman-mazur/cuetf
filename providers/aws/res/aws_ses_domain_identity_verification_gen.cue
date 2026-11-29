@@ -16,7 +16,5 @@ aws_ses_domain_identity_verification: {
 		id?:     string
 	})
 
-	#timeouts: close({
-		create?: string
-	})
+	#timeouts: close({create?: string})
 }

@@ -6,7 +6,7 @@ aws_codecommit_trigger: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_codecommit_trigger")
 	close({
-		trigger!: matchN(1, [#trigger, list.MaxItems(10) & [_, ...] & [...#trigger]])
+		trigger!:          matchN(1, [#trigger, list.MaxItems(10) & list.MinItems(1) & [...#trigger]])
 		configuration_id?: string
 
 		// Region where this resource will be
@@ -19,10 +19,10 @@ aws_codecommit_trigger: {
 	})
 
 	#trigger: close({
-		branches?: [...string]
+		branches?:        [...string]
 		custom_data?:     string
 		destination_arn!: string
-		events!: [...string]
-		name!: string
+		events!:          [...string]
+		name!:            string
 	})
 }

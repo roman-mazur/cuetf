@@ -7,7 +7,10 @@ aws_kms_custom_key_store: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_kms_custom_key_store")
 	close({
 		timeouts?: #timeouts
-		xks_proxy_authentication_credential?: matchN(1, [#xks_proxy_authentication_credential, list.MaxItems(1) & [...#xks_proxy_authentication_credential]])
+		xks_proxy_authentication_credential?: matchN(1, [
+			#xks_proxy_authentication_credential,
+			list.MaxItems(1) & [...#xks_proxy_authentication_credential],
+		])
 		cloud_hsm_cluster_id?: string
 
 		// Region where this resource will be

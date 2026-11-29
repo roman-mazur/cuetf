@@ -18,12 +18,8 @@ aws_appmesh_mesh: {
 		region?:         string
 		resource_owner?: string
 		spec?: [...close({
-			egress_filter?: [...close({
-				type?: string
-			})]
-			service_discovery?: [...close({
-				ip_preference?: string
-			})]
+			egress_filter?:     [...close({type?: string})]
+			service_discovery?: [...close({ip_preference?: string})]
 		})]
 		tags?: [string]: string
 	})

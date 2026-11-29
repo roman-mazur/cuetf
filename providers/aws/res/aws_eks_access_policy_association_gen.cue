@@ -6,7 +6,7 @@ aws_eks_access_policy_association: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_eks_access_policy_association")
 	close({
-		access_scope!: matchN(1, [#access_scope, list.MaxItems(1) & [_, ...] & [...#access_scope]])
+		access_scope!:  matchN(1, [#access_scope, list.MaxItems(1) & list.MinItems(1) & [...#access_scope]])
 		timeouts?:      #timeouts
 		associated_at?: string
 
@@ -24,7 +24,7 @@ aws_eks_access_policy_association: {
 
 	#access_scope: close({
 		namespaces?: [...string]
-		type!: string
+		type!:       string
 	})
 
 	#timeouts: close({

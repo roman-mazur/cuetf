@@ -7,9 +7,12 @@ aws_codebuild_webhook: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_codebuild_webhook")
 	close({
 		filter_group?: matchN(1, [#filter_group, [...#filter_group]])
-		pull_request_build_policy?: matchN(1, [#pull_request_build_policy, list.MaxItems(1) & [...#pull_request_build_policy]])
+		pull_request_build_policy?: matchN(1, [
+			#pull_request_build_policy,
+			list.MaxItems(1) & [...#pull_request_build_policy],
+		])
 		scope_configuration?: matchN(1, [#scope_configuration, list.MaxItems(1) & [...#scope_configuration]])
-		branch_filter?: string
+		branch_filter?:       string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -30,7 +33,7 @@ aws_codebuild_webhook: {
 	})
 
 	#pull_request_build_policy: close({
-		approver_roles?: [...string]
+		approver_roles?:            [...string]
 		requires_comment_approval!: string
 	})
 

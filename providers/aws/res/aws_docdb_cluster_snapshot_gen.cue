@@ -4,7 +4,7 @@ aws_docdb_cluster_snapshot: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_docdb_cluster_snapshot")
 	close({
-		timeouts?: #timeouts
+		timeouts?:           #timeouts
 		availability_zones?: [...string]
 
 		// Region where this resource will be
@@ -27,7 +27,5 @@ aws_docdb_cluster_snapshot: {
 		vpc_id?:                         string
 	})
 
-	#timeouts: close({
-		create?: string
-	})
+	#timeouts: close({create?: string})
 }

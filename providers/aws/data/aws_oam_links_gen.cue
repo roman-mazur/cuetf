@@ -5,7 +5,7 @@ aws_oam_links: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_oam_links")
 	close({
 		arns?: [...string]
-		id?: string
+		id?:   string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

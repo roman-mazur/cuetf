@@ -15,10 +15,10 @@ aws_chatbot_teams_channel_configuration: {
 		channel_name?:           string
 		chat_configuration_arn?: string
 		configuration_name!:     string
-		guardrail_policy_arns?: [...string]
-		iam_role_arn!:  string
-		logging_level?: string
-		sns_topic_arns?: [...string]
+		guardrail_policy_arns?:  [...string]
+		iam_role_arn!:           string
+		logging_level?:          string
+		sns_topic_arns?:         [...string]
 		tags?: [string]:     string
 		tags_all?: [string]: string
 		team_id!:                     string

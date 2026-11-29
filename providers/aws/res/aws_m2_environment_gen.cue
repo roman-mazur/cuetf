@@ -4,8 +4,8 @@ aws_m2_environment: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_m2_environment")
 	close({
-		high_availability_config?: matchN(1, [#high_availability_config, [...#high_availability_config]])
-		storage_configuration?: matchN(1, [#storage_configuration, [...#storage_configuration]])
+		high_availability_config?:                matchN(1, [#high_availability_config, [...#high_availability_config]])
+		storage_configuration?:                   matchN(1, [#storage_configuration, [...#storage_configuration]])
 		timeouts?:                                #timeouts
 		apply_changes_during_maintenance_window?: bool
 
@@ -27,19 +27,23 @@ aws_m2_environment: {
 		name!:                         string
 		preferred_maintenance_window?: string
 		publicly_accessible?:          bool
-		security_group_ids?: [...string]
-		subnet_ids?: [...string]
+		security_group_ids?:           [...string]
+		subnet_ids?:                   [...string]
 		tags?: [string]:     string
 		tags_all?: [string]: string
 	})
 
-	#high_availability_config: close({
-		desired_capacity!: number
-	})
+	#high_availability_config: close({desired_capacity!: number})
 
 	#storage_configuration: close({
-		efs?: matchN(1, [_#defs."/$defs/storage_configuration/$defs/efs", [..._#defs."/$defs/storage_configuration/$defs/efs"]])
-		fsx?: matchN(1, [_#defs."/$defs/storage_configuration/$defs/fsx", [..._#defs."/$defs/storage_configuration/$defs/fsx"]])
+		efs?: matchN(1, [
+			_#defs."/$defs/storage_configuration/$defs/efs",
+			[..._#defs."/$defs/storage_configuration/$defs/efs"],
+		])
+		fsx?: matchN(1, [
+			_#defs."/$defs/storage_configuration/$defs/fsx",
+			[..._#defs."/$defs/storage_configuration/$defs/fsx"],
+		])
 	})
 
 	#timeouts: close({

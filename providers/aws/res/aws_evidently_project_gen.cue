@@ -6,7 +6,7 @@ aws_evidently_project: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_evidently_project")
 	close({
-		data_delivery?: matchN(1, [#data_delivery, list.MaxItems(1) & [...#data_delivery]])
+		data_delivery?:           matchN(1, [#data_delivery, list.MaxItems(1) & [...#data_delivery]])
 		timeouts?:                #timeouts
 		active_experiment_count?: number
 
@@ -31,8 +31,14 @@ aws_evidently_project: {
 	})
 
 	#data_delivery: close({
-		cloudwatch_logs?: matchN(1, [_#defs."/$defs/data_delivery/$defs/cloudwatch_logs", list.MaxItems(1) & [..._#defs."/$defs/data_delivery/$defs/cloudwatch_logs"]])
-		s3_destination?: matchN(1, [_#defs."/$defs/data_delivery/$defs/s3_destination", list.MaxItems(1) & [..._#defs."/$defs/data_delivery/$defs/s3_destination"]])
+		cloudwatch_logs?: matchN(1, [
+			_#defs."/$defs/data_delivery/$defs/cloudwatch_logs",
+			list.MaxItems(1) & [..._#defs."/$defs/data_delivery/$defs/cloudwatch_logs"],
+		])
+		s3_destination?: matchN(1, [
+			_#defs."/$defs/data_delivery/$defs/s3_destination",
+			list.MaxItems(1) & [..._#defs."/$defs/data_delivery/$defs/s3_destination"],
+		])
 	})
 
 	#timeouts: close({
@@ -41,9 +47,7 @@ aws_evidently_project: {
 		update?: string
 	})
 
-	_#defs: "/$defs/data_delivery/$defs/cloudwatch_logs": close({
-		log_group?: string
-	})
+	_#defs: "/$defs/data_delivery/$defs/cloudwatch_logs": close({log_group?: string})
 
 	_#defs: "/$defs/data_delivery/$defs/s3_destination": close({
 		bucket?: string

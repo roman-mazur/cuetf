@@ -4,7 +4,7 @@ aws_ec2_client_vpn_endpoint: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_ec2_client_vpn_endpoint")
 	close({
-		filter?: matchN(1, [#filter, [...#filter]])
+		filter?:   matchN(1, [#filter, [...#filter]])
 		timeouts?: #timeouts
 		arn?:      string
 
@@ -29,31 +29,29 @@ aws_ec2_client_vpn_endpoint: {
 			banner_text?: string
 			enabled?:     bool
 		})]
-		client_route_enforcement_options?: [...close({
-			enforced?: bool
-		})]
-		client_vpn_endpoint_id?: string
+		client_route_enforcement_options?: [...close({enforced?: bool})]
+		client_vpn_endpoint_id?:           string
 		connection_log_options?: [...close({
 			cloudwatch_log_group?:  string
 			cloudwatch_log_stream?: string
 			enabled?:               bool
 		})]
-		description?: string
-		dns_name?:    string
-		dns_servers?: [...string]
+		description?:              string
+		dns_name?:                 string
+		dns_servers?:              [...string]
 		endpoint_ip_address_type?: string
 		id?:                       string
-		security_group_ids?: [...string]
-		self_service_portal?:     string
-		self_service_portal_url?: string
-		server_certificate_arn?:  string
-		session_timeout_hours?:   number
-		split_tunnel?:            bool
+		security_group_ids?:       [...string]
+		self_service_portal?:      string
+		self_service_portal_url?:  string
+		server_certificate_arn?:   string
+		session_timeout_hours?:    number
+		split_tunnel?:             bool
 		tags?: [string]: string
 		traffic_ip_address_type?: string
 		transit_gateway_configuration?: [...close({
-			availability_zone_ids?: [...string]
-			availability_zones?: [...string]
+			availability_zone_ids?:         [...string]
+			availability_zones?:            [...string]
 			transit_gateway_attachment_id?: string
 			transit_gateway_id?:            string
 		})]
@@ -63,11 +61,9 @@ aws_ec2_client_vpn_endpoint: {
 	})
 
 	#filter: close({
-		name!: string
+		name!:   string
 		values!: [...string]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

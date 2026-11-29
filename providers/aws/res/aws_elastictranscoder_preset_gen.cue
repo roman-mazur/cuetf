@@ -6,12 +6,12 @@ aws_elastictranscoder_preset: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_elastictranscoder_preset")
 	close({
-		audio?: matchN(1, [#audio, list.MaxItems(1) & [...#audio]])
+		audio?:               matchN(1, [#audio, list.MaxItems(1) & [...#audio]])
 		audio_codec_options?: matchN(1, [#audio_codec_options, list.MaxItems(1) & [...#audio_codec_options]])
-		thumbnails?: matchN(1, [#thumbnails, list.MaxItems(1) & [...#thumbnails]])
-		video?: matchN(1, [#video, list.MaxItems(1) & [...#video]])
-		video_watermarks?: matchN(1, [#video_watermarks, [...#video_watermarks]])
-		arn?: string
+		thumbnails?:          matchN(1, [#thumbnails, list.MaxItems(1) & [...#thumbnails]])
+		video?:               matchN(1, [#video, list.MaxItems(1) & [...#video]])
+		video_watermarks?:    matchN(1, [#video_watermarks, [...#video_watermarks]])
+		arn?:                 string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

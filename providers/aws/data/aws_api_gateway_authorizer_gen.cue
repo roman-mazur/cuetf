@@ -13,7 +13,7 @@ aws_api_gateway_authorizer: {
 		identity_source?:                  string
 		identity_validation_expression?:   string
 		name?:                             string
-		provider_arns?: [...string]
+		provider_arns?:                    [...string]
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

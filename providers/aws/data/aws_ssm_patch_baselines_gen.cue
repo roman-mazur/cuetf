@@ -22,7 +22,7 @@ aws_ssm_patch_baselines: {
 	})
 
 	#filter: close({
-		key!: string
+		key!:    string
 		values!: [...string]
 	})
 }

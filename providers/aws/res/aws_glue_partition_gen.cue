@@ -7,7 +7,7 @@ aws_glue_partition: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_glue_partition")
 	close({
 		storage_descriptor?: matchN(1, [#storage_descriptor, list.MaxItems(1) & [...#storage_descriptor]])
-		catalog_id?: string
+		catalog_id?:         string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -21,21 +21,33 @@ aws_glue_partition: {
 		last_analyzed_time?: string
 		parameters?: [string]: string
 		partition_values!: [...string]
-		table_name!: string
+		table_name!:       string
 	})
 
 	#storage_descriptor: close({
-		columns?: matchN(1, [_#defs."/$defs/storage_descriptor/$defs/columns", [..._#defs."/$defs/storage_descriptor/$defs/columns"]])
-		ser_de_info?: matchN(1, [_#defs."/$defs/storage_descriptor/$defs/ser_de_info", list.MaxItems(1) & [..._#defs."/$defs/storage_descriptor/$defs/ser_de_info"]])
-		skewed_info?: matchN(1, [_#defs."/$defs/storage_descriptor/$defs/skewed_info", list.MaxItems(1) & [..._#defs."/$defs/storage_descriptor/$defs/skewed_info"]])
-		sort_columns?: matchN(1, [_#defs."/$defs/storage_descriptor/$defs/sort_columns", [..._#defs."/$defs/storage_descriptor/$defs/sort_columns"]])
+		columns?: matchN(1, [
+			_#defs."/$defs/storage_descriptor/$defs/columns",
+			[..._#defs."/$defs/storage_descriptor/$defs/columns"],
+		])
+		ser_de_info?: matchN(1, [
+			_#defs."/$defs/storage_descriptor/$defs/ser_de_info",
+			list.MaxItems(1) & [..._#defs."/$defs/storage_descriptor/$defs/ser_de_info"],
+		])
+		skewed_info?: matchN(1, [
+			_#defs."/$defs/storage_descriptor/$defs/skewed_info",
+			list.MaxItems(1) & [..._#defs."/$defs/storage_descriptor/$defs/skewed_info"],
+		])
+		sort_columns?: matchN(1, [
+			_#defs."/$defs/storage_descriptor/$defs/sort_columns",
+			[..._#defs."/$defs/storage_descriptor/$defs/sort_columns"],
+		])
 		additional_locations?: [...string]
-		bucket_columns?: [...string]
-		compressed?:        bool
-		input_format?:      string
-		location?:          string
-		number_of_buckets?: number
-		output_format?:     string
+		bucket_columns?:       [...string]
+		compressed?:           bool
+		input_format?:         string
+		location?:             string
+		number_of_buckets?:    number
+		output_format?:        string
 		parameters?: [string]: string
 		stored_as_sub_directories?: bool
 	})

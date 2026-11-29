@@ -4,16 +4,16 @@ aws_cloudfront_multitenant_distribution: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_cloudfront_multitenant_distribution")
 	close({
-		active_trusted_key_groups?: matchN(1, [#active_trusted_key_groups, [...#active_trusted_key_groups]])
-		cache_behavior?: matchN(1, [#cache_behavior, [...#cache_behavior]])
-		custom_error_response?: matchN(1, [#custom_error_response, [...#custom_error_response]])
-		default_cache_behavior?: matchN(1, [#default_cache_behavior, [...#default_cache_behavior]])
-		origin?: matchN(1, [#origin, [...#origin]])
-		origin_group?: matchN(1, [#origin_group, [...#origin_group]])
-		restrictions?: matchN(1, [#restrictions, [...#restrictions]])
-		tenant_config?: matchN(1, [#tenant_config, [...#tenant_config]])
-		timeouts?: #timeouts
-		viewer_certificate?: matchN(1, [#viewer_certificate, [...#viewer_certificate]])
+		active_trusted_key_groups?:        matchN(1, [#active_trusted_key_groups, [...#active_trusted_key_groups]])
+		cache_behavior?:                   matchN(1, [#cache_behavior, [...#cache_behavior]])
+		custom_error_response?:            matchN(1, [#custom_error_response, [...#custom_error_response]])
+		default_cache_behavior?:           matchN(1, [#default_cache_behavior, [...#default_cache_behavior]])
+		origin?:                           matchN(1, [#origin, [...#origin]])
+		origin_group?:                     matchN(1, [#origin_group, [...#origin_group]])
+		restrictions?:                     matchN(1, [#restrictions, [...#restrictions]])
+		tenant_config?:                    matchN(1, [#tenant_config, [...#tenant_config]])
+		timeouts?:                         #timeouts
+		viewer_certificate?:               matchN(1, [#viewer_certificate, [...#viewer_certificate]])
 		arn?:                              string
 		caller_reference?:                 string
 		comment!:                          string
@@ -33,15 +33,30 @@ aws_cloudfront_multitenant_distribution: {
 	})
 
 	#active_trusted_key_groups: close({
-		items?: matchN(1, [_#defs."/$defs/active_trusted_key_groups/$defs/items", [..._#defs."/$defs/active_trusted_key_groups/$defs/items"]])
+		items?: matchN(1, [
+			_#defs."/$defs/active_trusted_key_groups/$defs/items",
+			[..._#defs."/$defs/active_trusted_key_groups/$defs/items"],
+		])
 		enabled?: bool
 	})
 
 	#cache_behavior: close({
-		allowed_methods?: matchN(1, [_#defs."/$defs/cache_behavior/$defs/allowed_methods", [..._#defs."/$defs/cache_behavior/$defs/allowed_methods"]])
-		function_association?: matchN(1, [_#defs."/$defs/cache_behavior/$defs/function_association", [..._#defs."/$defs/cache_behavior/$defs/function_association"]])
-		lambda_function_association?: matchN(1, [_#defs."/$defs/cache_behavior/$defs/lambda_function_association", [..._#defs."/$defs/cache_behavior/$defs/lambda_function_association"]])
-		trusted_key_groups?: matchN(1, [_#defs."/$defs/cache_behavior/$defs/trusted_key_groups", [..._#defs."/$defs/cache_behavior/$defs/trusted_key_groups"]])
+		allowed_methods?: matchN(1, [
+			_#defs."/$defs/cache_behavior/$defs/allowed_methods",
+			[..._#defs."/$defs/cache_behavior/$defs/allowed_methods"],
+		])
+		function_association?: matchN(1, [
+			_#defs."/$defs/cache_behavior/$defs/function_association",
+			[..._#defs."/$defs/cache_behavior/$defs/function_association"],
+		])
+		lambda_function_association?: matchN(1, [
+			_#defs."/$defs/cache_behavior/$defs/lambda_function_association",
+			[..._#defs."/$defs/cache_behavior/$defs/lambda_function_association"],
+		])
+		trusted_key_groups?: matchN(1, [
+			_#defs."/$defs/cache_behavior/$defs/trusted_key_groups",
+			[..._#defs."/$defs/cache_behavior/$defs/trusted_key_groups"],
+		])
 		cache_policy_id?:            string
 		compress?:                   bool
 		field_level_encryption_id?:  string
@@ -61,10 +76,22 @@ aws_cloudfront_multitenant_distribution: {
 	})
 
 	#default_cache_behavior: close({
-		allowed_methods?: matchN(1, [_#defs."/$defs/default_cache_behavior/$defs/allowed_methods", [..._#defs."/$defs/default_cache_behavior/$defs/allowed_methods"]])
-		function_association?: matchN(1, [_#defs."/$defs/default_cache_behavior/$defs/function_association", [..._#defs."/$defs/default_cache_behavior/$defs/function_association"]])
-		lambda_function_association?: matchN(1, [_#defs."/$defs/default_cache_behavior/$defs/lambda_function_association", [..._#defs."/$defs/default_cache_behavior/$defs/lambda_function_association"]])
-		trusted_key_groups?: matchN(1, [_#defs."/$defs/default_cache_behavior/$defs/trusted_key_groups", [..._#defs."/$defs/default_cache_behavior/$defs/trusted_key_groups"]])
+		allowed_methods?: matchN(1, [
+			_#defs."/$defs/default_cache_behavior/$defs/allowed_methods",
+			[..._#defs."/$defs/default_cache_behavior/$defs/allowed_methods"],
+		])
+		function_association?: matchN(1, [
+			_#defs."/$defs/default_cache_behavior/$defs/function_association",
+			[..._#defs."/$defs/default_cache_behavior/$defs/function_association"],
+		])
+		lambda_function_association?: matchN(1, [
+			_#defs."/$defs/default_cache_behavior/$defs/lambda_function_association",
+			[..._#defs."/$defs/default_cache_behavior/$defs/lambda_function_association"],
+		])
+		trusted_key_groups?: matchN(1, [
+			_#defs."/$defs/default_cache_behavior/$defs/trusted_key_groups",
+			[..._#defs."/$defs/default_cache_behavior/$defs/trusted_key_groups"],
+		])
 		cache_policy_id?:            string
 		compress?:                   bool
 		field_level_encryption_id?:  string
@@ -76,10 +103,22 @@ aws_cloudfront_multitenant_distribution: {
 	})
 
 	#origin: close({
-		custom_header?: matchN(1, [_#defs."/$defs/origin/$defs/custom_header", [..._#defs."/$defs/origin/$defs/custom_header"]])
-		custom_origin_config?: matchN(1, [_#defs."/$defs/origin/$defs/custom_origin_config", [..._#defs."/$defs/origin/$defs/custom_origin_config"]])
-		origin_shield?: matchN(1, [_#defs."/$defs/origin/$defs/origin_shield", [..._#defs."/$defs/origin/$defs/origin_shield"]])
-		vpc_origin_config?: matchN(1, [_#defs."/$defs/origin/$defs/vpc_origin_config", [..._#defs."/$defs/origin/$defs/vpc_origin_config"]])
+		custom_header?: matchN(1, [
+			_#defs."/$defs/origin/$defs/custom_header",
+			[..._#defs."/$defs/origin/$defs/custom_header"],
+		])
+		custom_origin_config?: matchN(1, [
+			_#defs."/$defs/origin/$defs/custom_origin_config",
+			[..._#defs."/$defs/origin/$defs/custom_origin_config"],
+		])
+		origin_shield?: matchN(1, [
+			_#defs."/$defs/origin/$defs/origin_shield",
+			[..._#defs."/$defs/origin/$defs/origin_shield"],
+		])
+		vpc_origin_config?: matchN(1, [
+			_#defs."/$defs/origin/$defs/vpc_origin_config",
+			[..._#defs."/$defs/origin/$defs/vpc_origin_config"],
+		])
 		connection_attempts?:         number
 		connection_timeout?:          number
 		domain_name!:                 string
@@ -90,17 +129,26 @@ aws_cloudfront_multitenant_distribution: {
 	})
 
 	#origin_group: close({
-		failover_criteria?: matchN(1, [_#defs."/$defs/origin_group/$defs/failover_criteria", [..._#defs."/$defs/origin_group/$defs/failover_criteria"]])
+		failover_criteria?: matchN(1, [
+			_#defs."/$defs/origin_group/$defs/failover_criteria",
+			[..._#defs."/$defs/origin_group/$defs/failover_criteria"],
+		])
 		member?: matchN(1, [_#defs."/$defs/origin_group/$defs/member", [..._#defs."/$defs/origin_group/$defs/member"]])
-		id!: string
+		id!:     string
 	})
 
 	#restrictions: close({
-		geo_restriction?: matchN(1, [_#defs."/$defs/restrictions/$defs/geo_restriction", [..._#defs."/$defs/restrictions/$defs/geo_restriction"]])
+		geo_restriction?: matchN(1, [
+			_#defs."/$defs/restrictions/$defs/geo_restriction",
+			[..._#defs."/$defs/restrictions/$defs/geo_restriction"],
+		])
 	})
 
 	#tenant_config: close({
-		parameter_definition?: matchN(1, [_#defs."/$defs/tenant_config/$defs/parameter_definition", [..._#defs."/$defs/tenant_config/$defs/parameter_definition"]])
+		parameter_definition?: matchN(1, [
+			_#defs."/$defs/tenant_config/$defs/parameter_definition",
+			[..._#defs."/$defs/tenant_config/$defs/parameter_definition"],
+		])
 	})
 
 	#timeouts: close({
@@ -139,7 +187,7 @@ aws_cloudfront_multitenant_distribution: {
 
 	_#defs: "/$defs/cache_behavior/$defs/allowed_methods": close({
 		cached_methods!: [...string]
-		items!: [...string]
+		items!:          [...string]
 	})
 
 	_#defs: "/$defs/cache_behavior/$defs/function_association": close({
@@ -155,12 +203,12 @@ aws_cloudfront_multitenant_distribution: {
 
 	_#defs: "/$defs/cache_behavior/$defs/trusted_key_groups": close({
 		enabled?: bool
-		items?: [...string]
+		items?:   [...string]
 	})
 
 	_#defs: "/$defs/default_cache_behavior/$defs/allowed_methods": close({
 		cached_methods!: [...string]
-		items!: [...string]
+		items!:          [...string]
 	})
 
 	_#defs: "/$defs/default_cache_behavior/$defs/function_association": close({
@@ -176,7 +224,7 @@ aws_cloudfront_multitenant_distribution: {
 
 	_#defs: "/$defs/default_cache_behavior/$defs/trusted_key_groups": close({
 		enabled?: bool
-		items?: [...string]
+		items?:   [...string]
 	})
 
 	_#defs: "/$defs/origin/$defs/custom_header": close({
@@ -185,19 +233,22 @@ aws_cloudfront_multitenant_distribution: {
 	})
 
 	_#defs: "/$defs/origin/$defs/custom_origin_config": close({
-		origin_mtls_config?: matchN(1, [_#defs."/$defs/origin/$defs/custom_origin_config/$defs/origin_mtls_config", [..._#defs."/$defs/origin/$defs/custom_origin_config/$defs/origin_mtls_config"]])
+		origin_mtls_config?: matchN(1, [
+			_#defs."/$defs/origin/$defs/custom_origin_config/$defs/origin_mtls_config",
+			[..._#defs."/$defs/origin/$defs/custom_origin_config/$defs/origin_mtls_config"],
+		])
 		http_port!:                number
 		https_port!:               number
 		ip_address_type?:          string
 		origin_keepalive_timeout?: number
 		origin_protocol_policy!:   string
 		origin_read_timeout?:      number
-		origin_ssl_protocols!: [...string]
+		origin_ssl_protocols!:     [...string]
 	})
 
-	_#defs: "/$defs/origin/$defs/custom_origin_config/$defs/origin_mtls_config": close({
-		client_certificate_arn!: string
-	})
+	_#defs: "/$defs/origin/$defs/custom_origin_config/$defs/origin_mtls_config": close(
+		{client_certificate_arn!: string},
+	)
 
 	_#defs: "/$defs/origin/$defs/origin_shield": close({
 		enabled!:              bool
@@ -210,26 +261,28 @@ aws_cloudfront_multitenant_distribution: {
 		vpc_origin_id!:            string
 	})
 
-	_#defs: "/$defs/origin_group/$defs/failover_criteria": close({
-		status_codes!: [...number]
-	})
+	_#defs: "/$defs/origin_group/$defs/failover_criteria": close({status_codes!: [...number]})
 
-	_#defs: "/$defs/origin_group/$defs/member": close({
-		origin_id!: string
-	})
+	_#defs: "/$defs/origin_group/$defs/member": close({origin_id!: string})
 
 	_#defs: "/$defs/restrictions/$defs/geo_restriction": close({
-		items?: [...string]
+		items?:            [...string]
 		restriction_type!: string
 	})
 
 	_#defs: "/$defs/tenant_config/$defs/parameter_definition": close({
-		definition?: matchN(1, [_#defs."/$defs/tenant_config/$defs/parameter_definition/$defs/definition", [..._#defs."/$defs/tenant_config/$defs/parameter_definition/$defs/definition"]])
+		definition?: matchN(1, [
+			_#defs."/$defs/tenant_config/$defs/parameter_definition/$defs/definition",
+			[..._#defs."/$defs/tenant_config/$defs/parameter_definition/$defs/definition"],
+		])
 		name!: string
 	})
 
 	_#defs: "/$defs/tenant_config/$defs/parameter_definition/$defs/definition": close({
-		string_schema?: matchN(1, [_#defs."/$defs/tenant_config/$defs/parameter_definition/$defs/definition/$defs/string_schema", [..._#defs."/$defs/tenant_config/$defs/parameter_definition/$defs/definition/$defs/string_schema"]])
+		string_schema?: matchN(1, [
+			_#defs."/$defs/tenant_config/$defs/parameter_definition/$defs/definition/$defs/string_schema",
+			[..._#defs."/$defs/tenant_config/$defs/parameter_definition/$defs/definition/$defs/string_schema"],
+		])
 	})
 
 	_#defs: "/$defs/tenant_config/$defs/parameter_definition/$defs/definition/$defs/string_schema": close({

@@ -10,11 +10,11 @@ aws_odb_db_servers: {
 		// List of database servers associated with cloud_exadata_infrastructure_id.
 		db_servers?: [...close({
 			autonomous_virtual_machine_ids?: [...string]
-			autonomous_vm_cluster_ids?: [...string]
-			compute_model?:               string
-			cpu_core_count?:              number
-			created_at?:                  string
-			db_node_storage_size_in_gbs?: number
+			autonomous_vm_cluster_ids?:      [...string]
+			compute_model?:                  string
+			cpu_core_count?:                 number
+			created_at?:                     string
+			db_node_storage_size_in_gbs?:    number
 			db_server_patching_details?: [...close({
 				estimated_patch_duration?: number
 				patching_status?:          string
@@ -33,7 +33,7 @@ aws_odb_db_servers: {
 			shape?:                      string
 			status?:                     string
 			status_reason?:              string
-			vm_cluster_ids?: [...string]
+			vm_cluster_ids?:             [...string]
 		})]
 
 		// Region where this resource will be

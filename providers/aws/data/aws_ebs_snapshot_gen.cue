@@ -4,7 +4,7 @@ aws_ebs_snapshot: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_ebs_snapshot")
 	close({
-		filter?: matchN(1, [#filter, [...#filter]])
+		filter?:   matchN(1, [#filter, [...#filter]])
 		timeouts?: #timeouts
 		arn?:      string
 
@@ -22,24 +22,22 @@ aws_ebs_snapshot: {
 		outpost_arn?:            string
 		owner_alias?:            string
 		owner_id?:               string
-		owners?: [...string]
+		owners?:                 [...string]
 		restorable_by_user_ids?: [...string]
-		snapshot_id?: string
-		snapshot_ids?: [...string]
-		start_time?:   string
-		state?:        string
-		storage_tier?: string
+		snapshot_id?:            string
+		snapshot_ids?:           [...string]
+		start_time?:             string
+		state?:                  string
+		storage_tier?:           string
 		tags?: [string]: string
 		volume_id?:   string
 		volume_size?: number
 	})
 
 	#filter: close({
-		name!: string
+		name!:   string
 		values!: [...string]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

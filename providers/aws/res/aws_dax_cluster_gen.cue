@@ -7,15 +7,15 @@ aws_dax_cluster: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_dax_cluster")
 	close({
 		server_side_encryption?: matchN(1, [#server_side_encryption, list.MaxItems(1) & [...#server_side_encryption]])
-		timeouts?: #timeouts
-		arn?:      string
+		timeouts?:               #timeouts
+		arn?:                    string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?: string
-		availability_zones?: [...string]
+		region?:                           string
+		availability_zones?:               [...string]
 		cluster_address?:                  string
 		cluster_endpoint_encryption_type?: string
 		cluster_name!:                     string
@@ -35,15 +35,13 @@ aws_dax_cluster: {
 		parameter_group_name?:   string
 		port?:                   number
 		replication_factor!:     number
-		security_group_ids?: [...string]
-		subnet_group_name?: string
+		security_group_ids?:     [...string]
+		subnet_group_name?:      string
 		tags?: [string]:     string
 		tags_all?: [string]: string
 	})
 
-	#server_side_encryption: close({
-		enabled?: bool
-	})
+	#server_side_encryption: close({enabled?: bool})
 
 	#timeouts: close({
 		create?: string

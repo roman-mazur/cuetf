@@ -19,12 +19,10 @@ aws_service_discovery_service: {
 			resource_path?:     string
 			type?:              string
 		})]
-		health_check_custom_config?: [...close({
-			failure_threshold?: number
-		})]
-		id?:           string
-		name!:         string
-		namespace_id!: string
+		health_check_custom_config?: [...close({failure_threshold?: number})]
+		id?:                         string
+		name!:                       string
+		namespace_id!:               string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

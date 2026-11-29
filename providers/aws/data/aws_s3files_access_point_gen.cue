@@ -4,9 +4,9 @@ aws_s3files_access_point: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_s3files_access_point")
 	close({
-		posix_user?: matchN(1, [#posix_user, [...#posix_user]])
+		posix_user?:     matchN(1, [#posix_user, [...#posix_user]])
 		root_directory?: matchN(1, [#root_directory, [...#root_directory]])
-		arn?: string
+		arn?:            string
 
 		// File system ID
 		file_system_id?: string
@@ -43,7 +43,10 @@ aws_s3files_access_point: {
 	})
 
 	#root_directory: close({
-		creation_permissions?: matchN(1, [_#defs."/$defs/root_directory/$defs/creation_permissions", [..._#defs."/$defs/root_directory/$defs/creation_permissions"]])
+		creation_permissions?: matchN(1, [
+			_#defs."/$defs/root_directory/$defs/creation_permissions",
+			[..._#defs."/$defs/root_directory/$defs/creation_permissions"],
+		])
 
 		// Root directory path
 		path?: string

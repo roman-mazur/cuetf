@@ -5,7 +5,7 @@ aws_datazone_environment_profile: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_datazone_environment_profile")
 	close({
 		user_parameters?: matchN(1, [#user_parameters, [...#user_parameters]])
-		aws_account_id?: string
+		aws_account_id?:  string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

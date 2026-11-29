@@ -11,10 +11,10 @@ aws_ec2_instance_type: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?: string
-		bandwidth_weightings?: [...string]
-		bare_metal?: bool
-		boot_modes?: [...string]
+		region?:                              string
+		bandwidth_weightings?:                [...string]
+		bare_metal?:                          bool
+		boot_modes?:                          [...string]
 		burstable_performance_supported?:     bool
 		current_generation?:                  bool
 		dedicated_hosts_supported?:           bool
@@ -92,28 +92,26 @@ aws_ec2_instance_type: {
 			memory_size?:  number
 			name?:         string
 		})]
-		nitro_enclaves_support?: string
-		nitro_tpm_support?:      string
-		nitro_tpm_supported_versions?: [...string]
-		phc_support?: string
-		supported_architectures?: [...string]
-		supported_cpu_features?: [...string]
+		nitro_enclaves_support?:         string
+		nitro_tpm_support?:              string
+		nitro_tpm_supported_versions?:   [...string]
+		phc_support?:                    string
+		supported_architectures?:        [...string]
+		supported_cpu_features?:         [...string]
 		supported_placement_strategies?: [...string]
-		supported_root_device_types?: [...string]
-		supported_usages_classes?: [...string]
+		supported_root_device_types?:    [...string]
+		supported_usages_classes?:       [...string]
 		supported_virtualization_types?: [...string]
-		sustained_clock_speed?:      number
-		total_fpga_memory?:          number
-		total_gpu_memory?:           number
-		total_inference_memory?:     number
-		total_instance_storage?:     number
-		total_media_memory?:         number
-		total_neuron_device_memory?: number
-		valid_cores?: [...number]
-		valid_threads_per_core?: [...number]
+		sustained_clock_speed?:          number
+		total_fpga_memory?:              number
+		total_gpu_memory?:               number
+		total_inference_memory?:         number
+		total_instance_storage?:         number
+		total_media_memory?:             number
+		total_neuron_device_memory?:     number
+		valid_cores?:                    [...number]
+		valid_threads_per_core?:         [...number]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

@@ -5,10 +5,10 @@ aws_lambdaweb_function_endpoint: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_lambdaweb_function_endpoint")
 	close({
 		revision_weight?: matchN(1, [#revision_weight, [...#revision_weight]])
-		scaling_config?: matchN(1, [#scaling_config, [...#scaling_config]])
+		scaling_config?:  matchN(1, [#scaling_config, [...#scaling_config]])
 		throttle_config?: matchN(1, [#throttle_config, [...#throttle_config]])
-		timeouts?: #timeouts
-		arn?:      string
+		timeouts?:        #timeouts
+		arn?:             string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -31,13 +31,9 @@ aws_lambdaweb_function_endpoint: {
 		weight!:      number
 	})
 
-	#scaling_config: close({
-		max_environments!: number
-	})
+	#scaling_config: close({max_environments!: number})
 
-	#throttle_config: close({
-		rate_limit!: number
-	})
+	#throttle_config: close({rate_limit!: number})
 
 	#timeouts: close({
 		// A string that can be [parsed as a

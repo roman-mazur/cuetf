@@ -9,16 +9,14 @@ aws_ecs_task_definition: {
 		container_definitions?:  string
 		cpu?:                    string
 		enable_fault_injection?: bool
-		ephemeral_storage?: [...close({
-			size_in_gib?: number
-		})]
-		execution_role_arn?: string
-		family?:             string
-		id?:                 string
-		ipc_mode?:           string
-		memory?:             string
-		network_mode?:       string
-		pid_mode?:           string
+		ephemeral_storage?:      [...close({size_in_gib?: number})]
+		execution_role_arn?:     string
+		family?:                 string
+		id?:                     string
+		ipc_mode?:               string
+		memory?:                 string
+		network_mode?:           string
+		pid_mode?:               string
 		placement_constraints?: [...close({
 			expression?: string
 			type?:       string
@@ -33,9 +31,9 @@ aws_ecs_task_definition: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?: string
+		region?:                   string
 		requires_compatibilities?: [...string]
-		revision?: number
+		revision?:                 number
 		runtime_platform?: [...close({
 			cpu_architecture?:        string
 			operating_system_family?: string

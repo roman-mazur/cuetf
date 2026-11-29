@@ -4,7 +4,7 @@ aws_ec2_spot_price: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_ec2_spot_price")
 	close({
-		filter?: matchN(1, [#filter, [...#filter]])
+		filter?:            matchN(1, [#filter, [...#filter]])
 		timeouts?:          #timeouts
 		availability_zone?: string
 
@@ -20,11 +20,9 @@ aws_ec2_spot_price: {
 	})
 
 	#filter: close({
-		name!: string
+		name!:   string
 		values!: [...string]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

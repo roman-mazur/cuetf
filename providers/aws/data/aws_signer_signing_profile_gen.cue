@@ -24,9 +24,7 @@ aws_signer_signing_profile: {
 			type?:  string
 			value?: number
 		})]
-		signing_material?: [...close({
-			certificate_arn?: string
-		})]
+		signing_material?: [...close({certificate_arn?: string})]
 		signing_parameters?: [string]: string
 		status?: string
 		tags?: [string]: string

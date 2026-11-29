@@ -10,13 +10,13 @@ aws_bedrock_foundation_models: {
 		by_provider?:           string
 		id?:                    string
 		model_summaries?: [...close({
-			customizations_supported?: [...string]
-			inference_types_supported?: [...string]
-			input_modalities?: [...string]
-			model_arn?:  string
-			model_id?:   string
-			model_name?: string
-			output_modalities?: [...string]
+			customizations_supported?:     [...string]
+			inference_types_supported?:    [...string]
+			input_modalities?:             [...string]
+			model_arn?:                    string
+			model_id?:                     string
+			model_name?:                   string
+			output_modalities?:            [...string]
 			provider_name?:                string
 			response_streaming_supported?: bool
 		})]

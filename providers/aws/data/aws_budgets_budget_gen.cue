@@ -28,7 +28,7 @@ aws_budgets_budget: {
 			})]
 		})]
 		cost_filter?: [...close({
-			name?: string
+			name?:   string
 			values?: [...string]
 		})]
 		cost_types?: [...close({
@@ -48,12 +48,12 @@ aws_budgets_budget: {
 		name!:        string
 		name_prefix?: string
 		notification?: [...close({
-			comparison_operator?: string
-			notification_type?:   string
+			comparison_operator?:        string
+			notification_type?:          string
 			subscriber_email_addresses?: [...string]
-			subscriber_sns_topic_arns?: [...string]
-			threshold?:      number
-			threshold_type?: string
+			subscriber_sns_topic_arns?:  [...string]
+			threshold?:                  number
+			threshold_type?:             string
 		})]
 		planned_limit?: [...close({
 			amount?:     string

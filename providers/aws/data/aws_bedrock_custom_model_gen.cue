@@ -16,28 +16,16 @@ aws_bedrock_custom_model: {
 		model_kms_key_arn?: string
 		model_name?:        string
 		model_tags?: [string]: string
-		output_data_config?: [...close({
-			s3_uri?: string
-		})]
+		output_data_config?: [...close({s3_uri?: string})]
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?: string
-		training_data_config?: [...close({
-			s3_uri?: string
-		})]
-		training_metrics?: [...close({
-			training_loss?: number
-		})]
-		validation_data_config?: [...close({
-			validator?: [...close({
-				s3_uri?: string
-			})]
-		})]
-		validation_metrics?: [...close({
-			validation_loss?: number
-		})]
+		region?:                 string
+		training_data_config?:   [...close({s3_uri?: string})]
+		training_metrics?:       [...close({training_loss?: number})]
+		validation_data_config?: [...close({validator?: [...close({s3_uri?: string})]})]
+		validation_metrics?:     [...close({validation_loss?: number})]
 	})
 }

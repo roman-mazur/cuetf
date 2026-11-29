@@ -5,7 +5,7 @@ aws_odb_cloud_exadata_infrastructure: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_odb_cloud_exadata_infrastructure")
 	close({
 		maintenance_window?: matchN(1, [#maintenance_window, [...#maintenance_window]])
-		timeouts?: #timeouts
+		timeouts?:           #timeouts
 
 		// The number of storage servers requested for the Exadata infrastructure
 		activated_storage_count?: number
@@ -46,9 +46,7 @@ aws_odb_cloud_exadata_infrastructure: {
 		// The email addresses of contacts to receive notification from Oracle about
 		// maintenance updates for the Exadata infrastructure. Changing this will force
 		// terraform to create new resource
-		customer_contacts_to_send_to_oci?: [...close({
-			email?: string
-		})]
+		customer_contacts_to_send_to_oci?: [...close({email?: string})]
 
 		// The size of the Exadata infrastructure's data disk group, in terabytes (TB)
 		data_storage_size_in_tbs?: number
@@ -143,19 +141,15 @@ aws_odb_cloud_exadata_infrastructure: {
 	})
 
 	#maintenance_window: close({
-		custom_action_timeout_in_mins!: number
-		days_of_week?: [...close({
-			name?: string
-		})]
-		hours_of_day?: [...number]
+		custom_action_timeout_in_mins!:    number
+		days_of_week?:                     [...close({name?: string})]
+		hours_of_day?:                     [...number]
 		is_custom_action_timeout_enabled!: bool
 		lead_time_in_weeks?:               number
-		months?: [...close({
-			name?: string
-		})]
-		patching_mode!: string
-		preference!:    string
-		weeks_of_month?: [...number]
+		months?:                           [...close({name?: string})]
+		patching_mode!:                    string
+		preference!:                       string
+		weeks_of_month?:                   [...number]
 	})
 
 	#timeouts: close({

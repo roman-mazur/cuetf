@@ -6,7 +6,7 @@ aws_networkmanager_sites: {
 	close({
 		global_network_id!: string
 		id?:                string
-		ids?: [...string]
+		ids?:               [...string]
 		tags?: [string]: string
 	})
 }

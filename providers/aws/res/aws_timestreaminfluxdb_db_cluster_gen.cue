@@ -5,8 +5,8 @@ aws_timestreaminfluxdb_db_cluster: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_timestreaminfluxdb_db_cluster")
 	close({
 		log_delivery_configuration?: matchN(1, [#log_delivery_configuration, [...#log_delivery_configuration]])
-		maintenance_schedule?: matchN(1, [#maintenance_schedule, [...#maintenance_schedule]])
-		timeouts?: #timeouts
+		maintenance_schedule?:       matchN(1, [#maintenance_schedule, [...#maintenance_schedule]])
+		timeouts?:                   #timeouts
 
 		// The amount of storage to allocate for your DB storage type in GiB (gibibytes).
 		// This field is forbidden for InfluxDB V3 clusters (when using an InfluxDB V3 db parameter group).
@@ -118,7 +118,10 @@ aws_timestreaminfluxdb_db_cluster: {
 	})
 
 	#log_delivery_configuration: close({
-		s3_configuration?: matchN(1, [_#defs."/$defs/log_delivery_configuration/$defs/s3_configuration", [..._#defs."/$defs/log_delivery_configuration/$defs/s3_configuration"]])
+		s3_configuration?: matchN(1, [
+			_#defs."/$defs/log_delivery_configuration/$defs/s3_configuration",
+			[..._#defs."/$defs/log_delivery_configuration/$defs/s3_configuration"],
+		])
 	})
 
 	#maintenance_schedule: close({

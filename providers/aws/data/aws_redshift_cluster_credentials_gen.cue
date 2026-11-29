@@ -6,13 +6,13 @@ aws_redshift_cluster_credentials: {
 	close({
 		auto_create?:        bool
 		cluster_identifier!: string
-		db_groups?: [...string]
-		db_name?:          string
-		db_password?:      string
-		db_user!:          string
-		duration_seconds?: number
-		expiration?:       string
-		id?:               string
+		db_groups?:          [...string]
+		db_name?:            string
+		db_password?:        string
+		db_user!:            string
+		duration_seconds?:   number
+		expiration?:         string
+		id?:                 string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

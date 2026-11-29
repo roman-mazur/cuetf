@@ -7,8 +7,8 @@ aws_efs_file_system: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_efs_file_system")
 	close({
 		lifecycle_policy?: matchN(1, [#lifecycle_policy, list.MaxItems(3) & [...#lifecycle_policy]])
-		protection?: matchN(1, [#protection, list.MaxItems(1) & [...#protection]])
-		arn?: string
+		protection?:       matchN(1, [#protection, list.MaxItems(1) & [...#protection]])
+		arn?:              string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -43,7 +43,5 @@ aws_efs_file_system: {
 		transition_to_primary_storage_class?: string
 	})
 
-	#protection: close({
-		replication_overwrite?: string
-	})
+	#protection: close({replication_overwrite?: string})
 }

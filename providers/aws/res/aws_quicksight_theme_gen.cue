@@ -7,9 +7,9 @@ aws_quicksight_theme: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_quicksight_theme")
 	close({
 		configuration?: matchN(1, [#configuration, list.MaxItems(1) & [...#configuration]])
-		permissions?: matchN(1, [#permissions, list.MaxItems(64) & [...#permissions]])
-		timeouts?: #timeouts
-		arn?:      string
+		permissions?:   matchN(1, [#permissions, list.MaxItems(64) & [...#permissions]])
+		timeouts?:      #timeouts
+		arn?:           string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -31,14 +31,26 @@ aws_quicksight_theme: {
 	})
 
 	#configuration: close({
-		data_color_palette?: matchN(1, [_#defs."/$defs/configuration/$defs/data_color_palette", list.MaxItems(1) & [..._#defs."/$defs/configuration/$defs/data_color_palette"]])
-		sheet?: matchN(1, [_#defs."/$defs/configuration/$defs/sheet", list.MaxItems(1) & [..._#defs."/$defs/configuration/$defs/sheet"]])
-		typography?: matchN(1, [_#defs."/$defs/configuration/$defs/typography", list.MaxItems(1) & [..._#defs."/$defs/configuration/$defs/typography"]])
-		ui_color_palette?: matchN(1, [_#defs."/$defs/configuration/$defs/ui_color_palette", list.MaxItems(1) & [..._#defs."/$defs/configuration/$defs/ui_color_palette"]])
+		data_color_palette?: matchN(1, [
+			_#defs."/$defs/configuration/$defs/data_color_palette",
+			list.MaxItems(1) & [..._#defs."/$defs/configuration/$defs/data_color_palette"],
+		])
+		sheet?: matchN(1, [
+			_#defs."/$defs/configuration/$defs/sheet",
+			list.MaxItems(1) & [..._#defs."/$defs/configuration/$defs/sheet"],
+		])
+		typography?: matchN(1, [
+			_#defs."/$defs/configuration/$defs/typography",
+			list.MaxItems(1) & [..._#defs."/$defs/configuration/$defs/typography"],
+		])
+		ui_color_palette?: matchN(1, [
+			_#defs."/$defs/configuration/$defs/ui_color_palette",
+			list.MaxItems(1) & [..._#defs."/$defs/configuration/$defs/ui_color_palette"],
+		])
 	})
 
 	#permissions: close({
-		actions!: [...string]
+		actions!:   [...string]
 		principal!: string
 	})
 
@@ -49,44 +61,54 @@ aws_quicksight_theme: {
 	})
 
 	_#defs: "/$defs/configuration/$defs/data_color_palette": close({
-		colors?: [...string]
+		colors?:           [...string]
 		empty_fill_color?: string
 		min_max_gradient?: [...string]
 	})
 
 	_#defs: "/$defs/configuration/$defs/sheet": close({
-		tile?: matchN(1, [_#defs."/$defs/configuration/$defs/sheet/$defs/tile", list.MaxItems(1) & [..._#defs."/$defs/configuration/$defs/sheet/$defs/tile"]])
-		tile_layout?: matchN(1, [_#defs."/$defs/configuration/$defs/sheet/$defs/tile_layout", list.MaxItems(1) & [..._#defs."/$defs/configuration/$defs/sheet/$defs/tile_layout"]])
+		tile?: matchN(1, [
+			_#defs."/$defs/configuration/$defs/sheet/$defs/tile",
+			list.MaxItems(1) & [..._#defs."/$defs/configuration/$defs/sheet/$defs/tile"],
+		])
+		tile_layout?: matchN(1, [
+			_#defs."/$defs/configuration/$defs/sheet/$defs/tile_layout",
+			list.MaxItems(1) & [..._#defs."/$defs/configuration/$defs/sheet/$defs/tile_layout"],
+		])
 	})
 
 	_#defs: "/$defs/configuration/$defs/sheet/$defs/tile": close({
-		border?: matchN(1, [_#defs."/$defs/configuration/$defs/sheet/$defs/tile/$defs/border", list.MaxItems(1) & [..._#defs."/$defs/configuration/$defs/sheet/$defs/tile/$defs/border"]])
+		border?: matchN(1, [
+			_#defs."/$defs/configuration/$defs/sheet/$defs/tile/$defs/border",
+			list.MaxItems(1) & [..._#defs."/$defs/configuration/$defs/sheet/$defs/tile/$defs/border"],
+		])
 	})
 
-	_#defs: "/$defs/configuration/$defs/sheet/$defs/tile/$defs/border": close({
-		show?: bool
-	})
+	_#defs: "/$defs/configuration/$defs/sheet/$defs/tile/$defs/border": close({show?: bool})
 
 	_#defs: "/$defs/configuration/$defs/sheet/$defs/tile_layout": close({
-		gutter?: matchN(1, [_#defs."/$defs/configuration/$defs/sheet/$defs/tile_layout/$defs/gutter", list.MaxItems(1) & [..._#defs."/$defs/configuration/$defs/sheet/$defs/tile_layout/$defs/gutter"]])
-		margin?: matchN(1, [_#defs."/$defs/configuration/$defs/sheet/$defs/tile_layout/$defs/margin", list.MaxItems(1) & [..._#defs."/$defs/configuration/$defs/sheet/$defs/tile_layout/$defs/margin"]])
+		gutter?: matchN(1, [
+			_#defs."/$defs/configuration/$defs/sheet/$defs/tile_layout/$defs/gutter",
+			list.MaxItems(1) & [..._#defs."/$defs/configuration/$defs/sheet/$defs/tile_layout/$defs/gutter"],
+		])
+		margin?: matchN(1, [
+			_#defs."/$defs/configuration/$defs/sheet/$defs/tile_layout/$defs/margin",
+			list.MaxItems(1) & [..._#defs."/$defs/configuration/$defs/sheet/$defs/tile_layout/$defs/margin"],
+		])
 	})
 
-	_#defs: "/$defs/configuration/$defs/sheet/$defs/tile_layout/$defs/gutter": close({
-		show?: bool
-	})
+	_#defs: "/$defs/configuration/$defs/sheet/$defs/tile_layout/$defs/gutter": close({show?: bool})
 
-	_#defs: "/$defs/configuration/$defs/sheet/$defs/tile_layout/$defs/margin": close({
-		show?: bool
-	})
+	_#defs: "/$defs/configuration/$defs/sheet/$defs/tile_layout/$defs/margin": close({show?: bool})
 
 	_#defs: "/$defs/configuration/$defs/typography": close({
-		font_families?: matchN(1, [_#defs."/$defs/configuration/$defs/typography/$defs/font_families", list.MaxItems(5) & [..._#defs."/$defs/configuration/$defs/typography/$defs/font_families"]])
+		font_families?: matchN(1, [
+			_#defs."/$defs/configuration/$defs/typography/$defs/font_families",
+			list.MaxItems(5) & [..._#defs."/$defs/configuration/$defs/typography/$defs/font_families"],
+		])
 	})
 
-	_#defs: "/$defs/configuration/$defs/typography/$defs/font_families": close({
-		font_family?: string
-	})
+	_#defs: "/$defs/configuration/$defs/typography/$defs/font_families": close({font_family?: string})
 
 	_#defs: "/$defs/configuration/$defs/ui_color_palette": close({
 		accent?:               string

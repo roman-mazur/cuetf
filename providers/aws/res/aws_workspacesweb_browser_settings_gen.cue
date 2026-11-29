@@ -6,9 +6,9 @@ aws_workspacesweb_browser_settings: {
 	close({
 		additional_encryption_context?: [string]: string
 		associated_portal_arns?: [...string]
-		browser_policy!:       string
-		browser_settings_arn?: string
-		customer_managed_key?: string
+		browser_policy!:         string
+		browser_settings_arn?:   string
+		customer_managed_key?:   string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

@@ -4,8 +4,8 @@ aws_prefix_list: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_prefix_list")
 	close({
-		filter?: matchN(1, [#filter, [...#filter]])
-		timeouts?: #timeouts
+		filter?:      matchN(1, [#filter, [...#filter]])
+		timeouts?:    #timeouts
 		cidr_blocks?: [...string]
 
 		// Region where this resource will be
@@ -19,11 +19,9 @@ aws_prefix_list: {
 	})
 
 	#filter: close({
-		name!: string
+		name!:   string
 		values!: [...string]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

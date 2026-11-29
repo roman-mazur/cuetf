@@ -17,16 +17,16 @@ aws_elasticache_replication_group: {
 			log_format?:       string
 			log_type?:         string
 		})]
-		member_clusters?: [...string]
+		member_clusters?:  [...string]
 		multi_az_enabled?: bool
 		node_group_configuration?: [...close({
-			node_group_id?:             string
-			primary_availability_zone?: string
-			primary_outpost_arn?:       string
+			node_group_id?:              string
+			primary_availability_zone?:  string
+			primary_outpost_arn?:        string
 			replica_availability_zones?: [...string]
-			replica_count?: number
-			replica_outpost_arns?: [...string]
-			slots?: string
+			replica_count?:              number
+			replica_outpost_arns?:       [...string]
+			slots?:                      string
 		})]
 		node_type?:                string
 		num_cache_clusters?:       number

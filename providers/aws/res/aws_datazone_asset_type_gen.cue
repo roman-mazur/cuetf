@@ -5,8 +5,8 @@ aws_datazone_asset_type: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_datazone_asset_type")
 	close({
 		forms_input?: matchN(1, [#forms_input, [...#forms_input]])
-		timeouts?:   #timeouts
-		created_at?: string
+		timeouts?:    #timeouts
+		created_at?:  string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

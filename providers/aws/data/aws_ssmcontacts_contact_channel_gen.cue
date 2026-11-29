@@ -7,11 +7,9 @@ aws_ssmcontacts_contact_channel: {
 		activation_status?: string
 		arn!:               string
 		contact_id?:        string
-		delivery_address?: [...close({
-			simple_address?: string
-		})]
-		id?:   string
-		name?: string
+		delivery_address?:  [...close({simple_address?: string})]
+		id?:                string
+		name?:              string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

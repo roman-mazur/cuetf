@@ -5,9 +5,9 @@ aws_lambda_capacity_provider: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_lambda_capacity_provider")
 	close({
 		permissions_config?: matchN(1, [#permissions_config, [...#permissions_config]])
-		timeouts?: #timeouts
-		vpc_config?: matchN(1, [#vpc_config, [...#vpc_config]])
-		arn?: string
+		timeouts?:           #timeouts
+		vpc_config?:         matchN(1, [#vpc_config, [...#vpc_config]])
+		arn?:                string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -23,8 +23,8 @@ aws_lambda_capacity_provider: {
 			})]
 		})]
 		instance_requirements?: [...close({
-			allowed_instance_types?: [...string]
-			architectures?: [...string]
+			allowed_instance_types?:  [...string]
+			architectures?:           [...string]
 			excluded_instance_types?: [...string]
 		})]
 		kms_key_arn?: string
@@ -33,9 +33,7 @@ aws_lambda_capacity_provider: {
 		tags_all?: [string]: string
 	})
 
-	#permissions_config: close({
-		capacity_provider_operator_role_arn!: string
-	})
+	#permissions_config: close({capacity_provider_operator_role_arn!: string})
 
 	#timeouts: close({
 		// A string that can be [parsed as a
@@ -61,6 +59,6 @@ aws_lambda_capacity_provider: {
 
 	#vpc_config: close({
 		security_group_ids!: [...string]
-		subnet_ids!: [...string]
+		subnet_ids!:         [...string]
 	})
 }

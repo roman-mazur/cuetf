@@ -10,12 +10,8 @@ aws_bedrock_foundation_model_agreement_offers: {
 			offer_id?:    string
 			offer_token?: string
 			term_details?: [...close({
-				legal_term?: [...close({
-					url?: string
-				})]
-				support_term?: [...close({
-					refund_policy_description?: string
-				})]
+				legal_term?:   [...close({url?: string})]
+				support_term?: [...close({refund_policy_description?: string})]
 				usage_based_pricing_term?: [...close({
 					rate_card?: [...close({
 						description?: string
@@ -24,9 +20,7 @@ aws_bedrock_foundation_model_agreement_offers: {
 						unit?:        string
 					})]
 				})]
-				validity_term?: [...close({
-					agreement_duration?: string
-				})]
+				validity_term?: [...close({agreement_duration?: string})]
 			})]
 		})]
 

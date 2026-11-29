@@ -10,7 +10,7 @@ aws_verifiedaccess_instance: {
 		fips_enabled?:                    bool
 		id?:                              string
 		last_updated_time?:               string
-		name_servers?: [...string]
+		name_servers?:                    [...string]
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

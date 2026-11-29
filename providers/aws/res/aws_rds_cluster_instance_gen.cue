@@ -47,7 +47,7 @@ aws_rds_cluster_instance: {
 		tags?: [string]:     string
 		tags_all?: [string]: string
 		warning_event_categories?: [...string]
-		writer?: bool
+		writer?:                   bool
 	})
 
 	#timeouts: close({

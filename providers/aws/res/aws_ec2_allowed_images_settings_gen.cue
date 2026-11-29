@@ -15,18 +15,20 @@ aws_ec2_allowed_images_settings: {
 	})
 
 	#image_criterion: close({
-		creation_date_condition?: matchN(1, [_#defs."/$defs/image_criterion/$defs/creation_date_condition", [..._#defs."/$defs/image_criterion/$defs/creation_date_condition"]])
-		deprecation_time_condition?: matchN(1, [_#defs."/$defs/image_criterion/$defs/deprecation_time_condition", [..._#defs."/$defs/image_criterion/$defs/deprecation_time_condition"]])
-		image_names?: [...string]
-		image_providers?: [...string]
+		creation_date_condition?: matchN(1, [
+			_#defs."/$defs/image_criterion/$defs/creation_date_condition",
+			[..._#defs."/$defs/image_criterion/$defs/creation_date_condition"],
+		])
+		deprecation_time_condition?: matchN(1, [
+			_#defs."/$defs/image_criterion/$defs/deprecation_time_condition",
+			[..._#defs."/$defs/image_criterion/$defs/deprecation_time_condition"],
+		])
+		image_names?:               [...string]
+		image_providers?:           [...string]
 		marketplace_product_codes?: [...string]
 	})
 
-	_#defs: "/$defs/image_criterion/$defs/creation_date_condition": close({
-		maximum_days_since_created?: number
-	})
+	_#defs: "/$defs/image_criterion/$defs/creation_date_condition": close({maximum_days_since_created?: number})
 
-	_#defs: "/$defs/image_criterion/$defs/deprecation_time_condition": close({
-		maximum_days_since_deprecated?: number
-	})
+	_#defs: "/$defs/image_criterion/$defs/deprecation_time_condition": close({maximum_days_since_deprecated?: number})
 }

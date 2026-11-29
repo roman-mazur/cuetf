@@ -18,11 +18,9 @@ aws_efs_file_system: {
 			transition_to_ia?:                    string
 			transition_to_primary_storage_class?: string
 		})]
-		name?:             string
-		performance_mode?: string
-		protection?: [...close({
-			replication_overwrite?: string
-		})]
+		name?:                            string
+		performance_mode?:                string
+		protection?:                      [...close({replication_overwrite?: string})]
 		provisioned_throughput_in_mibps?: number
 
 		// Region where this resource will be

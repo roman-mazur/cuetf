@@ -5,11 +5,11 @@ aws_dx_location: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_dx_location")
 	close({
 		available_macsec_port_speeds?: [...string]
-		available_port_speeds?: [...string]
-		available_providers?: [...string]
-		id?:            string
-		location_code!: string
-		location_name?: string
+		available_port_speeds?:        [...string]
+		available_providers?:          [...string]
+		id?:                           string
+		location_code!:                string
+		location_name?:                string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

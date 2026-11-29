@@ -7,7 +7,7 @@ aws_redshift_logging: {
 		bucket_name?:          string
 		cluster_identifier!:   string
 		log_destination_type?: string
-		log_exports?: [...string]
+		log_exports?:          [...string]
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

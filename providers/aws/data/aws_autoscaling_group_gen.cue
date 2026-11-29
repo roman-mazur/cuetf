@@ -4,12 +4,12 @@ aws_autoscaling_group: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_autoscaling_group")
 	close({
-		arn?: string
-		availability_zones?: [...string]
-		default_cooldown?:      number
-		desired_capacity?:      number
-		desired_capacity_type?: string
-		enabled_metrics?: [...string]
+		arn?:                       string
+		availability_zones?:        [...string]
+		default_cooldown?:          number
+		desired_capacity?:          number
+		desired_capacity_type?:     string
+		enabled_metrics?:           [...string]
 		health_check_grace_period?: number
 		health_check_type?:         string
 		id?:                        string
@@ -23,7 +23,7 @@ aws_autoscaling_group: {
 			name?:    string
 			version?: string
 		})]
-		load_balancers?: [...string]
+		load_balancers?:        [...string]
 		max_instance_lifetime?: number
 		max_size?:              number
 		min_size?:              number
@@ -49,24 +49,24 @@ aws_autoscaling_group: {
 							min?: number
 						})]
 						accelerator_manufacturers?: [...string]
-						accelerator_names?: [...string]
+						accelerator_names?:         [...string]
 						accelerator_total_memory_mib?: [...close({
 							max?: number
 							min?: number
 						})]
-						accelerator_types?: [...string]
+						accelerator_types?:      [...string]
 						allowed_instance_types?: [...string]
-						bare_metal?: string
+						bare_metal?:             string
 						baseline_ebs_bandwidth_mbps?: [...close({
 							max?: number
 							min?: number
 						})]
-						burstable_performance?: string
-						cpu_manufacturers?: [...string]
-						excluded_instance_types?: [...string]
-						instance_generations?: [...string]
-						local_storage?: string
-						local_storage_types?: [...string]
+						burstable_performance?:                                   string
+						cpu_manufacturers?:                                       [...string]
+						excluded_instance_types?:                                 [...string]
+						instance_generations?:                                    [...string]
+						local_storage?:                                           string
+						local_storage_types?:                                     [...string]
 						max_spot_price_as_percentage_of_optimal_on_demand_price?: number
 						memory_gib_per_vcpu?: [...close({
 							max?: number
@@ -118,13 +118,13 @@ aws_autoscaling_group: {
 		region?:                  string
 		service_linked_role_arn?: string
 		status?:                  string
-		suspended_processes?: [...string]
+		suspended_processes?:     [...string]
 		tag?: [...close({
 			key?:                 string
 			propagate_at_launch?: bool
 			value?:               string
 		})]
-		target_group_arns?: [...string]
+		target_group_arns?:    [...string]
 		termination_policies?: [...string]
 		traffic_source?: [...close({
 			identifier?: string
@@ -132,9 +132,7 @@ aws_autoscaling_group: {
 		})]
 		vpc_zone_identifier?: string
 		warm_pool?: [...close({
-			instance_reuse_policy?: [...close({
-				reuse_on_scale_in?: bool
-			})]
+			instance_reuse_policy?:       [...close({reuse_on_scale_in?: bool})]
 			max_group_prepared_capacity?: number
 			min_size?:                    number
 			pool_state?:                  string

@@ -21,7 +21,7 @@ aws_emr_studio: {
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
 		region?:       string
 		service_role!: string
-		subnet_ids!: [...string]
+		subnet_ids!:   [...string]
 		tags?: [string]:     string
 		tags_all?: [string]: string
 		url?:                         string

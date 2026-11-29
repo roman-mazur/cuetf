@@ -6,7 +6,7 @@ aws_glacier_vault: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_glacier_vault")
 	close({
-		notification?: matchN(1, [#notification, list.MaxItems(1) & [...#notification]])
+		notification?:  matchN(1, [#notification, list.MaxItems(1) & [...#notification]])
 		access_policy?: string
 
 		// Region where this resource will be
@@ -23,7 +23,7 @@ aws_glacier_vault: {
 	})
 
 	#notification: close({
-		events!: [...string]
+		events!:    [...string]
 		sns_topic!: string
 	})
 }

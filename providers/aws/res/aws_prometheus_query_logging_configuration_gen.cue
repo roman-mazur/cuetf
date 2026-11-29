@@ -5,7 +5,7 @@ aws_prometheus_query_logging_configuration: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_prometheus_query_logging_configuration")
 	close({
 		destination?: matchN(1, [#destination, [...#destination]])
-		timeouts?: #timeouts
+		timeouts?:    #timeouts
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -16,7 +16,10 @@ aws_prometheus_query_logging_configuration: {
 	})
 
 	#destination: close({
-		cloudwatch_logs?: matchN(1, [_#defs."/$defs/destination/$defs/cloudwatch_logs", [..._#defs."/$defs/destination/$defs/cloudwatch_logs"]])
+		cloudwatch_logs?: matchN(1, [
+			_#defs."/$defs/destination/$defs/cloudwatch_logs",
+			[..._#defs."/$defs/destination/$defs/cloudwatch_logs"],
+		])
 		filters?: matchN(1, [_#defs."/$defs/destination/$defs/filters", [..._#defs."/$defs/destination/$defs/filters"]])
 	})
 
@@ -42,11 +45,7 @@ aws_prometheus_query_logging_configuration: {
 		update?: string
 	})
 
-	_#defs: "/$defs/destination/$defs/cloudwatch_logs": close({
-		log_group_arn!: string
-	})
+	_#defs: "/$defs/destination/$defs/cloudwatch_logs": close({log_group_arn!: string})
 
-	_#defs: "/$defs/destination/$defs/filters": close({
-		qsp_threshold!: number
-	})
+	_#defs: "/$defs/destination/$defs/filters": close({qsp_threshold!: number})
 }

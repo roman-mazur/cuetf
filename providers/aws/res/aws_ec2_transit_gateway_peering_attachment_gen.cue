@@ -7,7 +7,7 @@ aws_ec2_transit_gateway_peering_attachment: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_ec2_transit_gateway_peering_attachment")
 	close({
 		options?: matchN(1, [#options, list.MaxItems(1) & [...#options]])
-		arn?: string
+		arn?:     string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -24,7 +24,5 @@ aws_ec2_transit_gateway_peering_attachment: {
 		transit_gateway_id!: string
 	})
 
-	#options: close({
-		dynamic_routing?: string
-	})
+	#options: close({dynamic_routing?: string})
 }

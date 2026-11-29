@@ -7,8 +7,8 @@ aws_cloudwatch_event_bus: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_cloudwatch_event_bus")
 	close({
 		dead_letter_config?: matchN(1, [#dead_letter_config, list.MaxItems(1) & [...#dead_letter_config]])
-		log_config?: matchN(1, [#log_config, list.MaxItems(1) & [...#log_config]])
-		arn?: string
+		log_config?:         matchN(1, [#log_config, list.MaxItems(1) & [...#log_config]])
+		arn?:                string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -24,9 +24,7 @@ aws_cloudwatch_event_bus: {
 		tags_all?: [string]: string
 	})
 
-	#dead_letter_config: close({
-		arn?: string
-	})
+	#dead_letter_config: close({arn?: string})
 
 	#log_config: close({
 		include_detail?: string

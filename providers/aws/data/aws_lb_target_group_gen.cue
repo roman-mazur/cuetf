@@ -28,17 +28,17 @@ aws_lb_target_group: {
 		})]
 		id?:                                 string
 		lambda_multi_value_headers_enabled?: bool
-		load_balancer_arns?: [...string]
-		load_balancing_algorithm_type?:     string
-		load_balancing_anomaly_mitigation?: string
-		load_balancing_cross_zone_enabled?: string
-		name?:                              string
-		port?:                              number
-		preserve_client_ip?:                string
-		protocol?:                          string
-		protocol_version?:                  string
-		proxy_protocol_v2?:                 bool
-		slow_start?:                        number
+		load_balancer_arns?:                 [...string]
+		load_balancing_algorithm_type?:      string
+		load_balancing_anomaly_mitigation?:  string
+		load_balancing_cross_zone_enabled?:  string
+		name?:                               string
+		port?:                               number
+		preserve_client_ip?:                 string
+		protocol?:                           string
+		protocol_version?:                   string
+		proxy_protocol_v2?:                  bool
+		slow_start?:                         number
 		stickiness?: [...close({
 			cookie_duration?: number
 			cookie_name?:     string
@@ -51,7 +51,5 @@ aws_lb_target_group: {
 		vpc_id?:              string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

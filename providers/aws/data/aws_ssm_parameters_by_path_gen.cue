@@ -4,9 +4,9 @@ aws_ssm_parameters_by_path: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_ssm_parameters_by_path")
 	close({
-		arns?: [...string]
-		id?: string
-		names?: [...string]
+		arns?:      [...string]
+		id?:        string
+		names?:     [...string]
 		path!:      string
 		recursive?: bool
 
@@ -14,9 +14,9 @@ aws_ssm_parameters_by_path: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?: string
-		types?: [...string]
-		values?: [...string]
+		region?:          string
+		types?:           [...string]
+		values?:          [...string]
 		with_decryption?: bool
 	})
 }

@@ -9,7 +9,5 @@ aws_servicecatalog_organizations_access: {
 		id?:       string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

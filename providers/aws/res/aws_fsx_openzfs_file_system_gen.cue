@@ -7,8 +7,14 @@ aws_fsx_openzfs_file_system: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_fsx_openzfs_file_system")
 	close({
 		disk_iops_configuration?: matchN(1, [#disk_iops_configuration, list.MaxItems(1) & [...#disk_iops_configuration]])
-		read_cache_configuration?: matchN(1, [#read_cache_configuration, list.MaxItems(1) & [...#read_cache_configuration]])
-		root_volume_configuration?: matchN(1, [#root_volume_configuration, list.MaxItems(1) & [...#root_volume_configuration]])
+		read_cache_configuration?: matchN(1, [
+			#read_cache_configuration,
+			list.MaxItems(1) & [...#read_cache_configuration],
+		])
+		root_volume_configuration?: matchN(1, [
+			#root_volume_configuration,
+			list.MaxItems(1) & [...#root_volume_configuration],
+		])
 		timeouts?: #timeouts
 		arn?:      string
 
@@ -22,25 +28,25 @@ aws_fsx_openzfs_file_system: {
 		copy_tags_to_backups?:              bool
 		copy_tags_to_volumes?:              bool
 		daily_automatic_backup_start_time?: string
-		delete_options?: [...string]
-		deployment_type!:           string
-		dns_name?:                  string
-		endpoint_ip_address?:       string
-		endpoint_ip_address_range?: string
+		delete_options?:                    [...string]
+		deployment_type!:                   string
+		dns_name?:                          string
+		endpoint_ip_address?:               string
+		endpoint_ip_address_range?:         string
 		final_backup_tags?: [string]: string
-		id?:         string
-		kms_key_id?: string
+		id?:                    string
+		kms_key_id?:            string
 		network_interface_ids?: [...string]
-		network_type?:        string
-		owner_id?:            string
-		preferred_subnet_id?: string
-		root_volume_id?:      string
-		route_table_ids?: [...string]
-		security_group_ids?: [...string]
-		skip_final_backup?: bool
-		storage_capacity?:  number
-		storage_type?:      string
-		subnet_ids!: [...string]
+		network_type?:          string
+		owner_id?:              string
+		preferred_subnet_id?:   string
+		root_volume_id?:        string
+		route_table_ids?:       [...string]
+		security_group_ids?:    [...string]
+		skip_final_backup?:     bool
+		storage_capacity?:      number
+		storage_type?:          string
+		subnet_ids!:            [...string]
 		tags?: [string]:     string
 		tags_all?: [string]: string
 		throughput_capacity!:           number
@@ -59,8 +65,14 @@ aws_fsx_openzfs_file_system: {
 	})
 
 	#root_volume_configuration: close({
-		nfs_exports?: matchN(1, [_#defs."/$defs/root_volume_configuration/$defs/nfs_exports", list.MaxItems(1) & [..._#defs."/$defs/root_volume_configuration/$defs/nfs_exports"]])
-		user_and_group_quotas?: matchN(1, [_#defs."/$defs/root_volume_configuration/$defs/user_and_group_quotas", [..._#defs."/$defs/root_volume_configuration/$defs/user_and_group_quotas"]])
+		nfs_exports?: matchN(1, [
+			_#defs."/$defs/root_volume_configuration/$defs/nfs_exports",
+			list.MaxItems(1) & [..._#defs."/$defs/root_volume_configuration/$defs/nfs_exports"],
+		])
+		user_and_group_quotas?: matchN(1, [
+			_#defs."/$defs/root_volume_configuration/$defs/user_and_group_quotas",
+			[..._#defs."/$defs/root_volume_configuration/$defs/user_and_group_quotas"],
+		])
 		copy_tags_to_snapshots?: bool
 		data_compression_type?:  string
 		read_only?:              bool
@@ -74,7 +86,12 @@ aws_fsx_openzfs_file_system: {
 	})
 
 	_#defs: "/$defs/root_volume_configuration/$defs/nfs_exports": close({
-		client_configurations!: matchN(1, [_#defs."/$defs/root_volume_configuration/$defs/nfs_exports/$defs/client_configurations", list.MaxItems(25) & [_, ...] & [..._#defs."/$defs/root_volume_configuration/$defs/nfs_exports/$defs/client_configurations"]])
+		client_configurations!: matchN(1, [
+			_#defs."/$defs/root_volume_configuration/$defs/nfs_exports/$defs/client_configurations",
+			list.MaxItems(25) & list.MinItems(1) & [
+				..._#defs."/$defs/root_volume_configuration/$defs/nfs_exports/$defs/client_configurations"
+			],
+		])
 	})
 
 	_#defs: "/$defs/root_volume_configuration/$defs/nfs_exports/$defs/client_configurations": close({

@@ -21,7 +21,7 @@ aws_cloudhsm_v2_cluster: {
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
 		region?:            string
 		security_group_id?: string
-		subnet_ids?: [...string]
-		vpc_id?: string
+		subnet_ids?:        [...string]
+		vpc_id?:            string
 	})
 }

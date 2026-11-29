@@ -5,8 +5,8 @@ aws_dsql_cluster: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_dsql_cluster")
 	close({
 		multi_region_properties?: matchN(1, [#multi_region_properties, [...#multi_region_properties]])
-		timeouts?: #timeouts
-		arn?:      string
+		timeouts?:                #timeouts
+		arn?:                     string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -27,7 +27,7 @@ aws_dsql_cluster: {
 	})
 
 	#multi_region_properties: close({
-		clusters?: [...string]
+		clusters?:       [...string]
 		witness_region?: string
 	})
 

@@ -1,13 +1,15 @@
 package res
 
+import "list"
+
 aws_datapipeline_pipeline_definition: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_datapipeline_pipeline_definition")
 	close({
 		parameter_object?: matchN(1, [#parameter_object, [...#parameter_object]])
-		parameter_value?: matchN(1, [#parameter_value, [...#parameter_value]])
-		pipeline_object!: matchN(1, [#pipeline_object, [_, ...] & [...#pipeline_object]])
-		id?: string
+		parameter_value?:  matchN(1, [#parameter_value, [...#parameter_value]])
+		pipeline_object!:  matchN(1, [#pipeline_object, list.MinItems(1) & [...#pipeline_object]])
+		id?:               string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -18,7 +20,10 @@ aws_datapipeline_pipeline_definition: {
 	})
 
 	#parameter_object: close({
-		attribute?: matchN(1, [_#defs."/$defs/parameter_object/$defs/attribute", [..._#defs."/$defs/parameter_object/$defs/attribute"]])
+		attribute?: matchN(1, [
+			_#defs."/$defs/parameter_object/$defs/attribute",
+			[..._#defs."/$defs/parameter_object/$defs/attribute"],
+		])
 		id!: string
 	})
 
@@ -28,7 +33,10 @@ aws_datapipeline_pipeline_definition: {
 	})
 
 	#pipeline_object: close({
-		field?: matchN(1, [_#defs."/$defs/pipeline_object/$defs/field", [..._#defs."/$defs/pipeline_object/$defs/field"]])
+		field?: matchN(1, [
+			_#defs."/$defs/pipeline_object/$defs/field",
+			[..._#defs."/$defs/pipeline_object/$defs/field"],
+		])
 		id!:   string
 		name!: string
 	})

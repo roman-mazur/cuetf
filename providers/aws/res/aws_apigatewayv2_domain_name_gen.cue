@@ -6,8 +6,14 @@ aws_apigatewayv2_domain_name: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_apigatewayv2_domain_name")
 	close({
-		domain_name_configuration!: matchN(1, [#domain_name_configuration, list.MaxItems(1) & [_, ...] & [...#domain_name_configuration]])
-		mutual_tls_authentication?: matchN(1, [#mutual_tls_authentication, list.MaxItems(1) & [...#mutual_tls_authentication]])
+		domain_name_configuration!: matchN(1, [
+			#domain_name_configuration,
+			list.MaxItems(1) & list.MinItems(1) & [...#domain_name_configuration],
+		])
+		mutual_tls_authentication?: matchN(1, [
+			#mutual_tls_authentication,
+			list.MaxItems(1) & [...#mutual_tls_authentication],
+		])
 		timeouts?:                         #timeouts
 		api_mapping_selection_expression?: string
 

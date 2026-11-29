@@ -10,10 +10,8 @@ aws_licensemanager_received_license: {
 				allow_early_check_in?:        bool
 				max_time_to_live_in_minutes?: number
 			})]
-			provisional_configuration?: [...close({
-				max_time_to_live_in_minutes?: number
-			})]
-			renew_type?: string
+			provisional_configuration?: [...close({max_time_to_live_in_minutes?: number})]
+			renew_type?:                string
 		})]
 		create_time?: string
 		entitlements?: [...close({
@@ -40,7 +38,7 @@ aws_licensemanager_received_license: {
 		product_name?: string
 		product_sku?:  string
 		received_metadata?: [...close({
-			allowed_operations?: [...string]
+			allowed_operations?:     [...string]
 			received_status?:        string
 			received_status_reason?: string
 		})]

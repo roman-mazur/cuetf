@@ -17,17 +17,17 @@ aws_backup_report_plan: {
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
 		region?: string
 		report_delivery_channel?: [...close({
-			formats?: [...string]
+			formats?:        [...string]
 			s3_bucket_name?: string
 			s3_key_prefix?:  string
 		})]
 		report_setting?: [...close({
-			accounts?: [...string]
-			framework_arns?: [...string]
+			accounts?:             [...string]
+			framework_arns?:       [...string]
 			number_of_frameworks?: number
-			organization_units?: [...string]
-			regions?: [...string]
-			report_template?: string
+			organization_units?:   [...string]
+			regions?:              [...string]
+			report_template?:      string
 		})]
 		tags?: [string]: string
 	})

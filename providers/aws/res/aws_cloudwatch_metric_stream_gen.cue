@@ -1,14 +1,16 @@
 package res
 
+import "list"
+
 aws_cloudwatch_metric_stream: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_cloudwatch_metric_stream")
 	close({
-		exclude_filter?: matchN(1, [#exclude_filter, [...#exclude_filter]])
-		include_filter?: matchN(1, [#include_filter, [...#include_filter]])
+		exclude_filter?:           matchN(1, [#exclude_filter, [...#exclude_filter]])
+		include_filter?:           matchN(1, [#include_filter, [...#include_filter]])
 		statistics_configuration?: matchN(1, [#statistics_configuration, [...#statistics_configuration]])
-		timeouts?: #timeouts
-		arn?:      string
+		timeouts?:                 #timeouts
+		arn?:                      string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -31,16 +33,19 @@ aws_cloudwatch_metric_stream: {
 
 	#exclude_filter: close({
 		metric_names?: [...string]
-		namespace!: string
+		namespace!:    string
 	})
 
 	#include_filter: close({
 		metric_names?: [...string]
-		namespace!: string
+		namespace!:    string
 	})
 
 	#statistics_configuration: close({
-		include_metric!: matchN(1, [_#defs."/$defs/statistics_configuration/$defs/include_metric", [_, ...] & [..._#defs."/$defs/statistics_configuration/$defs/include_metric"]])
+		include_metric!: matchN(1, [
+			_#defs."/$defs/statistics_configuration/$defs/include_metric",
+			list.MinItems(1) & [..._#defs."/$defs/statistics_configuration/$defs/include_metric"],
+		])
 		additional_statistics!: [...string]
 	})
 

@@ -7,8 +7,8 @@ aws_config_organization_conformance_pack: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_config_organization_conformance_pack")
 	close({
 		input_parameter?: matchN(1, [#input_parameter, list.MaxItems(60) & [...#input_parameter]])
-		timeouts?: #timeouts
-		arn?:      string
+		timeouts?:        #timeouts
+		arn?:             string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -17,11 +17,11 @@ aws_config_organization_conformance_pack: {
 		region?:                 string
 		delivery_s3_bucket?:     string
 		delivery_s3_key_prefix?: string
-		excluded_accounts?: [...string]
-		id?:              string
-		name!:            string
-		template_body?:   string
-		template_s3_uri?: string
+		excluded_accounts?:      [...string]
+		id?:                     string
+		name!:                   string
+		template_body?:          string
+		template_s3_uri?:        string
 	})
 
 	#input_parameter: close({

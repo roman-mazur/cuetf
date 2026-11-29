@@ -5,8 +5,8 @@ aws_servicecatalogappregistry_attribute_group_associations: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_servicecatalogappregistry_attribute_group_associations")
 	close({
 		attribute_group_ids?: [...string]
-		id?:   string
-		name?: string
+		id?:                  string
+		name?:                string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

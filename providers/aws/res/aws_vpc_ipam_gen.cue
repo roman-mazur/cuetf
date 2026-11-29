@@ -1,12 +1,14 @@
 package res
 
+import "list"
+
 aws_vpc_ipam: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_vpc_ipam")
 	close({
-		operating_regions!: matchN(1, [#operating_regions, [_, ...] & [...#operating_regions]])
-		timeouts?: #timeouts
-		arn?:      string
+		operating_regions!: matchN(1, [#operating_regions, list.MinItems(1) & [...#operating_regions]])
+		timeouts?:          #timeouts
+		arn?:               string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -28,9 +30,7 @@ aws_vpc_ipam: {
 		tier?: string
 	})
 
-	#operating_regions: close({
-		region_name!: string
-	})
+	#operating_regions: close({region_name!: string})
 
 	#timeouts: close({
 		create?: string

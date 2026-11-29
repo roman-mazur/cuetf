@@ -5,7 +5,7 @@ aws_bedrockagentcore_workload_identity: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_bedrockagentcore_workload_identity")
 	close({
 		allowed_resource_oauth2_return_urls?: [...string]
-		name!: string
+		name!:                                string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

@@ -5,10 +5,16 @@ aws_glue_catalog: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_glue_catalog")
 	close({
 		catalog_properties?: matchN(1, [#catalog_properties, [...#catalog_properties]])
-		create_database_default_permissions?: matchN(1, [#create_database_default_permissions, [...#create_database_default_permissions]])
-		create_table_default_permissions?: matchN(1, [#create_table_default_permissions, [...#create_table_default_permissions]])
-		federated_catalog?: matchN(1, [#federated_catalog, [...#federated_catalog]])
-		target_redshift_catalog?: matchN(1, [#target_redshift_catalog, [...#target_redshift_catalog]])
+		create_database_default_permissions?: matchN(1, [
+			#create_database_default_permissions,
+			[...#create_database_default_permissions],
+		])
+		create_table_default_permissions?: matchN(1, [
+			#create_table_default_permissions,
+			[...#create_table_default_permissions],
+		])
+		federated_catalog?:                     matchN(1, [#federated_catalog, [...#federated_catalog]])
+		target_redshift_catalog?:               matchN(1, [#target_redshift_catalog, [...#target_redshift_catalog]])
 		timeouts?:                              #timeouts
 		allow_full_table_external_data_access?: string
 
@@ -30,18 +36,30 @@ aws_glue_catalog: {
 	})
 
 	#catalog_properties: close({
-		data_lake_access_properties?: matchN(1, [_#defs."/$defs/catalog_properties/$defs/data_lake_access_properties", [..._#defs."/$defs/catalog_properties/$defs/data_lake_access_properties"]])
-		iceberg_optimization_properties?: matchN(1, [_#defs."/$defs/catalog_properties/$defs/iceberg_optimization_properties", [..._#defs."/$defs/catalog_properties/$defs/iceberg_optimization_properties"]])
+		data_lake_access_properties?: matchN(1, [
+			_#defs."/$defs/catalog_properties/$defs/data_lake_access_properties",
+			[..._#defs."/$defs/catalog_properties/$defs/data_lake_access_properties"],
+		])
+		iceberg_optimization_properties?: matchN(1, [
+			_#defs."/$defs/catalog_properties/$defs/iceberg_optimization_properties",
+			[..._#defs."/$defs/catalog_properties/$defs/iceberg_optimization_properties"],
+		])
 		custom_properties?: [string]: string
 	})
 
 	#create_database_default_permissions: close({
-		principal?: matchN(1, [_#defs."/$defs/create_database_default_permissions/$defs/principal", [..._#defs."/$defs/create_database_default_permissions/$defs/principal"]])
+		principal?: matchN(1, [
+			_#defs."/$defs/create_database_default_permissions/$defs/principal",
+			[..._#defs."/$defs/create_database_default_permissions/$defs/principal"],
+		])
 		permissions?: [...string]
 	})
 
 	#create_table_default_permissions: close({
-		principal?: matchN(1, [_#defs."/$defs/create_table_default_permissions/$defs/principal", [..._#defs."/$defs/create_table_default_permissions/$defs/principal"]])
+		principal?: matchN(1, [
+			_#defs."/$defs/create_table_default_permissions/$defs/principal",
+			[..._#defs."/$defs/create_table_default_permissions/$defs/principal"],
+		])
 		permissions?: [...string]
 	})
 
@@ -51,9 +69,7 @@ aws_glue_catalog: {
 		identifier?:      string
 	})
 
-	#target_redshift_catalog: close({
-		catalog_arn!: string
-	})
+	#target_redshift_catalog: close({catalog_arn!: string})
 
 	#timeouts: close({
 		// A string that can be [parsed as a
@@ -95,11 +111,9 @@ aws_glue_catalog: {
 		role_arn?: string
 	})
 
-	_#defs: "/$defs/create_database_default_permissions/$defs/principal": close({
-		data_lake_principal_identifier?: string
-	})
+	_#defs: "/$defs/create_database_default_permissions/$defs/principal": close(
+		{data_lake_principal_identifier?: string},
+	)
 
-	_#defs: "/$defs/create_table_default_permissions/$defs/principal": close({
-		data_lake_principal_identifier?: string
-	})
+	_#defs: "/$defs/create_table_default_permissions/$defs/principal": close({data_lake_principal_identifier?: string})
 }

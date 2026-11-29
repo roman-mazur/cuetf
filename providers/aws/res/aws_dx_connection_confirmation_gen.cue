@@ -15,7 +15,5 @@ aws_dx_connection_confirmation: {
 		id?:     string
 	})
 
-	#timeouts: close({
-		create?: string
-	})
+	#timeouts: close({create?: string})
 }

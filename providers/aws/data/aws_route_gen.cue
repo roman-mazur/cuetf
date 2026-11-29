@@ -19,17 +19,19 @@ aws_route: {
 		egress_only_gateway_id?:      string
 		gateway_id?:                  string
 		id?:                          string
-		instance_id?:                 string
-		local_gateway_id?:            string
-		nat_gateway_id?:              string
-		network_interface_id?:        string
-		odb_network_arn?:             string
-		route_table_id!:              string
-		transit_gateway_id?:          string
-		vpc_peering_connection_id?:   string
+		igw_firewall?: [...close({
+			firewall_arn?: string
+			status?:       string
+		})]
+		instance_id?:               string
+		local_gateway_id?:          string
+		nat_gateway_id?:            string
+		network_interface_id?:      string
+		odb_network_arn?:           string
+		route_table_id!:            string
+		transit_gateway_id?:        string
+		vpc_peering_connection_id?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

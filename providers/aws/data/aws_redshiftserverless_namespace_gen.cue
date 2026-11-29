@@ -8,12 +8,12 @@ aws_redshiftserverless_namespace: {
 		arn?:                  string
 		db_name?:              string
 		default_iam_role_arn?: string
-		iam_roles?: [...string]
-		id?:         string
-		kms_key_id?: string
-		log_exports?: [...string]
-		namespace_id?:   string
-		namespace_name!: string
+		iam_roles?:            [...string]
+		id?:                   string
+		kms_key_id?:           string
+		log_exports?:          [...string]
+		namespace_id?:         string
+		namespace_name!:       string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

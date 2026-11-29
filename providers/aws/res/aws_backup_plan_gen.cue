@@ -7,9 +7,9 @@ aws_backup_plan: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_backup_plan")
 	close({
 		advanced_backup_setting?: matchN(1, [#advanced_backup_setting, [...#advanced_backup_setting]])
-		rule!: matchN(1, [#rule, [_, ...] & [...#rule]])
-		scan_setting?: matchN(1, [#scan_setting, [...#scan_setting]])
-		arn?: string
+		rule!:                    matchN(1, [#rule, list.MinItems(1) & [...#rule]])
+		scan_setting?:            matchN(1, [#scan_setting, [...#scan_setting]])
+		arn?:                     string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -30,7 +30,10 @@ aws_backup_plan: {
 
 	#rule: close({
 		copy_action?: matchN(1, [_#defs."/$defs/rule/$defs/copy_action", [..._#defs."/$defs/rule/$defs/copy_action"]])
-		lifecycle?: matchN(1, [_#defs."/$defs/rule/$defs/lifecycle", list.MaxItems(1) & [..._#defs."/$defs/rule/$defs/lifecycle"]])
+		lifecycle?: matchN(1, [
+			_#defs."/$defs/rule/$defs/lifecycle",
+			list.MaxItems(1) & [..._#defs."/$defs/rule/$defs/lifecycle"],
+		])
 		scan_action?: matchN(1, [_#defs."/$defs/rule/$defs/scan_action", [..._#defs."/$defs/rule/$defs/scan_action"]])
 		completion_window?:        number
 		enable_continuous_backup?: bool
@@ -45,13 +48,16 @@ aws_backup_plan: {
 	})
 
 	#scan_setting: close({
-		malware_scanner!: string
-		resource_types!: [...string]
+		malware_scanner!:  string
+		resource_types!:   [...string]
 		scanner_role_arn!: string
 	})
 
 	_#defs: "/$defs/rule/$defs/copy_action": close({
-		lifecycle?: matchN(1, [_#defs."/$defs/rule/$defs/copy_action/$defs/lifecycle", list.MaxItems(1) & [..._#defs."/$defs/rule/$defs/copy_action/$defs/lifecycle"]])
+		lifecycle?: matchN(1, [
+			_#defs."/$defs/rule/$defs/copy_action/$defs/lifecycle",
+			list.MaxItems(1) & [..._#defs."/$defs/rule/$defs/copy_action/$defs/lifecycle"],
+		])
 		destination_vault_arn!: string
 	})
 

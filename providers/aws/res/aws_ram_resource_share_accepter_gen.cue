@@ -14,12 +14,12 @@ aws_ram_resource_share_accepter: {
 		region?:              string
 		invitation_arn?:      string
 		receiver_account_id?: string
-		resources?: [...string]
-		sender_account_id?: string
-		share_arn!:         string
-		share_id?:          string
-		share_name?:        string
-		status?:            string
+		resources?:           [...string]
+		sender_account_id?:   string
+		share_arn!:           string
+		share_id?:            string
+		share_name?:          string
+		status?:              string
 	})
 
 	#timeouts: close({

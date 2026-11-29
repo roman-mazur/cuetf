@@ -17,14 +17,12 @@ aws_datasync_agent: {
 		ip_address?:            string
 		name?:                  string
 		private_link_endpoint?: string
-		security_group_arns?: [...string]
-		subnet_arns?: [...string]
+		security_group_arns?:   [...string]
+		subnet_arns?:           [...string]
 		tags?: [string]:     string
 		tags_all?: [string]: string
 		vpc_endpoint_id?: string
 	})
 
-	#timeouts: close({
-		create?: string
-	})
+	#timeouts: close({create?: string})
 }

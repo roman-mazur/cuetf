@@ -11,7 +11,7 @@ aws_cloudwatch_log_anomaly_detector: {
 		evaluation_frequency?:    string
 		filter_pattern?:          string
 		kms_key_id?:              string
-		log_group_arn_list!: [...string]
+		log_group_arn_list!:      [...string]
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

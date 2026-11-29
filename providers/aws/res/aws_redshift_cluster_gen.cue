@@ -24,21 +24,21 @@ aws_redshift_cluster: {
 			private_ip_address?: string
 			public_ip_address?:  string
 		})]
-		cluster_parameter_group_name?: string
-		cluster_public_key?:           string
-		cluster_revision_number?:      string
-		cluster_subnet_group_name?:    string
-		cluster_type?:                 string
-		cluster_version?:              string
-		database_name?:                string
-		default_iam_role_arn?:         string
-		dns_name?:                     string
-		elastic_ip?:                   string
-		encrypted?:                    string
-		endpoint?:                     string
-		enhanced_vpc_routing?:         bool
-		final_snapshot_identifier?:    string
-		iam_roles?: [...string]
+		cluster_parameter_group_name?:      string
+		cluster_public_key?:                string
+		cluster_revision_number?:           string
+		cluster_subnet_group_name?:         string
+		cluster_type?:                      string
+		cluster_version?:                   string
+		database_name?:                     string
+		default_iam_role_arn?:              string
+		dns_name?:                          string
+		elastic_ip?:                        string
+		encrypted?:                         string
+		endpoint?:                          string
+		enhanced_vpc_routing?:              bool
+		final_snapshot_identifier?:         string
+		iam_roles?:                         [...string]
 		id?:                                string
 		kms_key_id?:                        string
 		maintenance_track_name?:            string

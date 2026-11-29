@@ -6,14 +6,17 @@ aws_alb: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_alb")
 	close({
-		access_logs?: matchN(1, [#access_logs, list.MaxItems(1) & [...#access_logs]])
-		connection_logs?: matchN(1, [#connection_logs, list.MaxItems(1) & [...#connection_logs]])
+		access_logs?:       matchN(1, [#access_logs, list.MaxItems(1) & [...#access_logs]])
+		connection_logs?:   matchN(1, [#connection_logs, list.MaxItems(1) & [...#connection_logs]])
 		health_check_logs?: matchN(1, [#health_check_logs, list.MaxItems(1) & [...#health_check_logs]])
-		ipam_pools?: matchN(1, [#ipam_pools, list.MaxItems(1) & [...#ipam_pools]])
-		minimum_load_balancer_capacity?: matchN(1, [#minimum_load_balancer_capacity, list.MaxItems(1) & [...#minimum_load_balancer_capacity]])
+		ipam_pools?:        matchN(1, [#ipam_pools, list.MaxItems(1) & [...#ipam_pools]])
+		minimum_load_balancer_capacity?: matchN(1, [
+			#minimum_load_balancer_capacity,
+			list.MaxItems(1) & [...#minimum_load_balancer_capacity],
+		])
 		subnet_mapping?: matchN(1, [#subnet_mapping, [...#subnet_mapping]])
-		timeouts?: #timeouts
-		arn?:      string
+		timeouts?:       #timeouts
+		arn?:            string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -45,8 +48,8 @@ aws_alb: {
 		name_prefix?:                                                  string
 		preserve_host_header?:                                         bool
 		secondary_ips_auto_assigned_per_subnet?:                       number
-		security_groups?: [...string]
-		subnets?: [...string]
+		security_groups?:                                              [...string]
+		subnets?:                                                      [...string]
 		tags?: [string]:     string
 		tags_all?: [string]: string
 		vpc_id?:                     string
@@ -72,13 +75,9 @@ aws_alb: {
 		prefix?:  string
 	})
 
-	#ipam_pools: close({
-		ipv4_ipam_pool_id!: string
-	})
+	#ipam_pools: close({ipv4_ipam_pool_id!: string})
 
-	#minimum_load_balancer_capacity: close({
-		capacity_units!: number
-	})
+	#minimum_load_balancer_capacity: close({capacity_units!: number})
 
 	#subnet_mapping: close({
 		allocation_id?:        string

@@ -6,7 +6,7 @@ aws_datasync_location_efs: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_datasync_location_efs")
 	close({
-		ec2_config!: matchN(1, [#ec2_config, list.MaxItems(1) & [_, ...] & [...#ec2_config]])
+		ec2_config!:       matchN(1, [#ec2_config, list.MaxItems(1) & list.MinItems(1) & [...#ec2_config]])
 		access_point_arn?: string
 
 		// Region where this resource will be
@@ -27,6 +27,6 @@ aws_datasync_location_efs: {
 
 	#ec2_config: close({
 		security_group_arns!: [...string]
-		subnet_arn!: string
+		subnet_arn!:          string
 	})
 }

@@ -17,10 +17,10 @@ aws_workspaces_directory: {
 		directory_id!:       string
 		directory_name?:     string
 		directory_type?:     string
-		dns_ip_addresses?: [...string]
-		iam_role_id?: string
-		id?:          string
-		ip_group_ids?: [...string]
+		dns_ip_addresses?:   [...string]
+		iam_role_id?:        string
+		id?:                 string
+		ip_group_ids?:       [...string]
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

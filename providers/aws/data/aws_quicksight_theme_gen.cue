@@ -9,30 +9,18 @@ aws_quicksight_theme: {
 		base_theme_id?:  string
 		configuration?: [...close({
 			data_color_palette?: [...close({
-				colors?: [...string]
+				colors?:           [...string]
 				empty_fill_color?: string
 				min_max_gradient?: [...string]
 			})]
 			sheet?: [...close({
-				tile?: [...close({
-					border?: [...close({
-						show?: bool
-					})]
-				})]
+				tile?: [...close({border?: [...close({show?: bool})]})]
 				tile_layout?: [...close({
-					gutter?: [...close({
-						show?: bool
-					})]
-					margin?: [...close({
-						show?: bool
-					})]
+					gutter?: [...close({show?: bool})]
+					margin?: [...close({show?: bool})]
 				})]
 			})]
-			typography?: [...close({
-				font_families?: [...close({
-					font_family?: string
-				})]
-			})]
+			typography?: [...close({font_families?: [...close({font_family?: string})]})]
 			ui_color_palette?: [...close({
 				accent?:               string
 				accent_foreground?:    string
@@ -57,7 +45,7 @@ aws_quicksight_theme: {
 		last_updated_time?: string
 		name?:              string
 		permissions?: [...close({
-			actions?: [...string]
+			actions?:   [...string]
 			principal?: string
 		})]
 

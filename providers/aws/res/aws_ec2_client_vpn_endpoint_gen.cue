@@ -6,12 +6,27 @@ aws_ec2_client_vpn_endpoint: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_ec2_client_vpn_endpoint")
 	close({
-		authentication_options!: matchN(1, [#authentication_options, list.MaxItems(2) & [_, ...] & [...#authentication_options]])
+		authentication_options!: matchN(1, [
+			#authentication_options,
+			list.MaxItems(2) & list.MinItems(1) & [...#authentication_options],
+		])
 		client_connect_options?: matchN(1, [#client_connect_options, list.MaxItems(1) & [...#client_connect_options]])
-		client_login_banner_options?: matchN(1, [#client_login_banner_options, list.MaxItems(1) & [...#client_login_banner_options]])
-		client_route_enforcement_options?: matchN(1, [#client_route_enforcement_options, list.MaxItems(1) & [...#client_route_enforcement_options]])
-		connection_log_options!: matchN(1, [#connection_log_options, list.MaxItems(1) & [_, ...] & [...#connection_log_options]])
-		transit_gateway_configuration?: matchN(1, [#transit_gateway_configuration, list.MaxItems(1) & [...#transit_gateway_configuration]])
+		client_login_banner_options?: matchN(1, [
+			#client_login_banner_options,
+			list.MaxItems(1) & [...#client_login_banner_options],
+		])
+		client_route_enforcement_options?: matchN(1, [
+			#client_route_enforcement_options,
+			list.MaxItems(1) & [...#client_route_enforcement_options],
+		])
+		connection_log_options!: matchN(1, [
+			#connection_log_options,
+			list.MaxItems(1) & list.MinItems(1) & [...#connection_log_options],
+		])
+		transit_gateway_configuration?: matchN(1, [
+			#transit_gateway_configuration,
+			list.MaxItems(1) & [...#transit_gateway_configuration],
+		])
 		arn?: string
 
 		// Region where this resource will be
@@ -23,15 +38,15 @@ aws_ec2_client_vpn_endpoint: {
 		description?:                   string
 		disconnect_on_session_timeout?: bool
 		dns_name?:                      string
-		dns_servers?: [...string]
-		endpoint_ip_address_type?: string
-		id?:                       string
-		security_group_ids?: [...string]
-		self_service_portal?:     string
-		self_service_portal_url?: string
-		server_certificate_arn!:  string
-		session_timeout_hours?:   number
-		split_tunnel?:            bool
+		dns_servers?:                   [...string]
+		endpoint_ip_address_type?:      string
+		id?:                            string
+		security_group_ids?:            [...string]
+		self_service_portal?:           string
+		self_service_portal_url?:       string
+		server_certificate_arn!:        string
+		session_timeout_hours?:         number
+		split_tunnel?:                  bool
 		tags?: [string]:     string
 		tags_all?: [string]: string
 		traffic_ip_address_type?: string
@@ -58,9 +73,7 @@ aws_ec2_client_vpn_endpoint: {
 		enabled?:     bool
 	})
 
-	#client_route_enforcement_options: close({
-		enforced?: bool
-	})
+	#client_route_enforcement_options: close({enforced?: bool})
 
 	#connection_log_options: close({
 		cloudwatch_log_group?:  string
@@ -69,8 +82,8 @@ aws_ec2_client_vpn_endpoint: {
 	})
 
 	#transit_gateway_configuration: close({
-		availability_zone_ids?: [...string]
-		availability_zones?: [...string]
+		availability_zone_ids?:         [...string]
+		availability_zones?:            [...string]
 		transit_gateway_attachment_id?: string
 		transit_gateway_id?:            string
 	})

@@ -10,11 +10,9 @@ aws_connect_routing_profile: {
 		id?:                        string
 		instance_id!:               string
 		media_concurrencies?: [...close({
-			channel?:     string
-			concurrency?: number
-			cross_channel_behavior?: [...close({
-				behavior_type?: string
-			})]
+			channel?:                string
+			concurrency?:            number
+			cross_channel_behavior?: [...close({behavior_type?: string})]
 		})]
 		name?: string
 		queue_configs?: [...close({

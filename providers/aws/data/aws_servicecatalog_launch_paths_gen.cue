@@ -25,7 +25,5 @@ aws_servicecatalog_launch_paths: {
 		})]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

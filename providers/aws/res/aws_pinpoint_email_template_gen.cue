@@ -5,7 +5,7 @@ aws_pinpoint_email_template: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_pinpoint_email_template")
 	close({
 		email_template?: matchN(1, [#email_template, [...#email_template]])
-		arn?: string
+		arn?:            string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -18,7 +18,10 @@ aws_pinpoint_email_template: {
 	})
 
 	#email_template: close({
-		header?: matchN(1, [_#defs."/$defs/email_template/$defs/header", [..._#defs."/$defs/email_template/$defs/header"]])
+		header?: matchN(1, [
+			_#defs."/$defs/email_template/$defs/header",
+			[..._#defs."/$defs/email_template/$defs/header"],
+		])
 		default_substitutions?: string
 		description?:           string
 		html_part?:             string

@@ -4,8 +4,8 @@ aws_datazone_environment_blueprint_configuration: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_datazone_environment_blueprint_configuration")
 	close({
-		domain_id!: string
-		enabled_regions!: [...string]
+		domain_id!:                string
+		enabled_regions!:          [...string]
 		environment_blueprint_id!: string
 		global_parameters?: [string]: string
 		manage_access_role_arn?: string

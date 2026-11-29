@@ -28,7 +28,5 @@ aws_servicecatalog_product: {
 		type?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

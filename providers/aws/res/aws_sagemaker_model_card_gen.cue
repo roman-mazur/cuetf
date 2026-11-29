@@ -5,8 +5,8 @@ aws_sagemaker_model_card: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_sagemaker_model_card")
 	close({
 		security_config?: matchN(1, [#security_config, [...#security_config]])
-		timeouts?: #timeouts
-		content!:  string
+		timeouts?:        #timeouts
+		content!:         string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -20,9 +20,7 @@ aws_sagemaker_model_card: {
 		tags_all?: [string]: string
 	})
 
-	#security_config: close({
-		kms_key_id!: string
-	})
+	#security_config: close({kms_key_id!: string})
 
 	#timeouts: close({
 		// A string that can be [parsed as a

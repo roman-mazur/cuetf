@@ -7,20 +7,20 @@ aws_networkmanager_core_network: {
 		timeouts?:             #timeouts
 		arn?:                  string
 		base_policy_document?: string
-		base_policy_regions?: [...string]
-		create_base_policy?: bool
-		created_at?:         string
-		description?:        string
+		base_policy_regions?:  [...string]
+		create_base_policy?:   bool
+		created_at?:           string
+		description?:          string
 		edges?: [...close({
-			asn?:           number
-			edge_location?: string
+			asn?:                number
+			edge_location?:      string
 			inside_cidr_blocks?: [...string]
 		})]
 		global_network_id!: string
 		id?:                string
 		segments?: [...close({
-			edge_locations?: [...string]
-			name?: string
+			edge_locations?:  [...string]
+			name?:            string
 			shared_segments?: [...string]
 		})]
 		state?: string

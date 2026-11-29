@@ -6,8 +6,8 @@ aws_s3control_object_lambda_access_point: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_s3control_object_lambda_access_point")
 	close({
-		configuration!: matchN(1, [#configuration, list.MaxItems(1) & [_, ...] & [...#configuration]])
-		account_id?: string
+		configuration!: matchN(1, [#configuration, list.MaxItems(1) & list.MinItems(1) & [...#configuration]])
+		account_id?:    string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -21,19 +21,32 @@ aws_s3control_object_lambda_access_point: {
 	})
 
 	#configuration: close({
-		transformation_configuration!: matchN(1, [_#defs."/$defs/configuration/$defs/transformation_configuration", [_, ...] & [..._#defs."/$defs/configuration/$defs/transformation_configuration"]])
-		allowed_features?: [...string]
+		transformation_configuration!: matchN(1, [
+			_#defs."/$defs/configuration/$defs/transformation_configuration",
+			list.MinItems(1) & [..._#defs."/$defs/configuration/$defs/transformation_configuration"],
+		])
+		allowed_features?:            [...string]
 		cloud_watch_metrics_enabled?: bool
 		supporting_access_point!:     string
 	})
 
 	_#defs: "/$defs/configuration/$defs/transformation_configuration": close({
-		content_transformation!: matchN(1, [_#defs."/$defs/configuration/$defs/transformation_configuration/$defs/content_transformation", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/configuration/$defs/transformation_configuration/$defs/content_transformation"]])
+		content_transformation!: matchN(1, [
+			_#defs."/$defs/configuration/$defs/transformation_configuration/$defs/content_transformation",
+			list.MaxItems(1) & list.MinItems(1) & [
+				..._#defs."/$defs/configuration/$defs/transformation_configuration/$defs/content_transformation"
+			],
+		])
 		actions!: [...string]
 	})
 
 	_#defs: "/$defs/configuration/$defs/transformation_configuration/$defs/content_transformation": close({
-		aws_lambda!: matchN(1, [_#defs."/$defs/configuration/$defs/transformation_configuration/$defs/content_transformation/$defs/aws_lambda", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/configuration/$defs/transformation_configuration/$defs/content_transformation/$defs/aws_lambda"]])
+		aws_lambda!: matchN(1, [
+			_#defs."/$defs/configuration/$defs/transformation_configuration/$defs/content_transformation/$defs/aws_lambda",
+			list.MaxItems(1) & list.MinItems(1) & [
+				..._#defs."/$defs/configuration/$defs/transformation_configuration/$defs/content_transformation/$defs/aws_lambda"
+			],
+		])
 	})
 
 	_#defs: "/$defs/configuration/$defs/transformation_configuration/$defs/content_transformation/$defs/aws_lambda": close({

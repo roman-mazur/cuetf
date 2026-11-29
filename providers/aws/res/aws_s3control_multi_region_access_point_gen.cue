@@ -6,7 +6,7 @@ aws_s3control_multi_region_access_point: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_s3control_multi_region_access_point")
 	close({
-		details!: matchN(1, [#details, list.MaxItems(1) & [_, ...] & [...#details]])
+		details!:    matchN(1, [#details, list.MaxItems(1) & list.MinItems(1) & [...#details]])
 		timeouts?:   #timeouts
 		account_id?: string
 
@@ -24,8 +24,14 @@ aws_s3control_multi_region_access_point: {
 	})
 
 	#details: close({
-		public_access_block?: matchN(1, [_#defs."/$defs/details/$defs/public_access_block", list.MaxItems(1) & [..._#defs."/$defs/details/$defs/public_access_block"]])
-		region!: matchN(1, [_#defs."/$defs/details/$defs/region", list.MaxItems(20) & [_, ...] & [..._#defs."/$defs/details/$defs/region"]])
+		public_access_block?: matchN(1, [
+			_#defs."/$defs/details/$defs/public_access_block",
+			list.MaxItems(1) & [..._#defs."/$defs/details/$defs/public_access_block"],
+		])
+		region!: matchN(1, [
+			_#defs."/$defs/details/$defs/region",
+			list.MaxItems(20) & list.MinItems(1) & [..._#defs."/$defs/details/$defs/region"],
+		])
 		name!: string
 	})
 

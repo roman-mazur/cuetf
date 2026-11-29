@@ -6,7 +6,7 @@ aws_networkmanager_link: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_networkmanager_link")
 	close({
-		bandwidth!: matchN(1, [#bandwidth, list.MaxItems(1) & [_, ...] & [...#bandwidth]])
+		bandwidth!:         matchN(1, [#bandwidth, list.MaxItems(1) & list.MinItems(1) & [...#bandwidth]])
 		timeouts?:          #timeouts
 		arn?:               string
 		description?:       string

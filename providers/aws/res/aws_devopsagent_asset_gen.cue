@@ -49,7 +49,10 @@ aws_devopsagent_asset: {
 	})
 
 	_#defs: "/$defs/content/$defs/file": close({
-		body?: matchN(1, [_#defs."/$defs/content/$defs/file/$defs/body", [..._#defs."/$defs/content/$defs/file/$defs/body"]])
+		body?: matchN(1, [
+			_#defs."/$defs/content/$defs/file/$defs/body",
+			[..._#defs."/$defs/content/$defs/file/$defs/body"],
+		])
 
 		// JSON metadata for the file.
 		metadata?: string

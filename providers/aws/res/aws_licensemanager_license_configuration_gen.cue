@@ -10,9 +10,9 @@ aws_licensemanager_license_configuration: {
 		license_count?:            number
 		license_count_hard_limit?: bool
 		license_counting_type!:    string
-		license_rules?: [...string]
-		name!:             string
-		owner_account_id?: string
+		license_rules?:            [...string]
+		name!:                     string
+		owner_account_id?:         string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

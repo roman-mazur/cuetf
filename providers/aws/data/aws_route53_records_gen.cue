@@ -30,13 +30,11 @@ aws_route53_records: {
 				})
 				local_zone_group?: string
 			})
-			health_check_id?:    string
-			multi_value_answer?: bool
-			name?:               string
-			region?:             string
-			resource_records?: [...close({
-				value?: string
-			})]
+			health_check_id?:            string
+			multi_value_answer?:         bool
+			name?:                       string
+			region?:                     string
+			resource_records?:           [...close({value?: string})]
 			set_identifier?:             string
 			traffic_policy_instance_id?: string
 			ttl?:                        number

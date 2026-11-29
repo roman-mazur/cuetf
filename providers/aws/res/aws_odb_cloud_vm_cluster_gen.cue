@@ -5,8 +5,8 @@ aws_odb_cloud_vm_cluster: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_odb_cloud_vm_cluster")
 	close({
 		data_collection_options?: matchN(1, [#data_collection_options, [...#data_collection_options]])
-		timeouts?: #timeouts
-		arn?:      string
+		timeouts?:                #timeouts
+		arn?:                     string
 
 		// The unique identifier of the Exadata infrastructure for this VM cluster.
 		// Changing this will create a new resource.

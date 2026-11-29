@@ -6,7 +6,7 @@ aws_appconfig_configuration_profile: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_appconfig_configuration_profile")
 	close({
-		validator?: matchN(1, [#validator, list.MaxItems(2) & [...#validator]])
+		validator?:      matchN(1, [#validator, list.MaxItems(2) & [...#validator]])
 		application_id!: string
 
 		// Region where this resource will be

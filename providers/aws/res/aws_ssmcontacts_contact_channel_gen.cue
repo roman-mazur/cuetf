@@ -6,7 +6,7 @@ aws_ssmcontacts_contact_channel: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_ssmcontacts_contact_channel")
 	close({
-		delivery_address!: matchN(1, [#delivery_address, list.MaxItems(1) & [_, ...] & [...#delivery_address]])
+		delivery_address!:  matchN(1, [#delivery_address, list.MaxItems(1) & list.MinItems(1) & [...#delivery_address]])
 		activation_status?: string
 
 		// Region where this resource will be
@@ -21,7 +21,5 @@ aws_ssmcontacts_contact_channel: {
 		type!:       string
 	})
 
-	#delivery_address: close({
-		simple_address!: string
-	})
+	#delivery_address: close({simple_address!: string})
 }

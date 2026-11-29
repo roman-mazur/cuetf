@@ -61,8 +61,14 @@ aws_identitystore_user: {
 	})
 
 	#alternate_identifier: close({
-		external_id?: matchN(1, [_#defs."/$defs/alternate_identifier/$defs/external_id", list.MaxItems(1) & [..._#defs."/$defs/alternate_identifier/$defs/external_id"]])
-		unique_attribute?: matchN(1, [_#defs."/$defs/alternate_identifier/$defs/unique_attribute", list.MaxItems(1) & [..._#defs."/$defs/alternate_identifier/$defs/unique_attribute"]])
+		external_id?: matchN(1, [
+			_#defs."/$defs/alternate_identifier/$defs/external_id",
+			list.MaxItems(1) & [..._#defs."/$defs/alternate_identifier/$defs/external_id"],
+		])
+		unique_attribute?: matchN(1, [
+			_#defs."/$defs/alternate_identifier/$defs/unique_attribute",
+			list.MaxItems(1) & [..._#defs."/$defs/alternate_identifier/$defs/unique_attribute"],
+		])
 	})
 
 	_#defs: "/$defs/alternate_identifier/$defs/external_id": close({

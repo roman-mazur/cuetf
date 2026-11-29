@@ -5,18 +5,21 @@ aws_cloudfront_trust_store: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_cloudfront_trust_store")
 	close({
 		ca_certificates_bundle_source?: matchN(1, [#ca_certificates_bundle_source, [...#ca_certificates_bundle_source]])
-		timeouts?:                  #timeouts
-		arn?:                       string
-		etag?:                      string
-		id?:                        string
-		name!:                      string
-		number_of_ca_certificates?: number
+		timeouts?:                      #timeouts
+		arn?:                           string
+		etag?:                          string
+		id?:                            string
+		name!:                          string
+		number_of_ca_certificates?:     number
 		tags?: [string]:     string
 		tags_all?: [string]: string
 	})
 
 	#ca_certificates_bundle_source: close({
-		ca_certificates_bundle_s3_location?: matchN(1, [_#defs."/$defs/ca_certificates_bundle_source/$defs/ca_certificates_bundle_s3_location", [..._#defs."/$defs/ca_certificates_bundle_source/$defs/ca_certificates_bundle_s3_location"]])
+		ca_certificates_bundle_s3_location?: matchN(1, [
+			_#defs."/$defs/ca_certificates_bundle_source/$defs/ca_certificates_bundle_s3_location",
+			[..._#defs."/$defs/ca_certificates_bundle_source/$defs/ca_certificates_bundle_s3_location"],
+		])
 	})
 
 	#timeouts: close({

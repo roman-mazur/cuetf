@@ -6,7 +6,7 @@ aws_servicecatalog_service_action: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_servicecatalog_service_action")
 	close({
-		definition!: matchN(1, [#definition, list.MaxItems(1) & [_, ...] & [...#definition]])
+		definition!:      matchN(1, [#definition, list.MaxItems(1) & list.MinItems(1) & [...#definition]])
 		timeouts?:        #timeouts
 		accept_language?: string
 

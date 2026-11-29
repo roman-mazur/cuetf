@@ -28,11 +28,9 @@ aws_bedrockagent_agent: {
 		idle_session_ttl_in_seconds?: number
 		instruction?:                 string
 		memory_configuration?: [...close({
-			enabled_memory_types?: [...string]
-			session_summary_configuration?: [...close({
-				max_recent_sessions?: number
-			})]
-			storage_days?: number
+			enabled_memory_types?:          [...string]
+			session_summary_configuration?: [...close({max_recent_sessions?: number})]
+			storage_days?:                  number
 		})]
 		prepare_agent?: bool
 		prepared_at?:   string
@@ -41,11 +39,11 @@ aws_bedrockagent_agent: {
 			prompt_configurations?: [...close({
 				base_prompt_template?: string
 				inference_configuration?: [...close({
-					max_length?: number
+					max_length?:     number
 					stop_sequences?: [...string]
-					temperature?: number
-					top_k?:       number
-					top_p?:       number
+					temperature?:    number
+					top_k?:          number
+					top_p?:          number
 				})]
 				parser_mode?:          string
 				prompt_creation_mode?: string

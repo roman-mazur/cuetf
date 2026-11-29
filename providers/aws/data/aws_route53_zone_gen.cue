@@ -12,10 +12,10 @@ aws_route53_zone: {
 		linked_service_description?:  string
 		linked_service_principal?:    string
 		name?:                        string
-		name_servers?: [...string]
-		primary_name_server?:       string
-		private_zone?:              bool
-		resource_record_set_count?: number
+		name_servers?:                [...string]
+		primary_name_server?:         string
+		private_zone?:                bool
+		resource_record_set_count?:   number
 		tags?: [string]: string
 		vpc_id?:  string
 		zone_id?: string

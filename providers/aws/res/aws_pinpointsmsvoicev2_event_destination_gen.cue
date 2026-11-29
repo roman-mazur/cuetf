@@ -4,9 +4,9 @@ aws_pinpointsmsvoicev2_event_destination: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_pinpointsmsvoicev2_event_destination")
 	close({
-		cloudwatch_logs_destination?: matchN(1, [#cloudwatch_logs_destination, [...#cloudwatch_logs_destination]])
+		cloudwatch_logs_destination?:  matchN(1, [#cloudwatch_logs_destination, [...#cloudwatch_logs_destination]])
 		kinesis_firehose_destination?: matchN(1, [#kinesis_firehose_destination, [...#kinesis_firehose_destination]])
-		sns_destination?: matchN(1, [#sns_destination, [...#sns_destination]])
+		sns_destination?:              matchN(1, [#sns_destination, [...#sns_destination]])
 
 		// ARN of the parent configuration set.
 		configuration_set_arn?: string

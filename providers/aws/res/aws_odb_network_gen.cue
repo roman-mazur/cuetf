@@ -76,24 +76,24 @@ aws_odb_network: {
 		managed_services?: [...close({
 			cross_region_s3_restore_sources_access?: [...close({
 				ipv4_addresses?: [...string]
-				region?: string
-				status?: string
+				region?:         string
+				status?:         string
 			})]
 			kms_access?: [...close({
-				domain_name?: string
-				ipv4_addresses?: [...string]
+				domain_name?:         string
+				ipv4_addresses?:      [...string]
 				kms_policy_document?: string
 				status?:              string
 			})]
 			managed_s3_backup_access?: [...close({
 				ipv4_addresses?: [...string]
-				status?: string
+				status?:         string
 			})]
 			managed_service_ipv4_cidrs?: [...string]
-			resource_gateway_arn?: string
+			resource_gateway_arn?:       string
 			s3_access?: [...close({
-				domain_name?: string
-				ipv4_addresses?: [...string]
+				domain_name?:        string
+				ipv4_addresses?:     [...string]
 				s3_policy_document?: string
 				status?:             string
 			})]
@@ -103,8 +103,8 @@ aws_odb_network: {
 				vpc_endpoint_type?: string
 			})]
 			sts_access?: [...close({
-				domain_name?: string
-				ipv4_addresses?: [...string]
+				domain_name?:         string
+				ipv4_addresses?:      [...string]
 				status?:              string
 				sts_policy_document?: string
 			})]

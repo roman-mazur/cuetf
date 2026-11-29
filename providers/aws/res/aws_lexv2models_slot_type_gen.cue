@@ -5,11 +5,11 @@ aws_lexv2models_slot_type: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_lexv2models_slot_type")
 	close({
 		composite_slot_type_setting?: matchN(1, [#composite_slot_type_setting, [...#composite_slot_type_setting]])
-		external_source_setting?: matchN(1, [#external_source_setting, [...#external_source_setting]])
-		slot_type_values?: matchN(1, [#slot_type_values, [...#slot_type_values]])
-		timeouts?: #timeouts
-		value_selection_setting?: matchN(1, [#value_selection_setting, [...#value_selection_setting]])
-		bot_id!: string
+		external_source_setting?:     matchN(1, [#external_source_setting, [...#external_source_setting]])
+		slot_type_values?:            matchN(1, [#slot_type_values, [...#slot_type_values]])
+		timeouts?:                    #timeouts
+		value_selection_setting?:     matchN(1, [#value_selection_setting, [...#value_selection_setting]])
+		bot_id!:                      string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -26,16 +26,28 @@ aws_lexv2models_slot_type: {
 	})
 
 	#composite_slot_type_setting: close({
-		sub_slots?: matchN(1, [_#defs."/$defs/composite_slot_type_setting/$defs/sub_slots", [..._#defs."/$defs/composite_slot_type_setting/$defs/sub_slots"]])
+		sub_slots?: matchN(1, [
+			_#defs."/$defs/composite_slot_type_setting/$defs/sub_slots",
+			[..._#defs."/$defs/composite_slot_type_setting/$defs/sub_slots"],
+		])
 	})
 
 	#external_source_setting: close({
-		grammar_slot_type_setting?: matchN(1, [_#defs."/$defs/external_source_setting/$defs/grammar_slot_type_setting", [..._#defs."/$defs/external_source_setting/$defs/grammar_slot_type_setting"]])
+		grammar_slot_type_setting?: matchN(1, [
+			_#defs."/$defs/external_source_setting/$defs/grammar_slot_type_setting",
+			[..._#defs."/$defs/external_source_setting/$defs/grammar_slot_type_setting"],
+		])
 	})
 
 	#slot_type_values: close({
-		sample_value?: matchN(1, [_#defs."/$defs/slot_type_values/$defs/sample_value", [..._#defs."/$defs/slot_type_values/$defs/sample_value"]])
-		synonyms?: matchN(1, [_#defs."/$defs/slot_type_values/$defs/synonyms", [..._#defs."/$defs/slot_type_values/$defs/synonyms"]])
+		sample_value?: matchN(1, [
+			_#defs."/$defs/slot_type_values/$defs/sample_value",
+			[..._#defs."/$defs/slot_type_values/$defs/sample_value"],
+		])
+		synonyms?: matchN(1, [
+			_#defs."/$defs/slot_type_values/$defs/synonyms",
+			[..._#defs."/$defs/slot_type_values/$defs/synonyms"],
+		])
 	})
 
 	#timeouts: close({
@@ -61,8 +73,14 @@ aws_lexv2models_slot_type: {
 	})
 
 	#value_selection_setting: close({
-		advanced_recognition_setting?: matchN(1, [_#defs."/$defs/value_selection_setting/$defs/advanced_recognition_setting", [..._#defs."/$defs/value_selection_setting/$defs/advanced_recognition_setting"]])
-		regex_filter?: matchN(1, [_#defs."/$defs/value_selection_setting/$defs/regex_filter", [..._#defs."/$defs/value_selection_setting/$defs/regex_filter"]])
+		advanced_recognition_setting?: matchN(1, [
+			_#defs."/$defs/value_selection_setting/$defs/advanced_recognition_setting",
+			[..._#defs."/$defs/value_selection_setting/$defs/advanced_recognition_setting"],
+		])
+		regex_filter?: matchN(1, [
+			_#defs."/$defs/value_selection_setting/$defs/regex_filter",
+			[..._#defs."/$defs/value_selection_setting/$defs/regex_filter"],
+		])
 		resolution_strategy!: string
 	})
 
@@ -72,7 +90,10 @@ aws_lexv2models_slot_type: {
 	})
 
 	_#defs: "/$defs/external_source_setting/$defs/grammar_slot_type_setting": close({
-		source?: matchN(1, [_#defs."/$defs/external_source_setting/$defs/grammar_slot_type_setting/$defs/source", [..._#defs."/$defs/external_source_setting/$defs/grammar_slot_type_setting/$defs/source"]])
+		source?: matchN(1, [
+			_#defs."/$defs/external_source_setting/$defs/grammar_slot_type_setting/$defs/source",
+			[..._#defs."/$defs/external_source_setting/$defs/grammar_slot_type_setting/$defs/source"],
+		])
 	})
 
 	_#defs: "/$defs/external_source_setting/$defs/grammar_slot_type_setting/$defs/source": close({
@@ -81,19 +102,13 @@ aws_lexv2models_slot_type: {
 		s3_object_key!:  string
 	})
 
-	_#defs: "/$defs/slot_type_values/$defs/sample_value": close({
-		value!: string
-	})
+	_#defs: "/$defs/slot_type_values/$defs/sample_value": close({value!: string})
 
-	_#defs: "/$defs/slot_type_values/$defs/synonyms": close({
-		value!: string
-	})
+	_#defs: "/$defs/slot_type_values/$defs/synonyms": close({value!: string})
 
-	_#defs: "/$defs/value_selection_setting/$defs/advanced_recognition_setting": close({
-		audio_recognition_strategy?: string
-	})
+	_#defs: "/$defs/value_selection_setting/$defs/advanced_recognition_setting": close(
+		{audio_recognition_strategy?: string},
+	)
 
-	_#defs: "/$defs/value_selection_setting/$defs/regex_filter": close({
-		pattern!: string
-	})
+	_#defs: "/$defs/value_selection_setting/$defs/regex_filter": close({pattern!: string})
 }

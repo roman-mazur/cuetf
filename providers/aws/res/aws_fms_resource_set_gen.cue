@@ -5,8 +5,8 @@ aws_fms_resource_set: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_fms_resource_set")
 	close({
 		resource_set?: matchN(1, [#resource_set, [...#resource_set]])
-		timeouts?: #timeouts
-		arn?:      string
+		timeouts?:     #timeouts
+		arn?:          string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -24,8 +24,8 @@ aws_fms_resource_set: {
 		last_update_time?:    string
 		name!:                string
 		resource_set_status?: string
-		resource_type_list?: [...string]
-		update_token?: string
+		resource_type_list?:  [...string]
+		update_token?:        string
 	})
 
 	#timeouts: close({

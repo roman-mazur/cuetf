@@ -6,9 +6,9 @@ aws_dms_replication_config: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_dms_replication_config")
 	close({
-		compute_config!: matchN(1, [#compute_config, list.MaxItems(1) & [_, ...] & [...#compute_config]])
-		timeouts?: #timeouts
-		arn?:      string
+		compute_config!: matchN(1, [#compute_config, list.MaxItems(1) & list.MinItems(1) & [...#compute_config]])
+		timeouts?:       #timeouts
+		arn?:            string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -38,7 +38,7 @@ aws_dms_replication_config: {
 		multi_az?:                     bool
 		preferred_maintenance_window?: string
 		replication_subnet_group_id!:  string
-		vpc_security_group_ids?: [...string]
+		vpc_security_group_ids?:       [...string]
 	})
 
 	#timeouts: close({

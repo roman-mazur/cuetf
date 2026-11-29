@@ -6,7 +6,10 @@ aws_emrcontainers_virtual_cluster: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_emrcontainers_virtual_cluster")
 	close({
-		container_provider!: matchN(1, [#container_provider, list.MaxItems(1) & [_, ...] & [...#container_provider]])
+		container_provider!: matchN(1, [
+			#container_provider,
+			list.MaxItems(1) & list.MinItems(1) & [...#container_provider],
+		])
 		timeouts?: #timeouts
 		arn?:      string
 
@@ -22,20 +25,22 @@ aws_emrcontainers_virtual_cluster: {
 	})
 
 	#container_provider: close({
-		info!: matchN(1, [_#defs."/$defs/container_provider/$defs/info", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/container_provider/$defs/info"]])
+		info!: matchN(1, [
+			_#defs."/$defs/container_provider/$defs/info",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/container_provider/$defs/info"],
+		])
 		id!:   string
 		type!: string
 	})
 
-	#timeouts: close({
-		delete?: string
-	})
+	#timeouts: close({delete?: string})
 
 	_#defs: "/$defs/container_provider/$defs/info": close({
-		eks_info!: matchN(1, [_#defs."/$defs/container_provider/$defs/info/$defs/eks_info", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/container_provider/$defs/info/$defs/eks_info"]])
+		eks_info!: matchN(1, [
+			_#defs."/$defs/container_provider/$defs/info/$defs/eks_info",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/container_provider/$defs/info/$defs/eks_info"],
+		])
 	})
 
-	_#defs: "/$defs/container_provider/$defs/info/$defs/eks_info": close({
-		namespace?: string
-	})
+	_#defs: "/$defs/container_provider/$defs/info/$defs/eks_info": close({namespace?: string})
 }

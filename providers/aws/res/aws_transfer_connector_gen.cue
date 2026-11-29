@@ -6,11 +6,11 @@ aws_transfer_connector: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_transfer_connector")
 	close({
-		as2_config?: matchN(1, [#as2_config, list.MaxItems(1) & [...#as2_config]])
+		as2_config?:    matchN(1, [#as2_config, list.MaxItems(1) & [...#as2_config]])
 		egress_config?: matchN(1, [#egress_config, list.MaxItems(1) & [...#egress_config]])
-		sftp_config?: matchN(1, [#sftp_config, list.MaxItems(1) & [...#sftp_config]])
-		timeouts?:    #timeouts
-		access_role!: string
+		sftp_config?:   matchN(1, [#sftp_config, list.MaxItems(1) & [...#sftp_config]])
+		timeouts?:      #timeouts
+		access_role!:   string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -39,12 +39,15 @@ aws_transfer_connector: {
 	})
 
 	#egress_config: close({
-		vpc_lattice?: matchN(1, [_#defs."/$defs/egress_config/$defs/vpc_lattice", list.MaxItems(1) & [..._#defs."/$defs/egress_config/$defs/vpc_lattice"]])
+		vpc_lattice?: matchN(1, [
+			_#defs."/$defs/egress_config/$defs/vpc_lattice",
+			list.MaxItems(1) & [..._#defs."/$defs/egress_config/$defs/vpc_lattice"],
+		])
 	})
 
 	#sftp_config: close({
 		trusted_host_keys?: [...string]
-		user_secret_id?: string
+		user_secret_id?:    string
 	})
 
 	#timeouts: close({

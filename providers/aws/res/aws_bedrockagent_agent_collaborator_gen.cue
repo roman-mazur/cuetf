@@ -5,8 +5,8 @@ aws_bedrockagent_agent_collaborator: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_bedrockagent_agent_collaborator")
 	close({
 		agent_descriptor?: matchN(1, [#agent_descriptor, [...#agent_descriptor]])
-		timeouts?: #timeouts
-		agent_id!: string
+		timeouts?:         #timeouts
+		agent_id!:         string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -22,9 +22,7 @@ aws_bedrockagent_agent_collaborator: {
 		relay_conversation_history?: string
 	})
 
-	#agent_descriptor: close({
-		alias_arn!: string
-	})
+	#agent_descriptor: close({alias_arn!: string})
 
 	#timeouts: close({
 		// A string that can be [parsed as a

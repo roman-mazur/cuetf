@@ -6,8 +6,8 @@ aws_vpc_peering_connection: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_vpc_peering_connection")
 	close({
-		accepter?: matchN(1, [#accepter, list.MaxItems(1) & [...#accepter]])
-		requester?: matchN(1, [#requester, list.MaxItems(1) & [...#requester]])
+		accepter?:      matchN(1, [#accepter, list.MaxItems(1) & [...#accepter]])
+		requester?:     matchN(1, [#requester, list.MaxItems(1) & [...#requester]])
 		timeouts?:      #timeouts
 		accept_status?: string
 
@@ -26,13 +26,9 @@ aws_vpc_peering_connection: {
 		vpc_id!: string
 	})
 
-	#accepter: close({
-		allow_remote_vpc_dns_resolution?: bool
-	})
+	#accepter: close({allow_remote_vpc_dns_resolution?: bool})
 
-	#requester: close({
-		allow_remote_vpc_dns_resolution?: bool
-	})
+	#requester: close({allow_remote_vpc_dns_resolution?: bool})
 
 	#timeouts: close({
 		create?: string

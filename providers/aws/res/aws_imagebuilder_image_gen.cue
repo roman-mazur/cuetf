@@ -6,12 +6,18 @@ aws_imagebuilder_image: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_imagebuilder_image")
 	close({
-		image_scanning_configuration?: matchN(1, [#image_scanning_configuration, list.MaxItems(1) & [...#image_scanning_configuration]])
-		image_tests_configuration?: matchN(1, [#image_tests_configuration, list.MaxItems(1) & [...#image_tests_configuration]])
+		image_scanning_configuration?: matchN(1, [
+			#image_scanning_configuration,
+			list.MaxItems(1) & [...#image_scanning_configuration],
+		])
+		image_tests_configuration?: matchN(1, [
+			#image_tests_configuration,
+			list.MaxItems(1) & [...#image_tests_configuration],
+		])
 		logging_configuration?: matchN(1, [#logging_configuration, list.MaxItems(1) & [...#logging_configuration]])
-		timeouts?: #timeouts
-		workflow?: matchN(1, [#workflow, [...#workflow]])
-		arn?: string
+		timeouts?:              #timeouts
+		workflow?:              matchN(1, [#workflow, [...#workflow]])
+		arn?:                   string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -38,7 +44,7 @@ aws_imagebuilder_image: {
 			})]
 			containers?: [...close({
 				image_uris?: [...string]
-				region?: string
+				region?:     string
 			})]
 		})]
 		platform?: string
@@ -48,7 +54,10 @@ aws_imagebuilder_image: {
 	})
 
 	#image_scanning_configuration: close({
-		ecr_configuration?: matchN(1, [_#defs."/$defs/image_scanning_configuration/$defs/ecr_configuration", list.MaxItems(1) & [..._#defs."/$defs/image_scanning_configuration/$defs/ecr_configuration"]])
+		ecr_configuration?: matchN(1, [
+			_#defs."/$defs/image_scanning_configuration/$defs/ecr_configuration",
+			list.MaxItems(1) & [..._#defs."/$defs/image_scanning_configuration/$defs/ecr_configuration"],
+		])
 		image_scanning_enabled?: bool
 	})
 
@@ -57,13 +66,9 @@ aws_imagebuilder_image: {
 		timeout_minutes?:     number
 	})
 
-	#logging_configuration: close({
-		log_group_name!: string
-	})
+	#logging_configuration: close({log_group_name!: string})
 
-	#timeouts: close({
-		create?: string
-	})
+	#timeouts: close({create?: string})
 
 	#workflow: close({
 		parameter?: matchN(1, [_#defs."/$defs/workflow/$defs/parameter", [..._#defs."/$defs/workflow/$defs/parameter"]])
@@ -73,7 +78,7 @@ aws_imagebuilder_image: {
 	})
 
 	_#defs: "/$defs/image_scanning_configuration/$defs/ecr_configuration": close({
-		container_tags?: [...string]
+		container_tags?:  [...string]
 		repository_name?: string
 	})
 

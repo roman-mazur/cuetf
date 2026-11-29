@@ -11,8 +11,8 @@ aws_neptune_cluster_snapshot: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?: string
-		availability_zones?: [...string]
+		region?:                         string
+		availability_zones?:             [...string]
 		db_cluster_identifier!:          string
 		db_cluster_snapshot_arn?:        string
 		db_cluster_snapshot_identifier!: string
@@ -29,7 +29,5 @@ aws_neptune_cluster_snapshot: {
 		vpc_id?:                         string
 	})
 
-	#timeouts: close({
-		create?: string
-	})
+	#timeouts: close({create?: string})
 }

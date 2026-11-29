@@ -4,9 +4,9 @@ aws_lexv2models_bot_locale: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_lexv2models_bot_locale")
 	close({
-		timeouts?: #timeouts
+		timeouts?:       #timeouts
 		voice_settings?: matchN(1, [#voice_settings, [...#voice_settings]])
-		bot_id!: string
+		bot_id!:         string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

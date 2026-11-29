@@ -6,9 +6,9 @@ aws_connect_routing_profile: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_connect_routing_profile")
 	close({
-		media_concurrencies!: matchN(1, [#media_concurrencies, [_, ...] & [...#media_concurrencies]])
-		queue_configs?: matchN(1, [#queue_configs, [...#queue_configs]])
-		arn?: string
+		media_concurrencies!: matchN(1, [#media_concurrencies, list.MinItems(1) & [...#media_concurrencies]])
+		queue_configs?:       matchN(1, [#queue_configs, [...#queue_configs]])
+		arn?:                 string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -26,7 +26,10 @@ aws_connect_routing_profile: {
 	})
 
 	#media_concurrencies: close({
-		cross_channel_behavior?: matchN(1, [_#defs."/$defs/media_concurrencies/$defs/cross_channel_behavior", list.MaxItems(1) & [..._#defs."/$defs/media_concurrencies/$defs/cross_channel_behavior"]])
+		cross_channel_behavior?: matchN(1, [
+			_#defs."/$defs/media_concurrencies/$defs/cross_channel_behavior",
+			list.MaxItems(1) & [..._#defs."/$defs/media_concurrencies/$defs/cross_channel_behavior"],
+		])
 		channel!:     string
 		concurrency!: number
 	})
@@ -40,7 +43,5 @@ aws_connect_routing_profile: {
 		queue_name?: string
 	})
 
-	_#defs: "/$defs/media_concurrencies/$defs/cross_channel_behavior": close({
-		behavior_type!: string
-	})
+	_#defs: "/$defs/media_concurrencies/$defs/cross_channel_behavior": close({behavior_type!: string})
 }

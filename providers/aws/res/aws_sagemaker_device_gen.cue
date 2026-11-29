@@ -6,7 +6,7 @@ aws_sagemaker_device: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_sagemaker_device")
 	close({
-		device!: matchN(1, [#device, list.MaxItems(1) & [_, ...] & [...#device]])
+		device!:        matchN(1, [#device, list.MaxItems(1) & list.MinItems(1) & [...#device]])
 		agent_version?: string
 
 		// Region where this resource will be

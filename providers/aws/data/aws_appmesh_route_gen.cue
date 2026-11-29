@@ -50,7 +50,7 @@ aws_appmesh_route: {
 				retry_policy?: [...close({
 					grpc_retry_events?: [...string]
 					http_retry_events?: [...string]
-					max_retries?: number
+					max_retries?:       number
 					per_retry_timeout?: [...close({
 						unit?:  string
 						value?: number
@@ -99,16 +99,14 @@ aws_appmesh_route: {
 					port?:   number
 					prefix?: string
 					query_parameter?: [...close({
-						match?: [...close({
-							exact?: string
-						})]
-						name?: string
+						match?: [...close({exact?: string})]
+						name?:  string
 					})]
 					scheme?: string
 				})]
 				retry_policy?: [...close({
 					http_retry_events?: [...string]
-					max_retries?: number
+					max_retries?:       number
 					per_retry_timeout?: [...close({
 						unit?:  string
 						value?: number
@@ -157,16 +155,14 @@ aws_appmesh_route: {
 					port?:   number
 					prefix?: string
 					query_parameter?: [...close({
-						match?: [...close({
-							exact?: string
-						})]
-						name?: string
+						match?: [...close({exact?: string})]
+						name?:  string
 					})]
 					scheme?: string
 				})]
 				retry_policy?: [...close({
 					http_retry_events?: [...string]
-					max_retries?: number
+					max_retries?:       number
 					per_retry_timeout?: [...close({
 						unit?:  string
 						value?: number
@@ -193,9 +189,7 @@ aws_appmesh_route: {
 						weight?:       number
 					})]
 				})]
-				match?: [...close({
-					port?: number
-				})]
+				match?: [...close({port?: number})]
 				timeout?: [...close({
 					idle?: [...close({
 						unit?:  string

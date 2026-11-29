@@ -7,8 +7,14 @@ aws_ecr_repository: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_ecr_repository")
 	close({
 		encryption_configuration?: matchN(1, [#encryption_configuration, [...#encryption_configuration]])
-		image_scanning_configuration?: matchN(1, [#image_scanning_configuration, list.MaxItems(1) & [...#image_scanning_configuration]])
-		image_tag_mutability_exclusion_filter?: matchN(1, [#image_tag_mutability_exclusion_filter, list.MaxItems(5) & [...#image_tag_mutability_exclusion_filter]])
+		image_scanning_configuration?: matchN(1, [
+			#image_scanning_configuration,
+			list.MaxItems(1) & [...#image_scanning_configuration],
+		])
+		image_tag_mutability_exclusion_filter?: matchN(1, [
+			#image_tag_mutability_exclusion_filter,
+			list.MaxItems(5) & [...#image_tag_mutability_exclusion_filter],
+		])
 		timeouts?: #timeouts
 		arn?:      string
 
@@ -32,16 +38,12 @@ aws_ecr_repository: {
 		kms_key?:         string
 	})
 
-	#image_scanning_configuration: close({
-		scan_on_push!: bool
-	})
+	#image_scanning_configuration: close({scan_on_push!: bool})
 
 	#image_tag_mutability_exclusion_filter: close({
 		filter!:      string
 		filter_type!: string
 	})
 
-	#timeouts: close({
-		delete?: string
-	})
+	#timeouts: close({delete?: string})
 }

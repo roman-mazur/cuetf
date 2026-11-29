@@ -5,13 +5,13 @@ aws_timestreamquery_scheduled_query: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_timestreamquery_scheduled_query")
 	close({
 		error_report_configuration?: matchN(1, [#error_report_configuration, [...#error_report_configuration]])
-		last_run_summary?: matchN(1, [#last_run_summary, [...#last_run_summary]])
+		last_run_summary?:           matchN(1, [#last_run_summary, [...#last_run_summary]])
 		notification_configuration?: matchN(1, [#notification_configuration, [...#notification_configuration]])
-		recently_failed_runs?: matchN(1, [#recently_failed_runs, [...#recently_failed_runs]])
-		schedule_configuration?: matchN(1, [#schedule_configuration, [...#schedule_configuration]])
-		target_configuration?: matchN(1, [#target_configuration, [...#target_configuration]])
-		timeouts?: #timeouts
-		arn?:      string
+		recently_failed_runs?:       matchN(1, [#recently_failed_runs, [...#recently_failed_runs]])
+		schedule_configuration?:     matchN(1, [#schedule_configuration, [...#schedule_configuration]])
+		target_configuration?:       matchN(1, [#target_configuration, [...#target_configuration]])
+		timeouts?:                   #timeouts
+		arn?:                        string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -31,13 +31,25 @@ aws_timestreamquery_scheduled_query: {
 	})
 
 	#error_report_configuration: close({
-		s3_configuration?: matchN(1, [_#defs."/$defs/error_report_configuration/$defs/s3_configuration", [..._#defs."/$defs/error_report_configuration/$defs/s3_configuration"]])
+		s3_configuration?: matchN(1, [
+			_#defs."/$defs/error_report_configuration/$defs/s3_configuration",
+			[..._#defs."/$defs/error_report_configuration/$defs/s3_configuration"],
+		])
 	})
 
 	#last_run_summary: close({
-		error_report_location?: matchN(1, [_#defs."/$defs/last_run_summary/$defs/error_report_location", [..._#defs."/$defs/last_run_summary/$defs/error_report_location"]])
-		execution_stats?: matchN(1, [_#defs."/$defs/last_run_summary/$defs/execution_stats", [..._#defs."/$defs/last_run_summary/$defs/execution_stats"]])
-		query_insights_response?: matchN(1, [_#defs."/$defs/last_run_summary/$defs/query_insights_response", [..._#defs."/$defs/last_run_summary/$defs/query_insights_response"]])
+		error_report_location?: matchN(1, [
+			_#defs."/$defs/last_run_summary/$defs/error_report_location",
+			[..._#defs."/$defs/last_run_summary/$defs/error_report_location"],
+		])
+		execution_stats?: matchN(1, [
+			_#defs."/$defs/last_run_summary/$defs/execution_stats",
+			[..._#defs."/$defs/last_run_summary/$defs/execution_stats"],
+		])
+		query_insights_response?: matchN(1, [
+			_#defs."/$defs/last_run_summary/$defs/query_insights_response",
+			[..._#defs."/$defs/last_run_summary/$defs/query_insights_response"],
+		])
 		failure_reason?:  string
 		invocation_time?: string
 		run_status?:      string
@@ -45,25 +57,38 @@ aws_timestreamquery_scheduled_query: {
 	})
 
 	#notification_configuration: close({
-		sns_configuration?: matchN(1, [_#defs."/$defs/notification_configuration/$defs/sns_configuration", [..._#defs."/$defs/notification_configuration/$defs/sns_configuration"]])
+		sns_configuration?: matchN(1, [
+			_#defs."/$defs/notification_configuration/$defs/sns_configuration",
+			[..._#defs."/$defs/notification_configuration/$defs/sns_configuration"],
+		])
 	})
 
 	#recently_failed_runs: close({
-		error_report_location?: matchN(1, [_#defs."/$defs/recently_failed_runs/$defs/error_report_location", [..._#defs."/$defs/recently_failed_runs/$defs/error_report_location"]])
-		execution_stats?: matchN(1, [_#defs."/$defs/recently_failed_runs/$defs/execution_stats", [..._#defs."/$defs/recently_failed_runs/$defs/execution_stats"]])
-		query_insights_response?: matchN(1, [_#defs."/$defs/recently_failed_runs/$defs/query_insights_response", [..._#defs."/$defs/recently_failed_runs/$defs/query_insights_response"]])
+		error_report_location?: matchN(1, [
+			_#defs."/$defs/recently_failed_runs/$defs/error_report_location",
+			[..._#defs."/$defs/recently_failed_runs/$defs/error_report_location"],
+		])
+		execution_stats?: matchN(1, [
+			_#defs."/$defs/recently_failed_runs/$defs/execution_stats",
+			[..._#defs."/$defs/recently_failed_runs/$defs/execution_stats"],
+		])
+		query_insights_response?: matchN(1, [
+			_#defs."/$defs/recently_failed_runs/$defs/query_insights_response",
+			[..._#defs."/$defs/recently_failed_runs/$defs/query_insights_response"],
+		])
 		failure_reason?:  string
 		invocation_time?: string
 		run_status?:      string
 		trigger_time?:    string
 	})
 
-	#schedule_configuration: close({
-		schedule_expression!: string
-	})
+	#schedule_configuration: close({schedule_expression!: string})
 
 	#target_configuration: close({
-		timestream_configuration?: matchN(1, [_#defs."/$defs/target_configuration/$defs/timestream_configuration", [..._#defs."/$defs/target_configuration/$defs/timestream_configuration"]])
+		timestream_configuration?: matchN(1, [
+			_#defs."/$defs/target_configuration/$defs/timestream_configuration",
+			[..._#defs."/$defs/target_configuration/$defs/timestream_configuration"],
+		])
 	})
 
 	#timeouts: close({
@@ -95,7 +120,10 @@ aws_timestreamquery_scheduled_query: {
 	})
 
 	_#defs: "/$defs/last_run_summary/$defs/error_report_location": close({
-		s3_report_location?: matchN(1, [_#defs."/$defs/last_run_summary/$defs/error_report_location/$defs/s3_report_location", [..._#defs."/$defs/last_run_summary/$defs/error_report_location/$defs/s3_report_location"]])
+		s3_report_location?: matchN(1, [
+			_#defs."/$defs/last_run_summary/$defs/error_report_location/$defs/s3_report_location",
+			[..._#defs."/$defs/last_run_summary/$defs/error_report_location/$defs/s3_report_location"],
+		])
 	})
 
 	_#defs: "/$defs/last_run_summary/$defs/error_report_location/$defs/s3_report_location": close({
@@ -113,25 +141,37 @@ aws_timestreamquery_scheduled_query: {
 	})
 
 	_#defs: "/$defs/last_run_summary/$defs/query_insights_response": close({
-		query_spatial_coverage?: matchN(1, [_#defs."/$defs/last_run_summary/$defs/query_insights_response/$defs/query_spatial_coverage", [..._#defs."/$defs/last_run_summary/$defs/query_insights_response/$defs/query_spatial_coverage"]])
-		query_temporal_range?: matchN(1, [_#defs."/$defs/last_run_summary/$defs/query_insights_response/$defs/query_temporal_range", [..._#defs."/$defs/last_run_summary/$defs/query_insights_response/$defs/query_temporal_range"]])
+		query_spatial_coverage?: matchN(1, [
+			_#defs."/$defs/last_run_summary/$defs/query_insights_response/$defs/query_spatial_coverage",
+			[..._#defs."/$defs/last_run_summary/$defs/query_insights_response/$defs/query_spatial_coverage"],
+		])
+		query_temporal_range?: matchN(1, [
+			_#defs."/$defs/last_run_summary/$defs/query_insights_response/$defs/query_temporal_range",
+			[..._#defs."/$defs/last_run_summary/$defs/query_insights_response/$defs/query_temporal_range"],
+		])
 		output_bytes?:      number
 		output_rows?:       number
 		query_table_count?: number
 	})
 
 	_#defs: "/$defs/last_run_summary/$defs/query_insights_response/$defs/query_spatial_coverage": close({
-		max?: matchN(1, [_#defs."/$defs/last_run_summary/$defs/query_insights_response/$defs/query_spatial_coverage/$defs/max", [..._#defs."/$defs/last_run_summary/$defs/query_insights_response/$defs/query_spatial_coverage/$defs/max"]])
+		max?: matchN(1, [
+			_#defs."/$defs/last_run_summary/$defs/query_insights_response/$defs/query_spatial_coverage/$defs/max",
+			[..._#defs."/$defs/last_run_summary/$defs/query_insights_response/$defs/query_spatial_coverage/$defs/max"],
+		])
 	})
 
 	_#defs: "/$defs/last_run_summary/$defs/query_insights_response/$defs/query_spatial_coverage/$defs/max": close({
 		partition_key?: [...string]
-		table_arn?: string
-		value?:     number
+		table_arn?:     string
+		value?:         number
 	})
 
 	_#defs: "/$defs/last_run_summary/$defs/query_insights_response/$defs/query_temporal_range": close({
-		max?: matchN(1, [_#defs."/$defs/last_run_summary/$defs/query_insights_response/$defs/query_temporal_range/$defs/max", [..._#defs."/$defs/last_run_summary/$defs/query_insights_response/$defs/query_temporal_range/$defs/max"]])
+		max?: matchN(1, [
+			_#defs."/$defs/last_run_summary/$defs/query_insights_response/$defs/query_temporal_range/$defs/max",
+			[..._#defs."/$defs/last_run_summary/$defs/query_insights_response/$defs/query_temporal_range/$defs/max"],
+		])
 	})
 
 	_#defs: "/$defs/last_run_summary/$defs/query_insights_response/$defs/query_temporal_range/$defs/max": close({
@@ -139,12 +179,13 @@ aws_timestreamquery_scheduled_query: {
 		value?:     number
 	})
 
-	_#defs: "/$defs/notification_configuration/$defs/sns_configuration": close({
-		topic_arn!: string
-	})
+	_#defs: "/$defs/notification_configuration/$defs/sns_configuration": close({topic_arn!: string})
 
 	_#defs: "/$defs/recently_failed_runs/$defs/error_report_location": close({
-		s3_report_location?: matchN(1, [_#defs."/$defs/recently_failed_runs/$defs/error_report_location/$defs/s3_report_location", [..._#defs."/$defs/recently_failed_runs/$defs/error_report_location/$defs/s3_report_location"]])
+		s3_report_location?: matchN(1, [
+			_#defs."/$defs/recently_failed_runs/$defs/error_report_location/$defs/s3_report_location",
+			[..._#defs."/$defs/recently_failed_runs/$defs/error_report_location/$defs/s3_report_location"],
+		])
 	})
 
 	_#defs: "/$defs/recently_failed_runs/$defs/error_report_location/$defs/s3_report_location": close({
@@ -162,25 +203,39 @@ aws_timestreamquery_scheduled_query: {
 	})
 
 	_#defs: "/$defs/recently_failed_runs/$defs/query_insights_response": close({
-		query_spatial_coverage?: matchN(1, [_#defs."/$defs/recently_failed_runs/$defs/query_insights_response/$defs/query_spatial_coverage", [..._#defs."/$defs/recently_failed_runs/$defs/query_insights_response/$defs/query_spatial_coverage"]])
-		query_temporal_range?: matchN(1, [_#defs."/$defs/recently_failed_runs/$defs/query_insights_response/$defs/query_temporal_range", [..._#defs."/$defs/recently_failed_runs/$defs/query_insights_response/$defs/query_temporal_range"]])
+		query_spatial_coverage?: matchN(1, [
+			_#defs."/$defs/recently_failed_runs/$defs/query_insights_response/$defs/query_spatial_coverage",
+			[..._#defs."/$defs/recently_failed_runs/$defs/query_insights_response/$defs/query_spatial_coverage"],
+		])
+		query_temporal_range?: matchN(1, [
+			_#defs."/$defs/recently_failed_runs/$defs/query_insights_response/$defs/query_temporal_range",
+			[..._#defs."/$defs/recently_failed_runs/$defs/query_insights_response/$defs/query_temporal_range"],
+		])
 		output_bytes?:      number
 		output_rows?:       number
 		query_table_count?: number
 	})
 
 	_#defs: "/$defs/recently_failed_runs/$defs/query_insights_response/$defs/query_spatial_coverage": close({
-		max?: matchN(1, [_#defs."/$defs/recently_failed_runs/$defs/query_insights_response/$defs/query_spatial_coverage/$defs/max", [..._#defs."/$defs/recently_failed_runs/$defs/query_insights_response/$defs/query_spatial_coverage/$defs/max"]])
+		max?: matchN(1, [
+			_#defs."/$defs/recently_failed_runs/$defs/query_insights_response/$defs/query_spatial_coverage/$defs/max",
+			[
+				..._#defs."/$defs/recently_failed_runs/$defs/query_insights_response/$defs/query_spatial_coverage/$defs/max"
+			],
+		])
 	})
 
 	_#defs: "/$defs/recently_failed_runs/$defs/query_insights_response/$defs/query_spatial_coverage/$defs/max": close({
 		partition_key?: [...string]
-		table_arn?: string
-		value?:     number
+		table_arn?:     string
+		value?:         number
 	})
 
 	_#defs: "/$defs/recently_failed_runs/$defs/query_insights_response/$defs/query_temporal_range": close({
-		max?: matchN(1, [_#defs."/$defs/recently_failed_runs/$defs/query_insights_response/$defs/query_temporal_range/$defs/max", [..._#defs."/$defs/recently_failed_runs/$defs/query_insights_response/$defs/query_temporal_range/$defs/max"]])
+		max?: matchN(1, [
+			_#defs."/$defs/recently_failed_runs/$defs/query_insights_response/$defs/query_temporal_range/$defs/max",
+			[..._#defs."/$defs/recently_failed_runs/$defs/query_insights_response/$defs/query_temporal_range/$defs/max"],
+		])
 	})
 
 	_#defs: "/$defs/recently_failed_runs/$defs/query_insights_response/$defs/query_temporal_range/$defs/max": close({
@@ -189,9 +244,18 @@ aws_timestreamquery_scheduled_query: {
 	})
 
 	_#defs: "/$defs/target_configuration/$defs/timestream_configuration": close({
-		dimension_mapping?: matchN(1, [_#defs."/$defs/target_configuration/$defs/timestream_configuration/$defs/dimension_mapping", [..._#defs."/$defs/target_configuration/$defs/timestream_configuration/$defs/dimension_mapping"]])
-		mixed_measure_mapping?: matchN(1, [_#defs."/$defs/target_configuration/$defs/timestream_configuration/$defs/mixed_measure_mapping", [..._#defs."/$defs/target_configuration/$defs/timestream_configuration/$defs/mixed_measure_mapping"]])
-		multi_measure_mappings?: matchN(1, [_#defs."/$defs/target_configuration/$defs/timestream_configuration/$defs/multi_measure_mappings", [..._#defs."/$defs/target_configuration/$defs/timestream_configuration/$defs/multi_measure_mappings"]])
+		dimension_mapping?: matchN(1, [
+			_#defs."/$defs/target_configuration/$defs/timestream_configuration/$defs/dimension_mapping",
+			[..._#defs."/$defs/target_configuration/$defs/timestream_configuration/$defs/dimension_mapping"],
+		])
+		mixed_measure_mapping?: matchN(1, [
+			_#defs."/$defs/target_configuration/$defs/timestream_configuration/$defs/mixed_measure_mapping",
+			[..._#defs."/$defs/target_configuration/$defs/timestream_configuration/$defs/mixed_measure_mapping"],
+		])
+		multi_measure_mappings?: matchN(1, [
+			_#defs."/$defs/target_configuration/$defs/timestream_configuration/$defs/multi_measure_mappings",
+			[..._#defs."/$defs/target_configuration/$defs/timestream_configuration/$defs/multi_measure_mappings"],
+		])
 		database_name!:       string
 		measure_name_column?: string
 		table_name!:          string
@@ -204,27 +268,39 @@ aws_timestreamquery_scheduled_query: {
 	})
 
 	_#defs: "/$defs/target_configuration/$defs/timestream_configuration/$defs/mixed_measure_mapping": close({
-		multi_measure_attribute_mapping?: matchN(1, [_#defs."/$defs/target_configuration/$defs/timestream_configuration/$defs/mixed_measure_mapping/$defs/multi_measure_attribute_mapping", [..._#defs."/$defs/target_configuration/$defs/timestream_configuration/$defs/mixed_measure_mapping/$defs/multi_measure_attribute_mapping"]])
+		multi_measure_attribute_mapping?: matchN(1, [
+			_#defs."/$defs/target_configuration/$defs/timestream_configuration/$defs/mixed_measure_mapping/$defs/multi_measure_attribute_mapping",
+			[
+				..._#defs."/$defs/target_configuration/$defs/timestream_configuration/$defs/mixed_measure_mapping/$defs/multi_measure_attribute_mapping"
+			],
+		])
 		measure_name?:        string
 		measure_value_type!:  string
 		source_column?:       string
 		target_measure_name?: string
 	})
 
-	_#defs: "/$defs/target_configuration/$defs/timestream_configuration/$defs/mixed_measure_mapping/$defs/multi_measure_attribute_mapping": close({
-		measure_value_type!:                  string
-		source_column!:                       string
-		target_multi_measure_attribute_name?: string
-	})
+	_#defs:
+		"/$defs/target_configuration/$defs/timestream_configuration/$defs/mixed_measure_mapping/$defs/multi_measure_attribute_mapping": close({
+			measure_value_type!:                  string
+			source_column!:                       string
+			target_multi_measure_attribute_name?: string
+		})
 
 	_#defs: "/$defs/target_configuration/$defs/timestream_configuration/$defs/multi_measure_mappings": close({
-		multi_measure_attribute_mapping?: matchN(1, [_#defs."/$defs/target_configuration/$defs/timestream_configuration/$defs/multi_measure_mappings/$defs/multi_measure_attribute_mapping", [..._#defs."/$defs/target_configuration/$defs/timestream_configuration/$defs/multi_measure_mappings/$defs/multi_measure_attribute_mapping"]])
+		multi_measure_attribute_mapping?: matchN(1, [
+			_#defs."/$defs/target_configuration/$defs/timestream_configuration/$defs/multi_measure_mappings/$defs/multi_measure_attribute_mapping",
+			[
+				..._#defs."/$defs/target_configuration/$defs/timestream_configuration/$defs/multi_measure_mappings/$defs/multi_measure_attribute_mapping"
+			],
+		])
 		target_multi_measure_name?: string
 	})
 
-	_#defs: "/$defs/target_configuration/$defs/timestream_configuration/$defs/multi_measure_mappings/$defs/multi_measure_attribute_mapping": close({
-		measure_value_type!:                  string
-		source_column!:                       string
-		target_multi_measure_attribute_name?: string
-	})
+	_#defs:
+		"/$defs/target_configuration/$defs/timestream_configuration/$defs/multi_measure_mappings/$defs/multi_measure_attribute_mapping": close({
+			measure_value_type!:                  string
+			source_column!:                       string
+			target_multi_measure_attribute_name?: string
+		})
 }

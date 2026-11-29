@@ -6,11 +6,11 @@ aws_route53domains_registered_domain: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_route53domains_registered_domain")
 	close({
-		admin_contact?: matchN(1, [#admin_contact, list.MaxItems(1) & [...#admin_contact]])
-		billing_contact?: matchN(1, [#billing_contact, list.MaxItems(1) & [...#billing_contact]])
-		name_server?: matchN(1, [#name_server, list.MaxItems(6) & [...#name_server]])
-		registrant_contact?: matchN(1, [#registrant_contact, list.MaxItems(1) & [...#registrant_contact]])
-		tech_contact?: matchN(1, [#tech_contact, list.MaxItems(1) & [...#tech_contact]])
+		admin_contact?:       matchN(1, [#admin_contact, list.MaxItems(1) & [...#admin_contact]])
+		billing_contact?:     matchN(1, [#billing_contact, list.MaxItems(1) & [...#billing_contact]])
+		name_server?:         matchN(1, [#name_server, list.MaxItems(6) & [...#name_server]])
+		registrant_contact?:  matchN(1, [#registrant_contact, list.MaxItems(1) & [...#registrant_contact]])
+		tech_contact?:        matchN(1, [#tech_contact, list.MaxItems(1) & [...#tech_contact]])
 		timeouts?:            #timeouts
 		abuse_contact_email?: string
 		abuse_contact_phone?: string
@@ -25,7 +25,7 @@ aws_route53domains_registered_domain: {
 		registrar_name?:      string
 		registrar_url?:       string
 		reseller?:            string
-		status_list?: [...string]
+		status_list?:         [...string]
 		tags?: [string]:     string
 		tags_all?: [string]: string
 		tech_privacy?:  bool
@@ -70,7 +70,7 @@ aws_route53domains_registered_domain: {
 
 	#name_server: close({
 		glue_ips?: [...string]
-		name!: string
+		name!:     string
 	})
 
 	#registrant_contact: close({

@@ -7,7 +7,7 @@ aws_config_conformance_pack: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_config_conformance_pack")
 	close({
 		input_parameter?: matchN(1, [#input_parameter, list.MaxItems(60) & [...#input_parameter]])
-		arn?: string
+		arn?:             string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

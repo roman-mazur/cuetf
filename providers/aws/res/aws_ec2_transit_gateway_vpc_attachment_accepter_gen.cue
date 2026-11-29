@@ -15,7 +15,7 @@ aws_ec2_transit_gateway_vpc_attachment_accepter: {
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
 		region?:                             string
 		security_group_referencing_support?: string
-		subnet_ids?: [...string]
+		subnet_ids?:                         [...string]
 		tags?: [string]:     string
 		tags_all?: [string]: string
 		transit_gateway_attachment_id!:                   string

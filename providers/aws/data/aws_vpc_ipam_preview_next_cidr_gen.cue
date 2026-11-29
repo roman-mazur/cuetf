@@ -11,14 +11,12 @@ aws_vpc_ipam_preview_next_cidr: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?: string
+		region?:           string
 		disallowed_cidrs?: [...string]
-		id?:             string
-		ipam_pool_id!:   string
-		netmask_length?: number
+		id?:               string
+		ipam_pool_id!:     string
+		netmask_length?:   number
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

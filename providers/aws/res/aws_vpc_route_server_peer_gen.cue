@@ -5,8 +5,8 @@ aws_vpc_route_server_peer: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_vpc_route_server_peer")
 	close({
 		bgp_options?: matchN(1, [#bgp_options, [...#bgp_options]])
-		timeouts?: #timeouts
-		arn?:      string
+		timeouts?:    #timeouts
+		arn?:         string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

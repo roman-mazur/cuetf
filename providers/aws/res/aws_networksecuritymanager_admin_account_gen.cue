@@ -5,8 +5,8 @@ aws_networksecuritymanager_admin_account: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_networksecuritymanager_admin_account")
 	close({
 		admin_scope?: matchN(1, [#admin_scope, [...#admin_scope]])
-		timeouts?:   #timeouts
-		account_id!: string
+		timeouts?:    #timeouts
+		account_id!:  string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -18,8 +18,14 @@ aws_networksecuritymanager_admin_account: {
 	})
 
 	#admin_scope: close({
-		firewall_type_scope?: matchN(1, [_#defs."/$defs/admin_scope/$defs/firewall_type_scope", [..._#defs."/$defs/admin_scope/$defs/firewall_type_scope"]])
-		scope_filter?: matchN(1, [_#defs."/$defs/admin_scope/$defs/scope_filter", [..._#defs."/$defs/admin_scope/$defs/scope_filter"]])
+		firewall_type_scope?: matchN(1, [
+			_#defs."/$defs/admin_scope/$defs/firewall_type_scope",
+			[..._#defs."/$defs/admin_scope/$defs/firewall_type_scope"],
+		])
+		scope_filter?: matchN(1, [
+			_#defs."/$defs/admin_scope/$defs/scope_filter",
+			[..._#defs."/$defs/admin_scope/$defs/scope_filter"],
+		])
 	})
 
 	#timeouts: close({
@@ -46,22 +52,28 @@ aws_networksecuritymanager_admin_account: {
 
 	_#defs: "/$defs/admin_scope/$defs/firewall_type_scope": close({
 		all_firewall_types_enabled?: bool
-		firewall_types?: [...string]
+		firewall_types?:             [...string]
 	})
 
 	_#defs: "/$defs/admin_scope/$defs/scope_filter": close({
-		exclude_only?: matchN(1, [_#defs."/$defs/admin_scope/$defs/scope_filter/$defs/exclude_only", [..._#defs."/$defs/admin_scope/$defs/scope_filter/$defs/exclude_only"]])
-		include_only?: matchN(1, [_#defs."/$defs/admin_scope/$defs/scope_filter/$defs/include_only", [..._#defs."/$defs/admin_scope/$defs/scope_filter/$defs/include_only"]])
+		exclude_only?: matchN(1, [
+			_#defs."/$defs/admin_scope/$defs/scope_filter/$defs/exclude_only",
+			[..._#defs."/$defs/admin_scope/$defs/scope_filter/$defs/exclude_only"],
+		])
+		include_only?: matchN(1, [
+			_#defs."/$defs/admin_scope/$defs/scope_filter/$defs/include_only",
+			[..._#defs."/$defs/admin_scope/$defs/scope_filter/$defs/include_only"],
+		])
 		include_all?: bool
 	})
 
 	_#defs: "/$defs/admin_scope/$defs/scope_filter/$defs/exclude_only": close({
-		accounts?: [...string]
+		accounts?:             [...string]
 		organizational_units?: [...string]
 	})
 
 	_#defs: "/$defs/admin_scope/$defs/scope_filter/$defs/include_only": close({
-		accounts?: [...string]
+		accounts?:             [...string]
 		organizational_units?: [...string]
 	})
 }

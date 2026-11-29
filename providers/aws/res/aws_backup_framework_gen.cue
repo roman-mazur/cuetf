@@ -6,7 +6,7 @@ aws_backup_framework: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_backup_framework")
 	close({
-		control!: matchN(1, [#control, [_, ...] & [...#control]])
+		control!:  matchN(1, [#control, list.MinItems(1) & [...#control]])
 		timeouts?: #timeouts
 		arn?:      string
 
@@ -26,8 +26,14 @@ aws_backup_framework: {
 	})
 
 	#control: close({
-		input_parameter?: matchN(1, [_#defs."/$defs/control/$defs/input_parameter", [..._#defs."/$defs/control/$defs/input_parameter"]])
-		scope?: matchN(1, [_#defs."/$defs/control/$defs/scope", list.MaxItems(1) & [..._#defs."/$defs/control/$defs/scope"]])
+		input_parameter?: matchN(1, [
+			_#defs."/$defs/control/$defs/input_parameter",
+			[..._#defs."/$defs/control/$defs/input_parameter"],
+		])
+		scope?: matchN(1, [
+			_#defs."/$defs/control/$defs/scope",
+			list.MaxItems(1) & [..._#defs."/$defs/control/$defs/scope"],
+		])
 		name!: string
 	})
 
@@ -43,7 +49,7 @@ aws_backup_framework: {
 	})
 
 	_#defs: "/$defs/control/$defs/scope": close({
-		compliance_resource_ids?: [...string]
+		compliance_resource_ids?:   [...string]
 		compliance_resource_types?: [...string]
 		tags?: [string]: string
 	})

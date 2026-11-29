@@ -6,15 +6,15 @@ aws_eks_node_group: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_eks_node_group")
 	close({
-		launch_template?: matchN(1, [#launch_template, list.MaxItems(1) & [...#launch_template]])
+		launch_template?:    matchN(1, [#launch_template, list.MaxItems(1) & [...#launch_template]])
 		node_repair_config?: matchN(1, [#node_repair_config, list.MaxItems(1) & [...#node_repair_config]])
-		remote_access?: matchN(1, [#remote_access, list.MaxItems(1) & [...#remote_access]])
-		scaling_config!: matchN(1, [#scaling_config, list.MaxItems(1) & [_, ...] & [...#scaling_config]])
-		taint?: matchN(1, [#taint, list.MaxItems(50) & [...#taint]])
-		timeouts?: #timeouts
-		update_config?: matchN(1, [#update_config, list.MaxItems(1) & [...#update_config]])
-		warm_pool_config?: matchN(1, [#warm_pool_config, list.MaxItems(1) & [...#warm_pool_config]])
-		ami_type?: string
+		remote_access?:      matchN(1, [#remote_access, list.MaxItems(1) & [...#remote_access]])
+		scaling_config!:     matchN(1, [#scaling_config, list.MaxItems(1) & list.MinItems(1) & [...#scaling_config]])
+		taint?:              matchN(1, [#taint, list.MaxItems(50) & [...#taint]])
+		timeouts?:           #timeouts
+		update_config?:      matchN(1, [#update_config, list.MaxItems(1) & [...#update_config]])
+		warm_pool_config?:   matchN(1, [#warm_pool_config, list.MaxItems(1) & [...#warm_pool_config]])
+		ami_type?:           string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -27,19 +27,17 @@ aws_eks_node_group: {
 		disk_size?:            number
 		force_update_version?: bool
 		id?:                   string
-		instance_types?: [...string]
+		instance_types?:       [...string]
 		labels?: [string]: string
 		node_group_name?:        string
 		node_group_name_prefix?: string
 		node_role_arn!:          string
 		release_version?:        string
 		resources?: [...close({
-			autoscaling_groups?: [...close({
-				name?: string
-			})]
+			autoscaling_groups?:              [...close({name?: string})]
 			remote_access_security_group_id?: string
 		})]
-		status?: string
+		status?:     string
 		subnet_ids!: [...string]
 		tags?: [string]:     string
 		tags_all?: [string]: string
@@ -53,7 +51,10 @@ aws_eks_node_group: {
 	})
 
 	#node_repair_config: close({
-		node_repair_config_overrides?: matchN(1, [_#defs."/$defs/node_repair_config/$defs/node_repair_config_overrides", [..._#defs."/$defs/node_repair_config/$defs/node_repair_config_overrides"]])
+		node_repair_config_overrides?: matchN(1, [
+			_#defs."/$defs/node_repair_config/$defs/node_repair_config_overrides",
+			[..._#defs."/$defs/node_repair_config/$defs/node_repair_config_overrides"],
+		])
 		enabled?:                                 bool
 		max_parallel_nodes_repaired_count?:       number
 		max_parallel_nodes_repaired_percentage?:  number
@@ -62,7 +63,7 @@ aws_eks_node_group: {
 	})
 
 	#remote_access: close({
-		ec2_ssh_key?: string
+		ec2_ssh_key?:               string
 		source_security_group_ids?: [...string]
 	})
 

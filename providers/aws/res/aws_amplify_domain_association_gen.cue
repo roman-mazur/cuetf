@@ -7,8 +7,8 @@ aws_amplify_domain_association: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_amplify_domain_association")
 	close({
 		certificate_settings?: matchN(1, [#certificate_settings, list.MaxItems(1) & [...#certificate_settings]])
-		sub_domain!: matchN(1, [#sub_domain, [_, ...] & [...#sub_domain]])
-		app_id!: string
+		sub_domain!:           matchN(1, [#sub_domain, list.MinItems(1) & [...#sub_domain]])
+		app_id!:               string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

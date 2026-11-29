@@ -14,15 +14,15 @@ aws_transfer_server: {
 		invocation_role?:        string
 		ip_address_type?:        string
 		logging_role?:           string
-		protocols?: [...string]
+		protocols?:              [...string]
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?:               string
-		security_policy_name?: string
-		server_id!:            string
+		region?:                      string
+		security_policy_name?:        string
+		server_id!:                   string
 		structured_log_destinations?: [...string]
 		tags?: [string]: string
 		url?: string

@@ -8,10 +8,8 @@ aws_identitystore_group_memberships: {
 		group_memberships?: [...close({
 			group_id?:          string
 			identity_store_id?: string
-			member_id?: close({
-				user_id?: string
-			})
-			membership_id?: string
+			member_id?:         close({user_id?: string})
+			membership_id?:     string
 		})]
 		identity_store_id!: string
 

@@ -6,9 +6,9 @@ aws_s3_object_copy: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_s3_object_copy")
 	close({
-		grant?: matchN(1, [#grant, [...#grant]])
+		grant?:             matchN(1, [#grant, [...#grant]])
 		override_provider?: matchN(1, [#override_provider, list.MaxItems(1) & [...#override_provider]])
-		acl?: string
+		acl?:               string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -48,20 +48,23 @@ aws_s3_object_copy: {
 		kms_key_id?:                   string
 		last_modified?:                string
 		metadata?: [string]: string
-		metadata_directive?:            string
-		object_lock_legal_hold_status?: string
-		object_lock_mode?:              string
-		object_lock_retain_until_date?: string
-		request_charged?:               bool
-		request_payer?:                 string
-		server_side_encryption?:        string
-		source!:                        string
-		source_customer_algorithm?:     string
-		source_customer_key?:           string
-		source_customer_key_md5?:       string
-		source_version_id?:             string
-		storage_class?:                 string
-		tagging_directive?:             string
+		metadata_directive?:                    string
+		object_lock_event_hold?:                string
+		object_lock_event_hold_duration_days?:  number
+		object_lock_event_hold_duration_years?: number
+		object_lock_legal_hold_status?:         string
+		object_lock_mode?:                      string
+		object_lock_retain_until_date?:         string
+		request_charged?:                       bool
+		request_payer?:                         string
+		server_side_encryption?:                string
+		source!:                                string
+		source_customer_algorithm?:             string
+		source_customer_key?:                   string
+		source_customer_key_md5?:               string
+		source_version_id?:                     string
+		storage_class?:                         string
+		tagging_directive?:                     string
 		tags?: [string]:     string
 		tags_all?: [string]: string
 		version_id?:       string
@@ -69,18 +72,19 @@ aws_s3_object_copy: {
 	})
 
 	#grant: close({
-		email?: string
-		id?:    string
+		email?:       string
+		id?:          string
 		permissions!: [...string]
-		type!: string
-		uri?:  string
+		type!:        string
+		uri?:         string
 	})
 
 	#override_provider: close({
-		default_tags?: matchN(1, [_#defs."/$defs/override_provider/$defs/default_tags", list.MaxItems(1) & [..._#defs."/$defs/override_provider/$defs/default_tags"]])
+		default_tags?: matchN(1, [
+			_#defs."/$defs/override_provider/$defs/default_tags",
+			list.MaxItems(1) & [..._#defs."/$defs/override_provider/$defs/default_tags"],
+		])
 	})
 
-	_#defs: "/$defs/override_provider/$defs/default_tags": close({
-		tags?: [string]: string
-	})
+	_#defs: "/$defs/override_provider/$defs/default_tags": close({tags?: [string]: string})
 }

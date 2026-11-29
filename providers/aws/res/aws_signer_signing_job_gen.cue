@@ -6,8 +6,8 @@ aws_signer_signing_job: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_signer_signing_job")
 	close({
-		destination!: matchN(1, [#destination, list.MaxItems(1) & [_, ...] & [...#destination]])
-		source!: matchN(1, [#source, list.MaxItems(1) & [_, ...] & [...#source]])
+		destination!:  matchN(1, [#destination, list.MaxItems(1) & list.MinItems(1) & [...#destination]])
+		source!:       matchN(1, [#source, list.MaxItems(1) & list.MinItems(1) & [...#source]])
 		completed_at?: string
 
 		// Region where this resource will be
@@ -43,11 +43,17 @@ aws_signer_signing_job: {
 	})
 
 	#destination: close({
-		s3!: matchN(1, [_#defs."/$defs/destination/$defs/s3", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/destination/$defs/s3"]])
+		s3!: matchN(1, [
+			_#defs."/$defs/destination/$defs/s3",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/destination/$defs/s3"],
+		])
 	})
 
 	#source: close({
-		s3!: matchN(1, [_#defs."/$defs/source/$defs/s3", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/source/$defs/s3"]])
+		s3!: matchN(1, [
+			_#defs."/$defs/source/$defs/s3",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/source/$defs/s3"],
+		])
 	})
 
 	_#defs: "/$defs/destination/$defs/s3": close({

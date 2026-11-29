@@ -41,9 +41,7 @@ aws_workspaces_pool: {
 		})]
 	})
 
-	#capacity: close({
-		desired_user_sessions!: number
-	})
+	#capacity: close({desired_user_sessions!: number})
 
 	#timeouts: close({
 		// A string that can be [parsed as a

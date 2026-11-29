@@ -8,27 +8,27 @@ aws_directory_service_directory: {
 		alias?:      string
 		connect_settings?: [...close({
 			availability_zones?: [...string]
-			connect_ips?: [...string]
-			customer_dns_ips?: [...string]
-			customer_username?: string
-			subnet_ids?: [...string]
-			vpc_id?: string
+			connect_ips?:        [...string]
+			customer_dns_ips?:   [...string]
+			customer_username?:  string
+			subnet_ids?:         [...string]
+			vpc_id?:             string
 		})]
-		description?:  string
-		directory_id!: string
+		description?:      string
+		directory_id!:     string
 		dns_ip_addresses?: [...string]
-		edition?:    string
-		enable_sso?: bool
-		id?:         string
-		name?:       string
+		edition?:          string
+		enable_sso?:       bool
+		id?:               string
+		name?:             string
 		radius_settings?: [...close({
 			authentication_protocol?: string
 			display_label?:           string
 			radius_port?:             number
 			radius_retries?:          number
-			radius_servers?: [...string]
-			radius_timeout?:    number
-			use_same_username?: bool
+			radius_servers?:          [...string]
+			radius_timeout?:          number
+			use_same_username?:       bool
 		})]
 
 		// Region where this resource will be
@@ -43,8 +43,8 @@ aws_directory_service_directory: {
 		type?: string
 		vpc_settings?: [...close({
 			availability_zones?: [...string]
-			subnet_ids?: [...string]
-			vpc_id?: string
+			subnet_ids?:         [...string]
+			vpc_id?:             string
 		})]
 	})
 }

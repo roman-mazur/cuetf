@@ -6,9 +6,9 @@ aws_workspaces_workspace: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_workspaces_workspace")
 	close({
-		timeouts?: #timeouts
+		timeouts?:             #timeouts
 		workspace_properties?: matchN(1, [#workspace_properties, list.MaxItems(1) & [...#workspace_properties]])
-		bundle_id!: string
+		bundle_id!:            string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

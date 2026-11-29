@@ -5,7 +5,7 @@ aws_s3files_synchronization_configuration: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_s3files_synchronization_configuration")
 	close({
 		expiration_data_rule?: matchN(1, [#expiration_data_rule, [...#expiration_data_rule]])
-		import_data_rule?: matchN(1, [#import_data_rule, [...#import_data_rule]])
+		import_data_rule?:     matchN(1, [#import_data_rule, [...#import_data_rule]])
 
 		// File system ID
 		file_system_id!: string

@@ -8,7 +8,7 @@ aws_fsx_ontap_storage_virtual_machine: {
 		active_directory_configuration?: [...close({
 			netbios_name?: string
 			self_managed_active_directory_configuration?: [...close({
-				dns_ips?: [...string]
+				dns_ips?:                                [...string]
 				domain_name?:                            string
 				file_system_administrators_group?:       string
 				organizational_unit_distinguished_name?: string
@@ -25,36 +25,34 @@ aws_fsx_ontap_storage_virtual_machine: {
 		creation_time?: string
 		endpoints?: [...close({
 			iscsi?: [...close({
-				dns_name?: string
+				dns_name?:     string
 				ip_addresses?: [...string]
 			})]
 			management?: [...close({
-				dns_name?: string
+				dns_name?:     string
 				ip_addresses?: [...string]
 			})]
 			nfs?: [...close({
-				dns_name?: string
+				dns_name?:     string
 				ip_addresses?: [...string]
 			})]
 			smb?: [...close({
-				dns_name?: string
+				dns_name?:     string
 				ip_addresses?: [...string]
 			})]
 		})]
-		file_system_id?:   string
-		id?:               string
-		lifecycle_status?: string
-		lifecycle_transition_reason?: [...close({
-			message?: string
-		})]
-		name?:    string
-		subtype?: string
+		file_system_id?:              string
+		id?:                          string
+		lifecycle_status?:            string
+		lifecycle_transition_reason?: [...close({message?: string})]
+		name?:                        string
+		subtype?:                     string
 		tags?: [string]: string
 		uuid?: string
 	})
 
 	#filter: close({
-		name!: string
+		name!:   string
 		values!: [...string]
 	})
 }

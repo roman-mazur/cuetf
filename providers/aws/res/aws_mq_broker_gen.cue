@@ -6,13 +6,16 @@ aws_mq_broker: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_mq_broker")
 	close({
-		configuration?: matchN(1, [#configuration, list.MaxItems(1) & [...#configuration]])
-		encryption_options?: matchN(1, [#encryption_options, list.MaxItems(1) & [...#encryption_options]])
+		configuration?:        matchN(1, [#configuration, list.MaxItems(1) & [...#configuration]])
+		encryption_options?:   matchN(1, [#encryption_options, list.MaxItems(1) & [...#encryption_options]])
 		ldap_server_metadata?: matchN(1, [#ldap_server_metadata, list.MaxItems(1) & [...#ldap_server_metadata]])
-		logs?: matchN(1, [#logs, list.MaxItems(1) & [...#logs]])
-		maintenance_window_start_time?: matchN(1, [#maintenance_window_start_time, list.MaxItems(1) & [...#maintenance_window_start_time]])
-		timeouts?: #timeouts
-		user?: matchN(1, [#user, [...#user]])
+		logs?:                 matchN(1, [#logs, list.MaxItems(1) & [...#logs]])
+		maintenance_window_start_time?: matchN(1, [
+			#maintenance_window_start_time,
+			list.MaxItems(1) & [...#maintenance_window_start_time],
+		])
+		timeouts?:          #timeouts
+		user?:              matchN(1, [#user, [...#user]])
 		apply_immediately?: bool
 
 		// Region where this resource will be
@@ -33,21 +36,21 @@ aws_mq_broker: {
 		id?:                                  string
 		instances?: [...close({
 			console_url?: string
-			endpoints?: [...string]
-			ip_address?: string
+			endpoints?:   [...string]
+			ip_address?:  string
 		})]
 		pending_data_replication_mode?: string
 		publicly_accessible?:           bool
-		resource_share_arns?: [...string]
-		security_groups?: [...string]
+		resource_share_arns?:           [...string]
+		security_groups?:               [...string]
 		shared_resources?: [...close({
-			dns_names?: [...string]
+			dns_names?:    [...string]
 			resource_arn?: string
 			status?:       string
 			type?:         string
 		})]
 		storage_type?: string
-		subnet_ids?: [...string]
+		subnet_ids?:   [...string]
 		tags?: [string]:     string
 		tags_all?: [string]: string
 	})
@@ -63,7 +66,7 @@ aws_mq_broker: {
 	})
 
 	#ldap_server_metadata: close({
-		hosts?: [...string]
+		hosts?:                    [...string]
 		role_base?:                string
 		role_name?:                string
 		role_search_matching?:     string
@@ -94,8 +97,8 @@ aws_mq_broker: {
 	})
 
 	#user: close({
-		console_access?: bool
-		groups?: [...string]
+		console_access?:   bool
+		groups?:           [...string]
 		password!:         string
 		replication_user?: bool
 		username!:         string

@@ -4,9 +4,9 @@ aws_codeconnections_host: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_codeconnections_host")
 	close({
-		timeouts?: #timeouts
+		timeouts?:          #timeouts
 		vpc_configuration?: matchN(1, [#vpc_configuration, [...#vpc_configuration]])
-		arn?: string
+		arn?:               string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -44,8 +44,8 @@ aws_codeconnections_host: {
 
 	#vpc_configuration: close({
 		security_group_ids!: [...string]
-		subnet_ids!: [...string]
-		tls_certificate?: string
-		vpc_id!:          string
+		subnet_ids!:         [...string]
+		tls_certificate?:    string
+		vpc_id!:             string
 	})
 }

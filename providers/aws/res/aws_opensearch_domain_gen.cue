@@ -6,14 +6,20 @@ aws_opensearch_domain: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_opensearch_domain")
 	close({
-		advanced_security_options?: matchN(1, [#advanced_security_options, list.MaxItems(1) & [...#advanced_security_options]])
-		aiml_options?: matchN(1, [#aiml_options, list.MaxItems(1) & [...#aiml_options]])
+		advanced_security_options?: matchN(1, [
+			#advanced_security_options,
+			list.MaxItems(1) & [...#advanced_security_options],
+		])
+		aiml_options?:      matchN(1, [#aiml_options, list.MaxItems(1) & [...#aiml_options]])
 		auto_tune_options?: matchN(1, [#auto_tune_options, list.MaxItems(1) & [...#auto_tune_options]])
-		cluster_config?: matchN(1, [#cluster_config, list.MaxItems(1) & [...#cluster_config]])
-		cognito_options?: matchN(1, [#cognito_options, list.MaxItems(1) & [...#cognito_options]])
-		deployment_strategy_options?: matchN(1, [#deployment_strategy_options, list.MaxItems(1) & [...#deployment_strategy_options]])
+		cluster_config?:    matchN(1, [#cluster_config, list.MaxItems(1) & [...#cluster_config]])
+		cognito_options?:   matchN(1, [#cognito_options, list.MaxItems(1) & [...#cognito_options]])
+		deployment_strategy_options?: matchN(1, [
+			#deployment_strategy_options,
+			list.MaxItems(1) & [...#deployment_strategy_options],
+		])
 		domain_endpoint_options?: matchN(1, [#domain_endpoint_options, list.MaxItems(1) & [...#domain_endpoint_options]])
-		ebs_options?: matchN(1, [#ebs_options, list.MaxItems(1) & [...#ebs_options]])
+		ebs_options?:     matchN(1, [#ebs_options, list.MaxItems(1) & [...#ebs_options]])
 		encrypt_at_rest?: matchN(1, [#encrypt_at_rest, list.MaxItems(1) & [...#encrypt_at_rest]])
 		identity_center_options?: matchN(1, [#identity_center_options, list.MaxItems(1) & [...#identity_center_options]])
 		log_publishing_options?: matchN(1, [#log_publishing_options, [...#log_publishing_options]])
@@ -21,8 +27,8 @@ aws_opensearch_domain: {
 		off_peak_window_options?: matchN(1, [#off_peak_window_options, list.MaxItems(1) & [...#off_peak_window_options]])
 		snapshot_options?: matchN(1, [#snapshot_options, list.MaxItems(1) & [...#snapshot_options]])
 		software_update_options?: matchN(1, [#software_update_options, list.MaxItems(1) & [...#software_update_options]])
-		timeouts?: #timeouts
-		vpc_options?: matchN(1, [#vpc_options, list.MaxItems(1) & [...#vpc_options]])
+		timeouts?:        #timeouts
+		vpc_options?:     matchN(1, [#vpc_options, list.MaxItems(1) & [...#vpc_options]])
 		access_policies?: string
 
 		// Region where this resource will be
@@ -47,30 +53,57 @@ aws_opensearch_domain: {
 	})
 
 	#advanced_security_options: close({
-		jwt_options?: matchN(1, [_#defs."/$defs/advanced_security_options/$defs/jwt_options", list.MaxItems(1) & [..._#defs."/$defs/advanced_security_options/$defs/jwt_options"]])
-		master_user_options?: matchN(1, [_#defs."/$defs/advanced_security_options/$defs/master_user_options", list.MaxItems(1) & [..._#defs."/$defs/advanced_security_options/$defs/master_user_options"]])
+		jwt_options?: matchN(1, [
+			_#defs."/$defs/advanced_security_options/$defs/jwt_options",
+			list.MaxItems(1) & [..._#defs."/$defs/advanced_security_options/$defs/jwt_options"],
+		])
+		master_user_options?: matchN(1, [
+			_#defs."/$defs/advanced_security_options/$defs/master_user_options",
+			list.MaxItems(1) & [..._#defs."/$defs/advanced_security_options/$defs/master_user_options"],
+		])
 		anonymous_auth_enabled?:         bool
 		enabled!:                        bool
 		internal_user_database_enabled?: bool
 	})
 
 	#aiml_options: close({
-		natural_language_query_generation_options?: matchN(1, [_#defs."/$defs/aiml_options/$defs/natural_language_query_generation_options", list.MaxItems(1) & [..._#defs."/$defs/aiml_options/$defs/natural_language_query_generation_options"]])
-		s3_vectors_engine?: matchN(1, [_#defs."/$defs/aiml_options/$defs/s3_vectors_engine", list.MaxItems(1) & [..._#defs."/$defs/aiml_options/$defs/s3_vectors_engine"]])
-		serverless_vector_acceleration?: matchN(1, [_#defs."/$defs/aiml_options/$defs/serverless_vector_acceleration", list.MaxItems(1) & [..._#defs."/$defs/aiml_options/$defs/serverless_vector_acceleration"]])
+		natural_language_query_generation_options?: matchN(1, [
+			_#defs."/$defs/aiml_options/$defs/natural_language_query_generation_options",
+			list.MaxItems(1) & [..._#defs."/$defs/aiml_options/$defs/natural_language_query_generation_options"],
+		])
+		s3_vectors_engine?: matchN(1, [
+			_#defs."/$defs/aiml_options/$defs/s3_vectors_engine",
+			list.MaxItems(1) & [..._#defs."/$defs/aiml_options/$defs/s3_vectors_engine"],
+		])
+		serverless_vector_acceleration?: matchN(1, [
+			_#defs."/$defs/aiml_options/$defs/serverless_vector_acceleration",
+			list.MaxItems(1) & [..._#defs."/$defs/aiml_options/$defs/serverless_vector_acceleration"],
+		])
 	})
 
 	#auto_tune_options: close({
-		maintenance_schedule?: matchN(1, [_#defs."/$defs/auto_tune_options/$defs/maintenance_schedule", [..._#defs."/$defs/auto_tune_options/$defs/maintenance_schedule"]])
+		maintenance_schedule?: matchN(1, [
+			_#defs."/$defs/auto_tune_options/$defs/maintenance_schedule",
+			[..._#defs."/$defs/auto_tune_options/$defs/maintenance_schedule"],
+		])
 		desired_state!:       string
 		rollback_on_disable?: string
 		use_off_peak_window?: bool
 	})
 
 	#cluster_config: close({
-		cold_storage_options?: matchN(1, [_#defs."/$defs/cluster_config/$defs/cold_storage_options", list.MaxItems(1) & [..._#defs."/$defs/cluster_config/$defs/cold_storage_options"]])
-		node_options?: matchN(1, [_#defs."/$defs/cluster_config/$defs/node_options", [..._#defs."/$defs/cluster_config/$defs/node_options"]])
-		zone_awareness_config?: matchN(1, [_#defs."/$defs/cluster_config/$defs/zone_awareness_config", list.MaxItems(1) & [..._#defs."/$defs/cluster_config/$defs/zone_awareness_config"]])
+		cold_storage_options?: matchN(1, [
+			_#defs."/$defs/cluster_config/$defs/cold_storage_options",
+			list.MaxItems(1) & [..._#defs."/$defs/cluster_config/$defs/cold_storage_options"],
+		])
+		node_options?: matchN(1, [
+			_#defs."/$defs/cluster_config/$defs/node_options",
+			[..._#defs."/$defs/cluster_config/$defs/node_options"],
+		])
+		zone_awareness_config?: matchN(1, [
+			_#defs."/$defs/cluster_config/$defs/zone_awareness_config",
+			list.MaxItems(1) & [..._#defs."/$defs/cluster_config/$defs/zone_awareness_config"],
+		])
 		dedicated_master_count?:        number
 		dedicated_master_enabled?:      bool
 		dedicated_master_type?:         string
@@ -90,9 +123,7 @@ aws_opensearch_domain: {
 		user_pool_id!:     string
 	})
 
-	#deployment_strategy_options: close({
-		deployment_strategy!: string
-	})
+	#deployment_strategy_options: close({deployment_strategy!: string})
 
 	#domain_endpoint_options: close({
 		custom_endpoint?:                 string
@@ -128,22 +159,19 @@ aws_opensearch_domain: {
 		log_type!:                 string
 	})
 
-	#node_to_node_encryption: close({
-		enabled!: bool
-	})
+	#node_to_node_encryption: close({enabled!: bool})
 
 	#off_peak_window_options: close({
-		off_peak_window?: matchN(1, [_#defs."/$defs/off_peak_window_options/$defs/off_peak_window", list.MaxItems(1) & [..._#defs."/$defs/off_peak_window_options/$defs/off_peak_window"]])
+		off_peak_window?: matchN(1, [
+			_#defs."/$defs/off_peak_window_options/$defs/off_peak_window",
+			list.MaxItems(1) & [..._#defs."/$defs/off_peak_window_options/$defs/off_peak_window"],
+		])
 		enabled?: bool
 	})
 
-	#snapshot_options: close({
-		automated_snapshot_start_hour!: number
-	})
+	#snapshot_options: close({automated_snapshot_start_hour!: number})
 
-	#software_update_options: close({
-		auto_software_update_enabled?: bool
-	})
+	#software_update_options: close({auto_software_update_enabled?: bool})
 
 	#timeouts: close({
 		create?: string
@@ -154,8 +182,8 @@ aws_opensearch_domain: {
 	#vpc_options: close({
 		availability_zones?: [...string]
 		security_group_ids?: [...string]
-		subnet_ids?: [...string]
-		vpc_id?: string
+		subnet_ids?:         [...string]
+		vpc_id?:             string
 	})
 
 	_#defs: "/$defs/advanced_security_options/$defs/jwt_options": close({
@@ -172,20 +200,19 @@ aws_opensearch_domain: {
 		master_user_password?: string
 	})
 
-	_#defs: "/$defs/aiml_options/$defs/natural_language_query_generation_options": close({
-		desired_state?: string
-	})
+	_#defs: "/$defs/aiml_options/$defs/natural_language_query_generation_options": close({desired_state?: string})
 
-	_#defs: "/$defs/aiml_options/$defs/s3_vectors_engine": close({
-		enabled?: bool
-	})
+	_#defs: "/$defs/aiml_options/$defs/s3_vectors_engine": close({enabled?: bool})
 
-	_#defs: "/$defs/aiml_options/$defs/serverless_vector_acceleration": close({
-		enabled?: bool
-	})
+	_#defs: "/$defs/aiml_options/$defs/serverless_vector_acceleration": close({enabled?: bool})
 
 	_#defs: "/$defs/auto_tune_options/$defs/maintenance_schedule": close({
-		duration!: matchN(1, [_#defs."/$defs/auto_tune_options/$defs/maintenance_schedule/$defs/duration", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/auto_tune_options/$defs/maintenance_schedule/$defs/duration"]])
+		duration!: matchN(1, [
+			_#defs."/$defs/auto_tune_options/$defs/maintenance_schedule/$defs/duration",
+			list.MaxItems(1) & list.MinItems(1) & [
+				..._#defs."/$defs/auto_tune_options/$defs/maintenance_schedule/$defs/duration"
+			],
+		])
 		cron_expression_for_recurrence!: string
 		start_at!:                       string
 	})
@@ -195,12 +222,13 @@ aws_opensearch_domain: {
 		value!: number
 	})
 
-	_#defs: "/$defs/cluster_config/$defs/cold_storage_options": close({
-		enabled?: bool
-	})
+	_#defs: "/$defs/cluster_config/$defs/cold_storage_options": close({enabled?: bool})
 
 	_#defs: "/$defs/cluster_config/$defs/node_options": close({
-		node_config?: matchN(1, [_#defs."/$defs/cluster_config/$defs/node_options/$defs/node_config", list.MaxItems(1) & [..._#defs."/$defs/cluster_config/$defs/node_options/$defs/node_config"]])
+		node_config?: matchN(1, [
+			_#defs."/$defs/cluster_config/$defs/node_options/$defs/node_config",
+			list.MaxItems(1) & [..._#defs."/$defs/cluster_config/$defs/node_options/$defs/node_config"],
+		])
 		node_type?: string
 	})
 
@@ -210,12 +238,15 @@ aws_opensearch_domain: {
 		type?:    string
 	})
 
-	_#defs: "/$defs/cluster_config/$defs/zone_awareness_config": close({
-		availability_zone_count?: number
-	})
+	_#defs: "/$defs/cluster_config/$defs/zone_awareness_config": close({availability_zone_count?: number})
 
 	_#defs: "/$defs/off_peak_window_options/$defs/off_peak_window": close({
-		window_start_time?: matchN(1, [_#defs."/$defs/off_peak_window_options/$defs/off_peak_window/$defs/window_start_time", list.MaxItems(1) & [..._#defs."/$defs/off_peak_window_options/$defs/off_peak_window/$defs/window_start_time"]])
+		window_start_time?: matchN(1, [
+			_#defs."/$defs/off_peak_window_options/$defs/off_peak_window/$defs/window_start_time",
+			list.MaxItems(1) & [
+				..._#defs."/$defs/off_peak_window_options/$defs/off_peak_window/$defs/window_start_time"
+			],
+		])
 	})
 
 	_#defs: "/$defs/off_peak_window_options/$defs/off_peak_window/$defs/window_start_time": close({

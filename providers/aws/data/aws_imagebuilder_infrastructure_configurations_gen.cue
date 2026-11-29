@@ -5,7 +5,7 @@ aws_imagebuilder_infrastructure_configurations: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_imagebuilder_infrastructure_configurations")
 	close({
 		filter?: matchN(1, [#filter, [...#filter]])
-		arns?: [...string]
+		arns?:   [...string]
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -13,11 +13,11 @@ aws_imagebuilder_infrastructure_configurations: {
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
 		region?: string
 		id?:     string
-		names?: [...string]
+		names?:  [...string]
 	})
 
 	#filter: close({
-		name!: string
+		name!:   string
 		values!: [...string]
 	})
 }

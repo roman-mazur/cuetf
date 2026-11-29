@@ -5,8 +5,8 @@ aws_paymentcryptography_key: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_paymentcryptography_key")
 	close({
 		key_attributes?: matchN(1, [#key_attributes, [...#key_attributes]])
-		timeouts?: #timeouts
-		arn?:      string
+		timeouts?:       #timeouts
+		arn?:            string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -26,7 +26,10 @@ aws_paymentcryptography_key: {
 	})
 
 	#key_attributes: close({
-		key_modes_of_use?: matchN(1, [_#defs."/$defs/key_attributes/$defs/key_modes_of_use", [..._#defs."/$defs/key_attributes/$defs/key_modes_of_use"]])
+		key_modes_of_use?: matchN(1, [
+			_#defs."/$defs/key_attributes/$defs/key_modes_of_use",
+			[..._#defs."/$defs/key_attributes/$defs/key_modes_of_use"],
+		])
 		key_algorithm!: string
 		key_class!:     string
 		key_usage!:     string

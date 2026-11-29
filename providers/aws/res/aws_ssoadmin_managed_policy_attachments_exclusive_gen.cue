@@ -11,9 +11,9 @@ aws_ssoadmin_managed_policy_attachments_exclusive: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?: string
+		region?:              string
 		managed_policy_arns!: [...string]
-		permission_set_arn!: string
+		permission_set_arn!:  string
 	})
 
 	#timeouts: close({

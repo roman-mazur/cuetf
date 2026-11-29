@@ -4,13 +4,13 @@ aws_bedrockagentcore_browser: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_bedrockagentcore_browser")
 	close({
-		browser_signing?: matchN(1, [#browser_signing, [...#browser_signing]])
-		certificate?: matchN(1, [#certificate, [...#certificate]])
-		enterprise_policy?: matchN(1, [#enterprise_policy, [...#enterprise_policy]])
+		browser_signing?:       matchN(1, [#browser_signing, [...#browser_signing]])
+		certificate?:           matchN(1, [#certificate, [...#certificate]])
+		enterprise_policy?:     matchN(1, [#enterprise_policy, [...#enterprise_policy]])
 		network_configuration?: matchN(1, [#network_configuration, [...#network_configuration]])
-		recording?: matchN(1, [#recording, [...#recording]])
-		timeouts?:    #timeouts
-		browser_arn?: string
+		recording?:             matchN(1, [#recording, [...#recording]])
+		timeouts?:              #timeouts
+		browser_arn?:           string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -25,26 +25,36 @@ aws_bedrockagentcore_browser: {
 		tags_all?: [string]: string
 	})
 
-	#browser_signing: close({
-		enabled!: bool
-	})
+	#browser_signing: close({enabled!: bool})
 
 	#certificate: close({
-		location?: matchN(1, [_#defs."/$defs/certificate/$defs/location", [..._#defs."/$defs/certificate/$defs/location"]])
+		location?: matchN(1, [
+			_#defs."/$defs/certificate/$defs/location",
+			[..._#defs."/$defs/certificate/$defs/location"],
+		])
 	})
 
 	#enterprise_policy: close({
-		location?: matchN(1, [_#defs."/$defs/enterprise_policy/$defs/location", [..._#defs."/$defs/enterprise_policy/$defs/location"]])
+		location?: matchN(1, [
+			_#defs."/$defs/enterprise_policy/$defs/location",
+			[..._#defs."/$defs/enterprise_policy/$defs/location"],
+		])
 		type?: string
 	})
 
 	#network_configuration: close({
-		vpc_config?: matchN(1, [_#defs."/$defs/network_configuration/$defs/vpc_config", [..._#defs."/$defs/network_configuration/$defs/vpc_config"]])
+		vpc_config?: matchN(1, [
+			_#defs."/$defs/network_configuration/$defs/vpc_config",
+			[..._#defs."/$defs/network_configuration/$defs/vpc_config"],
+		])
 		network_mode!: string
 	})
 
 	#recording: close({
-		s3_location?: matchN(1, [_#defs."/$defs/recording/$defs/s3_location", [..._#defs."/$defs/recording/$defs/s3_location"]])
+		s3_location?: matchN(1, [
+			_#defs."/$defs/recording/$defs/s3_location",
+			[..._#defs."/$defs/recording/$defs/s3_location"],
+		])
 		enabled?: bool
 	})
 
@@ -65,15 +75,19 @@ aws_bedrockagentcore_browser: {
 	})
 
 	_#defs: "/$defs/certificate/$defs/location": close({
-		secrets_manager?: matchN(1, [_#defs."/$defs/certificate/$defs/location/$defs/secrets_manager", [..._#defs."/$defs/certificate/$defs/location/$defs/secrets_manager"]])
+		secrets_manager?: matchN(1, [
+			_#defs."/$defs/certificate/$defs/location/$defs/secrets_manager",
+			[..._#defs."/$defs/certificate/$defs/location/$defs/secrets_manager"],
+		])
 	})
 
-	_#defs: "/$defs/certificate/$defs/location/$defs/secrets_manager": close({
-		secret_arn!: string
-	})
+	_#defs: "/$defs/certificate/$defs/location/$defs/secrets_manager": close({secret_arn!: string})
 
 	_#defs: "/$defs/enterprise_policy/$defs/location": close({
-		s3?: matchN(1, [_#defs."/$defs/enterprise_policy/$defs/location/$defs/s3", [..._#defs."/$defs/enterprise_policy/$defs/location/$defs/s3"]])
+		s3?: matchN(1, [
+			_#defs."/$defs/enterprise_policy/$defs/location/$defs/s3",
+			[..._#defs."/$defs/enterprise_policy/$defs/location/$defs/s3"],
+		])
 	})
 
 	_#defs: "/$defs/enterprise_policy/$defs/location/$defs/s3": close({
@@ -84,7 +98,7 @@ aws_bedrockagentcore_browser: {
 
 	_#defs: "/$defs/network_configuration/$defs/vpc_config": close({
 		security_groups!: [...string]
-		subnets!: [...string]
+		subnets!:         [...string]
 	})
 
 	_#defs: "/$defs/recording/$defs/s3_location": close({

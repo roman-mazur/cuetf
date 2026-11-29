@@ -7,13 +7,11 @@ aws_kendra_experience: {
 		arn?: string
 		configuration?: [...close({
 			content_source_configuration?: [...close({
-				data_source_ids?: [...string]
+				data_source_ids?:    [...string]
 				direct_put_content?: bool
-				faq_ids?: [...string]
+				faq_ids?:            [...string]
 			})]
-			user_identity_configuration?: [...close({
-				identity_attribute_name?: string
-			})]
+			user_identity_configuration?: [...close({identity_attribute_name?: string})]
 		})]
 		created_at?:  string
 		description?: string

@@ -5,8 +5,8 @@ aws_nat_gateway: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_nat_gateway")
 	close({
 		availability_zone_address?: matchN(1, [#availability_zone_address, [...#availability_zone_address]])
-		timeouts?:      #timeouts
-		allocation_id?: string
+		timeouts?:                  #timeouts
+		allocation_id?:             string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -31,19 +31,19 @@ aws_nat_gateway: {
 			public_ip?:            string
 			status?:               string
 		})]
-		regional_nat_gateway_auto_mode?: string
-		route_table_id?:                 string
-		secondary_allocation_ids?: [...string]
+		regional_nat_gateway_auto_mode?:     string
+		route_table_id?:                     string
+		secondary_allocation_ids?:           [...string]
 		secondary_private_ip_address_count?: number
-		secondary_private_ip_addresses?: [...string]
-		subnet_id?: string
+		secondary_private_ip_addresses?:     [...string]
+		subnet_id?:                          string
 		tags?: [string]:     string
 		tags_all?: [string]: string
 		vpc_id?: string
 	})
 
 	#availability_zone_address: close({
-		allocation_ids?: [...string]
+		allocation_ids?:       [...string]
 		availability_zone?:    string
 		availability_zone_id?: string
 	})

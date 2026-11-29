@@ -4,7 +4,7 @@ aws_launch_template: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_launch_template")
 	close({
-		filter?: matchN(1, [#filter, [...#filter]])
+		filter?:   matchN(1, [#filter, [...#filter]])
 		timeouts?: #timeouts
 		arn?:      string
 
@@ -42,20 +42,14 @@ aws_launch_template: {
 			nested_virtualization?: string
 			threads_per_core?:      number
 		})]
-		credit_specification?: [...close({
-			cpu_credits?: string
-		})]
+		credit_specification?:    [...close({cpu_credits?: string})]
 		default_version?:         number
 		description?:             string
 		disable_api_stop?:        bool
 		disable_api_termination?: bool
 		ebs_optimized?:           string
-		enclave_options?: [...close({
-			enabled?: bool
-		})]
-		hibernation_options?: [...close({
-			configured?: bool
-		})]
+		enclave_options?:         [...close({enabled?: bool})]
+		hibernation_options?:     [...close({configured?: bool})]
 		iam_instance_profile?: [...close({
 			arn?:  string
 			name?: string
@@ -79,24 +73,24 @@ aws_launch_template: {
 				min?: number
 			})]
 			accelerator_manufacturers?: [...string]
-			accelerator_names?: [...string]
+			accelerator_names?:         [...string]
 			accelerator_total_memory_mib?: [...close({
 				max?: number
 				min?: number
 			})]
-			accelerator_types?: [...string]
+			accelerator_types?:      [...string]
 			allowed_instance_types?: [...string]
-			bare_metal?: string
+			bare_metal?:             string
 			baseline_ebs_bandwidth_mbps?: [...close({
 				max?: number
 				min?: number
 			})]
-			burstable_performance?: string
-			cpu_manufacturers?: [...string]
-			excluded_instance_types?: [...string]
-			instance_generations?: [...string]
-			local_storage?: string
-			local_storage_types?: [...string]
+			burstable_performance?:                                   string
+			cpu_manufacturers?:                                       [...string]
+			excluded_instance_types?:                                 [...string]
+			instance_generations?:                                    [...string]
+			local_storage?:                                           string
+			local_storage_types?:                                     [...string]
 			max_spot_price_as_percentage_of_optimal_on_demand_price?: number
 			memory_gib_per_vcpu?: [...close({
 				max?: number
@@ -126,16 +120,12 @@ aws_launch_template: {
 				min?: number
 			})]
 		})]
-		instance_type?:  string
-		kernel_id?:      string
-		key_name?:       string
-		latest_version?: number
-		license_specification?: [...close({
-			license_configuration_arn?: string
-		})]
-		maintenance_options?: [...close({
-			auto_recovery?: string
-		})]
+		instance_type?:         string
+		kernel_id?:             string
+		key_name?:              string
+		latest_version?:        number
+		license_specification?: [...close({license_configuration_arn?: string})]
+		maintenance_options?:   [...close({auto_recovery?: string})]
 		metadata_options?: [...close({
 			http_endpoint?:               string
 			http_protocol_ipv6?:          string
@@ -143,10 +133,8 @@ aws_launch_template: {
 			http_tokens?:                 string
 			instance_metadata_tags?:      string
 		})]
-		monitoring?: [...close({
-			enabled?: bool
-		})]
-		name?: string
+		monitoring?: [...close({enabled?: bool})]
+		name?:       string
 		network_interfaces?: [...close({
 			associate_carrier_ip_address?: string
 			associate_public_ip_address?:  string
@@ -161,23 +149,21 @@ aws_launch_template: {
 			ena_queue_count?:       number
 			interface_type?:        string
 			ipv4_address_count?:    number
-			ipv4_addresses?: [...string]
-			ipv4_prefix_count?: number
-			ipv4_prefixes?: [...string]
-			ipv6_address_count?: number
-			ipv6_addresses?: [...string]
-			ipv6_prefix_count?: number
-			ipv6_prefixes?: [...string]
-			network_card_index?:   number
-			network_interface_id?: string
-			primary_ipv6?:         string
-			private_ip_address?:   string
-			security_groups?: [...string]
-			subnet_id?: string
+			ipv4_addresses?:        [...string]
+			ipv4_prefix_count?:     number
+			ipv4_prefixes?:         [...string]
+			ipv6_address_count?:    number
+			ipv6_addresses?:        [...string]
+			ipv6_prefix_count?:     number
+			ipv6_prefixes?:         [...string]
+			network_card_index?:    number
+			network_interface_id?:  string
+			primary_ipv6?:          string
+			private_ip_address?:    string
+			security_groups?:       [...string]
+			subnet_id?:             string
 		})]
-		network_performance_options?: [...close({
-			bandwidth_weighting?: string
-		})]
+		network_performance_options?: [...close({bandwidth_weighting?: string})]
 		placement?: [...close({
 			affinity?:                string
 			availability_zone?:       string
@@ -201,8 +187,8 @@ aws_launch_template: {
 			interface_type?:           string
 			network_card_index?:       number
 			private_ip_address_count?: number
-			private_ip_addresses?: [...string]
-			secondary_subnet_id?: string
+			private_ip_addresses?:     [...string]
+			secondary_subnet_id?:      string
 		})]
 		security_group_names?: [...string]
 		tag_specifications?: [...close({
@@ -210,16 +196,14 @@ aws_launch_template: {
 			tags?: [string]: string
 		})]
 		tags?: [string]: string
-		user_data?: string
+		user_data?:              string
 		vpc_security_group_ids?: [...string]
 	})
 
 	#filter: close({
-		name!: string
+		name!:   string
 		values!: [...string]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

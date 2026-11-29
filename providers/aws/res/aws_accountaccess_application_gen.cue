@@ -5,8 +5,8 @@ aws_accountaccess_application: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_accountaccess_application")
 	close({
 		identity_source?: matchN(1, [#identity_source, [...#identity_source]])
-		timeouts?: #timeouts
-		arn?:      string
+		timeouts?:        #timeouts
+		arn?:             string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -19,7 +19,10 @@ aws_accountaccess_application: {
 	})
 
 	#identity_source: close({
-		identity_center?: matchN(1, [_#defs."/$defs/identity_source/$defs/identity_center", [..._#defs."/$defs/identity_source/$defs/identity_center"]])
+		identity_center?: matchN(1, [
+			_#defs."/$defs/identity_source/$defs/identity_center",
+			[..._#defs."/$defs/identity_source/$defs/identity_center"],
+		])
 	})
 
 	#timeouts: close({

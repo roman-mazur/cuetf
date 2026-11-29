@@ -6,7 +6,7 @@ aws_vpclattice_target_group_attachment: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_vpclattice_target_group_attachment")
 	close({
-		target!: matchN(1, [#target, list.MaxItems(1) & [_, ...] & [...#target]])
+		target!:   matchN(1, [#target, list.MaxItems(1) & list.MinItems(1) & [...#target]])
 		timeouts?: #timeouts
 		id?:       string
 

@@ -5,16 +5,31 @@ aws_route53_records_exclusive: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_route53_records_exclusive")
 	close({
 		resource_record_set?: matchN(1, [#resource_record_set, [...#resource_record_set]])
-		timeouts?: #timeouts
-		zone_id!:  string
+		timeouts?:            #timeouts
+		zone_id!:             string
 	})
 
 	#resource_record_set: close({
-		alias_target?: matchN(1, [_#defs."/$defs/resource_record_set/$defs/alias_target", [..._#defs."/$defs/resource_record_set/$defs/alias_target"]])
-		cidr_routing_config?: matchN(1, [_#defs."/$defs/resource_record_set/$defs/cidr_routing_config", [..._#defs."/$defs/resource_record_set/$defs/cidr_routing_config"]])
-		geolocation?: matchN(1, [_#defs."/$defs/resource_record_set/$defs/geolocation", [..._#defs."/$defs/resource_record_set/$defs/geolocation"]])
-		geoproximity_location?: matchN(1, [_#defs."/$defs/resource_record_set/$defs/geoproximity_location", [..._#defs."/$defs/resource_record_set/$defs/geoproximity_location"]])
-		resource_records?: matchN(1, [_#defs."/$defs/resource_record_set/$defs/resource_records", [..._#defs."/$defs/resource_record_set/$defs/resource_records"]])
+		alias_target?: matchN(1, [
+			_#defs."/$defs/resource_record_set/$defs/alias_target",
+			[..._#defs."/$defs/resource_record_set/$defs/alias_target"],
+		])
+		cidr_routing_config?: matchN(1, [
+			_#defs."/$defs/resource_record_set/$defs/cidr_routing_config",
+			[..._#defs."/$defs/resource_record_set/$defs/cidr_routing_config"],
+		])
+		geolocation?: matchN(1, [
+			_#defs."/$defs/resource_record_set/$defs/geolocation",
+			[..._#defs."/$defs/resource_record_set/$defs/geolocation"],
+		])
+		geoproximity_location?: matchN(1, [
+			_#defs."/$defs/resource_record_set/$defs/geoproximity_location",
+			[..._#defs."/$defs/resource_record_set/$defs/geoproximity_location"],
+		])
+		resource_records?: matchN(1, [
+			_#defs."/$defs/resource_record_set/$defs/resource_records",
+			[..._#defs."/$defs/resource_record_set/$defs/resource_records"],
+		])
 		failover?:                   string
 		health_check_id?:            string
 		multi_value_answer?:         bool
@@ -59,7 +74,10 @@ aws_route53_records_exclusive: {
 	})
 
 	_#defs: "/$defs/resource_record_set/$defs/geoproximity_location": close({
-		coordinates?: matchN(1, [_#defs."/$defs/resource_record_set/$defs/geoproximity_location/$defs/coordinates", [..._#defs."/$defs/resource_record_set/$defs/geoproximity_location/$defs/coordinates"]])
+		coordinates?: matchN(1, [
+			_#defs."/$defs/resource_record_set/$defs/geoproximity_location/$defs/coordinates",
+			[..._#defs."/$defs/resource_record_set/$defs/geoproximity_location/$defs/coordinates"],
+		])
 		aws_region?:       string
 		bias?:             number
 		local_zone_group?: string
@@ -70,7 +88,5 @@ aws_route53_records_exclusive: {
 		longitude!: string
 	})
 
-	_#defs: "/$defs/resource_record_set/$defs/resource_records": close({
-		value!: string
-	})
+	_#defs: "/$defs/resource_record_set/$defs/resource_records": close({value!: string})
 }

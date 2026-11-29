@@ -5,7 +5,7 @@ aws_elasticache_user: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_elasticache_user")
 	close({
 		authentication_mode?: matchN(1, [#authentication_mode, [...#authentication_mode]])
-		access_string?: string
+		access_string?:       string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -15,9 +15,9 @@ aws_elasticache_user: {
 		engine?:               string
 		id?:                   string
 		no_password_required?: bool
-		passwords?: [...string]
-		user_id!:   string
-		user_name?: string
+		passwords?:            [...string]
+		user_id!:              string
+		user_name?:            string
 	})
 
 	#authentication_mode: close({

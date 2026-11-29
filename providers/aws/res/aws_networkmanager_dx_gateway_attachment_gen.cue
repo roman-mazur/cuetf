@@ -11,12 +11,12 @@ aws_networkmanager_dx_gateway_attachment: {
 		core_network_arn?:              string
 		core_network_id!:               string
 		direct_connect_gateway_arn!:    string
-		edge_locations!: [...string]
-		id?:                   string
-		owner_account_id?:     string
-		routing_policy_label?: string
-		segment_name?:         string
-		state?:                string
+		edge_locations!:                [...string]
+		id?:                            string
+		owner_account_id?:              string
+		routing_policy_label?:          string
+		segment_name?:                  string
+		state?:                         string
 		tags?: [string]:     string
 		tags_all?: [string]: string
 	})

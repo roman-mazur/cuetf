@@ -5,9 +5,9 @@ aws_appfabric_app_authorization: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_appfabric_app_authorization")
 	close({
 		credential?: matchN(1, [#credential, [...#credential]])
-		tenant?: matchN(1, [#tenant, [...#tenant]])
-		timeouts?: #timeouts
-		app!:      string
+		tenant?:     matchN(1, [#tenant, [...#tenant]])
+		timeouts?:   #timeouts
+		app!:        string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -27,8 +27,14 @@ aws_appfabric_app_authorization: {
 	})
 
 	#credential: close({
-		api_key_credential?: matchN(1, [_#defs."/$defs/credential/$defs/api_key_credential", [..._#defs."/$defs/credential/$defs/api_key_credential"]])
-		oauth2_credential?: matchN(1, [_#defs."/$defs/credential/$defs/oauth2_credential", [..._#defs."/$defs/credential/$defs/oauth2_credential"]])
+		api_key_credential?: matchN(1, [
+			_#defs."/$defs/credential/$defs/api_key_credential",
+			[..._#defs."/$defs/credential/$defs/api_key_credential"],
+		])
+		oauth2_credential?: matchN(1, [
+			_#defs."/$defs/credential/$defs/oauth2_credential",
+			[..._#defs."/$defs/credential/$defs/oauth2_credential"],
+		])
 	})
 
 	#tenant: close({
@@ -58,9 +64,7 @@ aws_appfabric_app_authorization: {
 		update?: string
 	})
 
-	_#defs: "/$defs/credential/$defs/api_key_credential": close({
-		api_key!: string
-	})
+	_#defs: "/$defs/credential/$defs/api_key_credential": close({api_key!: string})
 
 	_#defs: "/$defs/credential/$defs/oauth2_credential": close({
 		client_id!:     string

@@ -11,10 +11,10 @@ aws_apprunner_vpc_connector: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?: string
+		region?:          string
 		security_groups!: [...string]
-		status?: string
-		subnets!: [...string]
+		status?:          string
+		subnets!:         [...string]
 		tags?: [string]:     string
 		tags_all?: [string]: string
 		vpc_connector_name!:     string

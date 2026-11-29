@@ -7,7 +7,7 @@ aws_cognito_identity_pool_roles_attachment: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_cognito_identity_pool_roles_attachment")
 	close({
 		role_mapping?: matchN(1, [#role_mapping, [...#role_mapping]])
-		id?: string
+		id?:           string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -19,7 +19,10 @@ aws_cognito_identity_pool_roles_attachment: {
 	})
 
 	#role_mapping: close({
-		mapping_rule?: matchN(1, [_#defs."/$defs/role_mapping/$defs/mapping_rule", list.MaxItems(25) & [..._#defs."/$defs/role_mapping/$defs/mapping_rule"]])
+		mapping_rule?: matchN(1, [
+			_#defs."/$defs/role_mapping/$defs/mapping_rule",
+			list.MaxItems(25) & [..._#defs."/$defs/role_mapping/$defs/mapping_rule"],
+		])
 		ambiguous_role_resolution?: string
 		identity_provider!:         string
 		type!:                      string

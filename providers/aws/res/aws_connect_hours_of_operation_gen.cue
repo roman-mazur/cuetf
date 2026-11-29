@@ -6,8 +6,8 @@ aws_connect_hours_of_operation: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_connect_hours_of_operation")
 	close({
-		config!: matchN(1, [#config, [_, ...] & [...#config]])
-		arn?: string
+		config!: matchN(1, [#config, list.MinItems(1) & [...#config]])
+		arn?:    string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -25,8 +25,14 @@ aws_connect_hours_of_operation: {
 	})
 
 	#config: close({
-		end_time!: matchN(1, [_#defs."/$defs/config/$defs/end_time", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/config/$defs/end_time"]])
-		start_time!: matchN(1, [_#defs."/$defs/config/$defs/start_time", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/config/$defs/start_time"]])
+		end_time!: matchN(1, [
+			_#defs."/$defs/config/$defs/end_time",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/config/$defs/end_time"],
+		])
+		start_time!: matchN(1, [
+			_#defs."/$defs/config/$defs/start_time",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/config/$defs/start_time"],
+		])
 		day!: string
 	})
 

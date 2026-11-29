@@ -4,13 +4,13 @@ aws_eks_access_entry: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_eks_access_entry")
 	close({
-		access_entry_arn?: string
-		cluster_name!:     string
-		created_at?:       string
-		id?:               string
+		access_entry_arn?:  string
+		cluster_name!:      string
+		created_at?:        string
+		id?:                string
 		kubernetes_groups?: [...string]
-		modified_at?:   string
-		principal_arn!: string
+		modified_at?:       string
+		principal_arn!:     string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

@@ -6,8 +6,8 @@ aws_networkmanager_device: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_networkmanager_device")
 	close({
-		aws_location?: matchN(1, [#aws_location, list.MaxItems(1) & [...#aws_location]])
-		location?: matchN(1, [#location, list.MaxItems(1) & [...#location]])
+		aws_location?:      matchN(1, [#aws_location, list.MaxItems(1) & [...#aws_location]])
+		location?:          matchN(1, [#location, list.MaxItems(1) & [...#location]])
 		timeouts?:          #timeouts
 		arn?:               string
 		description?:       string

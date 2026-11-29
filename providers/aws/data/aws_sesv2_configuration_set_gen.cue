@@ -22,24 +22,16 @@ aws_sesv2_configuration_set: {
 			last_fresh_start?:           string
 			reputation_metrics_enabled?: bool
 		})]
-		sending_options?: [...close({
-			sending_enabled?: bool
-		})]
-		suppression_options?: [...close({
-			suppressed_reasons?: [...string]
-		})]
+		sending_options?:     [...close({sending_enabled?: bool})]
+		suppression_options?: [...close({suppressed_reasons?: [...string]})]
 		tags?: [string]: string
 		tracking_options?: [...close({
 			custom_redirect_domain?: string
 			https_policy?:           string
 		})]
 		vdm_options?: [...close({
-			dashboard_options?: [...close({
-				engagement_metrics?: string
-			})]
-			guardian_options?: [...close({
-				optimized_shared_delivery?: string
-			})]
+			dashboard_options?: [...close({engagement_metrics?: string})]
+			guardian_options?:  [...close({optimized_shared_delivery?: string})]
 		})]
 	})
 }

@@ -6,7 +6,7 @@ aws_resiliencehubv2_service: {
 	close({
 		arn!: string
 		associated_system?: [...close({
-			system_arn?: string
+			system_arn?:       string
 			user_journey_ids?: [...string]
 		})]
 		description?: string
@@ -25,7 +25,7 @@ aws_resiliencehubv2_service: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?: string
+		region?:  string
 		regions?: [...string]
 		tags?: [string]: string
 	})

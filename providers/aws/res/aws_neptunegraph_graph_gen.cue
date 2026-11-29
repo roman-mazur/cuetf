@@ -4,9 +4,9 @@ aws_neptunegraph_graph: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_neptunegraph_graph")
 	close({
-		timeouts?: #timeouts
+		timeouts?:                    #timeouts
 		vector_search_configuration?: matchN(1, [#vector_search_configuration, [...#vector_search_configuration]])
-		arn?: string
+		arn?:                         string
 
 		// A value that indicates whether the graph has deletion protection enabled. The
 		// graph can't be deleted when deletion protection is enabled.

@@ -5,7 +5,7 @@ aws_s3tables_table: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_s3tables_table")
 	close({
 		metadata?: matchN(1, [#metadata, [...#metadata]])
-		arn?: string
+		arn?:      string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -21,10 +21,8 @@ aws_s3tables_table: {
 		format!: string
 		maintenance_configuration?: close({
 			iceberg_compaction?: close({
-				settings?: close({
-					target_file_size_mb?: number
-				})
-				status?: string
+				settings?: close({target_file_size_mb?: number})
+				status?:   string
 			})
 			iceberg_snapshot_management?: close({
 				settings?: close({
@@ -48,12 +46,15 @@ aws_s3tables_table: {
 		warehouse_location?: string
 	})
 
-	#metadata: close({
-		iceberg?: matchN(1, [_#defs."/$defs/metadata/$defs/iceberg", [..._#defs."/$defs/metadata/$defs/iceberg"]])
-	})
+	#metadata: close(
+		{iceberg?: matchN(1, [_#defs."/$defs/metadata/$defs/iceberg", [..._#defs."/$defs/metadata/$defs/iceberg"]])},
+	)
 
 	_#defs: "/$defs/metadata/$defs/iceberg": close({
-		schema?: matchN(1, [_#defs."/$defs/metadata/$defs/iceberg/$defs/schema", [..._#defs."/$defs/metadata/$defs/iceberg/$defs/schema"]])
+		schema?: matchN(1, [
+			_#defs."/$defs/metadata/$defs/iceberg/$defs/schema",
+			[..._#defs."/$defs/metadata/$defs/iceberg/$defs/schema"],
+		])
 
 		// A map of configuration properties for the Iceberg table, for example
 		// `write.distribution-mode` and `write.sort-order`.
@@ -61,7 +62,10 @@ aws_s3tables_table: {
 	})
 
 	_#defs: "/$defs/metadata/$defs/iceberg/$defs/schema": close({
-		field?: matchN(1, [_#defs."/$defs/metadata/$defs/iceberg/$defs/schema/$defs/field", [..._#defs."/$defs/metadata/$defs/iceberg/$defs/schema/$defs/field"]])
+		field?: matchN(1, [
+			_#defs."/$defs/metadata/$defs/iceberg/$defs/schema/$defs/field",
+			[..._#defs."/$defs/metadata/$defs/iceberg/$defs/schema/$defs/field"],
+		])
 	})
 
 	_#defs: "/$defs/metadata/$defs/iceberg/$defs/schema/$defs/field": close({

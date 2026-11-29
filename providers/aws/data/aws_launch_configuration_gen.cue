@@ -50,7 +50,7 @@ aws_launch_configuration: {
 			volume_type?:           string
 		})]
 		security_groups?: [...string]
-		spot_price?: string
-		user_data?:  string
+		spot_price?:      string
+		user_data?:       string
 	})
 }

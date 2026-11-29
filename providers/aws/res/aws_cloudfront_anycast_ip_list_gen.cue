@@ -4,13 +4,13 @@ aws_cloudfront_anycast_ip_list: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_cloudfront_anycast_ip_list")
 	close({
-		timeouts?: #timeouts
+		timeouts?:    #timeouts
 		anycast_ips?: [...string]
-		arn?:      string
-		etag?:     string
-		id?:       string
-		ip_count!: number
-		name!:     string
+		arn?:         string
+		etag?:        string
+		id?:          string
+		ip_count!:    number
+		name!:        string
 		tags?: [string]:     string
 		tags_all?: [string]: string
 	})

@@ -30,7 +30,5 @@ aws_kms_key: {
 		xks_key_id?: string
 	})
 
-	#timeouts: close({
-		create?: string
-	})
+	#timeouts: close({create?: string})
 }

@@ -5,8 +5,8 @@ aws_bedrockdataautomation_library: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_bedrockdataautomation_library")
 	close({
 		encryption_configuration?: matchN(1, [#encryption_configuration, [...#encryption_configuration]])
-		timeouts?: #timeouts
-		arn?:      string
+		timeouts?:                 #timeouts
+		arn?:                      string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

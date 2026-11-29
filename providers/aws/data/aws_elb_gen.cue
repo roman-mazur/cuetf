@@ -10,8 +10,8 @@ aws_elb: {
 			enabled?:       bool
 			interval?:      number
 		})]
-		arn?: string
-		availability_zones?: [...string]
+		arn?:                         string
+		availability_zones?:          [...string]
 		connection_draining?:         bool
 		connection_draining_timeout?: number
 		cross_zone_load_balancing?:   bool
@@ -26,8 +26,8 @@ aws_elb: {
 		})]
 		id?:           string
 		idle_timeout?: number
-		instances?: [...string]
-		internal?: bool
+		instances?:    [...string]
+		internal?:     bool
 		listener?: [...close({
 			instance_port?:      number
 			instance_protocol?:  string
@@ -41,11 +41,11 @@ aws_elb: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?: string
-		security_groups?: [...string]
+		region?:                   string
+		security_groups?:          [...string]
 		source_security_group?:    string
 		source_security_group_id?: string
-		subnets?: [...string]
+		subnets?:                  [...string]
 		tags?: [string]: string
 		zone_id?: string
 	})

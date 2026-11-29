@@ -4,10 +4,10 @@ aws_bedrockagentcore_code_interpreter: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_bedrockagentcore_code_interpreter")
 	close({
-		certificate?: matchN(1, [#certificate, [...#certificate]])
+		certificate?:           matchN(1, [#certificate, [...#certificate]])
 		network_configuration?: matchN(1, [#network_configuration, [...#network_configuration]])
-		timeouts?:             #timeouts
-		code_interpreter_arn?: string
+		timeouts?:              #timeouts
+		code_interpreter_arn?:  string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -23,11 +23,17 @@ aws_bedrockagentcore_code_interpreter: {
 	})
 
 	#certificate: close({
-		location?: matchN(1, [_#defs."/$defs/certificate/$defs/location", [..._#defs."/$defs/certificate/$defs/location"]])
+		location?: matchN(1, [
+			_#defs."/$defs/certificate/$defs/location",
+			[..._#defs."/$defs/certificate/$defs/location"],
+		])
 	})
 
 	#network_configuration: close({
-		vpc_config?: matchN(1, [_#defs."/$defs/network_configuration/$defs/vpc_config", [..._#defs."/$defs/network_configuration/$defs/vpc_config"]])
+		vpc_config?: matchN(1, [
+			_#defs."/$defs/network_configuration/$defs/vpc_config",
+			[..._#defs."/$defs/network_configuration/$defs/vpc_config"],
+		])
 		network_mode!: string
 	})
 
@@ -48,15 +54,16 @@ aws_bedrockagentcore_code_interpreter: {
 	})
 
 	_#defs: "/$defs/certificate/$defs/location": close({
-		secrets_manager?: matchN(1, [_#defs."/$defs/certificate/$defs/location/$defs/secrets_manager", [..._#defs."/$defs/certificate/$defs/location/$defs/secrets_manager"]])
+		secrets_manager?: matchN(1, [
+			_#defs."/$defs/certificate/$defs/location/$defs/secrets_manager",
+			[..._#defs."/$defs/certificate/$defs/location/$defs/secrets_manager"],
+		])
 	})
 
-	_#defs: "/$defs/certificate/$defs/location/$defs/secrets_manager": close({
-		secret_arn!: string
-	})
+	_#defs: "/$defs/certificate/$defs/location/$defs/secrets_manager": close({secret_arn!: string})
 
 	_#defs: "/$defs/network_configuration/$defs/vpc_config": close({
 		security_groups!: [...string]
-		subnets!: [...string]
+		subnets!:         [...string]
 	})
 }

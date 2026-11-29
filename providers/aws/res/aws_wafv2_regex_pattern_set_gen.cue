@@ -5,7 +5,7 @@ aws_wafv2_regex_pattern_set: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_wafv2_regex_pattern_set")
 	close({
 		regular_expression?: matchN(1, [#regular_expression, [...#regular_expression]])
-		arn?: string
+		arn?:                string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -22,7 +22,5 @@ aws_wafv2_regex_pattern_set: {
 		tags_all?: [string]: string
 	})
 
-	#regular_expression: close({
-		regex_string!: string
-	})
+	#regular_expression: close({regex_string!: string})
 }

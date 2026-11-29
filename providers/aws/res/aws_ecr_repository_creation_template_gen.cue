@@ -7,7 +7,10 @@ aws_ecr_repository_creation_template: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_ecr_repository_creation_template")
 	close({
 		encryption_configuration?: matchN(1, [#encryption_configuration, [...#encryption_configuration]])
-		image_tag_mutability_exclusion_filter?: matchN(1, [#image_tag_mutability_exclusion_filter, list.MaxItems(5) & [...#image_tag_mutability_exclusion_filter]])
+		image_tag_mutability_exclusion_filter?: matchN(1, [
+			#image_tag_mutability_exclusion_filter,
+			list.MaxItems(5) & [...#image_tag_mutability_exclusion_filter],
+		])
 		applied_for!: [...string]
 
 		// Region where this resource will be

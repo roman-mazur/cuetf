@@ -11,9 +11,9 @@ aws_ecrpublic_images: {
 			image_manifest_media_type?: string
 			image_pushed_at?:           string
 			image_size_in_bytes?:       number
-			image_tags?: [...string]
-			registry_id?:     string
-			repository_name?: string
+			image_tags?:                [...string]
+			registry_id?:               string
+			repository_name?:           string
 		})]
 
 		// Region where this resource will be

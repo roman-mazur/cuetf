@@ -17,8 +17,8 @@ aws_ecs_service: {
 		deployment_configuration?: [...close({
 			alarms?: [...close({
 				alarm_names?: [...string]
-				enable?:   bool
-				rollback?: bool
+				enable?:      bool
+				rollback?:    bool
 			})]
 			bake_time_in_minutes?: string
 			canary_configuration?: [...close({
@@ -30,11 +30,11 @@ aws_ecs_service: {
 				rollback?: bool
 			})]
 			lifecycle_hook?: [...close({
-				hook_details?:    string
-				hook_target_arn?: string
+				hook_details?:     string
+				hook_target_arn?:  string
 				lifecycle_stages?: [...string]
-				role_arn?:    string
-				target_type?: string
+				role_arn?:         string
+				target_type?:      string
 				timeout_configuration?: [...close({
 					action?:             string
 					timeout_in_minutes?: string
@@ -48,9 +48,7 @@ aws_ecs_service: {
 			minimum_healthy_percent?: number
 			strategy?:                string
 		})]
-		deployment_controller?: [...close({
-			type?: string
-		})]
+		deployment_controller?: [...close({type?: string})]
 		deployments?: [...close({
 			created_at?:      string
 			desired_count?:   number
@@ -87,8 +85,8 @@ aws_ecs_service: {
 		})]
 		network_configuration?: [...close({
 			assign_public_ip?: bool
-			security_groups?: [...string]
-			subnets?: [...string]
+			security_groups?:  [...string]
+			subnets?:          [...string]
 		})]
 		ordered_placement_strategy?: [...close({
 			field?: string

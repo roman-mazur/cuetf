@@ -11,12 +11,12 @@ aws_securityhub_security_controls: {
 		region?: string
 		security_control_definitions?: [...close({
 			current_region_availability?: string
-			customizable_properties?: [...string]
-			description?:         string
-			remediation_url?:     string
-			security_control_id?: string
-			severity_rating?:     string
-			title?:               string
+			customizable_properties?:     [...string]
+			description?:                 string
+			remediation_url?:             string
+			security_control_id?:         string
+			severity_rating?:             string
+			title?:                       string
 		})]
 		standards_arn?: string
 	})

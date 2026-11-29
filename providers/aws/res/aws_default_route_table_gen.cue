@@ -15,7 +15,7 @@ aws_default_route_table: {
 		default_route_table_id!: string
 		id?:                     string
 		owner_id?:               string
-		propagating_vgws?: [...string]
+		propagating_vgws?:       [...string]
 		route?: [...close({
 			cidr_block?:                 string
 			core_network_arn?:           string

@@ -14,8 +14,8 @@ aws_observabilityadmin_telemetry_evaluation_for_organization: {
 		region?:         string
 		failure_reason?: string
 		home_region?:    string
-		regions?: [...string]
-		status?: string
+		regions?:        [...string]
+		status?:         string
 	})
 
 	#timeouts: close({

@@ -6,10 +6,10 @@ aws_lb_listener: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_lb_listener")
 	close({
-		default_action!: matchN(1, [#default_action, [_, ...] & [...#default_action]])
+		default_action!:        matchN(1, [#default_action, list.MinItems(1) & [...#default_action]])
 		mutual_authentication?: matchN(1, [#mutual_authentication, list.MaxItems(1) & [...#mutual_authentication]])
-		timeouts?:    #timeouts
-		alpn_policy?: string
+		timeouts?:              #timeouts
+		alpn_policy?:           string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -48,12 +48,30 @@ aws_lb_listener: {
 	})
 
 	#default_action: close({
-		authenticate_cognito?: matchN(1, [_#defs."/$defs/default_action/$defs/authenticate_cognito", list.MaxItems(1) & [..._#defs."/$defs/default_action/$defs/authenticate_cognito"]])
-		authenticate_oidc?: matchN(1, [_#defs."/$defs/default_action/$defs/authenticate_oidc", list.MaxItems(1) & [..._#defs."/$defs/default_action/$defs/authenticate_oidc"]])
-		fixed_response?: matchN(1, [_#defs."/$defs/default_action/$defs/fixed_response", list.MaxItems(1) & [..._#defs."/$defs/default_action/$defs/fixed_response"]])
-		forward?: matchN(1, [_#defs."/$defs/default_action/$defs/forward", list.MaxItems(1) & [..._#defs."/$defs/default_action/$defs/forward"]])
-		jwt_validation?: matchN(1, [_#defs."/$defs/default_action/$defs/jwt_validation", list.MaxItems(1) & [..._#defs."/$defs/default_action/$defs/jwt_validation"]])
-		redirect?: matchN(1, [_#defs."/$defs/default_action/$defs/redirect", list.MaxItems(1) & [..._#defs."/$defs/default_action/$defs/redirect"]])
+		authenticate_cognito?: matchN(1, [
+			_#defs."/$defs/default_action/$defs/authenticate_cognito",
+			list.MaxItems(1) & [..._#defs."/$defs/default_action/$defs/authenticate_cognito"],
+		])
+		authenticate_oidc?: matchN(1, [
+			_#defs."/$defs/default_action/$defs/authenticate_oidc",
+			list.MaxItems(1) & [..._#defs."/$defs/default_action/$defs/authenticate_oidc"],
+		])
+		fixed_response?: matchN(1, [
+			_#defs."/$defs/default_action/$defs/fixed_response",
+			list.MaxItems(1) & [..._#defs."/$defs/default_action/$defs/fixed_response"],
+		])
+		forward?: matchN(1, [
+			_#defs."/$defs/default_action/$defs/forward",
+			list.MaxItems(1) & [..._#defs."/$defs/default_action/$defs/forward"],
+		])
+		jwt_validation?: matchN(1, [
+			_#defs."/$defs/default_action/$defs/jwt_validation",
+			list.MaxItems(1) & [..._#defs."/$defs/default_action/$defs/jwt_validation"],
+		])
+		redirect?: matchN(1, [
+			_#defs."/$defs/default_action/$defs/redirect",
+			list.MaxItems(1) & [..._#defs."/$defs/default_action/$defs/redirect"],
+		])
 		order?:            number
 		target_group_arn?: string
 		type!:             string
@@ -103,8 +121,14 @@ aws_lb_listener: {
 	})
 
 	_#defs: "/$defs/default_action/$defs/forward": close({
-		stickiness?: matchN(1, [_#defs."/$defs/default_action/$defs/forward/$defs/stickiness", list.MaxItems(1) & [..._#defs."/$defs/default_action/$defs/forward/$defs/stickiness"]])
-		target_group!: matchN(1, [_#defs."/$defs/default_action/$defs/forward/$defs/target_group", list.MaxItems(5) & [_, ...] & [..._#defs."/$defs/default_action/$defs/forward/$defs/target_group"]])
+		stickiness?: matchN(1, [
+			_#defs."/$defs/default_action/$defs/forward/$defs/stickiness",
+			list.MaxItems(1) & [..._#defs."/$defs/default_action/$defs/forward/$defs/stickiness"],
+		])
+		target_group!: matchN(1, [
+			_#defs."/$defs/default_action/$defs/forward/$defs/target_group",
+			list.MaxItems(5) & list.MinItems(1) & [..._#defs."/$defs/default_action/$defs/forward/$defs/target_group"],
+		])
 	})
 
 	_#defs: "/$defs/default_action/$defs/forward/$defs/stickiness": close({
@@ -118,7 +142,10 @@ aws_lb_listener: {
 	})
 
 	_#defs: "/$defs/default_action/$defs/jwt_validation": close({
-		additional_claim?: matchN(1, [_#defs."/$defs/default_action/$defs/jwt_validation/$defs/additional_claim", list.MaxItems(10) & [..._#defs."/$defs/default_action/$defs/jwt_validation/$defs/additional_claim"]])
+		additional_claim?: matchN(1, [
+			_#defs."/$defs/default_action/$defs/jwt_validation/$defs/additional_claim",
+			list.MaxItems(10) & [..._#defs."/$defs/default_action/$defs/jwt_validation/$defs/additional_claim"],
+		])
 		issuer!:        string
 		jwks_endpoint!: string
 	})

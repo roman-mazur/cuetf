@@ -6,8 +6,11 @@ aws_scheduler_schedule: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_scheduler_schedule")
 	close({
-		flexible_time_window!: matchN(1, [#flexible_time_window, list.MaxItems(1) & [_, ...] & [...#flexible_time_window]])
-		target!: matchN(1, [#target, list.MaxItems(1) & [_, ...] & [...#target]])
+		flexible_time_window!: matchN(1, [
+			#flexible_time_window,
+			list.MaxItems(1) & list.MinItems(1) & [...#flexible_time_window],
+		])
+		target!:                  matchN(1, [#target, list.MaxItems(1) & list.MinItems(1) & [...#target]])
 		action_after_completion?: string
 
 		// Region where this resource will be
@@ -35,27 +38,58 @@ aws_scheduler_schedule: {
 	})
 
 	#target: close({
-		dead_letter_config?: matchN(1, [_#defs."/$defs/target/$defs/dead_letter_config", list.MaxItems(1) & [..._#defs."/$defs/target/$defs/dead_letter_config"]])
-		ecs_parameters?: matchN(1, [_#defs."/$defs/target/$defs/ecs_parameters", list.MaxItems(1) & [..._#defs."/$defs/target/$defs/ecs_parameters"]])
-		eventbridge_parameters?: matchN(1, [_#defs."/$defs/target/$defs/eventbridge_parameters", list.MaxItems(1) & [..._#defs."/$defs/target/$defs/eventbridge_parameters"]])
-		kinesis_parameters?: matchN(1, [_#defs."/$defs/target/$defs/kinesis_parameters", list.MaxItems(1) & [..._#defs."/$defs/target/$defs/kinesis_parameters"]])
-		retry_policy?: matchN(1, [_#defs."/$defs/target/$defs/retry_policy", list.MaxItems(1) & [..._#defs."/$defs/target/$defs/retry_policy"]])
-		sagemaker_pipeline_parameters?: matchN(1, [_#defs."/$defs/target/$defs/sagemaker_pipeline_parameters", list.MaxItems(1) & [..._#defs."/$defs/target/$defs/sagemaker_pipeline_parameters"]])
-		sqs_parameters?: matchN(1, [_#defs."/$defs/target/$defs/sqs_parameters", list.MaxItems(1) & [..._#defs."/$defs/target/$defs/sqs_parameters"]])
+		dead_letter_config?: matchN(1, [
+			_#defs."/$defs/target/$defs/dead_letter_config",
+			list.MaxItems(1) & [..._#defs."/$defs/target/$defs/dead_letter_config"],
+		])
+		ecs_parameters?: matchN(1, [
+			_#defs."/$defs/target/$defs/ecs_parameters",
+			list.MaxItems(1) & [..._#defs."/$defs/target/$defs/ecs_parameters"],
+		])
+		eventbridge_parameters?: matchN(1, [
+			_#defs."/$defs/target/$defs/eventbridge_parameters",
+			list.MaxItems(1) & [..._#defs."/$defs/target/$defs/eventbridge_parameters"],
+		])
+		kinesis_parameters?: matchN(1, [
+			_#defs."/$defs/target/$defs/kinesis_parameters",
+			list.MaxItems(1) & [..._#defs."/$defs/target/$defs/kinesis_parameters"],
+		])
+		retry_policy?: matchN(1, [
+			_#defs."/$defs/target/$defs/retry_policy",
+			list.MaxItems(1) & [..._#defs."/$defs/target/$defs/retry_policy"],
+		])
+		sagemaker_pipeline_parameters?: matchN(1, [
+			_#defs."/$defs/target/$defs/sagemaker_pipeline_parameters",
+			list.MaxItems(1) & [..._#defs."/$defs/target/$defs/sagemaker_pipeline_parameters"],
+		])
+		sqs_parameters?: matchN(1, [
+			_#defs."/$defs/target/$defs/sqs_parameters",
+			list.MaxItems(1) & [..._#defs."/$defs/target/$defs/sqs_parameters"],
+		])
 		arn!:      string
 		input?:    string
 		role_arn!: string
 	})
 
-	_#defs: "/$defs/target/$defs/dead_letter_config": close({
-		arn!: string
-	})
+	_#defs: "/$defs/target/$defs/dead_letter_config": close({arn!: string})
 
 	_#defs: "/$defs/target/$defs/ecs_parameters": close({
-		capacity_provider_strategy?: matchN(1, [_#defs."/$defs/target/$defs/ecs_parameters/$defs/capacity_provider_strategy", list.MaxItems(6) & [..._#defs."/$defs/target/$defs/ecs_parameters/$defs/capacity_provider_strategy"]])
-		network_configuration?: matchN(1, [_#defs."/$defs/target/$defs/ecs_parameters/$defs/network_configuration", list.MaxItems(1) & [..._#defs."/$defs/target/$defs/ecs_parameters/$defs/network_configuration"]])
-		placement_constraints?: matchN(1, [_#defs."/$defs/target/$defs/ecs_parameters/$defs/placement_constraints", list.MaxItems(10) & [..._#defs."/$defs/target/$defs/ecs_parameters/$defs/placement_constraints"]])
-		placement_strategy?: matchN(1, [_#defs."/$defs/target/$defs/ecs_parameters/$defs/placement_strategy", list.MaxItems(5) & [..._#defs."/$defs/target/$defs/ecs_parameters/$defs/placement_strategy"]])
+		capacity_provider_strategy?: matchN(1, [
+			_#defs."/$defs/target/$defs/ecs_parameters/$defs/capacity_provider_strategy",
+			list.MaxItems(6) & [..._#defs."/$defs/target/$defs/ecs_parameters/$defs/capacity_provider_strategy"],
+		])
+		network_configuration?: matchN(1, [
+			_#defs."/$defs/target/$defs/ecs_parameters/$defs/network_configuration",
+			list.MaxItems(1) & [..._#defs."/$defs/target/$defs/ecs_parameters/$defs/network_configuration"],
+		])
+		placement_constraints?: matchN(1, [
+			_#defs."/$defs/target/$defs/ecs_parameters/$defs/placement_constraints",
+			list.MaxItems(10) & [..._#defs."/$defs/target/$defs/ecs_parameters/$defs/placement_constraints"],
+		])
+		placement_strategy?: matchN(1, [
+			_#defs."/$defs/target/$defs/ecs_parameters/$defs/placement_strategy",
+			list.MaxItems(5) & [..._#defs."/$defs/target/$defs/ecs_parameters/$defs/placement_strategy"],
+		])
 		enable_ecs_managed_tags?: bool
 		enable_execute_command?:  bool
 		group?:                   string
@@ -76,8 +110,8 @@ aws_scheduler_schedule: {
 
 	_#defs: "/$defs/target/$defs/ecs_parameters/$defs/network_configuration": close({
 		assign_public_ip?: bool
-		security_groups?: [...string]
-		subnets!: [...string]
+		security_groups?:  [...string]
+		subnets!:          [...string]
 	})
 
 	_#defs: "/$defs/target/$defs/ecs_parameters/$defs/placement_constraints": close({
@@ -95,9 +129,7 @@ aws_scheduler_schedule: {
 		source!:      string
 	})
 
-	_#defs: "/$defs/target/$defs/kinesis_parameters": close({
-		partition_key!: string
-	})
+	_#defs: "/$defs/target/$defs/kinesis_parameters": close({partition_key!: string})
 
 	_#defs: "/$defs/target/$defs/retry_policy": close({
 		maximum_event_age_in_seconds?: number
@@ -105,7 +137,12 @@ aws_scheduler_schedule: {
 	})
 
 	_#defs: "/$defs/target/$defs/sagemaker_pipeline_parameters": close({
-		pipeline_parameter?: matchN(1, [_#defs."/$defs/target/$defs/sagemaker_pipeline_parameters/$defs/pipeline_parameter", list.MaxItems(200) & [..._#defs."/$defs/target/$defs/sagemaker_pipeline_parameters/$defs/pipeline_parameter"]])
+		pipeline_parameter?: matchN(1, [
+			_#defs."/$defs/target/$defs/sagemaker_pipeline_parameters/$defs/pipeline_parameter",
+			list.MaxItems(200) & [
+				..._#defs."/$defs/target/$defs/sagemaker_pipeline_parameters/$defs/pipeline_parameter"
+			],
+		])
 	})
 
 	_#defs: "/$defs/target/$defs/sagemaker_pipeline_parameters/$defs/pipeline_parameter": close({
@@ -113,7 +150,5 @@ aws_scheduler_schedule: {
 		value!: string
 	})
 
-	_#defs: "/$defs/target/$defs/sqs_parameters": close({
-		message_group_id?: string
-	})
+	_#defs: "/$defs/target/$defs/sqs_parameters": close({message_group_id?: string})
 }

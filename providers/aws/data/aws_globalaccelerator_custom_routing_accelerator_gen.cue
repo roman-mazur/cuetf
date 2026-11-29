@@ -17,7 +17,7 @@ aws_globalaccelerator_custom_routing_accelerator: {
 		ip_address_type?: string
 		ip_sets?: [...close({
 			ip_addresses?: [...string]
-			ip_family?: string
+			ip_family?:    string
 		})]
 		name?: string
 		tags?: [string]: string

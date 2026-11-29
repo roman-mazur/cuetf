@@ -4,15 +4,11 @@ aws_resiliencehubv2_policy: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_resiliencehubv2_policy")
 	close({
-		arn!: string
-		availability_slo?: [...close({
-			target?: number
-		})]
-		data_recovery?: [...close({
-			time_between_backups_in_minutes?: number
-		})]
-		description?: string
-		kms_key_id?:  string
+		arn!:              string
+		availability_slo?: [...close({target?: number})]
+		data_recovery?:    [...close({time_between_backups_in_minutes?: number})]
+		description?:      string
+		kms_key_id?:       string
 		multi_az?: [...close({
 			disaster_recovery_approach?: string
 			rpo_in_minutes?:             number

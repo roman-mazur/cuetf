@@ -6,9 +6,18 @@ aws_cognito_risk_configuration: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_cognito_risk_configuration")
 	close({
-		account_takeover_risk_configuration?: matchN(1, [#account_takeover_risk_configuration, list.MaxItems(1) & [...#account_takeover_risk_configuration]])
-		compromised_credentials_risk_configuration?: matchN(1, [#compromised_credentials_risk_configuration, list.MaxItems(1) & [...#compromised_credentials_risk_configuration]])
-		risk_exception_configuration?: matchN(1, [#risk_exception_configuration, list.MaxItems(1) & [...#risk_exception_configuration]])
+		account_takeover_risk_configuration?: matchN(1, [
+			#account_takeover_risk_configuration,
+			list.MaxItems(1) & [...#account_takeover_risk_configuration],
+		])
+		compromised_credentials_risk_configuration?: matchN(1, [
+			#compromised_credentials_risk_configuration,
+			list.MaxItems(1) & [...#compromised_credentials_risk_configuration],
+		])
+		risk_exception_configuration?: matchN(1, [
+			#risk_exception_configuration,
+			list.MaxItems(1) & [...#risk_exception_configuration],
+		])
 		client_id?: string
 
 		// Region where this resource will be
@@ -21,12 +30,23 @@ aws_cognito_risk_configuration: {
 	})
 
 	#account_takeover_risk_configuration: close({
-		actions!: matchN(1, [_#defs."/$defs/account_takeover_risk_configuration/$defs/actions", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/account_takeover_risk_configuration/$defs/actions"]])
-		notify_configuration?: matchN(1, [_#defs."/$defs/account_takeover_risk_configuration/$defs/notify_configuration", list.MaxItems(1) & [..._#defs."/$defs/account_takeover_risk_configuration/$defs/notify_configuration"]])
+		actions!: matchN(1, [
+			_#defs."/$defs/account_takeover_risk_configuration/$defs/actions",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/account_takeover_risk_configuration/$defs/actions"],
+		])
+		notify_configuration?: matchN(1, [
+			_#defs."/$defs/account_takeover_risk_configuration/$defs/notify_configuration",
+			list.MaxItems(1) & [..._#defs."/$defs/account_takeover_risk_configuration/$defs/notify_configuration"],
+		])
 	})
 
 	#compromised_credentials_risk_configuration: close({
-		actions!: matchN(1, [_#defs."/$defs/compromised_credentials_risk_configuration/$defs/actions", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/compromised_credentials_risk_configuration/$defs/actions"]])
+		actions!: matchN(1, [
+			_#defs."/$defs/compromised_credentials_risk_configuration/$defs/actions",
+			list.MaxItems(1) & list.MinItems(1) & [
+				..._#defs."/$defs/compromised_credentials_risk_configuration/$defs/actions"
+			],
+		])
 		event_filter?: [...string]
 	})
 
@@ -36,9 +56,20 @@ aws_cognito_risk_configuration: {
 	})
 
 	_#defs: "/$defs/account_takeover_risk_configuration/$defs/actions": close({
-		high_action?: matchN(1, [_#defs."/$defs/account_takeover_risk_configuration/$defs/actions/$defs/high_action", list.MaxItems(1) & [..._#defs."/$defs/account_takeover_risk_configuration/$defs/actions/$defs/high_action"]])
-		low_action?: matchN(1, [_#defs."/$defs/account_takeover_risk_configuration/$defs/actions/$defs/low_action", list.MaxItems(1) & [..._#defs."/$defs/account_takeover_risk_configuration/$defs/actions/$defs/low_action"]])
-		medium_action?: matchN(1, [_#defs."/$defs/account_takeover_risk_configuration/$defs/actions/$defs/medium_action", list.MaxItems(1) & [..._#defs."/$defs/account_takeover_risk_configuration/$defs/actions/$defs/medium_action"]])
+		high_action?: matchN(1, [
+			_#defs."/$defs/account_takeover_risk_configuration/$defs/actions/$defs/high_action",
+			list.MaxItems(1) & [..._#defs."/$defs/account_takeover_risk_configuration/$defs/actions/$defs/high_action"],
+		])
+		low_action?: matchN(1, [
+			_#defs."/$defs/account_takeover_risk_configuration/$defs/actions/$defs/low_action",
+			list.MaxItems(1) & [..._#defs."/$defs/account_takeover_risk_configuration/$defs/actions/$defs/low_action"],
+		])
+		medium_action?: matchN(1, [
+			_#defs."/$defs/account_takeover_risk_configuration/$defs/actions/$defs/medium_action",
+			list.MaxItems(1) & [
+				..._#defs."/$defs/account_takeover_risk_configuration/$defs/actions/$defs/medium_action"
+			],
+		])
 	})
 
 	_#defs: "/$defs/account_takeover_risk_configuration/$defs/actions/$defs/high_action": close({
@@ -57,9 +88,24 @@ aws_cognito_risk_configuration: {
 	})
 
 	_#defs: "/$defs/account_takeover_risk_configuration/$defs/notify_configuration": close({
-		block_email?: matchN(1, [_#defs."/$defs/account_takeover_risk_configuration/$defs/notify_configuration/$defs/block_email", list.MaxItems(1) & [..._#defs."/$defs/account_takeover_risk_configuration/$defs/notify_configuration/$defs/block_email"]])
-		mfa_email?: matchN(1, [_#defs."/$defs/account_takeover_risk_configuration/$defs/notify_configuration/$defs/mfa_email", list.MaxItems(1) & [..._#defs."/$defs/account_takeover_risk_configuration/$defs/notify_configuration/$defs/mfa_email"]])
-		no_action_email?: matchN(1, [_#defs."/$defs/account_takeover_risk_configuration/$defs/notify_configuration/$defs/no_action_email", list.MaxItems(1) & [..._#defs."/$defs/account_takeover_risk_configuration/$defs/notify_configuration/$defs/no_action_email"]])
+		block_email?: matchN(1, [
+			_#defs."/$defs/account_takeover_risk_configuration/$defs/notify_configuration/$defs/block_email",
+			list.MaxItems(1) & [
+				..._#defs."/$defs/account_takeover_risk_configuration/$defs/notify_configuration/$defs/block_email"
+			],
+		])
+		mfa_email?: matchN(1, [
+			_#defs."/$defs/account_takeover_risk_configuration/$defs/notify_configuration/$defs/mfa_email",
+			list.MaxItems(1) & [
+				..._#defs."/$defs/account_takeover_risk_configuration/$defs/notify_configuration/$defs/mfa_email"
+			],
+		])
+		no_action_email?: matchN(1, [
+			_#defs."/$defs/account_takeover_risk_configuration/$defs/notify_configuration/$defs/no_action_email",
+			list.MaxItems(1) & [
+				..._#defs."/$defs/account_takeover_risk_configuration/$defs/notify_configuration/$defs/no_action_email"
+			],
+		])
 		from?:       string
 		reply_to?:   string
 		source_arn!: string
@@ -83,7 +129,5 @@ aws_cognito_risk_configuration: {
 		text_body!: string
 	})
 
-	_#defs: "/$defs/compromised_credentials_risk_configuration/$defs/actions": close({
-		event_action!: string
-	})
+	_#defs: "/$defs/compromised_credentials_risk_configuration/$defs/actions": close({event_action!: string})
 }

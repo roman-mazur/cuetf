@@ -19,6 +19,6 @@ aws_secretsmanager_secret_version: {
 		secret_string_wo?:         string
 		secret_string_wo_version?: number
 		version_id?:               string
-		version_stages?: [...string]
+		version_stages?:           [...string]
 	})
 }

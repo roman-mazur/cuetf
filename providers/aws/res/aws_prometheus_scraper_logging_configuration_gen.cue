@@ -5,19 +5,22 @@ aws_prometheus_scraper_logging_configuration: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_prometheus_scraper_logging_configuration")
 	close({
 		logging_destination?: matchN(1, [#logging_destination, [...#logging_destination]])
-		timeouts?: #timeouts
+		timeouts?:            #timeouts
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?: string
+		region?:             string
 		scraper_components?: [...string]
-		scraper_id!: string
+		scraper_id!:         string
 	})
 
 	#logging_destination: close({
-		cloudwatch_logs?: matchN(1, [_#defs."/$defs/logging_destination/$defs/cloudwatch_logs", [..._#defs."/$defs/logging_destination/$defs/cloudwatch_logs"]])
+		cloudwatch_logs?: matchN(1, [
+			_#defs."/$defs/logging_destination/$defs/cloudwatch_logs",
+			[..._#defs."/$defs/logging_destination/$defs/cloudwatch_logs"],
+		])
 	})
 
 	#timeouts: close({
@@ -42,7 +45,5 @@ aws_prometheus_scraper_logging_configuration: {
 		update?: string
 	})
 
-	_#defs: "/$defs/logging_destination/$defs/cloudwatch_logs": close({
-		log_group_arn!: string
-	})
+	_#defs: "/$defs/logging_destination/$defs/cloudwatch_logs": close({log_group_arn!: string})
 }

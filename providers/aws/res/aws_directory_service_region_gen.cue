@@ -6,8 +6,8 @@ aws_directory_service_region: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_directory_service_region")
 	close({
-		timeouts?: #timeouts
-		vpc_settings!: matchN(1, [#vpc_settings, list.MaxItems(1) & [_, ...] & [...#vpc_settings]])
+		timeouts?:     #timeouts
+		vpc_settings!: matchN(1, [#vpc_settings, list.MaxItems(1) & list.MinItems(1) & [...#vpc_settings]])
 		desired_number_of_domain_controllers?: number
 
 		// Region where this resource will be
@@ -30,6 +30,6 @@ aws_directory_service_region: {
 
 	#vpc_settings: close({
 		subnet_ids!: [...string]
-		vpc_id!: string
+		vpc_id!:     string
 	})
 }

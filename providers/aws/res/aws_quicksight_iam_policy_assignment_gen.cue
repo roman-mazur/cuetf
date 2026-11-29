@@ -4,7 +4,7 @@ aws_quicksight_iam_policy_assignment: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_quicksight_iam_policy_assignment")
 	close({
-		identities?: matchN(1, [#identities, [...#identities]])
+		identities?:    matchN(1, [#identities, [...#identities]])
 		assignment_id?: string
 
 		// Region where this resource will be
@@ -22,6 +22,6 @@ aws_quicksight_iam_policy_assignment: {
 
 	#identities: close({
 		group?: [...string]
-		user?: [...string]
+		user?:  [...string]
 	})
 }

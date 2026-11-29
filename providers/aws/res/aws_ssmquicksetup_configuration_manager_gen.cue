@@ -5,8 +5,8 @@ aws_ssmquicksetup_configuration_manager: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_ssmquicksetup_configuration_manager")
 	close({
 		configuration_definition?: matchN(1, [#configuration_definition, [...#configuration_definition]])
-		timeouts?:    #timeouts
-		description?: string
+		timeouts?:                 #timeouts
+		description?:              string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

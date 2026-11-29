@@ -5,8 +5,8 @@ aws_eks_capability: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_eks_capability")
 	close({
 		configuration?: matchN(1, [#configuration, [...#configuration]])
-		timeouts?: #timeouts
-		arn?:      string
+		timeouts?:      #timeouts
+		arn?:           string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -24,7 +24,10 @@ aws_eks_capability: {
 	})
 
 	#configuration: close({
-		argo_cd?: matchN(1, [_#defs."/$defs/configuration/$defs/argo_cd", [..._#defs."/$defs/configuration/$defs/argo_cd"]])
+		argo_cd?: matchN(1, [
+			_#defs."/$defs/configuration/$defs/argo_cd",
+			[..._#defs."/$defs/configuration/$defs/argo_cd"],
+		])
 	})
 
 	#timeouts: close({
@@ -50,9 +53,18 @@ aws_eks_capability: {
 	})
 
 	_#defs: "/$defs/configuration/$defs/argo_cd": close({
-		aws_idc?: matchN(1, [_#defs."/$defs/configuration/$defs/argo_cd/$defs/aws_idc", [..._#defs."/$defs/configuration/$defs/argo_cd/$defs/aws_idc"]])
-		network_access?: matchN(1, [_#defs."/$defs/configuration/$defs/argo_cd/$defs/network_access", [..._#defs."/$defs/configuration/$defs/argo_cd/$defs/network_access"]])
-		rbac_role_mapping?: matchN(1, [_#defs."/$defs/configuration/$defs/argo_cd/$defs/rbac_role_mapping", [..._#defs."/$defs/configuration/$defs/argo_cd/$defs/rbac_role_mapping"]])
+		aws_idc?: matchN(1, [
+			_#defs."/$defs/configuration/$defs/argo_cd/$defs/aws_idc",
+			[..._#defs."/$defs/configuration/$defs/argo_cd/$defs/aws_idc"],
+		])
+		network_access?: matchN(1, [
+			_#defs."/$defs/configuration/$defs/argo_cd/$defs/network_access",
+			[..._#defs."/$defs/configuration/$defs/argo_cd/$defs/network_access"],
+		])
+		rbac_role_mapping?: matchN(1, [
+			_#defs."/$defs/configuration/$defs/argo_cd/$defs/rbac_role_mapping",
+			[..._#defs."/$defs/configuration/$defs/argo_cd/$defs/rbac_role_mapping"],
+		])
 		namespace?:  string
 		server_url?: string
 	})
@@ -63,12 +75,13 @@ aws_eks_capability: {
 		idc_region?:                  string
 	})
 
-	_#defs: "/$defs/configuration/$defs/argo_cd/$defs/network_access": close({
-		vpce_ids?: [...string]
-	})
+	_#defs: "/$defs/configuration/$defs/argo_cd/$defs/network_access": close({vpce_ids?: [...string]})
 
 	_#defs: "/$defs/configuration/$defs/argo_cd/$defs/rbac_role_mapping": close({
-		identity?: matchN(1, [_#defs."/$defs/configuration/$defs/argo_cd/$defs/rbac_role_mapping/$defs/identity", [..._#defs."/$defs/configuration/$defs/argo_cd/$defs/rbac_role_mapping/$defs/identity"]])
+		identity?: matchN(1, [
+			_#defs."/$defs/configuration/$defs/argo_cd/$defs/rbac_role_mapping/$defs/identity",
+			[..._#defs."/$defs/configuration/$defs/argo_cd/$defs/rbac_role_mapping/$defs/identity"],
+		])
 		role!: string
 	})
 

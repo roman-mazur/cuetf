@@ -5,10 +5,10 @@ aws_route53domains_delegation_signer_record: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_route53domains_delegation_signer_record")
 	close({
 		signing_attributes?: matchN(1, [#signing_attributes, [...#signing_attributes]])
-		timeouts?:      #timeouts
-		dnssec_key_id?: string
-		domain_name!:   string
-		id?:            string
+		timeouts?:           #timeouts
+		dnssec_key_id?:      string
+		domain_name!:        string
+		id?:                 string
 	})
 
 	#signing_attributes: close({

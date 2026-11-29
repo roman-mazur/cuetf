@@ -6,16 +6,28 @@ aws_finspace_kx_cluster: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_finspace_kx_cluster")
 	close({
-		auto_scaling_configuration?: matchN(1, [#auto_scaling_configuration, list.MaxItems(1) & [...#auto_scaling_configuration]])
+		auto_scaling_configuration?: matchN(1, [
+			#auto_scaling_configuration,
+			list.MaxItems(1) & [...#auto_scaling_configuration],
+		])
 		cache_storage_configurations?: matchN(1, [#cache_storage_configurations, [...#cache_storage_configurations]])
 		capacity_configuration?: matchN(1, [#capacity_configuration, list.MaxItems(1) & [...#capacity_configuration]])
-		code?: matchN(1, [#code, list.MaxItems(1) & [...#code]])
-		database?: matchN(1, [#database, [...#database]])
-		savedown_storage_configuration?: matchN(1, [#savedown_storage_configuration, list.MaxItems(1) & [...#savedown_storage_configuration]])
-		scaling_group_configuration?: matchN(1, [#scaling_group_configuration, list.MaxItems(1) & [...#scaling_group_configuration]])
+		code?:                   matchN(1, [#code, list.MaxItems(1) & [...#code]])
+		database?:               matchN(1, [#database, [...#database]])
+		savedown_storage_configuration?: matchN(1, [
+			#savedown_storage_configuration,
+			list.MaxItems(1) & [...#savedown_storage_configuration],
+		])
+		scaling_group_configuration?: matchN(1, [
+			#scaling_group_configuration,
+			list.MaxItems(1) & [...#scaling_group_configuration],
+		])
 		tickerplant_log_configuration?: matchN(1, [#tickerplant_log_configuration, [...#tickerplant_log_configuration]])
-		timeouts?: #timeouts
-		vpc_configuration!: matchN(1, [#vpc_configuration, list.MaxItems(1) & [_, ...] & [...#vpc_configuration]])
+		timeouts?:                      #timeouts
+		vpc_configuration!: matchN(1, [
+			#vpc_configuration,
+			list.MaxItems(1) & list.MinItems(1) & [...#vpc_configuration],
+		])
 		arn?: string
 
 		// Region where this resource will be
@@ -68,7 +80,10 @@ aws_finspace_kx_cluster: {
 	})
 
 	#database: close({
-		cache_configurations?: matchN(1, [_#defs."/$defs/database/$defs/cache_configurations", [..._#defs."/$defs/database/$defs/cache_configurations"]])
+		cache_configurations?: matchN(1, [
+			_#defs."/$defs/database/$defs/cache_configurations",
+			[..._#defs."/$defs/database/$defs/cache_configurations"],
+		])
 		changeset_id?:  string
 		database_name!: string
 		dataview_name?: string
@@ -88,9 +103,7 @@ aws_finspace_kx_cluster: {
 		scaling_group_name!: string
 	})
 
-	#tickerplant_log_configuration: close({
-		tickerplant_log_volumes!: [...string]
-	})
+	#tickerplant_log_configuration: close({tickerplant_log_volumes!: [...string]})
 
 	#timeouts: close({
 		create?: string
@@ -99,14 +112,14 @@ aws_finspace_kx_cluster: {
 	})
 
 	#vpc_configuration: close({
-		ip_address_type!: string
+		ip_address_type!:    string
 		security_group_ids!: [...string]
-		subnet_ids!: [...string]
-		vpc_id!: string
+		subnet_ids!:         [...string]
+		vpc_id!:             string
 	})
 
 	_#defs: "/$defs/database/$defs/cache_configurations": close({
 		cache_type!: string
-		db_paths?: [...string]
+		db_paths?:   [...string]
 	})
 }

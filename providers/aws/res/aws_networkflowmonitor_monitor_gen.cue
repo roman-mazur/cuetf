@@ -4,10 +4,10 @@ aws_networkflowmonitor_monitor: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_networkflowmonitor_monitor")
 	close({
-		local_resource?: matchN(1, [#local_resource, [...#local_resource]])
+		local_resource?:  matchN(1, [#local_resource, [...#local_resource]])
 		remote_resource?: matchN(1, [#remote_resource, [...#remote_resource]])
-		timeouts?:    #timeouts
-		monitor_arn?: string
+		timeouts?:        #timeouts
+		monitor_arn?:     string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

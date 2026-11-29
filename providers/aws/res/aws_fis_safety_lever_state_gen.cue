@@ -4,7 +4,7 @@ aws_fis_safety_lever_state: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_fis_safety_lever_state")
 	close({
-		state?: matchN(1, [#state, [...#state]])
+		state?:    matchN(1, [#state, [...#state]])
 		timeouts?: #timeouts
 		arn?:      string
 

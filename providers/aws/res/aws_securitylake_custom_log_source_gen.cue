@@ -15,9 +15,9 @@ aws_securitylake_custom_log_source: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?: string
+		region?:        string
 		event_classes?: [...string]
-		id?: string
+		id?:            string
 		provider_details?: [...close({
 			location?: string
 			role_arn?: string
@@ -27,13 +27,17 @@ aws_securitylake_custom_log_source: {
 	})
 
 	#configuration: close({
-		crawler_configuration?: matchN(1, [_#defs."/$defs/configuration/$defs/crawler_configuration", [..._#defs."/$defs/configuration/$defs/crawler_configuration"]])
-		provider_identity?: matchN(1, [_#defs."/$defs/configuration/$defs/provider_identity", [..._#defs."/$defs/configuration/$defs/provider_identity"]])
+		crawler_configuration?: matchN(1, [
+			_#defs."/$defs/configuration/$defs/crawler_configuration",
+			[..._#defs."/$defs/configuration/$defs/crawler_configuration"],
+		])
+		provider_identity?: matchN(1, [
+			_#defs."/$defs/configuration/$defs/provider_identity",
+			[..._#defs."/$defs/configuration/$defs/provider_identity"],
+		])
 	})
 
-	_#defs: "/$defs/configuration/$defs/crawler_configuration": close({
-		role_arn!: string
-	})
+	_#defs: "/$defs/configuration/$defs/crawler_configuration": close({role_arn!: string})
 
 	_#defs: "/$defs/configuration/$defs/provider_identity": close({
 		external_id!: string

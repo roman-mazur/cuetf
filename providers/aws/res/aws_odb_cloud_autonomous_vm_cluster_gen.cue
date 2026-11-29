@@ -5,8 +5,8 @@ aws_odb_cloud_autonomous_vm_cluster: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_odb_cloud_autonomous_vm_cluster")
 	close({
 		maintenance_window?: matchN(1, [#maintenance_window, [...#maintenance_window]])
-		timeouts?: #timeouts
-		arn?:      string
+		timeouts?:           #timeouts
+		arn?:                string
 
 		// The progress of the current operation on the Autonomous VM cluster, as a percentage.
 		autonomous_data_storage_percentage?: number
@@ -180,9 +180,7 @@ aws_odb_cloud_autonomous_vm_cluster: {
 
 	#maintenance_window: close({
 		// The days of the week when maintenance can be performed.
-		days_of_week?: [...close({
-			name?: string
-		})]
+		days_of_week?: [...close({name?: string})]
 
 		// The hours of the day when maintenance can be performed.
 		hours_of_day?: [...number]
@@ -191,9 +189,7 @@ aws_odb_cloud_autonomous_vm_cluster: {
 		lead_time_in_weeks?: number
 
 		// The months when maintenance can be performed.
-		months?: [...close({
-			name?: string
-		})]
+		months?: [...close({name?: string})]
 
 		// The preference for the maintenance window scheduling.
 		preference!: string

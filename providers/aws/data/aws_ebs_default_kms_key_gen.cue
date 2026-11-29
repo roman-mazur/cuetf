@@ -15,7 +15,5 @@ aws_ebs_default_kms_key: {
 		key_arn?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

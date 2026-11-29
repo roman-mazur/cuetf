@@ -4,7 +4,7 @@ aws_invoicing_invoice_unit: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_invoicing_invoice_unit")
 	close({
-		rule?: matchN(1, [#rule, [...#rule]])
+		rule?:             matchN(1, [#rule, [...#rule]])
 		timeouts?:         #timeouts
 		arn?:              string
 		description?:      string
@@ -16,9 +16,7 @@ aws_invoicing_invoice_unit: {
 		tax_inheritance_disabled?: bool
 	})
 
-	#rule: close({
-		linked_accounts!: [...string]
-	})
+	#rule: close({linked_accounts!: [...string]})
 
 	#timeouts: close({
 		// A string that can be [parsed as a

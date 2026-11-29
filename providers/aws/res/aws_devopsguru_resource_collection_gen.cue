@@ -5,8 +5,8 @@ aws_devopsguru_resource_collection: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_devopsguru_resource_collection")
 	close({
 		cloudformation?: matchN(1, [#cloudformation, [...#cloudformation]])
-		tags?: matchN(1, [#tags, [...#tags]])
-		id?: string
+		tags?:           matchN(1, [#tags, [...#tags]])
+		id?:             string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -16,12 +16,10 @@ aws_devopsguru_resource_collection: {
 		type!:   string
 	})
 
-	#cloudformation: close({
-		stack_names!: [...string]
-	})
+	#cloudformation: close({stack_names!: [...string]})
 
 	#tags: close({
 		app_boundary_key!: string
-		tag_values!: [...string]
+		tag_values!:       [...string]
 	})
 }

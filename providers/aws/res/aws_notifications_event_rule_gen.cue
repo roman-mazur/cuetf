@@ -8,7 +8,7 @@ aws_notifications_event_rule: {
 		event_pattern?:                  string
 		event_type!:                     string
 		notification_configuration_arn!: string
-		regions!: [...string]
-		source!: string
+		regions!:                        [...string]
+		source!:                         string
 	})
 }

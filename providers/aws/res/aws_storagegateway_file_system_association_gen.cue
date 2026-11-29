@@ -7,8 +7,8 @@ aws_storagegateway_file_system_association: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_storagegateway_file_system_association")
 	close({
 		cache_attributes?: matchN(1, [#cache_attributes, list.MaxItems(1) & [...#cache_attributes]])
-		timeouts?: #timeouts
-		arn?:      string
+		timeouts?:         #timeouts
+		arn?:              string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -25,9 +25,7 @@ aws_storagegateway_file_system_association: {
 		username!: string
 	})
 
-	#cache_attributes: close({
-		cache_stale_timeout_in_seconds?: number
-	})
+	#cache_attributes: close({cache_stale_timeout_in_seconds?: number})
 
 	#timeouts: close({
 		create?: string

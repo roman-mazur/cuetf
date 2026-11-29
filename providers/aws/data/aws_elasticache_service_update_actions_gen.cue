@@ -10,8 +10,8 @@ aws_elasticache_service_update_actions: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?:               string
-		replication_group_id?: string
+		region?:                string
+		replication_group_id?:  string
 		service_update_status?: [...string]
 		update_actions?: [...close({
 			cache_cluster_id?:          string

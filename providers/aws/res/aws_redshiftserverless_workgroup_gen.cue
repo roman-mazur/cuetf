@@ -7,7 +7,10 @@ aws_redshiftserverless_workgroup: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_redshiftserverless_workgroup")
 	close({
 		config_parameter?: matchN(1, [#config_parameter, [...#config_parameter]])
-		price_performance_target?: matchN(1, [#price_performance_target, list.MaxItems(1) & [...#price_performance_target]])
+		price_performance_target?: matchN(1, [
+			#price_performance_target,
+			list.MaxItems(1) & [...#price_performance_target],
+		])
 		timeouts?: #timeouts
 		arn?:      string
 
@@ -37,8 +40,8 @@ aws_redshiftserverless_workgroup: {
 		namespace_name!:       string
 		port?:                 number
 		publicly_accessible?:  bool
-		security_group_ids?: [...string]
-		subnet_ids?: [...string]
+		security_group_ids?:   [...string]
+		subnet_ids?:           [...string]
 		tags?: [string]:     string
 		tags_all?: [string]: string
 		track_name?:     string

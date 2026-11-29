@@ -16,7 +16,5 @@ aws_wafregional_web_acl_association: {
 		web_acl_id!:   string
 	})
 
-	#timeouts: close({
-		create?: string
-	})
+	#timeouts: close({create?: string})
 }

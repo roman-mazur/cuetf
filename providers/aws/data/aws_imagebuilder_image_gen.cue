@@ -14,7 +14,7 @@ aws_imagebuilder_image: {
 		image_recipe_arn?:                string
 		image_scanning_configuration?: [...close({
 			ecr_configuration?: [...close({
-				container_tags?: [...string]
+				container_tags?:  [...string]
 				repository_name?: string
 			})]
 			image_scanning_enabled?: bool
@@ -36,7 +36,7 @@ aws_imagebuilder_image: {
 			})]
 			containers?: [...close({
 				image_uris?: [...string]
-				region?: string
+				region?:     string
 			})]
 		})]
 		platform?: string

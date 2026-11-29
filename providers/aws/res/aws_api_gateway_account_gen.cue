@@ -6,7 +6,7 @@ aws_api_gateway_account: {
 	close({
 		api_key_version?:     string
 		cloudwatch_role_arn?: string
-		features?: [...string]
+		features?:            [...string]
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

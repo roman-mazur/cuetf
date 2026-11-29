@@ -7,9 +7,9 @@ aws_transfer_user: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_transfer_user")
 	close({
 		home_directory_mappings?: matchN(1, [#home_directory_mappings, [...#home_directory_mappings]])
-		posix_profile?: matchN(1, [#posix_profile, list.MaxItems(1) & [...#posix_profile]])
-		timeouts?: #timeouts
-		arn?:      string
+		posix_profile?:           matchN(1, [#posix_profile, list.MaxItems(1) & [...#posix_profile]])
+		timeouts?:                #timeouts
+		arn?:                     string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -33,12 +33,10 @@ aws_transfer_user: {
 	})
 
 	#posix_profile: close({
-		gid!: number
+		gid!:            number
 		secondary_gids?: [...number]
-		uid!: number
+		uid!:            number
 	})
 
-	#timeouts: close({
-		delete?: string
-	})
+	#timeouts: close({delete?: string})
 }

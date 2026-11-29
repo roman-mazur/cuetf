@@ -6,11 +6,11 @@ aws_sagemaker_workforce: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_sagemaker_workforce")
 	close({
-		cognito_config?: matchN(1, [#cognito_config, list.MaxItems(1) & [...#cognito_config]])
-		oidc_config?: matchN(1, [#oidc_config, list.MaxItems(1) & [...#oidc_config]])
-		source_ip_config?: matchN(1, [#source_ip_config, list.MaxItems(1) & [...#source_ip_config]])
+		cognito_config?:       matchN(1, [#cognito_config, list.MaxItems(1) & [...#cognito_config]])
+		oidc_config?:          matchN(1, [#oidc_config, list.MaxItems(1) & [...#oidc_config]])
+		source_ip_config?:     matchN(1, [#source_ip_config, list.MaxItems(1) & [...#source_ip_config]])
 		workforce_vpc_config?: matchN(1, [#workforce_vpc_config, list.MaxItems(1) & [...#workforce_vpc_config]])
-		arn?: string
+		arn?:                  string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -40,14 +40,12 @@ aws_sagemaker_workforce: {
 		user_info_endpoint!:     string
 	})
 
-	#source_ip_config: close({
-		cidrs!: [...string]
-	})
+	#source_ip_config: close({cidrs!: [...string]})
 
 	#workforce_vpc_config: close({
 		security_group_ids?: [...string]
-		subnets?: [...string]
-		vpc_endpoint_id?: string
-		vpc_id?:          string
+		subnets?:            [...string]
+		vpc_endpoint_id?:    string
+		vpc_id?:             string
 	})
 }

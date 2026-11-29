@@ -13,10 +13,10 @@ aws_neptunegraph_private_graph_endpoint: {
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
 		region?:                            string
 		private_graph_endpoint_identifier?: string
-		subnet_ids?: [...string]
-		vpc_endpoint_id?: string
-		vpc_id!:          string
-		vpc_security_group_ids?: [...string]
+		subnet_ids?:                        [...string]
+		vpc_endpoint_id?:                   string
+		vpc_id!:                            string
+		vpc_security_group_ids?:            [...string]
 	})
 
 	#timeouts: close({

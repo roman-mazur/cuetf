@@ -23,7 +23,5 @@ aws_ssoadmin_permission_set: {
 		tags_all?: [string]: string
 	})
 
-	#timeouts: close({
-		update?: string
-	})
+	#timeouts: close({update?: string})
 }

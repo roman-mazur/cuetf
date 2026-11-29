@@ -5,14 +5,14 @@ aws_redshiftserverless_snapshot: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_redshiftserverless_snapshot")
 	close({
 		accounts_with_provisioned_restore_access?: [...string]
-		accounts_with_restore_access?: [...string]
-		admin_username?: string
-		arn?:            string
-		id?:             string
-		kms_key_id?:     string
-		namespace_arn?:  string
-		namespace_name!: string
-		owner_account?:  string
+		accounts_with_restore_access?:             [...string]
+		admin_username?:                           string
+		arn?:                                      string
+		id?:                                       string
+		kms_key_id?:                               string
+		namespace_arn?:                            string
+		namespace_name!:                           string
+		owner_account?:                            string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

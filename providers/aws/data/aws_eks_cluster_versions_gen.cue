@@ -59,17 +59,13 @@ aws_eks_cluster_versions: {
 						scoring_strategy?: [...close({
 							constraints?: [...close({
 								resources?: [...close({
-									name?: [...close({
-										allowed_values?: [...string]
-									})]
+									name?: [...close({allowed_values?: [...string]})]
 									weight?: [...close({
 										max?: number
 										min?: number
 									})]
 								})]
-								scoring_strategy?: [...close({
-									allowed_values?: [...string]
-								})]
+								scoring_strategy?: [...close({allowed_values?: [...string]})]
 							})]
 							default_value?: [...close({
 								resources?: [...close({
@@ -136,17 +132,13 @@ aws_eks_cluster_versions: {
 							scoring_strategy?: [...close({
 								constraints?: [...close({
 									resources?: [...close({
-										name?: [...close({
-											allowed_values?: [...string]
-										})]
+										name?: [...close({allowed_values?: [...string]})]
 										weight?: [...close({
 											max?: number
 											min?: number
 										})]
 									})]
-									scoring_strategy?: [...close({
-										allowed_values?: [...string]
-									})]
+									scoring_strategy?: [...close({allowed_values?: [...string]})]
 								})]
 								default_value?: [...close({
 									resources?: [...close({
@@ -171,8 +163,8 @@ aws_eks_cluster_versions: {
 			version_status?:               string
 		})]
 		cluster_versions_only?: [...string]
-		default_only?: bool
-		include_all?:  bool
+		default_only?:          bool
+		include_all?:           bool
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

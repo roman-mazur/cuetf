@@ -7,11 +7,14 @@ aws_verifiedaccess_trust_provider: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_verifiedaccess_trust_provider")
 	close({
 		device_options?: matchN(1, [#device_options, list.MaxItems(1) & [...#device_options]])
-		native_application_oidc_options?: matchN(1, [#native_application_oidc_options, list.MaxItems(1) & [...#native_application_oidc_options]])
-		oidc_options?: matchN(1, [#oidc_options, list.MaxItems(1) & [...#oidc_options]])
+		native_application_oidc_options?: matchN(1, [
+			#native_application_oidc_options,
+			list.MaxItems(1) & [...#native_application_oidc_options],
+		])
+		oidc_options?:      matchN(1, [#oidc_options, list.MaxItems(1) & [...#oidc_options]])
 		sse_specification?: matchN(1, [#sse_specification, list.MaxItems(1) & [...#sse_specification]])
-		timeouts?:    #timeouts
-		description?: string
+		timeouts?:          #timeouts
+		description?:       string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -27,9 +30,7 @@ aws_verifiedaccess_trust_provider: {
 		user_trust_provider_type?: string
 	})
 
-	#device_options: close({
-		tenant_id?: string
-	})
+	#device_options: close({tenant_id?: string})
 
 	#native_application_oidc_options: close({
 		authorization_endpoint?:      string

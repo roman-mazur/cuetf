@@ -5,7 +5,7 @@ aws_securitylake_subscriber_notification: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_securitylake_subscriber_notification")
 	close({
 		configuration?: matchN(1, [#configuration, [...#configuration]])
-		id?: string
+		id?:            string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -17,8 +17,14 @@ aws_securitylake_subscriber_notification: {
 	})
 
 	#configuration: close({
-		https_notification_configuration?: matchN(1, [_#defs."/$defs/configuration/$defs/https_notification_configuration", [..._#defs."/$defs/configuration/$defs/https_notification_configuration"]])
-		sqs_notification_configuration?: matchN(1, [_#defs."/$defs/configuration/$defs/sqs_notification_configuration", [..._#defs."/$defs/configuration/$defs/sqs_notification_configuration"]])
+		https_notification_configuration?: matchN(1, [
+			_#defs."/$defs/configuration/$defs/https_notification_configuration",
+			[..._#defs."/$defs/configuration/$defs/https_notification_configuration"],
+		])
+		sqs_notification_configuration?: matchN(1, [
+			_#defs."/$defs/configuration/$defs/sqs_notification_configuration",
+			[..._#defs."/$defs/configuration/$defs/sqs_notification_configuration"],
+		])
 	})
 
 	_#defs: "/$defs/configuration/$defs/https_notification_configuration": close({

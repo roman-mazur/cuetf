@@ -6,11 +6,14 @@ aws_sagemaker_feature_group: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_sagemaker_feature_group")
 	close({
-		feature_definition!: matchN(1, [#feature_definition, list.MaxItems(2500) & [_, ...] & [...#feature_definition]])
+		feature_definition!: matchN(1, [
+			#feature_definition,
+			list.MaxItems(2500) & list.MinItems(1) & [...#feature_definition],
+		])
 		offline_store_config?: matchN(1, [#offline_store_config, list.MaxItems(1) & [...#offline_store_config]])
-		online_store_config?: matchN(1, [#online_store_config, list.MaxItems(1) & [...#online_store_config]])
-		throughput_config?: matchN(1, [#throughput_config, list.MaxItems(1) & [...#throughput_config]])
-		arn?: string
+		online_store_config?:  matchN(1, [#online_store_config, list.MaxItems(1) & [...#online_store_config]])
+		throughput_config?:    matchN(1, [#throughput_config, list.MaxItems(1) & [...#throughput_config]])
+		arn?:                  string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -28,22 +31,37 @@ aws_sagemaker_feature_group: {
 	})
 
 	#feature_definition: close({
-		collection_config?: matchN(1, [_#defs."/$defs/feature_definition/$defs/collection_config", list.MaxItems(1) & [..._#defs."/$defs/feature_definition/$defs/collection_config"]])
+		collection_config?: matchN(1, [
+			_#defs."/$defs/feature_definition/$defs/collection_config",
+			list.MaxItems(1) & [..._#defs."/$defs/feature_definition/$defs/collection_config"],
+		])
 		collection_type?: string
 		feature_name?:    string
 		feature_type?:    string
 	})
 
 	#offline_store_config: close({
-		data_catalog_config?: matchN(1, [_#defs."/$defs/offline_store_config/$defs/data_catalog_config", list.MaxItems(1) & [..._#defs."/$defs/offline_store_config/$defs/data_catalog_config"]])
-		s3_storage_config!: matchN(1, [_#defs."/$defs/offline_store_config/$defs/s3_storage_config", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/offline_store_config/$defs/s3_storage_config"]])
+		data_catalog_config?: matchN(1, [
+			_#defs."/$defs/offline_store_config/$defs/data_catalog_config",
+			list.MaxItems(1) & [..._#defs."/$defs/offline_store_config/$defs/data_catalog_config"],
+		])
+		s3_storage_config!: matchN(1, [
+			_#defs."/$defs/offline_store_config/$defs/s3_storage_config",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/offline_store_config/$defs/s3_storage_config"],
+		])
 		disable_glue_table_creation?: bool
 		table_format?:                string
 	})
 
 	#online_store_config: close({
-		security_config?: matchN(1, [_#defs."/$defs/online_store_config/$defs/security_config", list.MaxItems(1) & [..._#defs."/$defs/online_store_config/$defs/security_config"]])
-		ttl_duration?: matchN(1, [_#defs."/$defs/online_store_config/$defs/ttl_duration", list.MaxItems(1) & [..._#defs."/$defs/online_store_config/$defs/ttl_duration"]])
+		security_config?: matchN(1, [
+			_#defs."/$defs/online_store_config/$defs/security_config",
+			list.MaxItems(1) & [..._#defs."/$defs/online_store_config/$defs/security_config"],
+		])
+		ttl_duration?: matchN(1, [
+			_#defs."/$defs/online_store_config/$defs/ttl_duration",
+			list.MaxItems(1) & [..._#defs."/$defs/online_store_config/$defs/ttl_duration"],
+		])
 		enable_online_store?: bool
 		storage_type?:        string
 	})
@@ -55,12 +73,13 @@ aws_sagemaker_feature_group: {
 	})
 
 	_#defs: "/$defs/feature_definition/$defs/collection_config": close({
-		vector_config?: matchN(1, [_#defs."/$defs/feature_definition/$defs/collection_config/$defs/vector_config", list.MaxItems(1) & [..._#defs."/$defs/feature_definition/$defs/collection_config/$defs/vector_config"]])
+		vector_config?: matchN(1, [
+			_#defs."/$defs/feature_definition/$defs/collection_config/$defs/vector_config",
+			list.MaxItems(1) & [..._#defs."/$defs/feature_definition/$defs/collection_config/$defs/vector_config"],
+		])
 	})
 
-	_#defs: "/$defs/feature_definition/$defs/collection_config/$defs/vector_config": close({
-		dimension?: number
-	})
+	_#defs: "/$defs/feature_definition/$defs/collection_config/$defs/vector_config": close({dimension?: number})
 
 	_#defs: "/$defs/offline_store_config/$defs/data_catalog_config": close({
 		catalog?:    string
@@ -74,9 +93,7 @@ aws_sagemaker_feature_group: {
 		s3_uri!:                 string
 	})
 
-	_#defs: "/$defs/online_store_config/$defs/security_config": close({
-		kms_key_id?: string
-	})
+	_#defs: "/$defs/online_store_config/$defs/security_config": close({kms_key_id?: string})
 
 	_#defs: "/$defs/online_store_config/$defs/ttl_duration": close({
 		unit?:  string

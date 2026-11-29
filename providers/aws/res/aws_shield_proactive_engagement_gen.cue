@@ -5,8 +5,8 @@ aws_shield_proactive_engagement: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_shield_proactive_engagement")
 	close({
 		emergency_contact?: matchN(1, [#emergency_contact, [...#emergency_contact]])
-		enabled!: bool
-		id?:      string
+		enabled!:           bool
+		id?:                string
 	})
 
 	#emergency_contact: close({

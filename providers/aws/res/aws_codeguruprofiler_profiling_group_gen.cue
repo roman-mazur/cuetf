@@ -5,7 +5,7 @@ aws_codeguruprofiler_profiling_group: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_codeguruprofiler_profiling_group")
 	close({
 		agent_orchestration_config?: matchN(1, [#agent_orchestration_config, [...#agent_orchestration_config]])
-		arn?: string
+		arn?:                        string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -19,7 +19,5 @@ aws_codeguruprofiler_profiling_group: {
 		tags_all?: [string]: string
 	})
 
-	#agent_orchestration_config: close({
-		profiling_enabled!: bool
-	})
+	#agent_orchestration_config: close({profiling_enabled!: bool})
 }

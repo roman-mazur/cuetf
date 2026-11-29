@@ -5,7 +5,7 @@ aws_guardduty_detector_feature: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_guardduty_detector_feature")
 	close({
 		additional_configuration?: matchN(1, [#additional_configuration, [...#additional_configuration]])
-		detector_id!: string
+		detector_id!:              string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

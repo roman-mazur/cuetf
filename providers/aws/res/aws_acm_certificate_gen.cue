@@ -6,9 +6,9 @@ aws_acm_certificate: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_acm_certificate")
 	close({
-		options?: matchN(1, [#options, list.MaxItems(1) & [...#options]])
+		options?:           matchN(1, [#options, list.MaxItems(1) & [...#options]])
 		validation_option?: matchN(1, [#validation_option, [...#validation_option]])
-		arn?: string
+		arn?:               string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -40,11 +40,11 @@ aws_acm_certificate: {
 			renewal_status_reason?: string
 			updated_at?:            string
 		})]
-		status?: string
+		status?:                    string
 		subject_alternative_names?: [...string]
 		tags?: [string]:     string
 		tags_all?: [string]: string
-		type?: string
+		type?:              string
 		validation_emails?: [...string]
 		validation_method?: string
 	})

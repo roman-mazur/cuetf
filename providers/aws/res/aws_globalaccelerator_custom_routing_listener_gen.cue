@@ -6,7 +6,7 @@ aws_globalaccelerator_custom_routing_listener: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_globalaccelerator_custom_routing_listener")
 	close({
-		port_range!: matchN(1, [#port_range, list.MaxItems(10) & [_, ...] & [...#port_range]])
+		port_range!:      matchN(1, [#port_range, list.MaxItems(10) & list.MinItems(1) & [...#port_range]])
 		timeouts?:        #timeouts
 		accelerator_arn!: string
 		arn?:             string

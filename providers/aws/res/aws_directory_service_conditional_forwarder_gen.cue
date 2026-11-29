@@ -5,8 +5,8 @@ aws_directory_service_conditional_forwarder: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_directory_service_conditional_forwarder")
 	close({
 		directory_id!: string
-		dns_ips!: [...string]
-		id?: string
+		dns_ips!:      [...string]
+		id?:           string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

@@ -7,9 +7,9 @@ aws_cloudtrail: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_cloudtrail")
 	close({
 		advanced_event_selector?: matchN(1, [#advanced_event_selector, [...#advanced_event_selector]])
-		event_selector?: matchN(1, [#event_selector, list.MaxItems(5) & [...#event_selector]])
-		insight_selector?: matchN(1, [#insight_selector, [...#insight_selector]])
-		arn?: string
+		event_selector?:          matchN(1, [#event_selector, list.MaxItems(5) & [...#event_selector]])
+		insight_selector?:        matchN(1, [#insight_selector, [...#insight_selector]])
+		arn?:                     string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -37,33 +37,37 @@ aws_cloudtrail: {
 	})
 
 	#advanced_event_selector: close({
-		field_selector!: matchN(1, [_#defs."/$defs/advanced_event_selector/$defs/field_selector", [_, ...] & [..._#defs."/$defs/advanced_event_selector/$defs/field_selector"]])
+		field_selector!: matchN(1, [
+			_#defs."/$defs/advanced_event_selector/$defs/field_selector",
+			list.MinItems(1) & [..._#defs."/$defs/advanced_event_selector/$defs/field_selector"],
+		])
 		name?: string
 	})
 
 	#event_selector: close({
-		data_resource?: matchN(1, [_#defs."/$defs/event_selector/$defs/data_resource", [..._#defs."/$defs/event_selector/$defs/data_resource"]])
+		data_resource?: matchN(1, [
+			_#defs."/$defs/event_selector/$defs/data_resource",
+			[..._#defs."/$defs/event_selector/$defs/data_resource"],
+		])
 		exclude_management_event_sources?: [...string]
-		include_management_events?: bool
-		read_write_type?:           string
+		include_management_events?:        bool
+		read_write_type?:                  string
 	})
 
-	#insight_selector: close({
-		insight_type!: string
-	})
+	#insight_selector: close({insight_type!: string})
 
 	_#defs: "/$defs/advanced_event_selector/$defs/field_selector": close({
-		ends_with?: [...string]
-		equals?: [...string]
-		field!: string
-		not_ends_with?: [...string]
-		not_equals?: [...string]
+		ends_with?:       [...string]
+		equals?:          [...string]
+		field!:           string
+		not_ends_with?:   [...string]
+		not_equals?:      [...string]
 		not_starts_with?: [...string]
-		starts_with?: [...string]
+		starts_with?:     [...string]
 	})
 
 	_#defs: "/$defs/event_selector/$defs/data_resource": close({
-		type!: string
+		type!:   string
 		values!: [...string]
 	})
 }

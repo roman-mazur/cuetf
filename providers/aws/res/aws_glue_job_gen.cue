@@ -6,17 +6,17 @@ aws_glue_job: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_glue_job")
 	close({
-		command!: matchN(1, [#command, list.MaxItems(1) & [_, ...] & [...#command]])
-		execution_property?: matchN(1, [#execution_property, list.MaxItems(1) & [...#execution_property]])
-		notification_property?: matchN(1, [#notification_property, list.MaxItems(1) & [...#notification_property]])
+		command!:                matchN(1, [#command, list.MaxItems(1) & list.MinItems(1) & [...#command]])
+		execution_property?:     matchN(1, [#execution_property, list.MaxItems(1) & [...#execution_property]])
+		notification_property?:  matchN(1, [#notification_property, list.MaxItems(1) & [...#notification_property]])
 		source_control_details?: matchN(1, [#source_control_details, list.MaxItems(1) & [...#source_control_details]])
-		arn?: string
+		arn?:                    string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?: string
+		region?:      string
 		connections?: [...string]
 		default_arguments?: [string]: string
 		description?:             string
@@ -46,13 +46,9 @@ aws_glue_job: {
 		script_location!: string
 	})
 
-	#execution_property: close({
-		max_concurrent_runs?: number
-	})
+	#execution_property: close({max_concurrent_runs?: number})
 
-	#notification_property: close({
-		notify_delay_after?: number
-	})
+	#notification_property: close({notify_delay_after?: number})
 
 	#source_control_details: close({
 		auth_strategy?:  string

@@ -5,7 +5,7 @@ aws_guardduty_organization_configuration_feature: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_guardduty_organization_configuration_feature")
 	close({
 		additional_configuration?: matchN(1, [#additional_configuration, [...#additional_configuration]])
-		auto_enable!: string
+		auto_enable!:              string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

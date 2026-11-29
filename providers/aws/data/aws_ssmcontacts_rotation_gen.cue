@@ -4,10 +4,10 @@ aws_ssmcontacts_rotation: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_ssmcontacts_rotation")
 	close({
-		arn!: string
+		arn!:         string
 		contact_ids?: [...string]
-		id?:   string
-		name?: string
+		id?:          string
+		name?:        string
 		recurrence?: [...close({
 			daily_settings?: [...close({
 				hour_of_day?:    number

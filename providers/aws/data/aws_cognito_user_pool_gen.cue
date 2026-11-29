@@ -19,11 +19,11 @@ aws_cognito_user_pool: {
 			})]
 			unused_account_validity_days?: number
 		})]
-		arn?: string
+		arn?:                      string
 		auto_verified_attributes?: [...string]
-		creation_date?:       string
-		custom_domain?:       string
-		deletion_protection?: string
+		creation_date?:            string
+		custom_domain?:            string
+		deletion_protection?:      string
 		device_configuration?: [...close({
 			challenge_required_on_new_device?:      bool
 			device_only_remembered_on_user_prompt?: bool
@@ -92,12 +92,10 @@ aws_cognito_user_pool: {
 		sms_verification_message?:   string
 		tags?: [string]: string
 		user_pool_add_ons?: [...close({
-			advanced_security_additional_flows?: [...close({
-				custom_auth_mode?: string
-			})]
-			advanced_security_mode?: string
+			advanced_security_additional_flows?: [...close({custom_auth_mode?: string})]
+			advanced_security_mode?:             string
 		})]
-		user_pool_id!: string
+		user_pool_id!:        string
 		username_attributes?: [...string]
 	})
 }
