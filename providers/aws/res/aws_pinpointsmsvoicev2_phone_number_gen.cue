@@ -11,14 +11,14 @@ aws_pinpointsmsvoicev2_phone_number: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?:                      string
-		deletion_protection_enabled?: bool
-		force_disassociate?:          bool
-		id?:                          string
-		iso_country_code!:            string
-		message_type!:                string
-		monthly_leasing_price?:       string
-		number_capabilities!: [...string]
+		region?:                        string
+		deletion_protection_enabled?:   bool
+		force_disassociate?:            bool
+		id?:                            string
+		iso_country_code!:              string
+		message_type!:                  string
+		monthly_leasing_price?:         string
+		number_capabilities!:           [...string]
 		number_type!:                   string
 		opt_out_list_name?:             string
 		phone_number?:                  string

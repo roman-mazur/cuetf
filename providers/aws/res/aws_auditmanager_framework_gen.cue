@@ -5,7 +5,7 @@ aws_auditmanager_framework: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_auditmanager_framework")
 	close({
 		control_sets?: matchN(1, [#control_sets, [...#control_sets]])
-		arn?: string
+		arn?:          string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -22,12 +22,13 @@ aws_auditmanager_framework: {
 	})
 
 	#control_sets: close({
-		controls?: matchN(1, [_#defs."/$defs/control_sets/$defs/controls", [..._#defs."/$defs/control_sets/$defs/controls"]])
+		controls?: matchN(1, [
+			_#defs."/$defs/control_sets/$defs/controls",
+			[..._#defs."/$defs/control_sets/$defs/controls"],
+		])
 		id?:   string
 		name!: string
 	})
 
-	_#defs: "/$defs/control_sets/$defs/controls": close({
-		id!: string
-	})
+	_#defs: "/$defs/control_sets/$defs/controls": close({id!: string})
 }

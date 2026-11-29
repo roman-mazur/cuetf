@@ -44,8 +44,8 @@ aws_backup_plan: {
 			target_vault_name?:                            string
 		})]
 		scan_setting?: [...close({
-			malware_scanner?: string
-			resource_types?: [...string]
+			malware_scanner?:  string
+			resource_types?:   [...string]
 			scanner_role_arn?: string
 		})]
 		tags?: [string]: string

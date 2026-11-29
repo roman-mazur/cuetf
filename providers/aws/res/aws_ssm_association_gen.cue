@@ -6,8 +6,8 @@ aws_ssm_association: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_ssm_association")
 	close({
-		output_location?: matchN(1, [#output_location, list.MaxItems(1) & [...#output_location]])
-		targets?: matchN(1, [#targets, list.MaxItems(5) & [...#targets]])
+		output_location?:             matchN(1, [#output_location, list.MaxItems(1) & [...#output_location]])
+		targets?:                     matchN(1, [#targets, list.MaxItems(5) & [...#targets]])
 		apply_only_at_cron_interval?: bool
 
 		// Region where this resource will be
@@ -19,13 +19,13 @@ aws_ssm_association: {
 		association_id?:                   string
 		association_name?:                 string
 		automation_target_parameter_name?: string
-		calendar_names?: [...string]
-		compliance_severity?: string
-		document_version?:    string
-		id?:                  string
-		max_concurrency?:     string
-		max_errors?:          string
-		name!:                string
+		calendar_names?:                   [...string]
+		compliance_severity?:              string
+		document_version?:                 string
+		id?:                               string
+		max_concurrency?:                  string
+		max_errors?:                       string
+		name!:                             string
 		parameters?: [string]: string
 		schedule_expression?: string
 		sync_compliance?:     string
@@ -41,7 +41,7 @@ aws_ssm_association: {
 	})
 
 	#targets: close({
-		key!: string
+		key!:    string
 		values!: [...string]
 	})
 }

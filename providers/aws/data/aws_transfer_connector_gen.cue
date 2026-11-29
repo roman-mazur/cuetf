@@ -30,12 +30,12 @@ aws_transfer_connector: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?:               string
-		security_policy_name?: string
+		region?:                              string
+		security_policy_name?:                string
 		service_managed_egress_ip_addresses?: [...string]
 		sftp_config?: [...close({
 			trusted_host_keys?: [...string]
-			user_secret_id?: string
+			user_secret_id?:    string
 		})]
 		tags?: [string]: string
 		url?: string

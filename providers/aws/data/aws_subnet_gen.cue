@@ -4,7 +4,7 @@ aws_subnet: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_subnet")
 	close({
-		filter?: matchN(1, [#filter, [...#filter]])
+		filter?:   matchN(1, [#filter, [...#filter]])
 		timeouts?: #timeouts
 		arn?:      string
 
@@ -30,6 +30,7 @@ aws_subnet: {
 		ipv6_native?:                                    bool
 		map_customer_owned_ip_on_launch?:                bool
 		map_public_ip_on_launch?:                        bool
+		network_firewall_connectivity_type?:             string
 		outpost_arn?:                                    string
 		owner_id?:                                       string
 		private_dns_hostname_type_on_launch?:            string
@@ -39,11 +40,9 @@ aws_subnet: {
 	})
 
 	#filter: close({
-		name!: string
+		name!:   string
 		values!: [...string]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

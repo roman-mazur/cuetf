@@ -45,8 +45,8 @@ aws_codebuild_fleet: {
 		tags?: [string]: string
 		vpc_config?: [...close({
 			security_group_ids?: [...string]
-			subnets?: [...string]
-			vpc_id?: string
+			subnets?:            [...string]
+			vpc_id?:             string
 		})]
 	})
 }

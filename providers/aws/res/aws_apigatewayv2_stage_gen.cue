@@ -6,10 +6,10 @@ aws_apigatewayv2_stage: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_apigatewayv2_stage")
 	close({
-		access_log_settings?: matchN(1, [#access_log_settings, list.MaxItems(1) & [...#access_log_settings]])
+		access_log_settings?:    matchN(1, [#access_log_settings, list.MaxItems(1) & [...#access_log_settings]])
 		default_route_settings?: matchN(1, [#default_route_settings, list.MaxItems(1) & [...#default_route_settings]])
-		route_settings?: matchN(1, [#route_settings, [...#route_settings]])
-		api_id!: string
+		route_settings?:         matchN(1, [#route_settings, [...#route_settings]])
+		api_id!:                 string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

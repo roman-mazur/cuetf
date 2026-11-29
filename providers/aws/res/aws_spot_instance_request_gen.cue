@@ -6,21 +6,27 @@ aws_spot_instance_request: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_spot_instance_request")
 	close({
-		capacity_reservation_specification?: matchN(1, [#capacity_reservation_specification, list.MaxItems(1) & [...#capacity_reservation_specification]])
-		cpu_options?: matchN(1, [#cpu_options, list.MaxItems(1) & [...#cpu_options]])
-		credit_specification?: matchN(1, [#credit_specification, list.MaxItems(1) & [...#credit_specification]])
-		ebs_block_device?: matchN(1, [#ebs_block_device, [...#ebs_block_device]])
-		enclave_options?: matchN(1, [#enclave_options, list.MaxItems(1) & [...#enclave_options]])
+		capacity_reservation_specification?: matchN(1, [
+			#capacity_reservation_specification,
+			list.MaxItems(1) & [...#capacity_reservation_specification],
+		])
+		cpu_options?:            matchN(1, [#cpu_options, list.MaxItems(1) & [...#cpu_options]])
+		credit_specification?:   matchN(1, [#credit_specification, list.MaxItems(1) & [...#credit_specification]])
+		ebs_block_device?:       matchN(1, [#ebs_block_device, [...#ebs_block_device]])
+		enclave_options?:        matchN(1, [#enclave_options, list.MaxItems(1) & [...#enclave_options]])
 		ephemeral_block_device?: matchN(1, [#ephemeral_block_device, [...#ephemeral_block_device]])
-		launch_template?: matchN(1, [#launch_template, list.MaxItems(1) & [...#launch_template]])
-		maintenance_options?: matchN(1, [#maintenance_options, list.MaxItems(1) & [...#maintenance_options]])
-		metadata_options?: matchN(1, [#metadata_options, list.MaxItems(1) & [...#metadata_options]])
-		network_interface?: matchN(1, [#network_interface, [...#network_interface]])
-		private_dns_name_options?: matchN(1, [#private_dns_name_options, list.MaxItems(1) & [...#private_dns_name_options]])
-		root_block_device?: matchN(1, [#root_block_device, list.MaxItems(1) & [...#root_block_device]])
+		launch_template?:        matchN(1, [#launch_template, list.MaxItems(1) & [...#launch_template]])
+		maintenance_options?:    matchN(1, [#maintenance_options, list.MaxItems(1) & [...#maintenance_options]])
+		metadata_options?:       matchN(1, [#metadata_options, list.MaxItems(1) & [...#metadata_options]])
+		network_interface?:      matchN(1, [#network_interface, [...#network_interface]])
+		private_dns_name_options?: matchN(1, [
+			#private_dns_name_options,
+			list.MaxItems(1) & [...#private_dns_name_options],
+		])
+		root_block_device?:           matchN(1, [#root_block_device, list.MaxItems(1) & [...#root_block_device]])
 		secondary_network_interface?: matchN(1, [#secondary_network_interface, [...#secondary_network_interface]])
-		timeouts?: #timeouts
-		ami?:      string
+		timeouts?:                    #timeouts
+		ami?:                         string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -46,15 +52,15 @@ aws_spot_instance_request: {
 		instance_state?:                       string
 		instance_type?:                        string
 		ipv6_address_count?:                   number
-		ipv6_addresses?: [...string]
-		key_name?:                   string
-		launch_group?:               string
-		monitoring?:                 bool
-		outpost_arn?:                string
-		password_data?:              string
-		placement_group?:            string
-		placement_group_id?:         string
-		placement_partition_number?: number
+		ipv6_addresses?:                       [...string]
+		key_name?:                             string
+		launch_group?:                         string
+		monitoring?:                           bool
+		outpost_arn?:                          string
+		password_data?:                        string
+		placement_group?:                      string
+		placement_group_id?:                   string
+		placement_partition_number?:           number
 		primary_network_interface?: [...close({
 			delete_on_termination?: bool
 			network_interface_id?:  string
@@ -64,15 +70,15 @@ aws_spot_instance_request: {
 		private_ip?:                   string
 		public_dns?:                   string
 		public_ip?:                    string
-		secondary_private_ips?: [...string]
-		security_groups?: [...string]
-		source_dest_check?:  bool
-		spot_bid_status?:    string
-		spot_instance_id?:   string
-		spot_price?:         string
-		spot_request_state?: string
-		spot_type?:          string
-		subnet_id?:          string
+		secondary_private_ips?:        [...string]
+		security_groups?:              [...string]
+		source_dest_check?:            bool
+		spot_bid_status?:              string
+		spot_instance_id?:             string
+		spot_price?:                   string
+		spot_request_state?:           string
+		spot_type?:                    string
+		subnet_id?:                    string
 		tags?: [string]:     string
 		tags_all?: [string]: string
 		tenancy?:                     string
@@ -83,11 +89,14 @@ aws_spot_instance_request: {
 		valid_until?:                 string
 		volume_tags?: [string]: string
 		vpc_security_group_ids?: [...string]
-		wait_for_fulfillment?: bool
+		wait_for_fulfillment?:   bool
 	})
 
 	#capacity_reservation_specification: close({
-		capacity_reservation_target?: matchN(1, [_#defs."/$defs/capacity_reservation_specification/$defs/capacity_reservation_target", list.MaxItems(1) & [..._#defs."/$defs/capacity_reservation_specification/$defs/capacity_reservation_target"]])
+		capacity_reservation_target?: matchN(1, [
+			_#defs."/$defs/capacity_reservation_specification/$defs/capacity_reservation_target",
+			list.MaxItems(1) & [..._#defs."/$defs/capacity_reservation_specification/$defs/capacity_reservation_target"],
+		])
 		capacity_reservation_preference?: string
 	})
 
@@ -98,9 +107,7 @@ aws_spot_instance_request: {
 		threads_per_core?:      number
 	})
 
-	#credit_specification: close({
-		cpu_credits?: string
-	})
+	#credit_specification: close({cpu_credits?: string})
 
 	#ebs_block_device: close({
 		delete_on_termination?: bool
@@ -117,9 +124,7 @@ aws_spot_instance_request: {
 		volume_type?: string
 	})
 
-	#enclave_options: close({
-		enabled?: bool
-	})
+	#enclave_options: close({enabled?: bool})
 
 	#ephemeral_block_device: close({
 		device_name!:  string
@@ -133,9 +138,7 @@ aws_spot_instance_request: {
 		version?: string
 	})
 
-	#maintenance_options: close({
-		auto_recovery?: string
-	})
+	#maintenance_options: close({auto_recovery?: string})
 
 	#metadata_options: close({
 		http_endpoint?:               string
@@ -179,12 +182,12 @@ aws_spot_instance_request: {
 		mac_address?:              string
 		network_card_index!:       number
 		private_ip_address_count?: number
-		private_ip_addresses?: [...string]
-		secondary_interface_id?: string
-		secondary_network_id?:   string
-		secondary_subnet_id!:    string
-		source_dest_check?:      bool
-		status?:                 string
+		private_ip_addresses?:     [...string]
+		secondary_interface_id?:   string
+		secondary_network_id?:     string
+		secondary_subnet_id!:      string
+		source_dest_check?:        bool
+		status?:                   string
 	})
 
 	#timeouts: close({

@@ -8,8 +8,8 @@ aws_lightsail_container_service: {
 	close({
 		private_registry_access?: matchN(1, [#private_registry_access, list.MaxItems(1) & [...#private_registry_access]])
 		public_domain_names?: matchN(1, [#public_domain_names, list.MaxItems(1) & [...#public_domain_names]])
-		timeouts?: #timeouts
-		arn?:      string
+		timeouts?:            #timeouts
+		arn?:                 string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -34,11 +34,17 @@ aws_lightsail_container_service: {
 	})
 
 	#private_registry_access: close({
-		ecr_image_puller_role?: matchN(1, [_#defs."/$defs/private_registry_access/$defs/ecr_image_puller_role", list.MaxItems(1) & [..._#defs."/$defs/private_registry_access/$defs/ecr_image_puller_role"]])
+		ecr_image_puller_role?: matchN(1, [
+			_#defs."/$defs/private_registry_access/$defs/ecr_image_puller_role",
+			list.MaxItems(1) & [..._#defs."/$defs/private_registry_access/$defs/ecr_image_puller_role"],
+		])
 	})
 
 	#public_domain_names: close({
-		certificate!: matchN(1, [_#defs."/$defs/public_domain_names/$defs/certificate", [_, ...] & [..._#defs."/$defs/public_domain_names/$defs/certificate"]])
+		certificate!: matchN(1, [
+			_#defs."/$defs/public_domain_names/$defs/certificate",
+			list.MinItems(1) & [..._#defs."/$defs/public_domain_names/$defs/certificate"],
+		])
 	})
 
 	#timeouts: close({
@@ -54,6 +60,6 @@ aws_lightsail_container_service: {
 
 	_#defs: "/$defs/public_domain_names/$defs/certificate": close({
 		certificate_name!: string
-		domain_names!: [...string]
+		domain_names!:     [...string]
 	})
 }

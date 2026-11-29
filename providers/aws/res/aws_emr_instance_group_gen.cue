@@ -4,7 +4,7 @@ aws_emr_instance_group: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_emr_instance_group")
 	close({
-		ebs_config?: matchN(1, [#ebs_config, [...#ebs_config]])
+		ebs_config?:         matchN(1, [#ebs_config, [...#ebs_config]])
 		autoscaling_policy?: string
 
 		// Region where this resource will be

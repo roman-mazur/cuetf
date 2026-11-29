@@ -7,8 +7,14 @@ aws_opensearch_outbound_connection: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_opensearch_outbound_connection")
 	close({
 		connection_properties?: matchN(1, [#connection_properties, list.MaxItems(1) & [...#connection_properties]])
-		local_domain_info!: matchN(1, [#local_domain_info, list.MaxItems(1) & [_, ...] & [...#local_domain_info]])
-		remote_domain_info!: matchN(1, [#remote_domain_info, list.MaxItems(1) & [_, ...] & [...#remote_domain_info]])
+		local_domain_info!: matchN(1, [
+			#local_domain_info,
+			list.MaxItems(1) & list.MinItems(1) & [...#local_domain_info],
+		])
+		remote_domain_info!: matchN(1, [
+			#remote_domain_info,
+			list.MaxItems(1) & list.MinItems(1) & [...#remote_domain_info],
+		])
 		timeouts?:          #timeouts
 		accept_connection?: bool
 
@@ -24,7 +30,10 @@ aws_opensearch_outbound_connection: {
 	})
 
 	#connection_properties: close({
-		cross_cluster_search?: matchN(1, [_#defs."/$defs/connection_properties/$defs/cross_cluster_search", list.MaxItems(1) & [..._#defs."/$defs/connection_properties/$defs/cross_cluster_search"]])
+		cross_cluster_search?: matchN(1, [
+			_#defs."/$defs/connection_properties/$defs/cross_cluster_search",
+			list.MaxItems(1) & [..._#defs."/$defs/connection_properties/$defs/cross_cluster_search"],
+		])
 		endpoint?: string
 	})
 
@@ -45,7 +54,5 @@ aws_opensearch_outbound_connection: {
 		delete?: string
 	})
 
-	_#defs: "/$defs/connection_properties/$defs/cross_cluster_search": close({
-		skip_unavailable?: string
-	})
+	_#defs: "/$defs/connection_properties/$defs/cross_cluster_search": close({skip_unavailable?: string})
 }

@@ -15,7 +15,7 @@ aws_glue_catalog_table: {
 		partition_index?: [...close({
 			index_name?:   string
 			index_status?: string
-			keys?: [...string]
+			keys?:         [...string]
 		})]
 		partition_keys?: [...close({
 			comment?: string
@@ -33,7 +33,7 @@ aws_glue_catalog_table: {
 		retention?: number
 		storage_descriptor?: [...close({
 			additional_locations?: [...string]
-			bucket_columns?: [...string]
+			bucket_columns?:       [...string]
 			columns?: [...close({
 				comment?: string
 				name?:    string

@@ -4,7 +4,10 @@ aws_networkfirewall_container_association: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_networkfirewall_container_association")
 	close({
-		container_monitoring_configuration?: matchN(1, [#container_monitoring_configuration, [...#container_monitoring_configuration]])
+		container_monitoring_configuration?: matchN(1, [
+			#container_monitoring_configuration,
+			[...#container_monitoring_configuration],
+		])
 		timeouts?:                  #timeouts
 		container_association_arn?: string
 
@@ -23,7 +26,10 @@ aws_networkfirewall_container_association: {
 	})
 
 	#container_monitoring_configuration: close({
-		attribute_filter?: matchN(1, [_#defs."/$defs/container_monitoring_configuration/$defs/attribute_filter", [..._#defs."/$defs/container_monitoring_configuration/$defs/attribute_filter"]])
+		attribute_filter?: matchN(1, [
+			_#defs."/$defs/container_monitoring_configuration/$defs/attribute_filter",
+			[..._#defs."/$defs/container_monitoring_configuration/$defs/attribute_filter"],
+		])
 		cluster_arn!: string
 	})
 

@@ -11,22 +11,22 @@ aws_db_snapshot_copy: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?:             string
-		availability_zone?:  string
-		copy_tags?:          bool
-		db_snapshot_arn?:    string
-		destination_region?: string
-		encrypted?:          bool
-		engine?:             string
-		engine_version?:     string
-		id?:                 string
-		iops?:               number
-		kms_key_id?:         string
-		license_model?:      string
-		option_group_name?:  string
-		port?:               number
-		presigned_url?:      string
-		shared_accounts?: [...string]
+		region?:                        string
+		availability_zone?:             string
+		copy_tags?:                     bool
+		db_snapshot_arn?:               string
+		destination_region?:            string
+		encrypted?:                     bool
+		engine?:                        string
+		engine_version?:                string
+		id?:                            string
+		iops?:                          number
+		kms_key_id?:                    string
+		license_model?:                 string
+		option_group_name?:             string
+		port?:                          number
+		presigned_url?:                 string
+		shared_accounts?:               [...string]
 		snapshot_type?:                 string
 		source_db_snapshot_identifier!: string
 		source_region?:                 string
@@ -38,7 +38,5 @@ aws_db_snapshot_copy: {
 		vpc_id?:                          string
 	})
 
-	#timeouts: close({
-		create?: string
-	})
+	#timeouts: close({create?: string})
 }

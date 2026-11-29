@@ -5,7 +5,7 @@ aws_quicksight_custom_permissions: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_quicksight_custom_permissions")
 	close({
 		capabilities?: matchN(1, [#capabilities, [...#capabilities]])
-		arn?: string
+		arn?:          string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

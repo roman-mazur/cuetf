@@ -6,7 +6,10 @@ aws_sfn_activity: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_sfn_activity")
 	close({
-		encryption_configuration?: matchN(1, [#encryption_configuration, list.MaxItems(1) & [...#encryption_configuration]])
+		encryption_configuration?: matchN(1, [
+			#encryption_configuration,
+			list.MaxItems(1) & [...#encryption_configuration],
+		])
 		arn?: string
 
 		// Region where this resource will be

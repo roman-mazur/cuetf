@@ -7,7 +7,7 @@ aws_devicefarm_test_grid_project: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_devicefarm_test_grid_project")
 	close({
 		vpc_config?: matchN(1, [#vpc_config, list.MaxItems(1) & [...#vpc_config]])
-		arn?: string
+		arn?:        string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -23,7 +23,7 @@ aws_devicefarm_test_grid_project: {
 
 	#vpc_config: close({
 		security_group_ids!: [...string]
-		subnet_ids!: [...string]
-		vpc_id!: string
+		subnet_ids!:         [...string]
+		vpc_id!:             string
 	})
 }

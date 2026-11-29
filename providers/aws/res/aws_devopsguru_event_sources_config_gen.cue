@@ -14,10 +14,11 @@ aws_devopsguru_event_sources_config: {
 	})
 
 	#event_sources: close({
-		amazon_code_guru_profiler?: matchN(1, [_#defs."/$defs/event_sources/$defs/amazon_code_guru_profiler", [..._#defs."/$defs/event_sources/$defs/amazon_code_guru_profiler"]])
+		amazon_code_guru_profiler?: matchN(1, [
+			_#defs."/$defs/event_sources/$defs/amazon_code_guru_profiler",
+			[..._#defs."/$defs/event_sources/$defs/amazon_code_guru_profiler"],
+		])
 	})
 
-	_#defs: "/$defs/event_sources/$defs/amazon_code_guru_profiler": close({
-		status!: string
-	})
+	_#defs: "/$defs/event_sources/$defs/amazon_code_guru_profiler": close({status!: string})
 }

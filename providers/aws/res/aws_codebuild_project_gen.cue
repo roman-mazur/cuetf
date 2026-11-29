@@ -6,18 +6,21 @@ aws_codebuild_project: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_codebuild_project")
 	close({
-		artifacts!: matchN(1, [#artifacts, list.MaxItems(1) & [_, ...] & [...#artifacts]])
-		build_batch_config?: matchN(1, [#build_batch_config, list.MaxItems(1) & [...#build_batch_config]])
-		cache?: matchN(1, [#cache, list.MaxItems(1) & [...#cache]])
-		environment!: matchN(1, [#environment, list.MaxItems(1) & [_, ...] & [...#environment]])
+		artifacts!:             matchN(1, [#artifacts, list.MaxItems(1) & list.MinItems(1) & [...#artifacts]])
+		build_batch_config?:    matchN(1, [#build_batch_config, list.MaxItems(1) & [...#build_batch_config]])
+		cache?:                 matchN(1, [#cache, list.MaxItems(1) & [...#cache]])
+		environment!:           matchN(1, [#environment, list.MaxItems(1) & list.MinItems(1) & [...#environment]])
 		file_system_locations?: matchN(1, [#file_system_locations, [...#file_system_locations]])
-		logs_config?: matchN(1, [#logs_config, list.MaxItems(1) & [...#logs_config]])
-		secondary_artifacts?: matchN(1, [#secondary_artifacts, list.MaxItems(12) & [...#secondary_artifacts]])
-		secondary_source_version?: matchN(1, [#secondary_source_version, list.MaxItems(12) & [...#secondary_source_version]])
+		logs_config?:           matchN(1, [#logs_config, list.MaxItems(1) & [...#logs_config]])
+		secondary_artifacts?:   matchN(1, [#secondary_artifacts, list.MaxItems(12) & [...#secondary_artifacts]])
+		secondary_source_version?: matchN(1, [
+			#secondary_source_version,
+			list.MaxItems(12) & [...#secondary_source_version],
+		])
 		secondary_sources?: matchN(1, [#secondary_sources, list.MaxItems(12) & [...#secondary_sources]])
-		source!: matchN(1, [#source, list.MaxItems(1) & [_, ...] & [...#source]])
-		vpc_config?: matchN(1, [#vpc_config, list.MaxItems(1) & [...#vpc_config]])
-		arn?: string
+		source!:            matchN(1, [#source, list.MaxItems(1) & list.MinItems(1) & [...#source]])
+		vpc_config?:        matchN(1, [#vpc_config, list.MaxItems(1) & [...#vpc_config]])
+		arn?:               string
 
 		// Maximum number of additional automatic retries after a failed build. The default value is 0.
 		auto_retry_limit?: number
@@ -59,7 +62,10 @@ aws_codebuild_project: {
 	})
 
 	#build_batch_config: close({
-		restrictions?: matchN(1, [_#defs."/$defs/build_batch_config/$defs/restrictions", list.MaxItems(1) & [..._#defs."/$defs/build_batch_config/$defs/restrictions"]])
+		restrictions?: matchN(1, [
+			_#defs."/$defs/build_batch_config/$defs/restrictions",
+			list.MaxItems(1) & [..._#defs."/$defs/build_batch_config/$defs/restrictions"],
+		])
 		combine_artifacts?: bool
 		service_role!:      string
 		timeout_in_mins?:   number
@@ -68,15 +74,27 @@ aws_codebuild_project: {
 	#cache: close({
 		cache_namespace?: string
 		location?:        string
-		modes?: [...string]
-		type?: string
+		modes?:           [...string]
+		type?:            string
 	})
 
 	#environment: close({
-		docker_server?: matchN(1, [_#defs."/$defs/environment/$defs/docker_server", list.MaxItems(1) & [..._#defs."/$defs/environment/$defs/docker_server"]])
-		environment_variable?: matchN(1, [_#defs."/$defs/environment/$defs/environment_variable", [..._#defs."/$defs/environment/$defs/environment_variable"]])
-		fleet?: matchN(1, [_#defs."/$defs/environment/$defs/fleet", list.MaxItems(1) & [..._#defs."/$defs/environment/$defs/fleet"]])
-		registry_credential?: matchN(1, [_#defs."/$defs/environment/$defs/registry_credential", list.MaxItems(1) & [..._#defs."/$defs/environment/$defs/registry_credential"]])
+		docker_server?: matchN(1, [
+			_#defs."/$defs/environment/$defs/docker_server",
+			list.MaxItems(1) & [..._#defs."/$defs/environment/$defs/docker_server"],
+		])
+		environment_variable?: matchN(1, [
+			_#defs."/$defs/environment/$defs/environment_variable",
+			[..._#defs."/$defs/environment/$defs/environment_variable"],
+		])
+		fleet?: matchN(1, [
+			_#defs."/$defs/environment/$defs/fleet",
+			list.MaxItems(1) & [..._#defs."/$defs/environment/$defs/fleet"],
+		])
+		registry_credential?: matchN(1, [
+			_#defs."/$defs/environment/$defs/registry_credential",
+			list.MaxItems(1) & [..._#defs."/$defs/environment/$defs/registry_credential"],
+		])
 		certificate?:                 string
 		compute_type!:                string
 		host_kernel?:                 string
@@ -95,8 +113,14 @@ aws_codebuild_project: {
 	})
 
 	#logs_config: close({
-		cloudwatch_logs?: matchN(1, [_#defs."/$defs/logs_config/$defs/cloudwatch_logs", list.MaxItems(1) & [..._#defs."/$defs/logs_config/$defs/cloudwatch_logs"]])
-		s3_logs?: matchN(1, [_#defs."/$defs/logs_config/$defs/s3_logs", list.MaxItems(1) & [..._#defs."/$defs/logs_config/$defs/s3_logs"]])
+		cloudwatch_logs?: matchN(1, [
+			_#defs."/$defs/logs_config/$defs/cloudwatch_logs",
+			list.MaxItems(1) & [..._#defs."/$defs/logs_config/$defs/cloudwatch_logs"],
+		])
+		s3_logs?: matchN(1, [
+			_#defs."/$defs/logs_config/$defs/s3_logs",
+			list.MaxItems(1) & [..._#defs."/$defs/logs_config/$defs/s3_logs"],
+		])
 	})
 
 	#secondary_artifacts: close({
@@ -118,9 +142,18 @@ aws_codebuild_project: {
 	})
 
 	#secondary_sources: close({
-		auth?: matchN(1, [_#defs."/$defs/secondary_sources/$defs/auth", list.MaxItems(1) & [..._#defs."/$defs/secondary_sources/$defs/auth"]])
-		build_status_config?: matchN(1, [_#defs."/$defs/secondary_sources/$defs/build_status_config", list.MaxItems(1) & [..._#defs."/$defs/secondary_sources/$defs/build_status_config"]])
-		git_submodules_config?: matchN(1, [_#defs."/$defs/secondary_sources/$defs/git_submodules_config", list.MaxItems(1) & [..._#defs."/$defs/secondary_sources/$defs/git_submodules_config"]])
+		auth?: matchN(1, [
+			_#defs."/$defs/secondary_sources/$defs/auth",
+			list.MaxItems(1) & [..._#defs."/$defs/secondary_sources/$defs/auth"],
+		])
+		build_status_config?: matchN(1, [
+			_#defs."/$defs/secondary_sources/$defs/build_status_config",
+			list.MaxItems(1) & [..._#defs."/$defs/secondary_sources/$defs/build_status_config"],
+		])
+		git_submodules_config?: matchN(1, [
+			_#defs."/$defs/secondary_sources/$defs/git_submodules_config",
+			list.MaxItems(1) & [..._#defs."/$defs/secondary_sources/$defs/git_submodules_config"],
+		])
 		buildspec?:           string
 		git_clone_depth?:     number
 		insecure_ssl?:        bool
@@ -132,8 +165,14 @@ aws_codebuild_project: {
 
 	#source: close({
 		auth?: matchN(1, [_#defs."/$defs/source/$defs/auth", list.MaxItems(1) & [..._#defs."/$defs/source/$defs/auth"]])
-		build_status_config?: matchN(1, [_#defs."/$defs/source/$defs/build_status_config", list.MaxItems(1) & [..._#defs."/$defs/source/$defs/build_status_config"]])
-		git_submodules_config?: matchN(1, [_#defs."/$defs/source/$defs/git_submodules_config", list.MaxItems(1) & [..._#defs."/$defs/source/$defs/git_submodules_config"]])
+		build_status_config?: matchN(1, [
+			_#defs."/$defs/source/$defs/build_status_config",
+			list.MaxItems(1) & [..._#defs."/$defs/source/$defs/build_status_config"],
+		])
+		git_submodules_config?: matchN(1, [
+			_#defs."/$defs/source/$defs/git_submodules_config",
+			list.MaxItems(1) & [..._#defs."/$defs/source/$defs/git_submodules_config"],
+		])
 		buildspec?:           string
 		git_clone_depth?:     number
 		insecure_ssl?:        bool
@@ -144,17 +183,17 @@ aws_codebuild_project: {
 
 	#vpc_config: close({
 		security_group_ids!: [...string]
-		subnets!: [...string]
-		vpc_id!: string
+		subnets!:            [...string]
+		vpc_id!:             string
 	})
 
 	_#defs: "/$defs/build_batch_config/$defs/restrictions": close({
-		compute_types_allowed?: [...string]
+		compute_types_allowed?:  [...string]
 		maximum_builds_allowed?: number
 	})
 
 	_#defs: "/$defs/environment/$defs/docker_server": close({
-		compute_type!: string
+		compute_type!:       string
 		security_group_ids?: [...string]
 	})
 
@@ -164,9 +203,7 @@ aws_codebuild_project: {
 		value!: string
 	})
 
-	_#defs: "/$defs/environment/$defs/fleet": close({
-		fleet_arn?: string
-	})
+	_#defs: "/$defs/environment/$defs/fleet": close({fleet_arn?: string})
 
 	_#defs: "/$defs/environment/$defs/registry_credential": close({
 		credential!:          string
@@ -196,9 +233,7 @@ aws_codebuild_project: {
 		target_url?: string
 	})
 
-	_#defs: "/$defs/secondary_sources/$defs/git_submodules_config": close({
-		fetch_submodules!: bool
-	})
+	_#defs: "/$defs/secondary_sources/$defs/git_submodules_config": close({fetch_submodules!: bool})
 
 	_#defs: "/$defs/source/$defs/auth": close({
 		resource!: string
@@ -210,7 +245,5 @@ aws_codebuild_project: {
 		target_url?: string
 	})
 
-	_#defs: "/$defs/source/$defs/git_submodules_config": close({
-		fetch_submodules!: bool
-	})
+	_#defs: "/$defs/source/$defs/git_submodules_config": close({fetch_submodules!: bool})
 }

@@ -4,8 +4,11 @@ aws_s3control_access_grant: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_s3control_access_grant")
 	close({
-		access_grants_location_configuration?: matchN(1, [#access_grants_location_configuration, [...#access_grants_location_configuration]])
-		grantee?: matchN(1, [#grantee, [...#grantee]])
+		access_grants_location_configuration?: matchN(1, [
+			#access_grants_location_configuration,
+			[...#access_grants_location_configuration],
+		])
+		grantee?:          matchN(1, [#grantee, [...#grantee]])
 		access_grant_arn?: string
 
 		// Region where this resource will be
@@ -24,9 +27,7 @@ aws_s3control_access_grant: {
 		tags_all?: [string]: string
 	})
 
-	#access_grants_location_configuration: close({
-		s3_sub_prefix?: string
-	})
+	#access_grants_location_configuration: close({s3_sub_prefix?: string})
 
 	#grantee: close({
 		grantee_identifier!: string

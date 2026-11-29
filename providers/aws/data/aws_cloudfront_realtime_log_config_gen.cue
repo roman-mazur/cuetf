@@ -12,7 +12,7 @@ aws_cloudfront_realtime_log_config: {
 			})]
 			stream_type?: string
 		})]
-		fields?: [...string]
+		fields?:        [...string]
 		id?:            string
 		name!:          string
 		sampling_rate?: number

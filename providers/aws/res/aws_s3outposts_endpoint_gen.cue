@@ -10,10 +10,8 @@ aws_s3outposts_endpoint: {
 		creation_time?:            string
 		customer_owned_ipv4_pool?: string
 		id?:                       string
-		network_interfaces?: [...close({
-			network_interface_id?: string
-		})]
-		outpost_id!: string
+		network_interfaces?:       [...close({network_interface_id?: string})]
+		outpost_id!:               string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

@@ -5,6 +5,6 @@ aws_iam_role_policy_attachments_exclusive: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_iam_role_policy_attachments_exclusive")
 	close({
 		policy_arns!: [...string]
-		role_name!: string
+		role_name!:   string
 	})
 }

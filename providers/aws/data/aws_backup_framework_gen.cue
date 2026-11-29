@@ -12,7 +12,7 @@ aws_backup_framework: {
 			})]
 			name?: string
 			scope?: [...close({
-				compliance_resource_ids?: [...string]
+				compliance_resource_ids?:   [...string]
 				compliance_resource_types?: [...string]
 				tags?: [string]: string
 			})]

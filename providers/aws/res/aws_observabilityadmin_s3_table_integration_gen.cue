@@ -5,8 +5,8 @@ aws_observabilityadmin_s3_table_integration: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_observabilityadmin_s3_table_integration")
 	close({
 		encryption?: matchN(1, [#encryption, [...#encryption]])
-		timeouts?: #timeouts
-		arn?:      string
+		timeouts?:   #timeouts
+		arn?:        string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

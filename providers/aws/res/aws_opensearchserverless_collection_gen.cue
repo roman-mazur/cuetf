@@ -45,9 +45,7 @@ aws_opensearchserverless_collection: {
 		type?: string
 		tags?: [string]:     string
 		tags_all?: [string]: string
-		vector_options?: [...close({
-			serverless_vector_acceleration?: string
-		})]
+		vector_options?: [...close({serverless_vector_acceleration?: string})]
 	})
 
 	#timeouts: close({

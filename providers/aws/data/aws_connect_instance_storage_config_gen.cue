@@ -15,12 +15,8 @@ aws_connect_instance_storage_config: {
 		region?:        string
 		resource_type!: string
 		storage_config?: [...close({
-			kinesis_firehose_config?: [...close({
-				firehose_arn?: string
-			})]
-			kinesis_stream_config?: [...close({
-				stream_arn?: string
-			})]
+			kinesis_firehose_config?: [...close({firehose_arn?: string})]
+			kinesis_stream_config?:   [...close({stream_arn?: string})]
 			kinesis_video_stream_config?: [...close({
 				encryption_config?: [...close({
 					encryption_type?: string

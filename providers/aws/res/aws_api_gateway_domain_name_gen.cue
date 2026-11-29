@@ -7,7 +7,10 @@ aws_api_gateway_domain_name: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_api_gateway_domain_name")
 	close({
 		endpoint_configuration?: matchN(1, [#endpoint_configuration, list.MaxItems(1) & [...#endpoint_configuration]])
-		mutual_tls_authentication?: matchN(1, [#mutual_tls_authentication, list.MaxItems(1) & [...#mutual_tls_authentication]])
+		mutual_tls_authentication?: matchN(1, [
+			#mutual_tls_authentication,
+			list.MaxItems(1) & [...#mutual_tls_authentication],
+		])
 		timeouts?: #timeouts
 		arn?:      string
 
@@ -42,7 +45,7 @@ aws_api_gateway_domain_name: {
 
 	#endpoint_configuration: close({
 		ip_address_type?: string
-		types!: [...string]
+		types!:           [...string]
 	})
 
 	#mutual_tls_authentication: close({

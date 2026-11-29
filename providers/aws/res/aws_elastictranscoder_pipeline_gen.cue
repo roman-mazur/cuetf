@@ -6,12 +6,12 @@ aws_elastictranscoder_pipeline: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_elastictranscoder_pipeline")
 	close({
-		content_config?: matchN(1, [#content_config, list.MaxItems(1) & [...#content_config]])
-		content_config_permissions?: matchN(1, [#content_config_permissions, [...#content_config_permissions]])
-		notifications?: matchN(1, [#notifications, list.MaxItems(1) & [...#notifications]])
-		thumbnail_config?: matchN(1, [#thumbnail_config, list.MaxItems(1) & [...#thumbnail_config]])
+		content_config?:               matchN(1, [#content_config, list.MaxItems(1) & [...#content_config]])
+		content_config_permissions?:   matchN(1, [#content_config_permissions, [...#content_config_permissions]])
+		notifications?:                matchN(1, [#notifications, list.MaxItems(1) & [...#notifications]])
+		thumbnail_config?:             matchN(1, [#thumbnail_config, list.MaxItems(1) & [...#thumbnail_config]])
 		thumbnail_config_permissions?: matchN(1, [#thumbnail_config_permissions, [...#thumbnail_config_permissions]])
-		arn?: string
+		arn?:                          string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -32,7 +32,7 @@ aws_elastictranscoder_pipeline: {
 	})
 
 	#content_config_permissions: close({
-		access?: [...string]
+		access?:       [...string]
 		grantee?:      string
 		grantee_type?: string
 	})
@@ -50,7 +50,7 @@ aws_elastictranscoder_pipeline: {
 	})
 
 	#thumbnail_config_permissions: close({
-		access?: [...string]
+		access?:       [...string]
 		grantee?:      string
 		grantee_type?: string
 	})

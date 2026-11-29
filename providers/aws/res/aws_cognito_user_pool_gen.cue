@@ -6,21 +6,36 @@ aws_cognito_user_pool: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_cognito_user_pool")
 	close({
-		account_recovery_setting?: matchN(1, [#account_recovery_setting, list.MaxItems(1) & [...#account_recovery_setting]])
-		admin_create_user_config?: matchN(1, [#admin_create_user_config, list.MaxItems(1) & [...#admin_create_user_config]])
+		account_recovery_setting?: matchN(1, [
+			#account_recovery_setting,
+			list.MaxItems(1) & [...#account_recovery_setting],
+		])
+		admin_create_user_config?: matchN(1, [
+			#admin_create_user_config,
+			list.MaxItems(1) & [...#admin_create_user_config],
+		])
 		device_configuration?: matchN(1, [#device_configuration, list.MaxItems(1) & [...#device_configuration]])
-		email_configuration?: matchN(1, [#email_configuration, list.MaxItems(1) & [...#email_configuration]])
+		email_configuration?:  matchN(1, [#email_configuration, list.MaxItems(1) & [...#email_configuration]])
 		email_mfa_configuration?: matchN(1, [#email_mfa_configuration, list.MaxItems(1) & [...#email_mfa_configuration]])
-		lambda_config?: matchN(1, [#lambda_config, list.MaxItems(1) & [...#lambda_config]])
-		password_policy?: matchN(1, [#password_policy, list.MaxItems(1) & [...#password_policy]])
-		schema?: matchN(1, [#schema, list.MaxItems(50) & [...#schema]])
-		sign_in_policy?: matchN(1, [#sign_in_policy, list.MaxItems(1) & [...#sign_in_policy]])
+		lambda_config?:     matchN(1, [#lambda_config, list.MaxItems(1) & [...#lambda_config]])
+		password_policy?:   matchN(1, [#password_policy, list.MaxItems(1) & [...#password_policy]])
+		schema?:            matchN(1, [#schema, list.MaxItems(50) & [...#schema]])
+		sign_in_policy?:    matchN(1, [#sign_in_policy, list.MaxItems(1) & [...#sign_in_policy]])
 		sms_configuration?: matchN(1, [#sms_configuration, list.MaxItems(1) & [...#sms_configuration]])
-		software_token_mfa_configuration?: matchN(1, [#software_token_mfa_configuration, list.MaxItems(1) & [...#software_token_mfa_configuration]])
-		user_attribute_update_settings?: matchN(1, [#user_attribute_update_settings, list.MaxItems(1) & [...#user_attribute_update_settings]])
-		user_pool_add_ons?: matchN(1, [#user_pool_add_ons, list.MaxItems(1) & [...#user_pool_add_ons]])
+		software_token_mfa_configuration?: matchN(1, [
+			#software_token_mfa_configuration,
+			list.MaxItems(1) & [...#software_token_mfa_configuration],
+		])
+		user_attribute_update_settings?: matchN(1, [
+			#user_attribute_update_settings,
+			list.MaxItems(1) & [...#user_attribute_update_settings],
+		])
+		user_pool_add_ons?:      matchN(1, [#user_pool_add_ons, list.MaxItems(1) & [...#user_pool_add_ons]])
 		username_configuration?: matchN(1, [#username_configuration, list.MaxItems(1) & [...#username_configuration]])
-		verification_message_template?: matchN(1, [#verification_message_template, list.MaxItems(1) & [...#verification_message_template]])
+		verification_message_template?: matchN(1, [
+			#verification_message_template,
+			list.MaxItems(1) & [...#verification_message_template],
+		])
 		web_authn_configuration?: matchN(1, [#web_authn_configuration, list.MaxItems(1) & [...#web_authn_configuration]])
 		alias_attributes?: [...string]
 
@@ -28,9 +43,9 @@ aws_cognito_user_pool: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?: string
-		arn?:    string
-		auto_verified_attributes?: [...string]
+		region?:                     string
+		arn?:                        string
+		auto_verified_attributes?:   [...string]
 		creation_date?:              string
 		custom_domain?:              string
 		deletion_protection?:        string
@@ -47,16 +62,22 @@ aws_cognito_user_pool: {
 		sms_verification_message?:   string
 		tags?: [string]:     string
 		tags_all?: [string]: string
-		user_pool_tier?: string
+		user_pool_tier?:      string
 		username_attributes?: [...string]
 	})
 
 	#account_recovery_setting: close({
-		recovery_mechanism?: matchN(1, [_#defs."/$defs/account_recovery_setting/$defs/recovery_mechanism", list.MaxItems(2) & [..._#defs."/$defs/account_recovery_setting/$defs/recovery_mechanism"]])
+		recovery_mechanism?: matchN(1, [
+			_#defs."/$defs/account_recovery_setting/$defs/recovery_mechanism",
+			list.MaxItems(2) & [..._#defs."/$defs/account_recovery_setting/$defs/recovery_mechanism"],
+		])
 	})
 
 	#admin_create_user_config: close({
-		invite_message_template?: matchN(1, [_#defs."/$defs/admin_create_user_config/$defs/invite_message_template", list.MaxItems(1) & [..._#defs."/$defs/admin_create_user_config/$defs/invite_message_template"]])
+		invite_message_template?: matchN(1, [
+			_#defs."/$defs/admin_create_user_config/$defs/invite_message_template",
+			list.MaxItems(1) & [..._#defs."/$defs/admin_create_user_config/$defs/invite_message_template"],
+		])
 		allow_admin_create_user_only?: bool
 	})
 
@@ -79,9 +100,18 @@ aws_cognito_user_pool: {
 	})
 
 	#lambda_config: close({
-		custom_email_sender?: matchN(1, [_#defs."/$defs/lambda_config/$defs/custom_email_sender", list.MaxItems(1) & [..._#defs."/$defs/lambda_config/$defs/custom_email_sender"]])
-		custom_sms_sender?: matchN(1, [_#defs."/$defs/lambda_config/$defs/custom_sms_sender", list.MaxItems(1) & [..._#defs."/$defs/lambda_config/$defs/custom_sms_sender"]])
-		pre_token_generation_config?: matchN(1, [_#defs."/$defs/lambda_config/$defs/pre_token_generation_config", list.MaxItems(1) & [..._#defs."/$defs/lambda_config/$defs/pre_token_generation_config"]])
+		custom_email_sender?: matchN(1, [
+			_#defs."/$defs/lambda_config/$defs/custom_email_sender",
+			list.MaxItems(1) & [..._#defs."/$defs/lambda_config/$defs/custom_email_sender"],
+		])
+		custom_sms_sender?: matchN(1, [
+			_#defs."/$defs/lambda_config/$defs/custom_sms_sender",
+			list.MaxItems(1) & [..._#defs."/$defs/lambda_config/$defs/custom_sms_sender"],
+		])
+		pre_token_generation_config?: matchN(1, [
+			_#defs."/$defs/lambda_config/$defs/pre_token_generation_config",
+			list.MaxItems(1) & [..._#defs."/$defs/lambda_config/$defs/pre_token_generation_config"],
+		])
 		create_auth_challenge?:          string
 		custom_message?:                 string
 		define_auth_challenge?:          string
@@ -106,8 +136,14 @@ aws_cognito_user_pool: {
 	})
 
 	#schema: close({
-		number_attribute_constraints?: matchN(1, [_#defs."/$defs/schema/$defs/number_attribute_constraints", list.MaxItems(1) & [..._#defs."/$defs/schema/$defs/number_attribute_constraints"]])
-		string_attribute_constraints?: matchN(1, [_#defs."/$defs/schema/$defs/string_attribute_constraints", list.MaxItems(1) & [..._#defs."/$defs/schema/$defs/string_attribute_constraints"]])
+		number_attribute_constraints?: matchN(1, [
+			_#defs."/$defs/schema/$defs/number_attribute_constraints",
+			list.MaxItems(1) & [..._#defs."/$defs/schema/$defs/number_attribute_constraints"],
+		])
+		string_attribute_constraints?: matchN(1, [
+			_#defs."/$defs/schema/$defs/string_attribute_constraints",
+			list.MaxItems(1) & [..._#defs."/$defs/schema/$defs/string_attribute_constraints"],
+		])
 		attribute_data_type!:      string
 		developer_only_attribute?: bool
 		mutable?:                  bool
@@ -115,9 +151,7 @@ aws_cognito_user_pool: {
 		required?:                 bool
 	})
 
-	#sign_in_policy: close({
-		allowed_first_auth_factors?: [...string]
-	})
+	#sign_in_policy: close({allowed_first_auth_factors?: [...string]})
 
 	#sms_configuration: close({
 		external_id!:    string
@@ -125,22 +159,19 @@ aws_cognito_user_pool: {
 		sns_region?:     string
 	})
 
-	#software_token_mfa_configuration: close({
-		enabled!: bool
-	})
+	#software_token_mfa_configuration: close({enabled!: bool})
 
-	#user_attribute_update_settings: close({
-		attributes_require_verification_before_update!: [...string]
-	})
+	#user_attribute_update_settings: close({attributes_require_verification_before_update!: [...string]})
 
 	#user_pool_add_ons: close({
-		advanced_security_additional_flows?: matchN(1, [_#defs."/$defs/user_pool_add_ons/$defs/advanced_security_additional_flows", list.MaxItems(1) & [..._#defs."/$defs/user_pool_add_ons/$defs/advanced_security_additional_flows"]])
+		advanced_security_additional_flows?: matchN(1, [
+			_#defs."/$defs/user_pool_add_ons/$defs/advanced_security_additional_flows",
+			list.MaxItems(1) & [..._#defs."/$defs/user_pool_add_ons/$defs/advanced_security_additional_flows"],
+		])
 		advanced_security_mode!: string
 	})
 
-	#username_configuration: close({
-		case_sensitive?: bool
-	})
+	#username_configuration: close({case_sensitive?: bool})
 
 	#verification_message_template: close({
 		default_email_option?:  string
@@ -192,7 +223,5 @@ aws_cognito_user_pool: {
 		min_length?: string
 	})
 
-	_#defs: "/$defs/user_pool_add_ons/$defs/advanced_security_additional_flows": close({
-		custom_auth_mode?: string
-	})
+	_#defs: "/$defs/user_pool_add_ons/$defs/advanced_security_additional_flows": close({custom_auth_mode?: string})
 }

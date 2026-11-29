@@ -4,7 +4,7 @@ aws_ec2_transit_gateway_policy_table_entry: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_ec2_transit_gateway_policy_table_entry")
 	close({
-		policy_rule?: matchN(1, [#policy_rule, [...#policy_rule]])
+		policy_rule?:        matchN(1, [#policy_rule, [...#policy_rule]])
 		policy_rule_number!: string
 
 		// Region where this resource will be
@@ -17,7 +17,10 @@ aws_ec2_transit_gateway_policy_table_entry: {
 	})
 
 	#policy_rule: close({
-		metadata?: matchN(1, [_#defs."/$defs/policy_rule/$defs/metadata", [..._#defs."/$defs/policy_rule/$defs/metadata"]])
+		metadata?: matchN(1, [
+			_#defs."/$defs/policy_rule/$defs/metadata",
+			[..._#defs."/$defs/policy_rule/$defs/metadata"],
+		])
 		destination_cidr_block?: string
 		destination_port_range?: string
 		protocol?:               string

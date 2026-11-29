@@ -4,7 +4,7 @@ aws_sagemaker_image_version: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_sagemaker_image_version")
 	close({
-		aliases?: [...string]
+		aliases?:          [...string]
 		arn?:              string
 		base_image!:       string
 		container_image?:  string

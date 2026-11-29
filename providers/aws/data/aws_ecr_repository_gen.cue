@@ -9,17 +9,15 @@ aws_ecr_repository: {
 			encryption_type?: string
 			kms_key?:         string
 		})]
-		id?: string
-		image_scanning_configuration?: [...close({
-			scan_on_push?: bool
-		})]
-		image_tag_mutability?: string
+		id?:                           string
+		image_scanning_configuration?: [...close({scan_on_push?: bool})]
+		image_tag_mutability?:         string
 		image_tag_mutability_exclusion_filter?: [...close({
 			filter?:      string
 			filter_type?: string
 		})]
 		most_recent_image_tags?: [...string]
-		name!: string
+		name!:                   string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

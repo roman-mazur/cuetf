@@ -6,8 +6,8 @@ aws_imagebuilder_image_recipe: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_imagebuilder_image_recipe")
 	close({
-		block_device_mapping?: matchN(1, [#block_device_mapping, [...#block_device_mapping]])
-		component!: matchN(1, [#component, [_, ...] & [...#component]])
+		block_device_mapping?:  matchN(1, [#block_device_mapping, [...#block_device_mapping]])
+		component!:             matchN(1, [#component, list.MinItems(1) & [...#component]])
 		systems_manager_agent?: matchN(1, [#systems_manager_agent, list.MaxItems(1) & [...#systems_manager_agent]])
 		ami_tags?: [string]: string
 
@@ -32,20 +32,24 @@ aws_imagebuilder_image_recipe: {
 	})
 
 	#block_device_mapping: close({
-		ebs?: matchN(1, [_#defs."/$defs/block_device_mapping/$defs/ebs", list.MaxItems(1) & [..._#defs."/$defs/block_device_mapping/$defs/ebs"]])
+		ebs?: matchN(1, [
+			_#defs."/$defs/block_device_mapping/$defs/ebs",
+			list.MaxItems(1) & [..._#defs."/$defs/block_device_mapping/$defs/ebs"],
+		])
 		device_name?:  string
 		no_device?:    bool
 		virtual_name?: string
 	})
 
 	#component: close({
-		parameter?: matchN(1, [_#defs."/$defs/component/$defs/parameter", [..._#defs."/$defs/component/$defs/parameter"]])
+		parameter?: matchN(1, [
+			_#defs."/$defs/component/$defs/parameter",
+			[..._#defs."/$defs/component/$defs/parameter"],
+		])
 		component_arn!: string
 	})
 
-	#systems_manager_agent: close({
-		uninstall_after_build!: bool
-	})
+	#systems_manager_agent: close({uninstall_after_build!: bool})
 
 	_#defs: "/$defs/block_device_mapping/$defs/ebs": close({
 		delete_on_termination?: string

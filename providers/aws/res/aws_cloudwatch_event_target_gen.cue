@@ -6,19 +6,22 @@ aws_cloudwatch_event_target: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_cloudwatch_event_target")
 	close({
-		appsync_target?: matchN(1, [#appsync_target, list.MaxItems(1) & [...#appsync_target]])
-		batch_target?: matchN(1, [#batch_target, list.MaxItems(1) & [...#batch_target]])
-		dead_letter_config?: matchN(1, [#dead_letter_config, list.MaxItems(1) & [...#dead_letter_config]])
-		ecs_target?: matchN(1, [#ecs_target, list.MaxItems(1) & [...#ecs_target]])
-		http_target?: matchN(1, [#http_target, list.MaxItems(1) & [...#http_target]])
-		input_transformer?: matchN(1, [#input_transformer, list.MaxItems(1) & [...#input_transformer]])
-		kinesis_target?: matchN(1, [#kinesis_target, list.MaxItems(1) & [...#kinesis_target]])
-		redshift_target?: matchN(1, [#redshift_target, list.MaxItems(1) & [...#redshift_target]])
-		retry_policy?: matchN(1, [#retry_policy, list.MaxItems(1) & [...#retry_policy]])
+		appsync_target?:      matchN(1, [#appsync_target, list.MaxItems(1) & [...#appsync_target]])
+		batch_target?:        matchN(1, [#batch_target, list.MaxItems(1) & [...#batch_target]])
+		dead_letter_config?:  matchN(1, [#dead_letter_config, list.MaxItems(1) & [...#dead_letter_config]])
+		ecs_target?:          matchN(1, [#ecs_target, list.MaxItems(1) & [...#ecs_target]])
+		http_target?:         matchN(1, [#http_target, list.MaxItems(1) & [...#http_target]])
+		input_transformer?:   matchN(1, [#input_transformer, list.MaxItems(1) & [...#input_transformer]])
+		kinesis_target?:      matchN(1, [#kinesis_target, list.MaxItems(1) & [...#kinesis_target]])
+		redshift_target?:     matchN(1, [#redshift_target, list.MaxItems(1) & [...#redshift_target]])
+		retry_policy?:        matchN(1, [#retry_policy, list.MaxItems(1) & [...#retry_policy]])
 		run_command_targets?: matchN(1, [#run_command_targets, list.MaxItems(5) & [...#run_command_targets]])
-		sagemaker_pipeline_target?: matchN(1, [#sagemaker_pipeline_target, list.MaxItems(1) & [...#sagemaker_pipeline_target]])
+		sagemaker_pipeline_target?: matchN(1, [
+			#sagemaker_pipeline_target,
+			list.MaxItems(1) & [...#sagemaker_pipeline_target],
+		])
 		sqs_target?: matchN(1, [#sqs_target, list.MaxItems(1) & [...#sqs_target]])
-		arn!: string
+		arn!:        string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -35,9 +38,7 @@ aws_cloudwatch_event_target: {
 		target_id?:      string
 	})
 
-	#appsync_target: close({
-		graphql_operation?: string
-	})
+	#appsync_target: close({graphql_operation?: string})
 
 	#batch_target: close({
 		array_size?:     number
@@ -46,15 +47,25 @@ aws_cloudwatch_event_target: {
 		job_name!:       string
 	})
 
-	#dead_letter_config: close({
-		arn?: string
-	})
+	#dead_letter_config: close({arn?: string})
 
 	#ecs_target: close({
-		capacity_provider_strategy?: matchN(1, [_#defs."/$defs/ecs_target/$defs/capacity_provider_strategy", [..._#defs."/$defs/ecs_target/$defs/capacity_provider_strategy"]])
-		network_configuration?: matchN(1, [_#defs."/$defs/ecs_target/$defs/network_configuration", list.MaxItems(1) & [..._#defs."/$defs/ecs_target/$defs/network_configuration"]])
-		ordered_placement_strategy?: matchN(1, [_#defs."/$defs/ecs_target/$defs/ordered_placement_strategy", list.MaxItems(5) & [..._#defs."/$defs/ecs_target/$defs/ordered_placement_strategy"]])
-		placement_constraint?: matchN(1, [_#defs."/$defs/ecs_target/$defs/placement_constraint", list.MaxItems(10) & [..._#defs."/$defs/ecs_target/$defs/placement_constraint"]])
+		capacity_provider_strategy?: matchN(1, [
+			_#defs."/$defs/ecs_target/$defs/capacity_provider_strategy",
+			[..._#defs."/$defs/ecs_target/$defs/capacity_provider_strategy"],
+		])
+		network_configuration?: matchN(1, [
+			_#defs."/$defs/ecs_target/$defs/network_configuration",
+			list.MaxItems(1) & [..._#defs."/$defs/ecs_target/$defs/network_configuration"],
+		])
+		ordered_placement_strategy?: matchN(1, [
+			_#defs."/$defs/ecs_target/$defs/ordered_placement_strategy",
+			list.MaxItems(5) & [..._#defs."/$defs/ecs_target/$defs/ordered_placement_strategy"],
+		])
+		placement_constraint?: matchN(1, [
+			_#defs."/$defs/ecs_target/$defs/placement_constraint",
+			list.MaxItems(10) & [..._#defs."/$defs/ecs_target/$defs/placement_constraint"],
+		])
 		enable_ecs_managed_tags?: bool
 		enable_execute_command?:  bool
 		group?:                   string
@@ -77,9 +88,7 @@ aws_cloudwatch_event_target: {
 		input_template!: string
 	})
 
-	#kinesis_target: close({
-		partition_key_path?: string
-	})
+	#kinesis_target: close({partition_key_path?: string})
 
 	#redshift_target: close({
 		database!:            string
@@ -96,17 +105,18 @@ aws_cloudwatch_event_target: {
 	})
 
 	#run_command_targets: close({
-		key!: string
+		key!:    string
 		values!: [...string]
 	})
 
 	#sagemaker_pipeline_target: close({
-		pipeline_parameter_list?: matchN(1, [_#defs."/$defs/sagemaker_pipeline_target/$defs/pipeline_parameter_list", list.MaxItems(200) & [..._#defs."/$defs/sagemaker_pipeline_target/$defs/pipeline_parameter_list"]])
+		pipeline_parameter_list?: matchN(1, [
+			_#defs."/$defs/sagemaker_pipeline_target/$defs/pipeline_parameter_list",
+			list.MaxItems(200) & [..._#defs."/$defs/sagemaker_pipeline_target/$defs/pipeline_parameter_list"],
+		])
 	})
 
-	#sqs_target: close({
-		message_group_id?: string
-	})
+	#sqs_target: close({message_group_id?: string})
 
 	_#defs: "/$defs/ecs_target/$defs/capacity_provider_strategy": close({
 		base?:              number
@@ -116,8 +126,8 @@ aws_cloudwatch_event_target: {
 
 	_#defs: "/$defs/ecs_target/$defs/network_configuration": close({
 		assign_public_ip?: bool
-		security_groups?: [...string]
-		subnets!: [...string]
+		security_groups?:  [...string]
+		subnets!:          [...string]
 	})
 
 	_#defs: "/$defs/ecs_target/$defs/ordered_placement_strategy": close({

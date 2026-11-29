@@ -4,7 +4,7 @@ aws_outposts_sites: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_outposts_sites")
 	close({
-		id?: string
+		id?:  string
 		ids?: [...string]
 
 		// Region where this resource will be

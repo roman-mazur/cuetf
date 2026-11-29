@@ -5,12 +5,18 @@ aws_bedrock_guardrail: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_bedrock_guardrail")
 	close({
 		content_policy_config?: matchN(1, [#content_policy_config, [...#content_policy_config]])
-		contextual_grounding_policy_config?: matchN(1, [#contextual_grounding_policy_config, [...#contextual_grounding_policy_config]])
+		contextual_grounding_policy_config?: matchN(1, [
+			#contextual_grounding_policy_config,
+			[...#contextual_grounding_policy_config],
+		])
 		cross_region_config?: matchN(1, [#cross_region_config, [...#cross_region_config]])
-		sensitive_information_policy_config?: matchN(1, [#sensitive_information_policy_config, [...#sensitive_information_policy_config]])
-		timeouts?: #timeouts
-		topic_policy_config?: matchN(1, [#topic_policy_config, [...#topic_policy_config]])
-		word_policy_config?: matchN(1, [#word_policy_config, [...#word_policy_config]])
+		sensitive_information_policy_config?: matchN(1, [
+			#sensitive_information_policy_config,
+			[...#sensitive_information_policy_config],
+		])
+		timeouts?:                #timeouts
+		topic_policy_config?:     matchN(1, [#topic_policy_config, [...#topic_policy_config]])
+		word_policy_config?:      matchN(1, [#word_policy_config, [...#word_policy_config]])
 		blocked_input_messaging!: string
 
 		// Region where this resource will be
@@ -33,23 +39,31 @@ aws_bedrock_guardrail: {
 	})
 
 	#content_policy_config: close({
-		filters_config?: matchN(1, [_#defs."/$defs/content_policy_config/$defs/filters_config", [..._#defs."/$defs/content_policy_config/$defs/filters_config"]])
-		tier_config?: [...close({
-			tier_name?: string
-		})]
+		filters_config?: matchN(1, [
+			_#defs."/$defs/content_policy_config/$defs/filters_config",
+			[..._#defs."/$defs/content_policy_config/$defs/filters_config"],
+		])
+		tier_config?: [...close({tier_name?: string})]
 	})
 
 	#contextual_grounding_policy_config: close({
-		filters_config?: matchN(1, [_#defs."/$defs/contextual_grounding_policy_config/$defs/filters_config", [..._#defs."/$defs/contextual_grounding_policy_config/$defs/filters_config"]])
+		filters_config?: matchN(1, [
+			_#defs."/$defs/contextual_grounding_policy_config/$defs/filters_config",
+			[..._#defs."/$defs/contextual_grounding_policy_config/$defs/filters_config"],
+		])
 	})
 
-	#cross_region_config: close({
-		guardrail_profile_identifier!: string
-	})
+	#cross_region_config: close({guardrail_profile_identifier!: string})
 
 	#sensitive_information_policy_config: close({
-		pii_entities_config?: matchN(1, [_#defs."/$defs/sensitive_information_policy_config/$defs/pii_entities_config", [..._#defs."/$defs/sensitive_information_policy_config/$defs/pii_entities_config"]])
-		regexes_config?: matchN(1, [_#defs."/$defs/sensitive_information_policy_config/$defs/regexes_config", [..._#defs."/$defs/sensitive_information_policy_config/$defs/regexes_config"]])
+		pii_entities_config?: matchN(1, [
+			_#defs."/$defs/sensitive_information_policy_config/$defs/pii_entities_config",
+			[..._#defs."/$defs/sensitive_information_policy_config/$defs/pii_entities_config"],
+		])
+		regexes_config?: matchN(1, [
+			_#defs."/$defs/sensitive_information_policy_config/$defs/regexes_config",
+			[..._#defs."/$defs/sensitive_information_policy_config/$defs/regexes_config"],
+		])
 	})
 
 	#timeouts: close({
@@ -75,27 +89,34 @@ aws_bedrock_guardrail: {
 	})
 
 	#topic_policy_config: close({
-		topics_config?: matchN(1, [_#defs."/$defs/topic_policy_config/$defs/topics_config", [..._#defs."/$defs/topic_policy_config/$defs/topics_config"]])
-		tier_config?: [...close({
-			tier_name?: string
-		})]
+		topics_config?: matchN(1, [
+			_#defs."/$defs/topic_policy_config/$defs/topics_config",
+			[..._#defs."/$defs/topic_policy_config/$defs/topics_config"],
+		])
+		tier_config?: [...close({tier_name?: string})]
 	})
 
 	#word_policy_config: close({
-		managed_word_lists_config?: matchN(1, [_#defs."/$defs/word_policy_config/$defs/managed_word_lists_config", [..._#defs."/$defs/word_policy_config/$defs/managed_word_lists_config"]])
-		words_config?: matchN(1, [_#defs."/$defs/word_policy_config/$defs/words_config", [..._#defs."/$defs/word_policy_config/$defs/words_config"]])
+		managed_word_lists_config?: matchN(1, [
+			_#defs."/$defs/word_policy_config/$defs/managed_word_lists_config",
+			[..._#defs."/$defs/word_policy_config/$defs/managed_word_lists_config"],
+		])
+		words_config?: matchN(1, [
+			_#defs."/$defs/word_policy_config/$defs/words_config",
+			[..._#defs."/$defs/word_policy_config/$defs/words_config"],
+		])
 	})
 
 	_#defs: "/$defs/content_policy_config/$defs/filters_config": close({
-		input_action?:  string
-		input_enabled?: bool
-		input_modalities?: [...string]
-		input_strength!: string
-		output_action?:  string
-		output_enabled?: bool
+		input_action?:      string
+		input_enabled?:     bool
+		input_modalities?:  [...string]
+		input_strength!:    string
+		output_action?:     string
+		output_enabled?:    bool
 		output_modalities?: [...string]
-		output_strength!: string
-		type!:            string
+		output_strength!:   string
+		type!:              string
 	})
 
 	_#defs: "/$defs/contextual_grounding_policy_config/$defs/filters_config": close({
@@ -125,9 +146,9 @@ aws_bedrock_guardrail: {
 
 	_#defs: "/$defs/topic_policy_config/$defs/topics_config": close({
 		definition!: string
-		examples?: [...string]
-		name!: string
-		type!: string
+		examples?:   [...string]
+		name!:       string
+		type!:       string
 	})
 
 	_#defs: "/$defs/word_policy_config/$defs/managed_word_lists_config": close({

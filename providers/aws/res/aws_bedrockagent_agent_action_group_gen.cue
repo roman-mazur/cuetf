@@ -5,10 +5,10 @@ aws_bedrockagent_agent_action_group: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_bedrockagent_agent_action_group")
 	close({
 		action_group_executor?: matchN(1, [#action_group_executor, [...#action_group_executor]])
-		api_schema?: matchN(1, [#api_schema, [...#api_schema]])
-		function_schema?: matchN(1, [#function_schema, [...#function_schema]])
-		timeouts?:        #timeouts
-		action_group_id?: string
+		api_schema?:            matchN(1, [#api_schema, [...#api_schema]])
+		function_schema?:       matchN(1, [#function_schema, [...#function_schema]])
+		timeouts?:              #timeouts
+		action_group_id?:       string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -32,12 +32,15 @@ aws_bedrockagent_agent_action_group: {
 	})
 
 	#api_schema: close({
-		s3?: matchN(1, [_#defs."/$defs/api_schema/$defs/s3", [..._#defs."/$defs/api_schema/$defs/s3"]])
+		s3?:      matchN(1, [_#defs."/$defs/api_schema/$defs/s3", [..._#defs."/$defs/api_schema/$defs/s3"]])
 		payload?: string
 	})
 
 	#function_schema: close({
-		member_functions?: matchN(1, [_#defs."/$defs/function_schema/$defs/member_functions", [..._#defs."/$defs/function_schema/$defs/member_functions"]])
+		member_functions?: matchN(1, [
+			_#defs."/$defs/function_schema/$defs/member_functions",
+			[..._#defs."/$defs/function_schema/$defs/member_functions"],
+		])
 	})
 
 	#timeouts: close({
@@ -60,11 +63,17 @@ aws_bedrockagent_agent_action_group: {
 	})
 
 	_#defs: "/$defs/function_schema/$defs/member_functions": close({
-		functions?: matchN(1, [_#defs."/$defs/function_schema/$defs/member_functions/$defs/functions", [..._#defs."/$defs/function_schema/$defs/member_functions/$defs/functions"]])
+		functions?: matchN(1, [
+			_#defs."/$defs/function_schema/$defs/member_functions/$defs/functions",
+			[..._#defs."/$defs/function_schema/$defs/member_functions/$defs/functions"],
+		])
 	})
 
 	_#defs: "/$defs/function_schema/$defs/member_functions/$defs/functions": close({
-		parameters?: matchN(1, [_#defs."/$defs/function_schema/$defs/member_functions/$defs/functions/$defs/parameters", [..._#defs."/$defs/function_schema/$defs/member_functions/$defs/functions/$defs/parameters"]])
+		parameters?: matchN(1, [
+			_#defs."/$defs/function_schema/$defs/member_functions/$defs/functions/$defs/parameters",
+			[..._#defs."/$defs/function_schema/$defs/member_functions/$defs/functions/$defs/parameters"],
+		])
 		description?: string
 		name!:        string
 	})

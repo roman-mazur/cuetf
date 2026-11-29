@@ -9,7 +9,7 @@ aws_lex_slot_type: {
 		description?:  string
 		enumeration_value?: [...close({
 			synonyms?: [...string]
-			value?: string
+			value?:    string
 		})]
 		id?:                string
 		last_updated_date?: string

@@ -10,12 +10,10 @@ aws_bedrock_inference_profiles: {
 			inference_profile_arn?:  string
 			inference_profile_id?:   string
 			inference_profile_name?: string
-			models?: [...close({
-				model_arn?: string
-			})]
-			status?:     string
-			type?:       string
-			updated_at?: string
+			models?:                 [...close({model_arn?: string})]
+			status?:                 string
+			type?:                   string
+			updated_at?:             string
 		})]
 
 		// Region where this resource will be

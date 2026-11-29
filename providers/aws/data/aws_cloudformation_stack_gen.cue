@@ -4,12 +4,12 @@ aws_cloudformation_stack: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_cloudformation_stack")
 	close({
-		capabilities?: [...string]
-		description?:      string
-		disable_rollback?: bool
-		iam_role_arn?:     string
-		id?:               string
-		name!:             string
+		capabilities?:      [...string]
+		description?:       string
+		disable_rollback?:  bool
+		iam_role_arn?:      string
+		id?:                string
+		name!:              string
 		notification_arns?: [...string]
 		outputs?: [string]:    string
 		parameters?: [string]: string

@@ -6,12 +6,8 @@ aws_emrcontainers_virtual_cluster: {
 	close({
 		arn?: string
 		container_provider?: [...close({
-			id?: string
-			info?: [...close({
-				eks_info?: [...close({
-					namespace?: string
-				})]
-			})]
+			id?:   string
+			info?: [...close({eks_info?: [...close({namespace?: string})]})]
 			type?: string
 		})]
 		created_at?: string

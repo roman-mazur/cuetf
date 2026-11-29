@@ -6,7 +6,7 @@ aws_networkmanager_vpc_attachment: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_networkmanager_vpc_attachment")
 	close({
-		options?: matchN(1, [#options, list.MaxItems(1) & [...#options]])
+		options?:                       matchN(1, [#options, list.MaxItems(1) & [...#options]])
 		timeouts?:                      #timeouts
 		arn?:                           string
 		attachment_policy_rule_number?: number
@@ -20,7 +20,7 @@ aws_networkmanager_vpc_attachment: {
 		routing_policy_label?:          string
 		segment_name?:                  string
 		state?:                         string
-		subnet_arns!: [...string]
+		subnet_arns!:                   [...string]
 		tags?: [string]:     string
 		tags_all?: [string]: string
 		vpc_arn!: string

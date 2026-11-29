@@ -6,7 +6,10 @@ aws_config_delivery_channel: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_config_delivery_channel")
 	close({
-		snapshot_delivery_properties?: matchN(1, [#snapshot_delivery_properties, list.MaxItems(1) & [...#snapshot_delivery_properties]])
+		snapshot_delivery_properties?: matchN(1, [
+			#snapshot_delivery_properties,
+			list.MaxItems(1) & [...#snapshot_delivery_properties],
+		])
 		id?: string
 
 		// Region where this resource will be
@@ -21,7 +24,5 @@ aws_config_delivery_channel: {
 		sns_topic_arn?:  string
 	})
 
-	#snapshot_delivery_properties: close({
-		delivery_frequency?: string
-	})
+	#snapshot_delivery_properties: close({delivery_frequency?: string})
 }

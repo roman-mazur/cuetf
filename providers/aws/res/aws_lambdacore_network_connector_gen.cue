@@ -5,8 +5,8 @@ aws_lambdacore_network_connector: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_lambdacore_network_connector")
 	close({
 		configuration?: matchN(1, [#configuration, [...#configuration]])
-		timeouts?: #timeouts
-		arn?:      string
+		timeouts?:      #timeouts
+		arn?:           string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -20,7 +20,10 @@ aws_lambdacore_network_connector: {
 	})
 
 	#configuration: close({
-		vpc_egress_configuration?: matchN(1, [_#defs."/$defs/configuration/$defs/vpc_egress_configuration", [..._#defs."/$defs/configuration/$defs/vpc_egress_configuration"]])
+		vpc_egress_configuration?: matchN(1, [
+			_#defs."/$defs/configuration/$defs/vpc_egress_configuration",
+			[..._#defs."/$defs/configuration/$defs/vpc_egress_configuration"],
+		])
 	})
 
 	#timeouts: close({
@@ -47,8 +50,8 @@ aws_lambdacore_network_connector: {
 
 	_#defs: "/$defs/configuration/$defs/vpc_egress_configuration": close({
 		associated_compute_resource_types!: [...string]
-		network_protocol?: string
-		security_group_ids!: [...string]
-		subnet_ids!: [...string]
+		network_protocol?:                  string
+		security_group_ids!:                [...string]
+		subnet_ids!:                        [...string]
 	})
 }

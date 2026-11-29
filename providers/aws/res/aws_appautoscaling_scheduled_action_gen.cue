@@ -6,7 +6,10 @@ aws_appautoscaling_scheduled_action: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_appautoscaling_scheduled_action")
 	close({
-		scalable_target_action!: matchN(1, [#scalable_target_action, list.MaxItems(1) & [_, ...] & [...#scalable_target_action]])
+		scalable_target_action!: matchN(1, [
+			#scalable_target_action,
+			list.MaxItems(1) & list.MinItems(1) & [...#scalable_target_action],
+		])
 		arn?: string
 
 		// Region where this resource will be

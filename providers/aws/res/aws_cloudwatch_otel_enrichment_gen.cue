@@ -6,7 +6,7 @@ aws_cloudwatch_otel_enrichment: {
 	close({
 		exclude_filter?: matchN(1, [#exclude_filter, [...#exclude_filter]])
 		include_filter?: matchN(1, [#include_filter, [...#include_filter]])
-		timeouts?: #timeouts
+		timeouts?:       #timeouts
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -17,12 +17,12 @@ aws_cloudwatch_otel_enrichment: {
 
 	#exclude_filter: close({
 		metric_names?: [...string]
-		namespace!: string
+		namespace!:    string
 	})
 
 	#include_filter: close({
 		metric_names?: [...string]
-		namespace!: string
+		namespace!:    string
 	})
 
 	#timeouts: close({

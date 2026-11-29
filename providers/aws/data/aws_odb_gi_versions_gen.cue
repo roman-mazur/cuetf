@@ -6,9 +6,7 @@ aws_odb_gi_versions: {
 	close({
 		// Information about a specific version of Oracle Grid Infrastructure (GI)
 		// software that can be installed on a VM cluster.
-		gi_versions?: [...close({
-			version?: string
-		})]
+		gi_versions?: [...close({version?: string})]
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

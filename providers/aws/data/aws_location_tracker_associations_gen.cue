@@ -5,7 +5,7 @@ aws_location_tracker_associations: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_location_tracker_associations")
 	close({
 		consumer_arns?: [...string]
-		id?: string
+		id?:            string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

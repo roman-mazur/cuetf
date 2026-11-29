@@ -6,7 +6,7 @@ aws_sqs_queues: {
 	close({
 		id?:                string
 		queue_name_prefix?: string
-		queue_urls?: [...string]
+		queue_urls?:        [...string]
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

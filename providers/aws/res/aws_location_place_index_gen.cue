@@ -6,7 +6,10 @@ aws_location_place_index: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_location_place_index")
 	close({
-		data_source_configuration?: matchN(1, [#data_source_configuration, list.MaxItems(1) & [...#data_source_configuration]])
+		data_source_configuration?: matchN(1, [
+			#data_source_configuration,
+			list.MaxItems(1) & [...#data_source_configuration],
+		])
 		create_time?: string
 
 		// Region where this resource will be
@@ -24,7 +27,5 @@ aws_location_place_index: {
 		update_time?: string
 	})
 
-	#data_source_configuration: close({
-		intended_use?: string
-	})
+	#data_source_configuration: close({intended_use?: string})
 }

@@ -7,16 +7,16 @@ aws_dms_endpoint: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_dms_endpoint")
 	close({
 		elasticsearch_settings?: matchN(1, [#elasticsearch_settings, list.MaxItems(1) & [...#elasticsearch_settings]])
-		kafka_settings?: matchN(1, [#kafka_settings, list.MaxItems(1) & [...#kafka_settings]])
-		kinesis_settings?: matchN(1, [#kinesis_settings, list.MaxItems(1) & [...#kinesis_settings]])
-		mongodb_settings?: matchN(1, [#mongodb_settings, list.MaxItems(1) & [...#mongodb_settings]])
-		mysql_settings?: matchN(1, [#mysql_settings, list.MaxItems(1) & [...#mysql_settings]])
-		oracle_settings?: matchN(1, [#oracle_settings, list.MaxItems(1) & [...#oracle_settings]])
-		postgres_settings?: matchN(1, [#postgres_settings, list.MaxItems(1) & [...#postgres_settings]])
-		redis_settings?: matchN(1, [#redis_settings, list.MaxItems(1) & [...#redis_settings]])
-		redshift_settings?: matchN(1, [#redshift_settings, list.MaxItems(1) & [...#redshift_settings]])
-		timeouts?:        #timeouts
-		certificate_arn?: string
+		kafka_settings?:         matchN(1, [#kafka_settings, list.MaxItems(1) & [...#kafka_settings]])
+		kinesis_settings?:       matchN(1, [#kinesis_settings, list.MaxItems(1) & [...#kinesis_settings]])
+		mongodb_settings?:       matchN(1, [#mongodb_settings, list.MaxItems(1) & [...#mongodb_settings]])
+		mysql_settings?:         matchN(1, [#mysql_settings, list.MaxItems(1) & [...#mysql_settings]])
+		oracle_settings?:        matchN(1, [#oracle_settings, list.MaxItems(1) & [...#oracle_settings]])
+		postgres_settings?:      matchN(1, [#postgres_settings, list.MaxItems(1) & [...#postgres_settings]])
+		redis_settings?:         matchN(1, [#redis_settings, list.MaxItems(1) & [...#redis_settings]])
+		redshift_settings?:      matchN(1, [#redshift_settings, list.MaxItems(1) & [...#redshift_settings]])
+		timeouts?:               #timeouts
+		certificate_arn?:        string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -111,22 +111,22 @@ aws_dms_endpoint: {
 	})
 
 	#oracle_settings: close({
-		access_alternate_directly?:          bool
-		add_supplemental_logging?:           bool
-		additional_archived_log_dest_id?:    number
-		allow_selected_nested_tables?:       bool
-		archived_log_dest_id?:               number
-		archived_logs_only?:                 bool
-		asm_password?:                       string
-		asm_server?:                         string
-		asm_user?:                           string
-		authentication_method?:              string
-		char_length_semantics?:              string
-		convert_timestamp_with_zone_to_utc?: bool
-		direct_path_no_log?:                 bool
-		direct_path_parallel_load?:          bool
-		enable_homogenous_tablespace?:       bool
-		extra_archived_log_dest_ids?: [...number]
+		access_alternate_directly?:                     bool
+		add_supplemental_logging?:                      bool
+		additional_archived_log_dest_id?:               number
+		allow_selected_nested_tables?:                  bool
+		archived_log_dest_id?:                          number
+		archived_logs_only?:                            bool
+		asm_password?:                                  string
+		asm_server?:                                    string
+		asm_user?:                                      string
+		authentication_method?:                         string
+		char_length_semantics?:                         string
+		convert_timestamp_with_zone_to_utc?:            bool
+		direct_path_no_log?:                            bool
+		direct_path_parallel_load?:                     bool
+		enable_homogenous_tablespace?:                  bool
+		extra_archived_log_dest_ids?:                   [...number]
 		fail_task_on_lob_truncation?:                   bool
 		number_datatype_scale?:                         number
 		open_transaction_window?:                       number

@@ -5,13 +5,13 @@ aws_rekognition_stream_processor: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_rekognition_stream_processor")
 	close({
 		data_sharing_preference?: matchN(1, [#data_sharing_preference, [...#data_sharing_preference]])
-		input?: matchN(1, [#input, [...#input]])
-		notification_channel?: matchN(1, [#notification_channel, [...#notification_channel]])
-		output?: matchN(1, [#output, [...#output]])
-		regions_of_interest?: matchN(1, [#regions_of_interest, [...#regions_of_interest]])
-		settings?: matchN(1, [#settings, [...#settings]])
-		timeouts?: #timeouts
-		arn?:      string
+		input?:                   matchN(1, [#input, [...#input]])
+		notification_channel?:    matchN(1, [#notification_channel, [...#notification_channel]])
+		output?:                  matchN(1, [#output, [...#output]])
+		regions_of_interest?:     matchN(1, [#regions_of_interest, [...#regions_of_interest]])
+		settings?:                matchN(1, [#settings, [...#settings]])
+		timeouts?:                #timeouts
+		arn?:                     string
 
 		// The identifier for your AWS Key Management Service key (AWS KMS key). You can
 		// supply the Amazon Resource Name (ARN) of your KMS key, the ID of your KMS
@@ -39,7 +39,10 @@ aws_rekognition_stream_processor: {
 	})
 
 	#input: close({
-		kinesis_video_stream?: matchN(1, [_#defs."/$defs/input/$defs/kinesis_video_stream", [..._#defs."/$defs/input/$defs/kinesis_video_stream"]])
+		kinesis_video_stream?: matchN(1, [
+			_#defs."/$defs/input/$defs/kinesis_video_stream",
+			[..._#defs."/$defs/input/$defs/kinesis_video_stream"],
+		])
 	})
 
 	#notification_channel: close({
@@ -49,18 +52,36 @@ aws_rekognition_stream_processor: {
 	})
 
 	#output: close({
-		kinesis_data_stream?: matchN(1, [_#defs."/$defs/output/$defs/kinesis_data_stream", [..._#defs."/$defs/output/$defs/kinesis_data_stream"]])
-		s3_destination?: matchN(1, [_#defs."/$defs/output/$defs/s3_destination", [..._#defs."/$defs/output/$defs/s3_destination"]])
+		kinesis_data_stream?: matchN(1, [
+			_#defs."/$defs/output/$defs/kinesis_data_stream",
+			[..._#defs."/$defs/output/$defs/kinesis_data_stream"],
+		])
+		s3_destination?: matchN(1, [
+			_#defs."/$defs/output/$defs/s3_destination",
+			[..._#defs."/$defs/output/$defs/s3_destination"],
+		])
 	})
 
 	#regions_of_interest: close({
-		bounding_box?: matchN(1, [_#defs."/$defs/regions_of_interest/$defs/bounding_box", [..._#defs."/$defs/regions_of_interest/$defs/bounding_box"]])
-		polygon?: matchN(1, [_#defs."/$defs/regions_of_interest/$defs/polygon", [..._#defs."/$defs/regions_of_interest/$defs/polygon"]])
+		bounding_box?: matchN(1, [
+			_#defs."/$defs/regions_of_interest/$defs/bounding_box",
+			[..._#defs."/$defs/regions_of_interest/$defs/bounding_box"],
+		])
+		polygon?: matchN(1, [
+			_#defs."/$defs/regions_of_interest/$defs/polygon",
+			[..._#defs."/$defs/regions_of_interest/$defs/polygon"],
+		])
 	})
 
 	#settings: close({
-		connected_home?: matchN(1, [_#defs."/$defs/settings/$defs/connected_home", [..._#defs."/$defs/settings/$defs/connected_home"]])
-		face_search?: matchN(1, [_#defs."/$defs/settings/$defs/face_search", [..._#defs."/$defs/settings/$defs/face_search"]])
+		connected_home?: matchN(1, [
+			_#defs."/$defs/settings/$defs/connected_home",
+			[..._#defs."/$defs/settings/$defs/connected_home"],
+		])
+		face_search?: matchN(1, [
+			_#defs."/$defs/settings/$defs/face_search",
+			[..._#defs."/$defs/settings/$defs/face_search"],
+		])
 	})
 
 	#timeouts: close({

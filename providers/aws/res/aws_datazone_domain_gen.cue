@@ -5,8 +5,8 @@ aws_datazone_domain: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_datazone_domain")
 	close({
 		single_sign_on?: matchN(1, [#single_sign_on, [...#single_sign_on]])
-		timeouts?: #timeouts
-		arn?:      string
+		timeouts?:       #timeouts
+		arn?:            string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

@@ -29,10 +29,13 @@ aws_s3_object: {
 		key!:                 string
 		last_modified?:       string
 		metadata?: [string]: string
-		object_lock_legal_hold_status?: string
-		object_lock_mode?:              string
-		object_lock_retain_until_date?: string
-		range?:                         string
+		object_lock_event_hold?:                string
+		object_lock_event_hold_duration_days?:  number
+		object_lock_event_hold_duration_years?: number
+		object_lock_legal_hold_status?:         string
+		object_lock_mode?:                      string
+		object_lock_retain_until_date?:         string
+		range?:                                 string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

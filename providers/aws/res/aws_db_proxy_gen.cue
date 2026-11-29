@@ -4,7 +4,7 @@ aws_db_proxy: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_db_proxy")
 	close({
-		auth?: matchN(1, [#auth, [...#auth]])
+		auth?:     matchN(1, [#auth, [...#auth]])
 		timeouts?: #timeouts
 		arn?:      string
 
@@ -26,8 +26,8 @@ aws_db_proxy: {
 		tags?: [string]:     string
 		tags_all?: [string]: string
 		target_connection_network_type?: string
-		vpc_security_group_ids?: [...string]
-		vpc_subnet_ids!: [...string]
+		vpc_security_group_ids?:         [...string]
+		vpc_subnet_ids!:                 [...string]
 	})
 
 	#auth: close({

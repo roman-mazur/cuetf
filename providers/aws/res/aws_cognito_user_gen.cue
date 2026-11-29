@@ -6,16 +6,16 @@ aws_cognito_user: {
 	close({
 		attributes?: [string]:      string
 		client_metadata?: [string]: string
-		creation_date?: string
+		creation_date?:            string
 		desired_delivery_mediums?: [...string]
-		enabled?:              bool
-		force_alias_creation?: bool
-		id?:                   string
-		last_modified_date?:   string
-		message_action?:       string
-		mfa_setting_list?: [...string]
-		password?:              string
-		preferred_mfa_setting?: string
+		enabled?:                  bool
+		force_alias_creation?:     bool
+		id?:                       string
+		last_modified_date?:       string
+		message_action?:           string
+		mfa_setting_list?:         [...string]
+		password?:                 string
+		preferred_mfa_setting?:    string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

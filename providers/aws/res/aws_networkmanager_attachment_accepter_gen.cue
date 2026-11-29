@@ -11,15 +11,13 @@ aws_networkmanager_attachment_accepter: {
 		core_network_arn?:              string
 		core_network_id?:               string
 		edge_location?:                 string
-		edge_locations?: [...string]
-		id?:               string
-		owner_account_id?: string
-		resource_arn?:     string
-		segment_name?:     string
-		state?:            string
+		edge_locations?:                [...string]
+		id?:                            string
+		owner_account_id?:              string
+		resource_arn?:                  string
+		segment_name?:                  string
+		state?:                         string
 	})
 
-	#timeouts: close({
-		create?: string
-	})
+	#timeouts: close({create?: string})
 }

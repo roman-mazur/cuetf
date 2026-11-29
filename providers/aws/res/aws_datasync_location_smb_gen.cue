@@ -7,7 +7,7 @@ aws_datasync_location_smb: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_datasync_location_smb")
 	close({
 		mount_options?: matchN(1, [#mount_options, list.MaxItems(1) & [...#mount_options]])
-		agent_arns!: [...string]
+		agent_arns!:    [...string]
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -26,7 +26,5 @@ aws_datasync_location_smb: {
 		user!: string
 	})
 
-	#mount_options: close({
-		version?: string
-	})
+	#mount_options: close({version?: string})
 }

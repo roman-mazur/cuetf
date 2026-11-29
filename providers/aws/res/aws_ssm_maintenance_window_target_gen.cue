@@ -6,7 +6,7 @@ aws_ssm_maintenance_window_target: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_ssm_maintenance_window_target")
 	close({
-		targets!: matchN(1, [#targets, list.MaxItems(5) & [_, ...] & [...#targets]])
+		targets!:     matchN(1, [#targets, list.MaxItems(5) & list.MinItems(1) & [...#targets]])
 		description?: string
 
 		// Region where this resource will be
@@ -22,7 +22,7 @@ aws_ssm_maintenance_window_target: {
 	})
 
 	#targets: close({
-		key!: string
+		key!:    string
 		values!: [...string]
 	})
 }

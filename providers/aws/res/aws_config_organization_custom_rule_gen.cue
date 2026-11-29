@@ -11,19 +11,19 @@ aws_config_organization_custom_rule: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?:      string
-		description?: string
-		excluded_accounts?: [...string]
+		region?:                      string
+		description?:                 string
+		excluded_accounts?:           [...string]
 		id?:                          string
 		input_parameters?:            string
 		lambda_function_arn!:         string
 		maximum_execution_frequency?: string
 		name!:                        string
 		resource_id_scope?:           string
-		resource_types_scope?: [...string]
-		tag_key_scope?:   string
-		tag_value_scope?: string
-		trigger_types!: [...string]
+		resource_types_scope?:        [...string]
+		tag_key_scope?:               string
+		tag_value_scope?:             string
+		trigger_types!:               [...string]
 	})
 
 	#timeouts: close({

@@ -15,23 +15,17 @@ aws_cloudfront_cache_policy: {
 		parameters_in_cache_key_and_forwarded_to_origin?: [...close({
 			cookies_config?: [...close({
 				cookie_behavior?: string
-				cookies?: [...close({
-					items?: [...string]
-				})]
+				cookies?:         [...close({items?: [...string]})]
 			})]
 			enable_accept_encoding_brotli?: bool
 			enable_accept_encoding_gzip?:   bool
 			headers_config?: [...close({
 				header_behavior?: string
-				headers?: [...close({
-					items?: [...string]
-				})]
+				headers?:         [...close({items?: [...string]})]
 			})]
 			query_strings_config?: [...close({
 				query_string_behavior?: string
-				query_strings?: [...close({
-					items?: [...string]
-				})]
+				query_strings?:         [...close({items?: [...string]})]
 			})]
 		})]
 	})

@@ -4,21 +4,21 @@ aws_lambdamicrovms_microvm: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_lambdamicrovms_microvm")
 	close({
-		idle_policy?: matchN(1, [#idle_policy, [...#idle_policy]])
-		logging?: matchN(1, [#logging, [...#logging]])
-		timeouts?: #timeouts
+		idle_policy?:               matchN(1, [#idle_policy, [...#idle_policy]])
+		logging?:                   matchN(1, [#logging, [...#logging]])
+		timeouts?:                  #timeouts
 		egress_network_connectors?: [...string]
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?:             string
-		endpoint?:           string
-		execution_role_arn?: string
-		image_arn!:          string
-		image_version?:      string
-		ingress_network_connectors?: [...string]
+		region?:                      string
+		endpoint?:                    string
+		execution_role_arn?:          string
+		image_arn!:                   string
+		image_version?:               string
+		ingress_network_connectors?:  [...string]
 		maximum_duration_in_seconds?: number
 		microvm_id?:                  string
 		run_hook_payload?:            string

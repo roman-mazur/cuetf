@@ -5,7 +5,7 @@ aws_config_connector: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_config_connector")
 	close({
 		connector_configuration?: matchN(1, [#connector_configuration, [...#connector_configuration]])
-		arn?: string
+		arn?:                     string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -18,7 +18,10 @@ aws_config_connector: {
 	})
 
 	#connector_configuration: close({
-		azure?: matchN(1, [_#defs."/$defs/connector_configuration/$defs/azure", [..._#defs."/$defs/connector_configuration/$defs/azure"]])
+		azure?: matchN(1, [
+			_#defs."/$defs/connector_configuration/$defs/azure",
+			[..._#defs."/$defs/connector_configuration/$defs/azure"],
+		])
 	})
 
 	_#defs: "/$defs/connector_configuration/$defs/azure": close({

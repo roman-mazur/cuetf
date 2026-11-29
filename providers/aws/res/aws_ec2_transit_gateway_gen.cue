@@ -28,7 +28,7 @@ aws_ec2_transit_gateway: {
 		tags?: [string]:     string
 		tags_all?: [string]: string
 		transit_gateway_cidr_blocks?: [...string]
-		vpn_ecmp_support?: string
+		vpn_ecmp_support?:            string
 	})
 
 	#timeouts: close({

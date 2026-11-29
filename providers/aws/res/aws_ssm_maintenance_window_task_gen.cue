@@ -7,7 +7,10 @@ aws_ssm_maintenance_window_task: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_ssm_maintenance_window_task")
 	close({
 		targets?: matchN(1, [#targets, list.MaxItems(5) & [...#targets]])
-		task_invocation_parameters?: matchN(1, [#task_invocation_parameters, list.MaxItems(1) & [...#task_invocation_parameters]])
+		task_invocation_parameters?: matchN(1, [
+			#task_invocation_parameters,
+			list.MaxItems(1) & [...#task_invocation_parameters],
+		])
 		arn?: string
 
 		// Region where this resource will be
@@ -30,24 +33,39 @@ aws_ssm_maintenance_window_task: {
 	})
 
 	#targets: close({
-		key!: string
+		key!:    string
 		values!: [...string]
 	})
 
 	#task_invocation_parameters: close({
-		automation_parameters?: matchN(1, [_#defs."/$defs/task_invocation_parameters/$defs/automation_parameters", list.MaxItems(1) & [..._#defs."/$defs/task_invocation_parameters/$defs/automation_parameters"]])
-		lambda_parameters?: matchN(1, [_#defs."/$defs/task_invocation_parameters/$defs/lambda_parameters", list.MaxItems(1) & [..._#defs."/$defs/task_invocation_parameters/$defs/lambda_parameters"]])
-		run_command_parameters?: matchN(1, [_#defs."/$defs/task_invocation_parameters/$defs/run_command_parameters", list.MaxItems(1) & [..._#defs."/$defs/task_invocation_parameters/$defs/run_command_parameters"]])
-		step_functions_parameters?: matchN(1, [_#defs."/$defs/task_invocation_parameters/$defs/step_functions_parameters", list.MaxItems(1) & [..._#defs."/$defs/task_invocation_parameters/$defs/step_functions_parameters"]])
+		automation_parameters?: matchN(1, [
+			_#defs."/$defs/task_invocation_parameters/$defs/automation_parameters",
+			list.MaxItems(1) & [..._#defs."/$defs/task_invocation_parameters/$defs/automation_parameters"],
+		])
+		lambda_parameters?: matchN(1, [
+			_#defs."/$defs/task_invocation_parameters/$defs/lambda_parameters",
+			list.MaxItems(1) & [..._#defs."/$defs/task_invocation_parameters/$defs/lambda_parameters"],
+		])
+		run_command_parameters?: matchN(1, [
+			_#defs."/$defs/task_invocation_parameters/$defs/run_command_parameters",
+			list.MaxItems(1) & [..._#defs."/$defs/task_invocation_parameters/$defs/run_command_parameters"],
+		])
+		step_functions_parameters?: matchN(1, [
+			_#defs."/$defs/task_invocation_parameters/$defs/step_functions_parameters",
+			list.MaxItems(1) & [..._#defs."/$defs/task_invocation_parameters/$defs/step_functions_parameters"],
+		])
 	})
 
 	_#defs: "/$defs/task_invocation_parameters/$defs/automation_parameters": close({
-		parameter?: matchN(1, [_#defs."/$defs/task_invocation_parameters/$defs/automation_parameters/$defs/parameter", [..._#defs."/$defs/task_invocation_parameters/$defs/automation_parameters/$defs/parameter"]])
+		parameter?: matchN(1, [
+			_#defs."/$defs/task_invocation_parameters/$defs/automation_parameters/$defs/parameter",
+			[..._#defs."/$defs/task_invocation_parameters/$defs/automation_parameters/$defs/parameter"],
+		])
 		document_version?: string
 	})
 
 	_#defs: "/$defs/task_invocation_parameters/$defs/automation_parameters/$defs/parameter": close({
-		name!: string
+		name!:   string
 		values!: [...string]
 	})
 
@@ -58,9 +76,22 @@ aws_ssm_maintenance_window_task: {
 	})
 
 	_#defs: "/$defs/task_invocation_parameters/$defs/run_command_parameters": close({
-		cloudwatch_config?: matchN(1, [_#defs."/$defs/task_invocation_parameters/$defs/run_command_parameters/$defs/cloudwatch_config", list.MaxItems(1) & [..._#defs."/$defs/task_invocation_parameters/$defs/run_command_parameters/$defs/cloudwatch_config"]])
-		notification_config?: matchN(1, [_#defs."/$defs/task_invocation_parameters/$defs/run_command_parameters/$defs/notification_config", list.MaxItems(1) & [..._#defs."/$defs/task_invocation_parameters/$defs/run_command_parameters/$defs/notification_config"]])
-		parameter?: matchN(1, [_#defs."/$defs/task_invocation_parameters/$defs/run_command_parameters/$defs/parameter", [..._#defs."/$defs/task_invocation_parameters/$defs/run_command_parameters/$defs/parameter"]])
+		cloudwatch_config?: matchN(1, [
+			_#defs."/$defs/task_invocation_parameters/$defs/run_command_parameters/$defs/cloudwatch_config",
+			list.MaxItems(1) & [
+				..._#defs."/$defs/task_invocation_parameters/$defs/run_command_parameters/$defs/cloudwatch_config"
+			],
+		])
+		notification_config?: matchN(1, [
+			_#defs."/$defs/task_invocation_parameters/$defs/run_command_parameters/$defs/notification_config",
+			list.MaxItems(1) & [
+				..._#defs."/$defs/task_invocation_parameters/$defs/run_command_parameters/$defs/notification_config"
+			],
+		])
+		parameter?: matchN(1, [
+			_#defs."/$defs/task_invocation_parameters/$defs/run_command_parameters/$defs/parameter",
+			[..._#defs."/$defs/task_invocation_parameters/$defs/run_command_parameters/$defs/parameter"],
+		])
 		comment?:              string
 		document_hash?:        string
 		document_hash_type?:   string
@@ -77,13 +108,13 @@ aws_ssm_maintenance_window_task: {
 	})
 
 	_#defs: "/$defs/task_invocation_parameters/$defs/run_command_parameters/$defs/notification_config": close({
-		notification_arn?: string
+		notification_arn?:    string
 		notification_events?: [...string]
-		notification_type?: string
+		notification_type?:   string
 	})
 
 	_#defs: "/$defs/task_invocation_parameters/$defs/run_command_parameters/$defs/parameter": close({
-		name!: string
+		name!:   string
 		values!: [...string]
 	})
 

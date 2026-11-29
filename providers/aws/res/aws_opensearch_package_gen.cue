@@ -6,7 +6,7 @@ aws_opensearch_package: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_opensearch_package")
 	close({
-		package_source!: matchN(1, [#package_source, list.MaxItems(1) & [_, ...] & [...#package_source]])
+		package_source!: matchN(1, [#package_source, list.MaxItems(1) & list.MinItems(1) & [...#package_source]])
 		available_package_version?: string
 
 		// Region where this resource will be

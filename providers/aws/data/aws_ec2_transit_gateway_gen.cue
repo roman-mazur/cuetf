@@ -4,7 +4,7 @@ aws_ec2_transit_gateway: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_ec2_transit_gateway")
 	close({
-		filter?: matchN(1, [#filter, [...#filter]])
+		filter?:          matchN(1, [#filter, [...#filter]])
 		timeouts?:        #timeouts
 		amazon_side_asn?: number
 
@@ -28,15 +28,13 @@ aws_ec2_transit_gateway: {
 		security_group_referencing_support?: string
 		tags?: [string]: string
 		transit_gateway_cidr_blocks?: [...string]
-		vpn_ecmp_support?: string
+		vpn_ecmp_support?:            string
 	})
 
 	#filter: close({
-		name!: string
+		name!:   string
 		values!: [...string]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

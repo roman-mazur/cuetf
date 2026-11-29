@@ -6,7 +6,7 @@ aws_efs_replication_configuration: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_efs_replication_configuration")
 	close({
-		destination!: matchN(1, [#destination, list.MaxItems(1) & [_, ...] & [...#destination]])
+		destination!:   matchN(1, [#destination, list.MaxItems(1) & list.MinItems(1) & [...#destination]])
 		timeouts?:      #timeouts
 		creation_time?: string
 

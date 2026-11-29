@@ -5,8 +5,8 @@ aws_dsql_stream: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_dsql_stream")
 	close({
 		target_definition?: matchN(1, [#target_definition, [...#target_definition]])
-		timeouts?: #timeouts
-		arn?:      string
+		timeouts?:          #timeouts
+		arn?:               string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -24,7 +24,10 @@ aws_dsql_stream: {
 	})
 
 	#target_definition: close({
-		kinesis?: matchN(1, [_#defs."/$defs/target_definition/$defs/kinesis", [..._#defs."/$defs/target_definition/$defs/kinesis"]])
+		kinesis?: matchN(1, [
+			_#defs."/$defs/target_definition/$defs/kinesis",
+			[..._#defs."/$defs/target_definition/$defs/kinesis"],
+		])
 	})
 
 	#timeouts: close({

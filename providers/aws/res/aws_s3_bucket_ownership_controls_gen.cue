@@ -6,7 +6,7 @@ aws_s3_bucket_ownership_controls: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_s3_bucket_ownership_controls")
 	close({
-		rule!: matchN(1, [#rule, list.MaxItems(1) & [_, ...] & [...#rule]])
+		rule!:   matchN(1, [#rule, list.MaxItems(1) & list.MinItems(1) & [...#rule]])
 		bucket!: string
 
 		// Region where this resource will be
@@ -17,7 +17,5 @@ aws_s3_bucket_ownership_controls: {
 		id?:     string
 	})
 
-	#rule: close({
-		object_ownership!: string
-	})
+	#rule: close({object_ownership!: string})
 }

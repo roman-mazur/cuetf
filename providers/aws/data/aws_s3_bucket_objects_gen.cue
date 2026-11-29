@@ -5,14 +5,14 @@ aws_s3_bucket_objects: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_s3_bucket_objects")
 	close({
 		common_prefixes?: [...string]
-		delimiter?:     string
-		encoding_type?: string
-		fetch_owner?:   bool
-		id?:            string
-		keys?: [...string]
-		max_keys?: number
-		owners?: [...string]
-		prefix?: string
+		delimiter?:       string
+		encoding_type?:   string
+		fetch_owner?:     bool
+		id?:              string
+		keys?:            [...string]
+		max_keys?:        number
+		owners?:          [...string]
+		prefix?:          string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

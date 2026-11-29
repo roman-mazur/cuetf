@@ -7,7 +7,10 @@ aws_servicecatalog_provisioned_product: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_servicecatalog_provisioned_product")
 	close({
 		provisioning_parameters?: matchN(1, [#provisioning_parameters, [...#provisioning_parameters]])
-		stack_set_provisioning_preferences?: matchN(1, [#stack_set_provisioning_preferences, list.MaxItems(1) & [...#stack_set_provisioning_preferences]])
+		stack_set_provisioning_preferences?: matchN(1, [
+			#stack_set_provisioning_preferences,
+			list.MaxItems(1) & [...#stack_set_provisioning_preferences],
+		])
 		timeouts?:        #timeouts
 		accept_language?: string
 
@@ -15,9 +18,9 @@ aws_servicecatalog_provisioned_product: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?: string
-		arn?:    string
-		cloudwatch_dashboard_names?: [...string]
+		region?:                                 string
+		arn?:                                    string
+		cloudwatch_dashboard_names?:             [...string]
 		created_time?:                           string
 		id?:                                     string
 		ignore_errors?:                          bool
@@ -26,7 +29,7 @@ aws_servicecatalog_provisioned_product: {
 		last_successful_provisioning_record_id?: string
 		launch_role_arn?:                        string
 		name!:                                   string
-		notification_arns?: [...string]
+		notification_arns?:                      [...string]
 		outputs?: [...close({
 			description?: string
 			key?:         string
@@ -53,12 +56,12 @@ aws_servicecatalog_provisioned_product: {
 	})
 
 	#stack_set_provisioning_preferences: close({
-		accounts?: [...string]
+		accounts?:                     [...string]
 		failure_tolerance_count?:      number
 		failure_tolerance_percentage?: number
 		max_concurrency_count?:        number
 		max_concurrency_percentage?:   number
-		regions?: [...string]
+		regions?:                      [...string]
 	})
 
 	#timeouts: close({

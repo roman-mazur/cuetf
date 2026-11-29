@@ -63,7 +63,7 @@ aws_iam_principal_policy_simulation: {
 				source_policy_type?: string
 			})]
 			missing_context_keys?: [...string]
-			resource_arn?: string
+			resource_arn?:         string
 		})]
 	})
 

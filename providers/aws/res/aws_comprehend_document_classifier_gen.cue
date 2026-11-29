@@ -6,11 +6,14 @@ aws_comprehend_document_classifier: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_comprehend_document_classifier")
 	close({
-		input_data_config!: matchN(1, [#input_data_config, list.MaxItems(1) & [_, ...] & [...#input_data_config]])
+		input_data_config!: matchN(1, [
+			#input_data_config,
+			list.MaxItems(1) & list.MinItems(1) & [...#input_data_config],
+		])
 		output_data_config?: matchN(1, [#output_data_config, list.MaxItems(1) & [...#output_data_config]])
-		timeouts?: #timeouts
-		vpc_config?: matchN(1, [#vpc_config, list.MaxItems(1) & [...#vpc_config]])
-		arn?: string
+		timeouts?:           #timeouts
+		vpc_config?:         matchN(1, [#vpc_config, list.MaxItems(1) & [...#vpc_config]])
+		arn?:                string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -31,7 +34,10 @@ aws_comprehend_document_classifier: {
 	})
 
 	#input_data_config: close({
-		augmented_manifests?: matchN(1, [_#defs."/$defs/input_data_config/$defs/augmented_manifests", [..._#defs."/$defs/input_data_config/$defs/augmented_manifests"]])
+		augmented_manifests?: matchN(1, [
+			_#defs."/$defs/input_data_config/$defs/augmented_manifests",
+			[..._#defs."/$defs/input_data_config/$defs/augmented_manifests"],
+		])
 		data_format?:     string
 		label_delimiter?: string
 		s3_uri?:          string
@@ -52,12 +58,12 @@ aws_comprehend_document_classifier: {
 
 	#vpc_config: close({
 		security_group_ids!: [...string]
-		subnets!: [...string]
+		subnets!:            [...string]
 	})
 
 	_#defs: "/$defs/input_data_config/$defs/augmented_manifests": close({
-		annotation_data_s3_uri?: string
-		attribute_names!: [...string]
+		annotation_data_s3_uri?:  string
+		attribute_names!:         [...string]
 		document_type?:           string
 		s3_uri!:                  string
 		source_documents_s3_uri?: string

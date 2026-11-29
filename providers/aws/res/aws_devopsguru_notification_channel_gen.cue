@@ -5,8 +5,8 @@ aws_devopsguru_notification_channel: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_devopsguru_notification_channel")
 	close({
 		filters?: matchN(1, [#filters, [...#filters]])
-		sns?: matchN(1, [#sns, [...#sns]])
-		id?: string
+		sns?:     matchN(1, [#sns, [...#sns]])
+		id?:      string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -17,10 +17,8 @@ aws_devopsguru_notification_channel: {
 
 	#filters: close({
 		message_types?: [...string]
-		severities?: [...string]
+		severities?:    [...string]
 	})
 
-	#sns: close({
-		topic_arn!: string
-	})
+	#sns: close({topic_arn!: string})
 }

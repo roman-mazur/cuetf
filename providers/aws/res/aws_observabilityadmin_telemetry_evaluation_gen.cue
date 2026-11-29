@@ -13,8 +13,8 @@ aws_observabilityadmin_telemetry_evaluation: {
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
 		region?:         string
 		failure_reason?: string
-		regions?: [...string]
-		status?: string
+		regions?:        [...string]
+		status?:         string
 	})
 
 	#timeouts: close({

@@ -8,7 +8,7 @@ aws_emr_instance_fleet: {
 	close({
 		instance_type_configs?: matchN(1, [#instance_type_configs, [...#instance_type_configs]])
 		launch_specifications?: matchN(1, [#launch_specifications, list.MaxItems(1) & [...#launch_specifications]])
-		cluster_id!: string
+		cluster_id!:            string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -24,8 +24,14 @@ aws_emr_instance_fleet: {
 	})
 
 	#instance_type_configs: close({
-		configurations?: matchN(1, [_#defs."/$defs/instance_type_configs/$defs/configurations", [..._#defs."/$defs/instance_type_configs/$defs/configurations"]])
-		ebs_config?: matchN(1, [_#defs."/$defs/instance_type_configs/$defs/ebs_config", [..._#defs."/$defs/instance_type_configs/$defs/ebs_config"]])
+		configurations?: matchN(1, [
+			_#defs."/$defs/instance_type_configs/$defs/configurations",
+			[..._#defs."/$defs/instance_type_configs/$defs/configurations"],
+		])
+		ebs_config?: matchN(1, [
+			_#defs."/$defs/instance_type_configs/$defs/ebs_config",
+			[..._#defs."/$defs/instance_type_configs/$defs/ebs_config"],
+		])
 		bid_price?:                                  string
 		bid_price_as_percentage_of_on_demand_price?: number
 		instance_type!:                              string
@@ -33,8 +39,14 @@ aws_emr_instance_fleet: {
 	})
 
 	#launch_specifications: close({
-		on_demand_specification?: matchN(1, [_#defs."/$defs/launch_specifications/$defs/on_demand_specification", [..._#defs."/$defs/launch_specifications/$defs/on_demand_specification"]])
-		spot_specification?: matchN(1, [_#defs."/$defs/launch_specifications/$defs/spot_specification", [..._#defs."/$defs/launch_specifications/$defs/spot_specification"]])
+		on_demand_specification?: matchN(1, [
+			_#defs."/$defs/launch_specifications/$defs/on_demand_specification",
+			[..._#defs."/$defs/launch_specifications/$defs/on_demand_specification"],
+		])
+		spot_specification?: matchN(1, [
+			_#defs."/$defs/launch_specifications/$defs/spot_specification",
+			[..._#defs."/$defs/launch_specifications/$defs/spot_specification"],
+		])
 	})
 
 	_#defs: "/$defs/instance_type_configs/$defs/configurations": close({
@@ -49,9 +61,7 @@ aws_emr_instance_fleet: {
 		volumes_per_instance?: number
 	})
 
-	_#defs: "/$defs/launch_specifications/$defs/on_demand_specification": close({
-		allocation_strategy!: string
-	})
+	_#defs: "/$defs/launch_specifications/$defs/on_demand_specification": close({allocation_strategy!: string})
 
 	_#defs: "/$defs/launch_specifications/$defs/spot_specification": close({
 		allocation_strategy!:      string

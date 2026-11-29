@@ -7,7 +7,7 @@ aws_xray_group: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_xray_group")
 	close({
 		insights_configuration?: matchN(1, [#insights_configuration, list.MaxItems(1) & [...#insights_configuration]])
-		arn?: string
+		arn?:                    string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

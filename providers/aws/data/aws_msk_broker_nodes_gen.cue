@@ -11,8 +11,8 @@ aws_msk_broker_nodes: {
 			broker_id?:             number
 			client_subnet?:         string
 			client_vpc_ip_address?: string
-			endpoints?: [...string]
-			node_arn?: string
+			endpoints?:             [...string]
+			node_arn?:              string
 		})]
 
 		// Region where this resource will be

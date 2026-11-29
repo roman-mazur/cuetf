@@ -19,7 +19,5 @@ aws_lb_trust_store_revocation: {
 		trust_store_arn!:               string
 	})
 
-	#timeouts: close({
-		create?: string
-	})
+	#timeouts: close({create?: string})
 }

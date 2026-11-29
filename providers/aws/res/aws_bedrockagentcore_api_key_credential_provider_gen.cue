@@ -5,16 +5,14 @@ aws_bedrockagentcore_api_key_credential_provider: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_bedrockagentcore_api_key_credential_provider")
 	close({
 		api_key_secret_config?: matchN(1, [#api_key_secret_config, [...#api_key_secret_config]])
-		api_key?: string
+		api_key?:               string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?: string
-		api_key_secret_arn?: [...close({
-			secret_arn?: string
-		})]
+		region?:                  string
+		api_key_secret_arn?:      [...close({secret_arn?: string})]
 		api_key_secret_source?:   string
 		api_key_wo?:              string
 		api_key_wo_version?:      number

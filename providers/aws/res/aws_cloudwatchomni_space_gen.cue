@@ -4,7 +4,7 @@ aws_cloudwatchomni_space: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_cloudwatchomni_space")
 	close({
-		encryption_configuration?: matchN(1, [#encryption_configuration, [...#encryption_configuration]])
+		encryption_configuration?:       matchN(1, [#encryption_configuration, [...#encryption_configuration]])
 		agent_core_evaluation_role_arn?: string
 
 		// Region where this resource will be

@@ -7,9 +7,9 @@ aws_config_config_rule: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_config_config_rule")
 	close({
 		evaluation_mode?: matchN(1, [#evaluation_mode, [...#evaluation_mode]])
-		scope?: matchN(1, [#scope, list.MaxItems(1) & [...#scope]])
-		source!: matchN(1, [#source, list.MaxItems(1) & [_, ...] & [...#source]])
-		arn?: string
+		scope?:           matchN(1, [#scope, list.MaxItems(1) & [...#scope]])
+		source!:          matchN(1, [#source, list.MaxItems(1) & list.MinItems(1) & [...#source]])
+		arn?:             string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -26,20 +26,24 @@ aws_config_config_rule: {
 		tags_all?: [string]: string
 	})
 
-	#evaluation_mode: close({
-		mode?: string
-	})
+	#evaluation_mode: close({mode?: string})
 
 	#scope: close({
-		compliance_resource_id?: string
+		compliance_resource_id?:    string
 		compliance_resource_types?: [...string]
-		tag_key?:   string
-		tag_value?: string
+		tag_key?:                   string
+		tag_value?:                 string
 	})
 
 	#source: close({
-		custom_policy_details?: matchN(1, [_#defs."/$defs/source/$defs/custom_policy_details", list.MaxItems(1) & [..._#defs."/$defs/source/$defs/custom_policy_details"]])
-		source_detail?: matchN(1, [_#defs."/$defs/source/$defs/source_detail", list.MaxItems(25) & [..._#defs."/$defs/source/$defs/source_detail"]])
+		custom_policy_details?: matchN(1, [
+			_#defs."/$defs/source/$defs/custom_policy_details",
+			list.MaxItems(1) & [..._#defs."/$defs/source/$defs/custom_policy_details"],
+		])
+		source_detail?: matchN(1, [
+			_#defs."/$defs/source/$defs/source_detail",
+			list.MaxItems(25) & [..._#defs."/$defs/source/$defs/source_detail"],
+		])
 		owner!:             string
 		source_identifier?: string
 	})

@@ -7,9 +7,12 @@ aws_ecs_cluster: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_ecs_cluster")
 	close({
 		configuration?: matchN(1, [#configuration, list.MaxItems(1) & [...#configuration]])
-		service_connect_defaults?: matchN(1, [#service_connect_defaults, list.MaxItems(1) & [...#service_connect_defaults]])
+		service_connect_defaults?: matchN(1, [
+			#service_connect_defaults,
+			list.MaxItems(1) & [...#service_connect_defaults],
+		])
 		setting?: matchN(1, [#setting, [...#setting]])
-		arn?: string
+		arn?:     string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -23,13 +26,17 @@ aws_ecs_cluster: {
 	})
 
 	#configuration: close({
-		execute_command_configuration?: matchN(1, [_#defs."/$defs/configuration/$defs/execute_command_configuration", list.MaxItems(1) & [..._#defs."/$defs/configuration/$defs/execute_command_configuration"]])
-		managed_storage_configuration?: matchN(1, [_#defs."/$defs/configuration/$defs/managed_storage_configuration", list.MaxItems(1) & [..._#defs."/$defs/configuration/$defs/managed_storage_configuration"]])
+		execute_command_configuration?: matchN(1, [
+			_#defs."/$defs/configuration/$defs/execute_command_configuration",
+			list.MaxItems(1) & [..._#defs."/$defs/configuration/$defs/execute_command_configuration"],
+		])
+		managed_storage_configuration?: matchN(1, [
+			_#defs."/$defs/configuration/$defs/managed_storage_configuration",
+			list.MaxItems(1) & [..._#defs."/$defs/configuration/$defs/managed_storage_configuration"],
+		])
 	})
 
-	#service_connect_defaults: close({
-		namespace!: string
-	})
+	#service_connect_defaults: close({namespace!: string})
 
 	#setting: close({
 		name!:  string
@@ -37,7 +44,12 @@ aws_ecs_cluster: {
 	})
 
 	_#defs: "/$defs/configuration/$defs/execute_command_configuration": close({
-		log_configuration?: matchN(1, [_#defs."/$defs/configuration/$defs/execute_command_configuration/$defs/log_configuration", list.MaxItems(1) & [..._#defs."/$defs/configuration/$defs/execute_command_configuration/$defs/log_configuration"]])
+		log_configuration?: matchN(1, [
+			_#defs."/$defs/configuration/$defs/execute_command_configuration/$defs/log_configuration",
+			list.MaxItems(1) & [
+				..._#defs."/$defs/configuration/$defs/execute_command_configuration/$defs/log_configuration"
+			],
+		])
 		kms_key_id?: string
 		logging?:    string
 	})

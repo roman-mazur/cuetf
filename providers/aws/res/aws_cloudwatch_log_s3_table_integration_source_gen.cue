@@ -5,8 +5,8 @@ aws_cloudwatch_log_s3_table_integration_source: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_cloudwatch_log_s3_table_integration_source")
 	close({
 		data_source?: matchN(1, [#data_source, [...#data_source]])
-		timeouts?: #timeouts
-		id?:       string
+		timeouts?:    #timeouts
+		id?:          string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

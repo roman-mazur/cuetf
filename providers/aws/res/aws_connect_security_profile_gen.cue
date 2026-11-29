@@ -10,7 +10,7 @@ aws_connect_security_profile: {
 		instance_id!:              string
 		name!:                     string
 		organization_resource_id?: string
-		permissions?: [...string]
+		permissions?:              [...string]
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

@@ -7,7 +7,7 @@ aws_verifiedaccess_group: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_verifiedaccess_group")
 	close({
 		sse_configuration?: matchN(1, [#sse_configuration, list.MaxItems(1) & [...#sse_configuration]])
-		creation_time?: string
+		creation_time?:     string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

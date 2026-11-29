@@ -4,7 +4,7 @@ aws_instance: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_instance")
 	close({
-		filter?: matchN(1, [#filter, [...#filter]])
+		filter?:   matchN(1, [#filter, [...#filter]])
 		timeouts?: #timeouts
 		ami?:      string
 
@@ -16,11 +16,9 @@ aws_instance: {
 		arn?:                         string
 		associate_public_ip_address?: bool
 		availability_zone?:           string
-		credit_specification?: [...close({
-			cpu_credits?: string
-		})]
-		disable_api_stop?:        bool
-		disable_api_termination?: bool
+		credit_specification?:        [...close({cpu_credits?: string})]
+		disable_api_stop?:            bool
+		disable_api_termination?:     bool
 		ebs_block_device?: [...close({
 			delete_on_termination?: bool
 			device_name?:           string
@@ -34,10 +32,8 @@ aws_instance: {
 			volume_size?: number
 			volume_type?: string
 		})]
-		ebs_optimized?: bool
-		enclave_options?: [...close({
-			enabled?: bool
-		})]
+		ebs_optimized?:   bool
+		enclave_options?: [...close({enabled?: bool})]
 		ephemeral_block_device?: [...close({
 			device_name?:  string
 			no_device?:    bool
@@ -52,13 +48,11 @@ aws_instance: {
 		instance_id?:             string
 		instance_state?:          string
 		instance_tags?: [string]: string
-		instance_type?: string
-		ipv6_addresses?: [...string]
-		key_name?:    string
-		launch_time?: string
-		maintenance_options?: [...close({
-			auto_recovery?: string
-		})]
+		instance_type?:       string
+		ipv6_addresses?:      [...string]
+		key_name?:            string
+		launch_time?:         string
+		maintenance_options?: [...close({auto_recovery?: string})]
 		metadata_options?: [...close({
 			http_endpoint?:               string
 			http_protocol_ipv6?:          string
@@ -95,22 +89,20 @@ aws_instance: {
 			volume_type?: string
 		})]
 		secondary_private_ips?: [...string]
-		security_groups?: [...string]
-		source_dest_check?: bool
-		subnet_id?:         string
+		security_groups?:       [...string]
+		source_dest_check?:     bool
+		subnet_id?:             string
 		tags?: [string]: string
-		tenancy?:          string
-		user_data?:        string
-		user_data_base64?: string
+		tenancy?:                string
+		user_data?:              string
+		user_data_base64?:       string
 		vpc_security_group_ids?: [...string]
 	})
 
 	#filter: close({
-		name!: string
+		name!:   string
 		values!: [...string]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

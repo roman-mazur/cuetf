@@ -5,8 +5,8 @@ aws_s3_bucket_metadata_configuration: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_s3_bucket_metadata_configuration")
 	close({
 		metadata_configuration?: matchN(1, [#metadata_configuration, [...#metadata_configuration]])
-		timeouts?: #timeouts
-		bucket!:   string
+		timeouts?:               #timeouts
+		bucket!:                 string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -16,8 +16,14 @@ aws_s3_bucket_metadata_configuration: {
 	})
 
 	#metadata_configuration: close({
-		inventory_table_configuration?: matchN(1, [_#defs."/$defs/metadata_configuration/$defs/inventory_table_configuration", [..._#defs."/$defs/metadata_configuration/$defs/inventory_table_configuration"]])
-		journal_table_configuration?: matchN(1, [_#defs."/$defs/metadata_configuration/$defs/journal_table_configuration", [..._#defs."/$defs/metadata_configuration/$defs/journal_table_configuration"]])
+		inventory_table_configuration?: matchN(1, [
+			_#defs."/$defs/metadata_configuration/$defs/inventory_table_configuration",
+			[..._#defs."/$defs/metadata_configuration/$defs/inventory_table_configuration"],
+		])
+		journal_table_configuration?: matchN(1, [
+			_#defs."/$defs/metadata_configuration/$defs/journal_table_configuration",
+			[..._#defs."/$defs/metadata_configuration/$defs/journal_table_configuration"],
+		])
 		destination?: [...close({
 			table_bucket_arn?:  string
 			table_bucket_type?: string
@@ -34,7 +40,12 @@ aws_s3_bucket_metadata_configuration: {
 	})
 
 	_#defs: "/$defs/metadata_configuration/$defs/inventory_table_configuration": close({
-		encryption_configuration?: matchN(1, [_#defs."/$defs/metadata_configuration/$defs/inventory_table_configuration/$defs/encryption_configuration", [..._#defs."/$defs/metadata_configuration/$defs/inventory_table_configuration/$defs/encryption_configuration"]])
+		encryption_configuration?: matchN(1, [
+			_#defs."/$defs/metadata_configuration/$defs/inventory_table_configuration/$defs/encryption_configuration",
+			[
+				..._#defs."/$defs/metadata_configuration/$defs/inventory_table_configuration/$defs/encryption_configuration"
+			],
+		])
 		configuration_state!: string
 		table_arn?:           string
 		table_name?:          string
@@ -46,8 +57,14 @@ aws_s3_bucket_metadata_configuration: {
 	})
 
 	_#defs: "/$defs/metadata_configuration/$defs/journal_table_configuration": close({
-		encryption_configuration?: matchN(1, [_#defs."/$defs/metadata_configuration/$defs/journal_table_configuration/$defs/encryption_configuration", [..._#defs."/$defs/metadata_configuration/$defs/journal_table_configuration/$defs/encryption_configuration"]])
-		record_expiration?: matchN(1, [_#defs."/$defs/metadata_configuration/$defs/journal_table_configuration/$defs/record_expiration", [..._#defs."/$defs/metadata_configuration/$defs/journal_table_configuration/$defs/record_expiration"]])
+		encryption_configuration?: matchN(1, [
+			_#defs."/$defs/metadata_configuration/$defs/journal_table_configuration/$defs/encryption_configuration",
+			[..._#defs."/$defs/metadata_configuration/$defs/journal_table_configuration/$defs/encryption_configuration"],
+		])
+		record_expiration?: matchN(1, [
+			_#defs."/$defs/metadata_configuration/$defs/journal_table_configuration/$defs/record_expiration",
+			[..._#defs."/$defs/metadata_configuration/$defs/journal_table_configuration/$defs/record_expiration"],
+		])
 		table_arn?:  string
 		table_name?: string
 	})

@@ -5,8 +5,8 @@ aws_ecs_daemon_task_definition: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_ecs_daemon_task_definition")
 	close({
 		container_definition?: matchN(1, [#container_definition, [...#container_definition]])
-		volume?: matchN(1, [#volume, [...#volume]])
-		arn?: string
+		volume?:               matchN(1, [#volume, [...#volume]])
+		arn?:                  string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -25,22 +25,61 @@ aws_ecs_daemon_task_definition: {
 	})
 
 	#container_definition: close({
-		depends_on?: matchN(1, [_#defs."/$defs/container_definition/$defs/depends_on", [..._#defs."/$defs/container_definition/$defs/depends_on"]])
-		environment?: matchN(1, [_#defs."/$defs/container_definition/$defs/environment", [..._#defs."/$defs/container_definition/$defs/environment"]])
-		environment_file?: matchN(1, [_#defs."/$defs/container_definition/$defs/environment_file", [..._#defs."/$defs/container_definition/$defs/environment_file"]])
-		firelens_configuration?: matchN(1, [_#defs."/$defs/container_definition/$defs/firelens_configuration", [..._#defs."/$defs/container_definition/$defs/firelens_configuration"]])
-		health_check?: matchN(1, [_#defs."/$defs/container_definition/$defs/health_check", [..._#defs."/$defs/container_definition/$defs/health_check"]])
-		linux_parameters?: matchN(1, [_#defs."/$defs/container_definition/$defs/linux_parameters", [..._#defs."/$defs/container_definition/$defs/linux_parameters"]])
-		log_configuration?: matchN(1, [_#defs."/$defs/container_definition/$defs/log_configuration", [..._#defs."/$defs/container_definition/$defs/log_configuration"]])
-		mount_point?: matchN(1, [_#defs."/$defs/container_definition/$defs/mount_point", [..._#defs."/$defs/container_definition/$defs/mount_point"]])
-		repository_credentials?: matchN(1, [_#defs."/$defs/container_definition/$defs/repository_credentials", [..._#defs."/$defs/container_definition/$defs/repository_credentials"]])
-		restart_policy?: matchN(1, [_#defs."/$defs/container_definition/$defs/restart_policy", [..._#defs."/$defs/container_definition/$defs/restart_policy"]])
-		secret?: matchN(1, [_#defs."/$defs/container_definition/$defs/secret", [..._#defs."/$defs/container_definition/$defs/secret"]])
-		system_control?: matchN(1, [_#defs."/$defs/container_definition/$defs/system_control", [..._#defs."/$defs/container_definition/$defs/system_control"]])
-		ulimit?: matchN(1, [_#defs."/$defs/container_definition/$defs/ulimit", [..._#defs."/$defs/container_definition/$defs/ulimit"]])
-		command?: [...string]
-		cpu?: number
-		entry_point?: [...string]
+		depends_on?: matchN(1, [
+			_#defs."/$defs/container_definition/$defs/depends_on",
+			[..._#defs."/$defs/container_definition/$defs/depends_on"],
+		])
+		environment?: matchN(1, [
+			_#defs."/$defs/container_definition/$defs/environment",
+			[..._#defs."/$defs/container_definition/$defs/environment"],
+		])
+		environment_file?: matchN(1, [
+			_#defs."/$defs/container_definition/$defs/environment_file",
+			[..._#defs."/$defs/container_definition/$defs/environment_file"],
+		])
+		firelens_configuration?: matchN(1, [
+			_#defs."/$defs/container_definition/$defs/firelens_configuration",
+			[..._#defs."/$defs/container_definition/$defs/firelens_configuration"],
+		])
+		health_check?: matchN(1, [
+			_#defs."/$defs/container_definition/$defs/health_check",
+			[..._#defs."/$defs/container_definition/$defs/health_check"],
+		])
+		linux_parameters?: matchN(1, [
+			_#defs."/$defs/container_definition/$defs/linux_parameters",
+			[..._#defs."/$defs/container_definition/$defs/linux_parameters"],
+		])
+		log_configuration?: matchN(1, [
+			_#defs."/$defs/container_definition/$defs/log_configuration",
+			[..._#defs."/$defs/container_definition/$defs/log_configuration"],
+		])
+		mount_point?: matchN(1, [
+			_#defs."/$defs/container_definition/$defs/mount_point",
+			[..._#defs."/$defs/container_definition/$defs/mount_point"],
+		])
+		repository_credentials?: matchN(1, [
+			_#defs."/$defs/container_definition/$defs/repository_credentials",
+			[..._#defs."/$defs/container_definition/$defs/repository_credentials"],
+		])
+		restart_policy?: matchN(1, [
+			_#defs."/$defs/container_definition/$defs/restart_policy",
+			[..._#defs."/$defs/container_definition/$defs/restart_policy"],
+		])
+		secret?: matchN(1, [
+			_#defs."/$defs/container_definition/$defs/secret",
+			[..._#defs."/$defs/container_definition/$defs/secret"],
+		])
+		system_control?: matchN(1, [
+			_#defs."/$defs/container_definition/$defs/system_control",
+			[..._#defs."/$defs/container_definition/$defs/system_control"],
+		])
+		ulimit?: matchN(1, [
+			_#defs."/$defs/container_definition/$defs/ulimit",
+			[..._#defs."/$defs/container_definition/$defs/ulimit"],
+		])
+		command?:                  [...string]
+		cpu?:                      number
+		entry_point?:              [...string]
 		essential?:                bool
 		image!:                    string
 		interactive?:              bool
@@ -82,7 +121,7 @@ aws_ecs_daemon_task_definition: {
 	})
 
 	_#defs: "/$defs/container_definition/$defs/health_check": close({
-		command!: [...string]
+		command!:      [...string]
 		interval?:     number
 		retries?:      number
 		start_period?: number
@@ -90,31 +129,43 @@ aws_ecs_daemon_task_definition: {
 	})
 
 	_#defs: "/$defs/container_definition/$defs/linux_parameters": close({
-		capabilities?: matchN(1, [_#defs."/$defs/container_definition/$defs/linux_parameters/$defs/capabilities", [..._#defs."/$defs/container_definition/$defs/linux_parameters/$defs/capabilities"]])
-		device?: matchN(1, [_#defs."/$defs/container_definition/$defs/linux_parameters/$defs/device", [..._#defs."/$defs/container_definition/$defs/linux_parameters/$defs/device"]])
-		tmpfs?: matchN(1, [_#defs."/$defs/container_definition/$defs/linux_parameters/$defs/tmpfs", [..._#defs."/$defs/container_definition/$defs/linux_parameters/$defs/tmpfs"]])
+		capabilities?: matchN(1, [
+			_#defs."/$defs/container_definition/$defs/linux_parameters/$defs/capabilities",
+			[..._#defs."/$defs/container_definition/$defs/linux_parameters/$defs/capabilities"],
+		])
+		device?: matchN(1, [
+			_#defs."/$defs/container_definition/$defs/linux_parameters/$defs/device",
+			[..._#defs."/$defs/container_definition/$defs/linux_parameters/$defs/device"],
+		])
+		tmpfs?: matchN(1, [
+			_#defs."/$defs/container_definition/$defs/linux_parameters/$defs/tmpfs",
+			[..._#defs."/$defs/container_definition/$defs/linux_parameters/$defs/tmpfs"],
+		])
 		init_process_enabled?: bool
 	})
 
 	_#defs: "/$defs/container_definition/$defs/linux_parameters/$defs/capabilities": close({
-		add?: [...string]
+		add?:  [...string]
 		drop?: [...string]
 	})
 
 	_#defs: "/$defs/container_definition/$defs/linux_parameters/$defs/device": close({
 		container_path?: string
 		host_path!:      string
-		permissions?: [...string]
+		permissions?:    [...string]
 	})
 
 	_#defs: "/$defs/container_definition/$defs/linux_parameters/$defs/tmpfs": close({
 		container_path!: string
-		mount_options?: [...string]
-		size!: number
+		mount_options?:  [...string]
+		size!:           number
 	})
 
 	_#defs: "/$defs/container_definition/$defs/log_configuration": close({
-		secret_option?: matchN(1, [_#defs."/$defs/container_definition/$defs/log_configuration/$defs/secret_option", [..._#defs."/$defs/container_definition/$defs/log_configuration/$defs/secret_option"]])
+		secret_option?: matchN(1, [
+			_#defs."/$defs/container_definition/$defs/log_configuration/$defs/secret_option",
+			[..._#defs."/$defs/container_definition/$defs/log_configuration/$defs/secret_option"],
+		])
 		log_driver!: string
 		options?: [string]: string
 	})
@@ -130,13 +181,11 @@ aws_ecs_daemon_task_definition: {
 		source_volume?:  string
 	})
 
-	_#defs: "/$defs/container_definition/$defs/repository_credentials": close({
-		credentials_parameter!: string
-	})
+	_#defs: "/$defs/container_definition/$defs/repository_credentials": close({credentials_parameter!: string})
 
 	_#defs: "/$defs/container_definition/$defs/restart_policy": close({
-		enabled!: bool
-		ignored_exit_codes?: [...number]
+		enabled!:                bool
+		ignored_exit_codes?:     [...number]
 		restart_attempt_period?: number
 	})
 
@@ -156,7 +205,5 @@ aws_ecs_daemon_task_definition: {
 		soft_limit!: number
 	})
 
-	_#defs: "/$defs/volume/$defs/host": close({
-		source_path?: string
-	})
+	_#defs: "/$defs/volume/$defs/host": close({source_path?: string})
 }

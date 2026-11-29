@@ -7,8 +7,8 @@ aws_networkmanager_connect_peer: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_networkmanager_connect_peer")
 	close({
 		bgp_options?: matchN(1, [#bgp_options, list.MaxItems(1) & [...#bgp_options]])
-		timeouts?: #timeouts
-		arn?:      string
+		timeouts?:    #timeouts
+		arn?:         string
 		configuration?: [...close({
 			bgp_configurations?: [...close({
 				core_network_address?: string
@@ -17,9 +17,9 @@ aws_networkmanager_connect_peer: {
 				peer_asn?:             string
 			})]
 			core_network_address?: string
-			inside_cidr_blocks?: [...string]
-			peer_address?: string
-			protocol?:     string
+			inside_cidr_blocks?:   [...string]
+			peer_address?:         string
+			protocol?:             string
 		})]
 		connect_attachment_id!: string
 		connect_peer_id?:       string
@@ -28,17 +28,15 @@ aws_networkmanager_connect_peer: {
 		created_at?:            string
 		edge_location?:         string
 		id?:                    string
-		inside_cidr_blocks?: [...string]
-		peer_address!: string
-		state?:        string
-		subnet_arn?:   string
+		inside_cidr_blocks?:    [...string]
+		peer_address!:          string
+		state?:                 string
+		subnet_arn?:            string
 		tags?: [string]:     string
 		tags_all?: [string]: string
 	})
 
-	#bgp_options: close({
-		peer_asn?: string
-	})
+	#bgp_options: close({peer_asn?: string})
 
 	#timeouts: close({
 		create?: string

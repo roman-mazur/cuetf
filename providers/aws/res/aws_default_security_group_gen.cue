@@ -7,27 +7,27 @@ aws_default_security_group: {
 		arn?:         string
 		description?: string
 		egress?: [...close({
-			cidr_blocks?: [...string]
-			description?: string
-			from_port?:   number
+			cidr_blocks?:      [...string]
+			description?:      string
+			from_port?:        number
 			ipv6_cidr_blocks?: [...string]
-			prefix_list_ids?: [...string]
-			protocol?: string
-			security_groups?: [...string]
-			self?:    bool
-			to_port?: number
+			prefix_list_ids?:  [...string]
+			protocol?:         string
+			security_groups?:  [...string]
+			self?:             bool
+			to_port?:          number
 		})]
 		id?: string
 		ingress?: [...close({
-			cidr_blocks?: [...string]
-			description?: string
-			from_port?:   number
+			cidr_blocks?:      [...string]
+			description?:      string
+			from_port?:        number
 			ipv6_cidr_blocks?: [...string]
-			prefix_list_ids?: [...string]
-			protocol?: string
-			security_groups?: [...string]
-			self?:    bool
-			to_port?: number
+			prefix_list_ids?:  [...string]
+			protocol?:         string
+			security_groups?:  [...string]
+			self?:             bool
+			to_port?:          number
 		})]
 		name?:        string
 		name_prefix?: string

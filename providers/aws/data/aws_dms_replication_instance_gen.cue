@@ -19,13 +19,13 @@ aws_dms_replication_instance: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?:                     string
-		replication_instance_arn?:   string
-		replication_instance_class?: string
-		replication_instance_id!:    string
+		region?:                           string
+		replication_instance_arn?:         string
+		replication_instance_class?:       string
+		replication_instance_id!:          string
 		replication_instance_private_ips?: [...string]
-		replication_instance_public_ips?: [...string]
-		replication_subnet_group_id?: string
+		replication_instance_public_ips?:  [...string]
+		replication_subnet_group_id?:      string
 		tags?: [string]: string
 		vpc_security_group_ids?: [...string]
 	})

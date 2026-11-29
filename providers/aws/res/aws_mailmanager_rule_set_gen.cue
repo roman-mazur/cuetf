@@ -5,7 +5,7 @@ aws_mailmanager_rule_set: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_mailmanager_rule_set")
 	close({
 		rule?: matchN(1, [#rule, [...#rule]])
-		arn?: string
+		arn?:  string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -21,25 +21,61 @@ aws_mailmanager_rule_set: {
 	})
 
 	#rule: close({
-		action?: matchN(1, [_#defs."/$defs/rule/$defs/action", [..._#defs."/$defs/rule/$defs/action"]])
+		action?:    matchN(1, [_#defs."/$defs/rule/$defs/action", [..._#defs."/$defs/rule/$defs/action"]])
 		condition?: matchN(1, [_#defs."/$defs/rule/$defs/condition", [..._#defs."/$defs/rule/$defs/condition"]])
-		unless?: matchN(1, [_#defs."/$defs/rule/$defs/unless", [..._#defs."/$defs/rule/$defs/unless"]])
-		name?: string
+		unless?:    matchN(1, [_#defs."/$defs/rule/$defs/unless", [..._#defs."/$defs/rule/$defs/unless"]])
+		name?:      string
 	})
 
 	_#defs: "/$defs/rule/$defs/action": close({
-		add_header?: matchN(1, [_#defs."/$defs/rule/$defs/action/$defs/add_header", [..._#defs."/$defs/rule/$defs/action/$defs/add_header"]])
-		archive?: matchN(1, [_#defs."/$defs/rule/$defs/action/$defs/archive", [..._#defs."/$defs/rule/$defs/action/$defs/archive"]])
-		bounce?: matchN(1, [_#defs."/$defs/rule/$defs/action/$defs/bounce", [..._#defs."/$defs/rule/$defs/action/$defs/bounce"]])
-		deliver_to_mailbox?: matchN(1, [_#defs."/$defs/rule/$defs/action/$defs/deliver_to_mailbox", [..._#defs."/$defs/rule/$defs/action/$defs/deliver_to_mailbox"]])
-		deliver_to_q_business?: matchN(1, [_#defs."/$defs/rule/$defs/action/$defs/deliver_to_q_business", [..._#defs."/$defs/rule/$defs/action/$defs/deliver_to_q_business"]])
-		drop?: matchN(1, [_#defs."/$defs/rule/$defs/action/$defs/drop", [..._#defs."/$defs/rule/$defs/action/$defs/drop"]])
-		invoke_lambda?: matchN(1, [_#defs."/$defs/rule/$defs/action/$defs/invoke_lambda", [..._#defs."/$defs/rule/$defs/action/$defs/invoke_lambda"]])
-		publish_to_sns?: matchN(1, [_#defs."/$defs/rule/$defs/action/$defs/publish_to_sns", [..._#defs."/$defs/rule/$defs/action/$defs/publish_to_sns"]])
-		relay?: matchN(1, [_#defs."/$defs/rule/$defs/action/$defs/relay", [..._#defs."/$defs/rule/$defs/action/$defs/relay"]])
-		replace_recipient?: matchN(1, [_#defs."/$defs/rule/$defs/action/$defs/replace_recipient", [..._#defs."/$defs/rule/$defs/action/$defs/replace_recipient"]])
-		send?: matchN(1, [_#defs."/$defs/rule/$defs/action/$defs/send", [..._#defs."/$defs/rule/$defs/action/$defs/send"]])
-		write_to_s3?: matchN(1, [_#defs."/$defs/rule/$defs/action/$defs/write_to_s3", [..._#defs."/$defs/rule/$defs/action/$defs/write_to_s3"]])
+		add_header?: matchN(1, [
+			_#defs."/$defs/rule/$defs/action/$defs/add_header",
+			[..._#defs."/$defs/rule/$defs/action/$defs/add_header"],
+		])
+		archive?: matchN(1, [
+			_#defs."/$defs/rule/$defs/action/$defs/archive",
+			[..._#defs."/$defs/rule/$defs/action/$defs/archive"],
+		])
+		bounce?: matchN(1, [
+			_#defs."/$defs/rule/$defs/action/$defs/bounce",
+			[..._#defs."/$defs/rule/$defs/action/$defs/bounce"],
+		])
+		deliver_to_mailbox?: matchN(1, [
+			_#defs."/$defs/rule/$defs/action/$defs/deliver_to_mailbox",
+			[..._#defs."/$defs/rule/$defs/action/$defs/deliver_to_mailbox"],
+		])
+		deliver_to_q_business?: matchN(1, [
+			_#defs."/$defs/rule/$defs/action/$defs/deliver_to_q_business",
+			[..._#defs."/$defs/rule/$defs/action/$defs/deliver_to_q_business"],
+		])
+		drop?: matchN(1, [
+			_#defs."/$defs/rule/$defs/action/$defs/drop",
+			[..._#defs."/$defs/rule/$defs/action/$defs/drop"],
+		])
+		invoke_lambda?: matchN(1, [
+			_#defs."/$defs/rule/$defs/action/$defs/invoke_lambda",
+			[..._#defs."/$defs/rule/$defs/action/$defs/invoke_lambda"],
+		])
+		publish_to_sns?: matchN(1, [
+			_#defs."/$defs/rule/$defs/action/$defs/publish_to_sns",
+			[..._#defs."/$defs/rule/$defs/action/$defs/publish_to_sns"],
+		])
+		relay?: matchN(1, [
+			_#defs."/$defs/rule/$defs/action/$defs/relay",
+			[..._#defs."/$defs/rule/$defs/action/$defs/relay"],
+		])
+		replace_recipient?: matchN(1, [
+			_#defs."/$defs/rule/$defs/action/$defs/replace_recipient",
+			[..._#defs."/$defs/rule/$defs/action/$defs/replace_recipient"],
+		])
+		send?: matchN(1, [
+			_#defs."/$defs/rule/$defs/action/$defs/send",
+			[..._#defs."/$defs/rule/$defs/action/$defs/send"],
+		])
+		write_to_s3?: matchN(1, [
+			_#defs."/$defs/rule/$defs/action/$defs/write_to_s3",
+			[..._#defs."/$defs/rule/$defs/action/$defs/write_to_s3"],
+		])
 	})
 
 	_#defs: "/$defs/rule/$defs/action/$defs/add_header": close({
@@ -99,9 +135,7 @@ aws_mailmanager_rule_set: {
 		relay!:                 string
 	})
 
-	_#defs: "/$defs/rule/$defs/action/$defs/replace_recipient": close({
-		replace_with?: [...string]
-	})
+	_#defs: "/$defs/rule/$defs/action/$defs/replace_recipient": close({replace_with?: [...string]})
 
 	_#defs: "/$defs/rule/$defs/action/$defs/send": close({
 		action_failure_policy?: string
@@ -117,22 +151,49 @@ aws_mailmanager_rule_set: {
 	})
 
 	_#defs: "/$defs/rule/$defs/condition": close({
-		boolean_expression?: matchN(1, [_#defs."/$defs/rule/$defs/condition/$defs/boolean_expression", [..._#defs."/$defs/rule/$defs/condition/$defs/boolean_expression"]])
-		dmarc_expression?: matchN(1, [_#defs."/$defs/rule/$defs/condition/$defs/dmarc_expression", [..._#defs."/$defs/rule/$defs/condition/$defs/dmarc_expression"]])
-		ip_expression?: matchN(1, [_#defs."/$defs/rule/$defs/condition/$defs/ip_expression", [..._#defs."/$defs/rule/$defs/condition/$defs/ip_expression"]])
-		number_expression?: matchN(1, [_#defs."/$defs/rule/$defs/condition/$defs/number_expression", [..._#defs."/$defs/rule/$defs/condition/$defs/number_expression"]])
-		string_expression?: matchN(1, [_#defs."/$defs/rule/$defs/condition/$defs/string_expression", [..._#defs."/$defs/rule/$defs/condition/$defs/string_expression"]])
-		verdict_expression?: matchN(1, [_#defs."/$defs/rule/$defs/condition/$defs/verdict_expression", [..._#defs."/$defs/rule/$defs/condition/$defs/verdict_expression"]])
+		boolean_expression?: matchN(1, [
+			_#defs."/$defs/rule/$defs/condition/$defs/boolean_expression",
+			[..._#defs."/$defs/rule/$defs/condition/$defs/boolean_expression"],
+		])
+		dmarc_expression?: matchN(1, [
+			_#defs."/$defs/rule/$defs/condition/$defs/dmarc_expression",
+			[..._#defs."/$defs/rule/$defs/condition/$defs/dmarc_expression"],
+		])
+		ip_expression?: matchN(1, [
+			_#defs."/$defs/rule/$defs/condition/$defs/ip_expression",
+			[..._#defs."/$defs/rule/$defs/condition/$defs/ip_expression"],
+		])
+		number_expression?: matchN(1, [
+			_#defs."/$defs/rule/$defs/condition/$defs/number_expression",
+			[..._#defs."/$defs/rule/$defs/condition/$defs/number_expression"],
+		])
+		string_expression?: matchN(1, [
+			_#defs."/$defs/rule/$defs/condition/$defs/string_expression",
+			[..._#defs."/$defs/rule/$defs/condition/$defs/string_expression"],
+		])
+		verdict_expression?: matchN(1, [
+			_#defs."/$defs/rule/$defs/condition/$defs/verdict_expression",
+			[..._#defs."/$defs/rule/$defs/condition/$defs/verdict_expression"],
+		])
 	})
 
 	_#defs: "/$defs/rule/$defs/condition/$defs/boolean_expression": close({
-		evaluate?: matchN(1, [_#defs."/$defs/rule/$defs/condition/$defs/boolean_expression/$defs/evaluate", [..._#defs."/$defs/rule/$defs/condition/$defs/boolean_expression/$defs/evaluate"]])
+		evaluate?: matchN(1, [
+			_#defs."/$defs/rule/$defs/condition/$defs/boolean_expression/$defs/evaluate",
+			[..._#defs."/$defs/rule/$defs/condition/$defs/boolean_expression/$defs/evaluate"],
+		])
 		operator!: string
 	})
 
 	_#defs: "/$defs/rule/$defs/condition/$defs/boolean_expression/$defs/evaluate": close({
-		analysis?: matchN(1, [_#defs."/$defs/rule/$defs/condition/$defs/boolean_expression/$defs/evaluate/$defs/analysis", [..._#defs."/$defs/rule/$defs/condition/$defs/boolean_expression/$defs/evaluate/$defs/analysis"]])
-		is_in_address_list?: matchN(1, [_#defs."/$defs/rule/$defs/condition/$defs/boolean_expression/$defs/evaluate/$defs/is_in_address_list", [..._#defs."/$defs/rule/$defs/condition/$defs/boolean_expression/$defs/evaluate/$defs/is_in_address_list"]])
+		analysis?: matchN(1, [
+			_#defs."/$defs/rule/$defs/condition/$defs/boolean_expression/$defs/evaluate/$defs/analysis",
+			[..._#defs."/$defs/rule/$defs/condition/$defs/boolean_expression/$defs/evaluate/$defs/analysis"],
+		])
+		is_in_address_list?: matchN(1, [
+			_#defs."/$defs/rule/$defs/condition/$defs/boolean_expression/$defs/evaluate/$defs/is_in_address_list",
+			[..._#defs."/$defs/rule/$defs/condition/$defs/boolean_expression/$defs/evaluate/$defs/is_in_address_list"],
+		])
 		attribute?: string
 	})
 
@@ -143,42 +204,50 @@ aws_mailmanager_rule_set: {
 
 	_#defs: "/$defs/rule/$defs/condition/$defs/boolean_expression/$defs/evaluate/$defs/is_in_address_list": close({
 		address_lists!: [...string]
-		attribute!: string
+		attribute!:     string
 	})
 
 	_#defs: "/$defs/rule/$defs/condition/$defs/dmarc_expression": close({
 		operator!: string
-		values!: [...string]
+		values!:   [...string]
 	})
 
 	_#defs: "/$defs/rule/$defs/condition/$defs/ip_expression": close({
-		evaluate?: matchN(1, [_#defs."/$defs/rule/$defs/condition/$defs/ip_expression/$defs/evaluate", [..._#defs."/$defs/rule/$defs/condition/$defs/ip_expression/$defs/evaluate"]])
+		evaluate?: matchN(1, [
+			_#defs."/$defs/rule/$defs/condition/$defs/ip_expression/$defs/evaluate",
+			[..._#defs."/$defs/rule/$defs/condition/$defs/ip_expression/$defs/evaluate"],
+		])
 		operator!: string
-		values!: [...string]
+		values!:   [...string]
 	})
 
-	_#defs: "/$defs/rule/$defs/condition/$defs/ip_expression/$defs/evaluate": close({
-		attribute!: string
-	})
+	_#defs: "/$defs/rule/$defs/condition/$defs/ip_expression/$defs/evaluate": close({attribute!: string})
 
 	_#defs: "/$defs/rule/$defs/condition/$defs/number_expression": close({
-		evaluate?: matchN(1, [_#defs."/$defs/rule/$defs/condition/$defs/number_expression/$defs/evaluate", [..._#defs."/$defs/rule/$defs/condition/$defs/number_expression/$defs/evaluate"]])
+		evaluate?: matchN(1, [
+			_#defs."/$defs/rule/$defs/condition/$defs/number_expression/$defs/evaluate",
+			[..._#defs."/$defs/rule/$defs/condition/$defs/number_expression/$defs/evaluate"],
+		])
 		operator!: string
 		value!:    number
 	})
 
-	_#defs: "/$defs/rule/$defs/condition/$defs/number_expression/$defs/evaluate": close({
-		attribute!: string
-	})
+	_#defs: "/$defs/rule/$defs/condition/$defs/number_expression/$defs/evaluate": close({attribute!: string})
 
 	_#defs: "/$defs/rule/$defs/condition/$defs/string_expression": close({
-		evaluate?: matchN(1, [_#defs."/$defs/rule/$defs/condition/$defs/string_expression/$defs/evaluate", [..._#defs."/$defs/rule/$defs/condition/$defs/string_expression/$defs/evaluate"]])
+		evaluate?: matchN(1, [
+			_#defs."/$defs/rule/$defs/condition/$defs/string_expression/$defs/evaluate",
+			[..._#defs."/$defs/rule/$defs/condition/$defs/string_expression/$defs/evaluate"],
+		])
 		operator!: string
-		values!: [...string]
+		values!:   [...string]
 	})
 
 	_#defs: "/$defs/rule/$defs/condition/$defs/string_expression/$defs/evaluate": close({
-		analysis?: matchN(1, [_#defs."/$defs/rule/$defs/condition/$defs/string_expression/$defs/evaluate/$defs/analysis", [..._#defs."/$defs/rule/$defs/condition/$defs/string_expression/$defs/evaluate/$defs/analysis"]])
+		analysis?: matchN(1, [
+			_#defs."/$defs/rule/$defs/condition/$defs/string_expression/$defs/evaluate/$defs/analysis",
+			[..._#defs."/$defs/rule/$defs/condition/$defs/string_expression/$defs/evaluate/$defs/analysis"],
+		])
 		attribute?:                    string
 		client_certificate_attribute?: string
 		mime_header_attribute?:        string
@@ -190,13 +259,19 @@ aws_mailmanager_rule_set: {
 	})
 
 	_#defs: "/$defs/rule/$defs/condition/$defs/verdict_expression": close({
-		evaluate?: matchN(1, [_#defs."/$defs/rule/$defs/condition/$defs/verdict_expression/$defs/evaluate", [..._#defs."/$defs/rule/$defs/condition/$defs/verdict_expression/$defs/evaluate"]])
+		evaluate?: matchN(1, [
+			_#defs."/$defs/rule/$defs/condition/$defs/verdict_expression/$defs/evaluate",
+			[..._#defs."/$defs/rule/$defs/condition/$defs/verdict_expression/$defs/evaluate"],
+		])
 		operator!: string
-		values!: [...string]
+		values!:   [...string]
 	})
 
 	_#defs: "/$defs/rule/$defs/condition/$defs/verdict_expression/$defs/evaluate": close({
-		analysis?: matchN(1, [_#defs."/$defs/rule/$defs/condition/$defs/verdict_expression/$defs/evaluate/$defs/analysis", [..._#defs."/$defs/rule/$defs/condition/$defs/verdict_expression/$defs/evaluate/$defs/analysis"]])
+		analysis?: matchN(1, [
+			_#defs."/$defs/rule/$defs/condition/$defs/verdict_expression/$defs/evaluate/$defs/analysis",
+			[..._#defs."/$defs/rule/$defs/condition/$defs/verdict_expression/$defs/evaluate/$defs/analysis"],
+		])
 		attribute?: string
 	})
 
@@ -206,22 +281,49 @@ aws_mailmanager_rule_set: {
 	})
 
 	_#defs: "/$defs/rule/$defs/unless": close({
-		boolean_expression?: matchN(1, [_#defs."/$defs/rule/$defs/unless/$defs/boolean_expression", [..._#defs."/$defs/rule/$defs/unless/$defs/boolean_expression"]])
-		dmarc_expression?: matchN(1, [_#defs."/$defs/rule/$defs/unless/$defs/dmarc_expression", [..._#defs."/$defs/rule/$defs/unless/$defs/dmarc_expression"]])
-		ip_expression?: matchN(1, [_#defs."/$defs/rule/$defs/unless/$defs/ip_expression", [..._#defs."/$defs/rule/$defs/unless/$defs/ip_expression"]])
-		number_expression?: matchN(1, [_#defs."/$defs/rule/$defs/unless/$defs/number_expression", [..._#defs."/$defs/rule/$defs/unless/$defs/number_expression"]])
-		string_expression?: matchN(1, [_#defs."/$defs/rule/$defs/unless/$defs/string_expression", [..._#defs."/$defs/rule/$defs/unless/$defs/string_expression"]])
-		verdict_expression?: matchN(1, [_#defs."/$defs/rule/$defs/unless/$defs/verdict_expression", [..._#defs."/$defs/rule/$defs/unless/$defs/verdict_expression"]])
+		boolean_expression?: matchN(1, [
+			_#defs."/$defs/rule/$defs/unless/$defs/boolean_expression",
+			[..._#defs."/$defs/rule/$defs/unless/$defs/boolean_expression"],
+		])
+		dmarc_expression?: matchN(1, [
+			_#defs."/$defs/rule/$defs/unless/$defs/dmarc_expression",
+			[..._#defs."/$defs/rule/$defs/unless/$defs/dmarc_expression"],
+		])
+		ip_expression?: matchN(1, [
+			_#defs."/$defs/rule/$defs/unless/$defs/ip_expression",
+			[..._#defs."/$defs/rule/$defs/unless/$defs/ip_expression"],
+		])
+		number_expression?: matchN(1, [
+			_#defs."/$defs/rule/$defs/unless/$defs/number_expression",
+			[..._#defs."/$defs/rule/$defs/unless/$defs/number_expression"],
+		])
+		string_expression?: matchN(1, [
+			_#defs."/$defs/rule/$defs/unless/$defs/string_expression",
+			[..._#defs."/$defs/rule/$defs/unless/$defs/string_expression"],
+		])
+		verdict_expression?: matchN(1, [
+			_#defs."/$defs/rule/$defs/unless/$defs/verdict_expression",
+			[..._#defs."/$defs/rule/$defs/unless/$defs/verdict_expression"],
+		])
 	})
 
 	_#defs: "/$defs/rule/$defs/unless/$defs/boolean_expression": close({
-		evaluate?: matchN(1, [_#defs."/$defs/rule/$defs/unless/$defs/boolean_expression/$defs/evaluate", [..._#defs."/$defs/rule/$defs/unless/$defs/boolean_expression/$defs/evaluate"]])
+		evaluate?: matchN(1, [
+			_#defs."/$defs/rule/$defs/unless/$defs/boolean_expression/$defs/evaluate",
+			[..._#defs."/$defs/rule/$defs/unless/$defs/boolean_expression/$defs/evaluate"],
+		])
 		operator!: string
 	})
 
 	_#defs: "/$defs/rule/$defs/unless/$defs/boolean_expression/$defs/evaluate": close({
-		analysis?: matchN(1, [_#defs."/$defs/rule/$defs/unless/$defs/boolean_expression/$defs/evaluate/$defs/analysis", [..._#defs."/$defs/rule/$defs/unless/$defs/boolean_expression/$defs/evaluate/$defs/analysis"]])
-		is_in_address_list?: matchN(1, [_#defs."/$defs/rule/$defs/unless/$defs/boolean_expression/$defs/evaluate/$defs/is_in_address_list", [..._#defs."/$defs/rule/$defs/unless/$defs/boolean_expression/$defs/evaluate/$defs/is_in_address_list"]])
+		analysis?: matchN(1, [
+			_#defs."/$defs/rule/$defs/unless/$defs/boolean_expression/$defs/evaluate/$defs/analysis",
+			[..._#defs."/$defs/rule/$defs/unless/$defs/boolean_expression/$defs/evaluate/$defs/analysis"],
+		])
+		is_in_address_list?: matchN(1, [
+			_#defs."/$defs/rule/$defs/unless/$defs/boolean_expression/$defs/evaluate/$defs/is_in_address_list",
+			[..._#defs."/$defs/rule/$defs/unless/$defs/boolean_expression/$defs/evaluate/$defs/is_in_address_list"],
+		])
 		attribute?: string
 	})
 
@@ -232,42 +334,50 @@ aws_mailmanager_rule_set: {
 
 	_#defs: "/$defs/rule/$defs/unless/$defs/boolean_expression/$defs/evaluate/$defs/is_in_address_list": close({
 		address_lists!: [...string]
-		attribute!: string
+		attribute!:     string
 	})
 
 	_#defs: "/$defs/rule/$defs/unless/$defs/dmarc_expression": close({
 		operator!: string
-		values!: [...string]
+		values!:   [...string]
 	})
 
 	_#defs: "/$defs/rule/$defs/unless/$defs/ip_expression": close({
-		evaluate?: matchN(1, [_#defs."/$defs/rule/$defs/unless/$defs/ip_expression/$defs/evaluate", [..._#defs."/$defs/rule/$defs/unless/$defs/ip_expression/$defs/evaluate"]])
+		evaluate?: matchN(1, [
+			_#defs."/$defs/rule/$defs/unless/$defs/ip_expression/$defs/evaluate",
+			[..._#defs."/$defs/rule/$defs/unless/$defs/ip_expression/$defs/evaluate"],
+		])
 		operator!: string
-		values!: [...string]
+		values!:   [...string]
 	})
 
-	_#defs: "/$defs/rule/$defs/unless/$defs/ip_expression/$defs/evaluate": close({
-		attribute!: string
-	})
+	_#defs: "/$defs/rule/$defs/unless/$defs/ip_expression/$defs/evaluate": close({attribute!: string})
 
 	_#defs: "/$defs/rule/$defs/unless/$defs/number_expression": close({
-		evaluate?: matchN(1, [_#defs."/$defs/rule/$defs/unless/$defs/number_expression/$defs/evaluate", [..._#defs."/$defs/rule/$defs/unless/$defs/number_expression/$defs/evaluate"]])
+		evaluate?: matchN(1, [
+			_#defs."/$defs/rule/$defs/unless/$defs/number_expression/$defs/evaluate",
+			[..._#defs."/$defs/rule/$defs/unless/$defs/number_expression/$defs/evaluate"],
+		])
 		operator!: string
 		value!:    number
 	})
 
-	_#defs: "/$defs/rule/$defs/unless/$defs/number_expression/$defs/evaluate": close({
-		attribute!: string
-	})
+	_#defs: "/$defs/rule/$defs/unless/$defs/number_expression/$defs/evaluate": close({attribute!: string})
 
 	_#defs: "/$defs/rule/$defs/unless/$defs/string_expression": close({
-		evaluate?: matchN(1, [_#defs."/$defs/rule/$defs/unless/$defs/string_expression/$defs/evaluate", [..._#defs."/$defs/rule/$defs/unless/$defs/string_expression/$defs/evaluate"]])
+		evaluate?: matchN(1, [
+			_#defs."/$defs/rule/$defs/unless/$defs/string_expression/$defs/evaluate",
+			[..._#defs."/$defs/rule/$defs/unless/$defs/string_expression/$defs/evaluate"],
+		])
 		operator!: string
-		values!: [...string]
+		values!:   [...string]
 	})
 
 	_#defs: "/$defs/rule/$defs/unless/$defs/string_expression/$defs/evaluate": close({
-		analysis?: matchN(1, [_#defs."/$defs/rule/$defs/unless/$defs/string_expression/$defs/evaluate/$defs/analysis", [..._#defs."/$defs/rule/$defs/unless/$defs/string_expression/$defs/evaluate/$defs/analysis"]])
+		analysis?: matchN(1, [
+			_#defs."/$defs/rule/$defs/unless/$defs/string_expression/$defs/evaluate/$defs/analysis",
+			[..._#defs."/$defs/rule/$defs/unless/$defs/string_expression/$defs/evaluate/$defs/analysis"],
+		])
 		attribute?:                    string
 		client_certificate_attribute?: string
 		mime_header_attribute?:        string
@@ -279,13 +389,19 @@ aws_mailmanager_rule_set: {
 	})
 
 	_#defs: "/$defs/rule/$defs/unless/$defs/verdict_expression": close({
-		evaluate?: matchN(1, [_#defs."/$defs/rule/$defs/unless/$defs/verdict_expression/$defs/evaluate", [..._#defs."/$defs/rule/$defs/unless/$defs/verdict_expression/$defs/evaluate"]])
+		evaluate?: matchN(1, [
+			_#defs."/$defs/rule/$defs/unless/$defs/verdict_expression/$defs/evaluate",
+			[..._#defs."/$defs/rule/$defs/unless/$defs/verdict_expression/$defs/evaluate"],
+		])
 		operator!: string
-		values!: [...string]
+		values!:   [...string]
 	})
 
 	_#defs: "/$defs/rule/$defs/unless/$defs/verdict_expression/$defs/evaluate": close({
-		analysis?: matchN(1, [_#defs."/$defs/rule/$defs/unless/$defs/verdict_expression/$defs/evaluate/$defs/analysis", [..._#defs."/$defs/rule/$defs/unless/$defs/verdict_expression/$defs/evaluate/$defs/analysis"]])
+		analysis?: matchN(1, [
+			_#defs."/$defs/rule/$defs/unless/$defs/verdict_expression/$defs/evaluate/$defs/analysis",
+			[..._#defs."/$defs/rule/$defs/unless/$defs/verdict_expression/$defs/evaluate/$defs/analysis"],
+		])
 		attribute?: string
 	})
 

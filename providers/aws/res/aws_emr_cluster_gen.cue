@@ -7,21 +7,21 @@ aws_emr_cluster: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_emr_cluster")
 	close({
 		auto_termination_policy?: matchN(1, [#auto_termination_policy, list.MaxItems(1) & [...#auto_termination_policy]])
-		bootstrap_action?: matchN(1, [#bootstrap_action, [...#bootstrap_action]])
-		core_instance_fleet?: matchN(1, [#core_instance_fleet, list.MaxItems(1) & [...#core_instance_fleet]])
-		core_instance_group?: matchN(1, [#core_instance_group, list.MaxItems(1) & [...#core_instance_group]])
-		ec2_attributes?: matchN(1, [#ec2_attributes, list.MaxItems(1) & [...#ec2_attributes]])
-		kerberos_attributes?: matchN(1, [#kerberos_attributes, list.MaxItems(1) & [...#kerberos_attributes]])
+		bootstrap_action?:      matchN(1, [#bootstrap_action, [...#bootstrap_action]])
+		core_instance_fleet?:   matchN(1, [#core_instance_fleet, list.MaxItems(1) & [...#core_instance_fleet]])
+		core_instance_group?:   matchN(1, [#core_instance_group, list.MaxItems(1) & [...#core_instance_group]])
+		ec2_attributes?:        matchN(1, [#ec2_attributes, list.MaxItems(1) & [...#ec2_attributes]])
+		kerberos_attributes?:   matchN(1, [#kerberos_attributes, list.MaxItems(1) & [...#kerberos_attributes]])
 		master_instance_fleet?: matchN(1, [#master_instance_fleet, list.MaxItems(1) & [...#master_instance_fleet]])
 		master_instance_group?: matchN(1, [#master_instance_group, list.MaxItems(1) & [...#master_instance_group]])
-		additional_info?: string
+		additional_info?:       string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?: string
-		applications?: [...string]
+		region?:                            string
+		applications?:                      [...string]
 		arn?:                               string
 		autoscaling_role?:                  string
 		cluster_state?:                     string
@@ -31,12 +31,12 @@ aws_emr_cluster: {
 		ebs_root_volume_size?:              number
 		id?:                                string
 		keep_job_flow_alive_when_no_steps?: bool
-		list_steps_states?: [...string]
-		log_encryption_kms_key_id?: string
-		log_uri?:                   string
-		master_public_dns?:         string
-		name!:                      string
-		os_release_label?:          string
+		list_steps_states?:                 [...string]
+		log_encryption_kms_key_id?:         string
+		log_uri?:                           string
+		master_public_dns?:                 string
+		name!:                              string
+		os_release_label?:                  string
 		placement_group_config?: [...close({
 			instance_role?:      string
 			placement_strategy?: string
@@ -48,7 +48,7 @@ aws_emr_cluster: {
 		step?: [...close({
 			action_on_failure?: string
 			hadoop_jar_step?: [...close({
-				args?: [...string]
+				args?:       [...string]
 				jar?:        string
 				main_class?: string
 				properties?: [string]: string
@@ -63,9 +63,7 @@ aws_emr_cluster: {
 		visible_to_all_users?:       bool
 	})
 
-	#auto_termination_policy: close({
-		idle_timeout?: number
-	})
+	#auto_termination_policy: close({idle_timeout?: number})
 
 	#bootstrap_action: close({
 		args?: [...string]
@@ -74,8 +72,14 @@ aws_emr_cluster: {
 	})
 
 	#core_instance_fleet: close({
-		instance_type_configs?: matchN(1, [_#defs."/$defs/core_instance_fleet/$defs/instance_type_configs", [..._#defs."/$defs/core_instance_fleet/$defs/instance_type_configs"]])
-		launch_specifications?: matchN(1, [_#defs."/$defs/core_instance_fleet/$defs/launch_specifications", list.MaxItems(1) & [..._#defs."/$defs/core_instance_fleet/$defs/launch_specifications"]])
+		instance_type_configs?: matchN(1, [
+			_#defs."/$defs/core_instance_fleet/$defs/instance_type_configs",
+			[..._#defs."/$defs/core_instance_fleet/$defs/instance_type_configs"],
+		])
+		launch_specifications?: matchN(1, [
+			_#defs."/$defs/core_instance_fleet/$defs/launch_specifications",
+			list.MaxItems(1) & [..._#defs."/$defs/core_instance_fleet/$defs/launch_specifications"],
+		])
 		id?:                             string
 		name?:                           string
 		provisioned_on_demand_capacity?: number
@@ -85,7 +89,10 @@ aws_emr_cluster: {
 	})
 
 	#core_instance_group: close({
-		ebs_config?: matchN(1, [_#defs."/$defs/core_instance_group/$defs/ebs_config", [..._#defs."/$defs/core_instance_group/$defs/ebs_config"]])
+		ebs_config?: matchN(1, [
+			_#defs."/$defs/core_instance_group/$defs/ebs_config",
+			[..._#defs."/$defs/core_instance_group/$defs/ebs_config"],
+		])
 		autoscaling_policy?: string
 		bid_price?:          string
 		id?:                 string
@@ -103,7 +110,7 @@ aws_emr_cluster: {
 		key_name?:                          string
 		service_access_security_group?:     string
 		subnet_id?:                         string
-		subnet_ids?: [...string]
+		subnet_ids?:                        [...string]
 	})
 
 	#kerberos_attributes: close({
@@ -115,8 +122,14 @@ aws_emr_cluster: {
 	})
 
 	#master_instance_fleet: close({
-		instance_type_configs?: matchN(1, [_#defs."/$defs/master_instance_fleet/$defs/instance_type_configs", [..._#defs."/$defs/master_instance_fleet/$defs/instance_type_configs"]])
-		launch_specifications?: matchN(1, [_#defs."/$defs/master_instance_fleet/$defs/launch_specifications", list.MaxItems(1) & [..._#defs."/$defs/master_instance_fleet/$defs/launch_specifications"]])
+		instance_type_configs?: matchN(1, [
+			_#defs."/$defs/master_instance_fleet/$defs/instance_type_configs",
+			[..._#defs."/$defs/master_instance_fleet/$defs/instance_type_configs"],
+		])
+		launch_specifications?: matchN(1, [
+			_#defs."/$defs/master_instance_fleet/$defs/launch_specifications",
+			list.MaxItems(1) & [..._#defs."/$defs/master_instance_fleet/$defs/launch_specifications"],
+		])
 		id?:                             string
 		name?:                           string
 		provisioned_on_demand_capacity?: number
@@ -126,7 +139,10 @@ aws_emr_cluster: {
 	})
 
 	#master_instance_group: close({
-		ebs_config?: matchN(1, [_#defs."/$defs/master_instance_group/$defs/ebs_config", [..._#defs."/$defs/master_instance_group/$defs/ebs_config"]])
+		ebs_config?: matchN(1, [
+			_#defs."/$defs/master_instance_group/$defs/ebs_config",
+			[..._#defs."/$defs/master_instance_group/$defs/ebs_config"],
+		])
 		bid_price?:      string
 		id?:             string
 		instance_count?: number
@@ -135,8 +151,14 @@ aws_emr_cluster: {
 	})
 
 	_#defs: "/$defs/core_instance_fleet/$defs/instance_type_configs": close({
-		configurations?: matchN(1, [_#defs."/$defs/core_instance_fleet/$defs/instance_type_configs/$defs/configurations", [..._#defs."/$defs/core_instance_fleet/$defs/instance_type_configs/$defs/configurations"]])
-		ebs_config?: matchN(1, [_#defs."/$defs/core_instance_fleet/$defs/instance_type_configs/$defs/ebs_config", [..._#defs."/$defs/core_instance_fleet/$defs/instance_type_configs/$defs/ebs_config"]])
+		configurations?: matchN(1, [
+			_#defs."/$defs/core_instance_fleet/$defs/instance_type_configs/$defs/configurations",
+			[..._#defs."/$defs/core_instance_fleet/$defs/instance_type_configs/$defs/configurations"],
+		])
+		ebs_config?: matchN(1, [
+			_#defs."/$defs/core_instance_fleet/$defs/instance_type_configs/$defs/ebs_config",
+			[..._#defs."/$defs/core_instance_fleet/$defs/instance_type_configs/$defs/ebs_config"],
+		])
 		bid_price?:                                  string
 		bid_price_as_percentage_of_on_demand_price?: number
 		instance_type!:                              string
@@ -156,13 +178,19 @@ aws_emr_cluster: {
 	})
 
 	_#defs: "/$defs/core_instance_fleet/$defs/launch_specifications": close({
-		on_demand_specification?: matchN(1, [_#defs."/$defs/core_instance_fleet/$defs/launch_specifications/$defs/on_demand_specification", [..._#defs."/$defs/core_instance_fleet/$defs/launch_specifications/$defs/on_demand_specification"]])
-		spot_specification?: matchN(1, [_#defs."/$defs/core_instance_fleet/$defs/launch_specifications/$defs/spot_specification", [..._#defs."/$defs/core_instance_fleet/$defs/launch_specifications/$defs/spot_specification"]])
+		on_demand_specification?: matchN(1, [
+			_#defs."/$defs/core_instance_fleet/$defs/launch_specifications/$defs/on_demand_specification",
+			[..._#defs."/$defs/core_instance_fleet/$defs/launch_specifications/$defs/on_demand_specification"],
+		])
+		spot_specification?: matchN(1, [
+			_#defs."/$defs/core_instance_fleet/$defs/launch_specifications/$defs/spot_specification",
+			[..._#defs."/$defs/core_instance_fleet/$defs/launch_specifications/$defs/spot_specification"],
+		])
 	})
 
-	_#defs: "/$defs/core_instance_fleet/$defs/launch_specifications/$defs/on_demand_specification": close({
-		allocation_strategy!: string
-	})
+	_#defs: "/$defs/core_instance_fleet/$defs/launch_specifications/$defs/on_demand_specification": close(
+		{allocation_strategy!: string},
+	)
 
 	_#defs: "/$defs/core_instance_fleet/$defs/launch_specifications/$defs/spot_specification": close({
 		allocation_strategy!:      string
@@ -180,8 +208,14 @@ aws_emr_cluster: {
 	})
 
 	_#defs: "/$defs/master_instance_fleet/$defs/instance_type_configs": close({
-		configurations?: matchN(1, [_#defs."/$defs/master_instance_fleet/$defs/instance_type_configs/$defs/configurations", [..._#defs."/$defs/master_instance_fleet/$defs/instance_type_configs/$defs/configurations"]])
-		ebs_config?: matchN(1, [_#defs."/$defs/master_instance_fleet/$defs/instance_type_configs/$defs/ebs_config", [..._#defs."/$defs/master_instance_fleet/$defs/instance_type_configs/$defs/ebs_config"]])
+		configurations?: matchN(1, [
+			_#defs."/$defs/master_instance_fleet/$defs/instance_type_configs/$defs/configurations",
+			[..._#defs."/$defs/master_instance_fleet/$defs/instance_type_configs/$defs/configurations"],
+		])
+		ebs_config?: matchN(1, [
+			_#defs."/$defs/master_instance_fleet/$defs/instance_type_configs/$defs/ebs_config",
+			[..._#defs."/$defs/master_instance_fleet/$defs/instance_type_configs/$defs/ebs_config"],
+		])
 		bid_price?:                                  string
 		bid_price_as_percentage_of_on_demand_price?: number
 		instance_type!:                              string
@@ -201,13 +235,19 @@ aws_emr_cluster: {
 	})
 
 	_#defs: "/$defs/master_instance_fleet/$defs/launch_specifications": close({
-		on_demand_specification?: matchN(1, [_#defs."/$defs/master_instance_fleet/$defs/launch_specifications/$defs/on_demand_specification", [..._#defs."/$defs/master_instance_fleet/$defs/launch_specifications/$defs/on_demand_specification"]])
-		spot_specification?: matchN(1, [_#defs."/$defs/master_instance_fleet/$defs/launch_specifications/$defs/spot_specification", [..._#defs."/$defs/master_instance_fleet/$defs/launch_specifications/$defs/spot_specification"]])
+		on_demand_specification?: matchN(1, [
+			_#defs."/$defs/master_instance_fleet/$defs/launch_specifications/$defs/on_demand_specification",
+			[..._#defs."/$defs/master_instance_fleet/$defs/launch_specifications/$defs/on_demand_specification"],
+		])
+		spot_specification?: matchN(1, [
+			_#defs."/$defs/master_instance_fleet/$defs/launch_specifications/$defs/spot_specification",
+			[..._#defs."/$defs/master_instance_fleet/$defs/launch_specifications/$defs/spot_specification"],
+		])
 	})
 
-	_#defs: "/$defs/master_instance_fleet/$defs/launch_specifications/$defs/on_demand_specification": close({
-		allocation_strategy!: string
-	})
+	_#defs: "/$defs/master_instance_fleet/$defs/launch_specifications/$defs/on_demand_specification": close(
+		{allocation_strategy!: string},
+	)
 
 	_#defs: "/$defs/master_instance_fleet/$defs/launch_specifications/$defs/spot_specification": close({
 		allocation_strategy!:      string

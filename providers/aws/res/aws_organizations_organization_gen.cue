@@ -14,15 +14,15 @@ aws_organizations_organization: {
 			state?:            string
 			status?:           string
 		})]
-		arn?: string
+		arn?:                           string
 		aws_service_access_principals?: [...string]
-		enabled_policy_types?: [...string]
-		feature_set?:          string
-		id?:                   string
-		master_account_arn?:   string
-		master_account_email?: string
-		master_account_id?:    string
-		master_account_name?:  string
+		enabled_policy_types?:          [...string]
+		feature_set?:                   string
+		id?:                            string
+		master_account_arn?:            string
+		master_account_email?:          string
+		master_account_id?:             string
+		master_account_name?:           string
 		non_master_accounts?: [...close({
 			arn?:              string
 			email?:            string

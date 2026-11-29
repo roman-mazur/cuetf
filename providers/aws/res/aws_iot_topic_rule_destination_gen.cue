@@ -7,7 +7,10 @@ aws_iot_topic_rule_destination: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_iot_topic_rule_destination")
 	close({
 		timeouts?: #timeouts
-		vpc_configuration!: matchN(1, [#vpc_configuration, list.MaxItems(1) & [_, ...] & [...#vpc_configuration]])
+		vpc_configuration!: matchN(1, [
+			#vpc_configuration,
+			list.MaxItems(1) & list.MinItems(1) & [...#vpc_configuration],
+		])
 		arn?: string
 
 		// Region where this resource will be
@@ -26,9 +29,9 @@ aws_iot_topic_rule_destination: {
 	})
 
 	#vpc_configuration: close({
-		role_arn!: string
+		role_arn!:        string
 		security_groups?: [...string]
-		subnet_ids!: [...string]
-		vpc_id!: string
+		subnet_ids!:      [...string]
+		vpc_id!:          string
 	})
 }

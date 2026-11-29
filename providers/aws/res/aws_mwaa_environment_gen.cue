@@ -7,7 +7,10 @@ aws_mwaa_environment: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_mwaa_environment")
 	close({
 		logging_configuration?: matchN(1, [#logging_configuration, list.MaxItems(1) & [...#logging_configuration]])
-		network_configuration!: matchN(1, [#network_configuration, list.MaxItems(1) & [_, ...] & [...#network_configuration]])
+		network_configuration!: matchN(1, [
+			#network_configuration,
+			list.MaxItems(1) & list.MinItems(1) & [...#network_configuration],
+		])
 		timeouts?: #timeouts
 		airflow_configuration_options?: [string]: string
 
@@ -59,16 +62,31 @@ aws_mwaa_environment: {
 	})
 
 	#logging_configuration: close({
-		dag_processing_logs?: matchN(1, [_#defs."/$defs/logging_configuration/$defs/dag_processing_logs", list.MaxItems(1) & [..._#defs."/$defs/logging_configuration/$defs/dag_processing_logs"]])
-		scheduler_logs?: matchN(1, [_#defs."/$defs/logging_configuration/$defs/scheduler_logs", list.MaxItems(1) & [..._#defs."/$defs/logging_configuration/$defs/scheduler_logs"]])
-		task_logs?: matchN(1, [_#defs."/$defs/logging_configuration/$defs/task_logs", list.MaxItems(1) & [..._#defs."/$defs/logging_configuration/$defs/task_logs"]])
-		webserver_logs?: matchN(1, [_#defs."/$defs/logging_configuration/$defs/webserver_logs", list.MaxItems(1) & [..._#defs."/$defs/logging_configuration/$defs/webserver_logs"]])
-		worker_logs?: matchN(1, [_#defs."/$defs/logging_configuration/$defs/worker_logs", list.MaxItems(1) & [..._#defs."/$defs/logging_configuration/$defs/worker_logs"]])
+		dag_processing_logs?: matchN(1, [
+			_#defs."/$defs/logging_configuration/$defs/dag_processing_logs",
+			list.MaxItems(1) & [..._#defs."/$defs/logging_configuration/$defs/dag_processing_logs"],
+		])
+		scheduler_logs?: matchN(1, [
+			_#defs."/$defs/logging_configuration/$defs/scheduler_logs",
+			list.MaxItems(1) & [..._#defs."/$defs/logging_configuration/$defs/scheduler_logs"],
+		])
+		task_logs?: matchN(1, [
+			_#defs."/$defs/logging_configuration/$defs/task_logs",
+			list.MaxItems(1) & [..._#defs."/$defs/logging_configuration/$defs/task_logs"],
+		])
+		webserver_logs?: matchN(1, [
+			_#defs."/$defs/logging_configuration/$defs/webserver_logs",
+			list.MaxItems(1) & [..._#defs."/$defs/logging_configuration/$defs/webserver_logs"],
+		])
+		worker_logs?: matchN(1, [
+			_#defs."/$defs/logging_configuration/$defs/worker_logs",
+			list.MaxItems(1) & [..._#defs."/$defs/logging_configuration/$defs/worker_logs"],
+		])
 	})
 
 	#network_configuration: close({
 		security_group_ids!: [...string]
-		subnet_ids!: [...string]
+		subnet_ids!:         [...string]
 	})
 
 	#timeouts: close({

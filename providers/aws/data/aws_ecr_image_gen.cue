@@ -9,9 +9,9 @@ aws_ecr_image: {
 		image_pushed_at?:     number
 		image_size_in_bytes?: number
 		image_tag?:           string
-		image_tags?: [...string]
-		image_uri?:   string
-		most_recent?: bool
+		image_tags?:          [...string]
+		image_uri?:           string
+		most_recent?:         bool
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

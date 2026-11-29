@@ -43,7 +43,5 @@ aws_dx_connection: {
 		vlan_id?: number
 	})
 
-	#timeouts: close({
-		update?: string
-	})
+	#timeouts: close({update?: string})
 }

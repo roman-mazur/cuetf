@@ -4,9 +4,9 @@ aws_osis_pipeline_endpoint: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_osis_pipeline_endpoint")
 	close({
-		timeouts?: #timeouts
+		timeouts?:    #timeouts
 		vpc_options?: matchN(1, [#vpc_options, [...#vpc_options]])
-		id?: string
+		id?:          string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -36,6 +36,6 @@ aws_osis_pipeline_endpoint: {
 
 	#vpc_options: close({
 		security_group_ids?: [...string]
-		subnet_ids!: [...string]
+		subnet_ids!:         [...string]
 	})
 }

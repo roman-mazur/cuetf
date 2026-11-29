@@ -13,8 +13,8 @@ aws_securityhub_standards_control_associations: {
 		region?:              string
 		security_control_id!: string
 		standards_control_associations?: [...close({
-			association_status?: string
-			related_requirements?: [...string]
+			association_status?:            string
+			related_requirements?:          [...string]
 			security_control_arn?:          string
 			security_control_id?:           string
 			standards_arn?:                 string

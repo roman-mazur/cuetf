@@ -5,7 +5,7 @@ aws_networksecuritymanager_deployment: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_networksecuritymanager_deployment")
 	close({
 		configuration?: matchN(1, [#configuration, [...#configuration]])
-		arn?: string
+		arn?:           string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -15,13 +15,11 @@ aws_networksecuritymanager_deployment: {
 		description?:  string
 		is_published?: bool
 		name!:         string
-		policy_arns!: [...string]
-		scope_arn!: string
+		policy_arns!:  [...string]
+		scope_arn!:    string
 		tags?: [string]:     string
 		tags_all?: [string]: string
 	})
 
-	#configuration: close({
-		enable_cross_account_visibility!: bool
-	})
+	#configuration: close({enable_cross_account_visibility!: bool})
 }

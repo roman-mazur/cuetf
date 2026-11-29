@@ -11,13 +11,13 @@ aws_secretsmanager_secret_version: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?:        string
-		secret_arn?:    string
-		secret_binary?: string
-		secret_id!:     string
-		secret_string?: string
-		version_id?:    string
-		version_stage?: string
+		region?:         string
+		secret_arn?:     string
+		secret_binary?:  string
+		secret_id!:      string
+		secret_string?:  string
+		version_id?:     string
+		version_stage?:  string
 		version_stages?: [...string]
 	})
 }

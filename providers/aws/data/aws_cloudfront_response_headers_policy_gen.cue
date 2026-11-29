@@ -8,20 +8,12 @@ aws_cloudfront_response_headers_policy: {
 		comment?: string
 		cors_config?: [...close({
 			access_control_allow_credentials?: bool
-			access_control_allow_headers?: [...close({
-				items?: [...string]
-			})]
-			access_control_allow_methods?: [...close({
-				items?: [...string]
-			})]
-			access_control_allow_origins?: [...close({
-				items?: [...string]
-			})]
-			access_control_expose_headers?: [...close({
-				items?: [...string]
-			})]
-			access_control_max_age_sec?: number
-			origin_override?:            bool
+			access_control_allow_headers?:     [...close({items?: [...string]})]
+			access_control_allow_methods?:     [...close({items?: [...string]})]
+			access_control_allow_origins?:     [...close({items?: [...string]})]
+			access_control_expose_headers?:    [...close({items?: [...string]})]
+			access_control_max_age_sec?:       number
+			origin_override?:                  bool
 		})]
 		custom_headers_config?: [...close({
 			items?: [...close({
@@ -30,22 +22,16 @@ aws_cloudfront_response_headers_policy: {
 				value?:    string
 			})]
 		})]
-		etag?: string
-		id?:   string
-		name?: string
-		remove_headers_config?: [...close({
-			items?: [...close({
-				header?: string
-			})]
-		})]
+		etag?:                  string
+		id?:                    string
+		name?:                  string
+		remove_headers_config?: [...close({items?: [...close({header?: string})]})]
 		security_headers_config?: [...close({
 			content_security_policy?: [...close({
 				content_security_policy?: string
 				override?:                bool
 			})]
-			content_type_options?: [...close({
-				override?: bool
-			})]
+			content_type_options?: [...close({override?: bool})]
 			frame_options?: [...close({
 				frame_option?: string
 				override?:     bool

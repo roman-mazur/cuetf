@@ -5,6 +5,6 @@ aws_iam_role_policies_exclusive: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_iam_role_policies_exclusive")
 	close({
 		policy_names!: [...string]
-		role_name!: string
+		role_name!:    string
 	})
 }

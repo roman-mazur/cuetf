@@ -4,10 +4,10 @@ aws_ami: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_ami")
 	close({
-		ebs_block_device?: matchN(1, [#ebs_block_device, [...#ebs_block_device]])
+		ebs_block_device?:       matchN(1, [#ebs_block_device, [...#ebs_block_device]])
 		ephemeral_block_device?: matchN(1, [#ephemeral_block_device, [...#ephemeral_block_device]])
-		timeouts?:     #timeouts
-		architecture?: string
+		timeouts?:               #timeouts
+		architecture?:           string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

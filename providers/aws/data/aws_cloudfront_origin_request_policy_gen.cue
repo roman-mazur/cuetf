@@ -8,24 +8,18 @@ aws_cloudfront_origin_request_policy: {
 		comment?: string
 		cookies_config?: [...close({
 			cookie_behavior?: string
-			cookies?: [...close({
-				items?: [...string]
-			})]
+			cookies?:         [...close({items?: [...string]})]
 		})]
 		etag?: string
 		headers_config?: [...close({
 			header_behavior?: string
-			headers?: [...close({
-				items?: [...string]
-			})]
+			headers?:         [...close({items?: [...string]})]
 		})]
 		id?:   string
 		name?: string
 		query_strings_config?: [...close({
 			query_string_behavior?: string
-			query_strings?: [...close({
-				items?: [...string]
-			})]
+			query_strings?:         [...close({items?: [...string]})]
 		})]
 	})
 }

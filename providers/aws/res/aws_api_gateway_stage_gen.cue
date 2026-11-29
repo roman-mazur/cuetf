@@ -7,8 +7,8 @@ aws_api_gateway_stage: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_api_gateway_stage")
 	close({
 		access_log_settings?: matchN(1, [#access_log_settings, list.MaxItems(1) & [...#access_log_settings]])
-		canary_settings?: matchN(1, [#canary_settings, list.MaxItems(1) & [...#canary_settings]])
-		arn?: string
+		canary_settings?:     matchN(1, [#canary_settings, list.MaxItems(1) & [...#canary_settings]])
+		arn?:                 string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

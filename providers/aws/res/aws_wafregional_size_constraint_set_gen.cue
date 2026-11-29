@@ -7,7 +7,7 @@ aws_wafregional_size_constraint_set: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_wafregional_size_constraint_set")
 	close({
 		size_constraints?: matchN(1, [#size_constraints, [...#size_constraints]])
-		arn?: string
+		arn?:              string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -19,7 +19,10 @@ aws_wafregional_size_constraint_set: {
 	})
 
 	#size_constraints: close({
-		field_to_match!: matchN(1, [_#defs."/$defs/size_constraints/$defs/field_to_match", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/size_constraints/$defs/field_to_match"]])
+		field_to_match!: matchN(1, [
+			_#defs."/$defs/size_constraints/$defs/field_to_match",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/size_constraints/$defs/field_to_match"],
+		])
 		comparison_operator!: string
 		size!:                number
 		text_transformation!: string

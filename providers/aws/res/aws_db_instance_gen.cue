@@ -7,43 +7,46 @@ aws_db_instance: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_db_instance")
 	close({
 		blue_green_update?: matchN(1, [#blue_green_update, list.MaxItems(1) & [...#blue_green_update]])
-		restore_to_point_in_time?: matchN(1, [#restore_to_point_in_time, list.MaxItems(1) & [...#restore_to_point_in_time]])
+		restore_to_point_in_time?: matchN(1, [
+			#restore_to_point_in_time,
+			list.MaxItems(1) & [...#restore_to_point_in_time],
+		])
 		s3_import?: matchN(1, [#s3_import, list.MaxItems(1) & [...#s3_import]])
-		timeouts?: #timeouts
-		address?:  string
+		timeouts?:  #timeouts
+		address?:   string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?:                      string
-		allocated_storage?:           number
-		allow_major_version_upgrade?: bool
-		apply_immediately?:           bool
-		arn?:                         string
-		auto_minor_version_upgrade?:  bool
-		availability_zone?:           string
-		backup_retention_period?:     number
-		backup_target?:               string
-		backup_window?:               string
-		ca_cert_identifier?:          string
-		character_set_name?:          string
-		copy_tags_to_snapshot?:       bool
-		custom_iam_instance_profile?: string
-		customer_owned_ip_enabled?:   bool
-		database_insights_mode?:      string
-		db_name?:                     string
-		db_subnet_group_name?:        string
-		dedicated_log_volume?:        bool
-		delete_automated_backups?:    bool
-		deletion_protection?:         bool
-		domain?:                      string
-		domain_auth_secret_arn?:      string
-		domain_dns_ips?: [...string]
-		domain_fqdn?:          string
-		domain_iam_role_name?: string
-		domain_ou?:            string
-		enabled_cloudwatch_logs_exports?: [...string]
+		region?:                              string
+		allocated_storage?:                   number
+		allow_major_version_upgrade?:         bool
+		apply_immediately?:                   bool
+		arn?:                                 string
+		auto_minor_version_upgrade?:          bool
+		availability_zone?:                   string
+		backup_retention_period?:             number
+		backup_target?:                       string
+		backup_window?:                       string
+		ca_cert_identifier?:                  string
+		character_set_name?:                  string
+		copy_tags_to_snapshot?:               bool
+		custom_iam_instance_profile?:         string
+		customer_owned_ip_enabled?:           bool
+		database_insights_mode?:              string
+		db_name?:                             string
+		db_subnet_group_name?:                string
+		dedicated_log_volume?:                bool
+		delete_automated_backups?:            bool
+		deletion_protection?:                 bool
+		domain?:                              string
+		domain_auth_secret_arn?:              string
+		domain_dns_ips?:                      [...string]
+		domain_fqdn?:                         string
+		domain_iam_role_name?:                string
+		domain_ou?:                           string
+		enabled_cloudwatch_logs_exports?:     [...string]
 		endpoint?:                            string
 		engine?:                              string
 		engine_lifecycle_support?:            string
@@ -91,28 +94,27 @@ aws_db_instance: {
 		port?:                                  number
 		publicly_accessible?:                   bool
 		replica_mode?:                          string
-		replicas?: [...string]
-		replicate_source_db?: string
-		resource_id?:         string
-		skip_final_snapshot?: bool
-		snapshot_identifier?: string
-		status?:              string
-		storage_encrypted?:   bool
-		storage_throughput?:  number
-		storage_type?:        string
+		replicas?:                              [...string]
+		replicate_source_db?:                   string
+		replicate_source_db_cluster?:           string
+		resource_id?:                           string
+		skip_final_snapshot?:                   bool
+		snapshot_identifier?:                   string
+		status?:                                string
+		storage_encrypted?:                     bool
+		storage_throughput?:                    number
+		storage_type?:                          string
 		tags?: [string]:     string
 		tags_all?: [string]: string
-		timezone?:               string
-		upgrade_rollout_order?:  string
-		upgrade_storage_config?: bool
-		username?:               string
-		vpc_security_group_ids?: [...string]
+		timezone?:                 string
+		upgrade_rollout_order?:    string
+		upgrade_storage_config?:   bool
+		username?:                 string
+		vpc_security_group_ids?:   [...string]
 		warning_event_categories?: [...string]
 	})
 
-	#blue_green_update: close({
-		enabled?: bool
-	})
+	#blue_green_update: close({enabled?: bool})
 
 	#restore_to_point_in_time: close({
 		restore_time?:                             string

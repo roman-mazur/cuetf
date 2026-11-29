@@ -40,12 +40,12 @@ aws_glue_connection: {
 		connection_type?: string
 		description?:     string
 		id!:              string
-		match_criteria?: [...string]
-		name?: string
+		match_criteria?:  [...string]
+		name?:            string
 		physical_connection_requirements?: [...close({
-			availability_zone?: string
+			availability_zone?:      string
 			security_group_id_list?: [...string]
-			subnet_id?: string
+			subnet_id?:              string
 		})]
 
 		// Region where this resource will be

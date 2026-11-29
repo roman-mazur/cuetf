@@ -6,8 +6,14 @@ aws_acmpca_certificate_authority: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_acmpca_certificate_authority")
 	close({
-		certificate_authority_configuration!: matchN(1, [#certificate_authority_configuration, list.MaxItems(1) & [_, ...] & [...#certificate_authority_configuration]])
-		revocation_configuration?: matchN(1, [#revocation_configuration, list.MaxItems(1) & [...#revocation_configuration]])
+		certificate_authority_configuration!: matchN(1, [
+			#certificate_authority_configuration,
+			list.MaxItems(1) & list.MinItems(1) & [...#certificate_authority_configuration],
+		])
+		revocation_configuration?: matchN(1, [
+			#revocation_configuration,
+			list.MaxItems(1) & [...#revocation_configuration],
+		])
 		timeouts?: #timeouts
 		arn?:      string
 
@@ -33,19 +39,26 @@ aws_acmpca_certificate_authority: {
 	})
 
 	#certificate_authority_configuration: close({
-		subject!: matchN(1, [_#defs."/$defs/certificate_authority_configuration/$defs/subject", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/certificate_authority_configuration/$defs/subject"]])
+		subject!: matchN(1, [
+			_#defs."/$defs/certificate_authority_configuration/$defs/subject",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/certificate_authority_configuration/$defs/subject"],
+		])
 		key_algorithm!:     string
 		signing_algorithm!: string
 	})
 
 	#revocation_configuration: close({
-		crl_configuration?: matchN(1, [_#defs."/$defs/revocation_configuration/$defs/crl_configuration", list.MaxItems(1) & [..._#defs."/$defs/revocation_configuration/$defs/crl_configuration"]])
-		ocsp_configuration?: matchN(1, [_#defs."/$defs/revocation_configuration/$defs/ocsp_configuration", list.MaxItems(1) & [..._#defs."/$defs/revocation_configuration/$defs/ocsp_configuration"]])
+		crl_configuration?: matchN(1, [
+			_#defs."/$defs/revocation_configuration/$defs/crl_configuration",
+			list.MaxItems(1) & [..._#defs."/$defs/revocation_configuration/$defs/crl_configuration"],
+		])
+		ocsp_configuration?: matchN(1, [
+			_#defs."/$defs/revocation_configuration/$defs/ocsp_configuration",
+			list.MaxItems(1) & [..._#defs."/$defs/revocation_configuration/$defs/ocsp_configuration"],
+		])
 	})
 
-	#timeouts: close({
-		create?: string
-	})
+	#timeouts: close({create?: string})
 
 	_#defs: "/$defs/certificate_authority_configuration/$defs/subject": close({
 		common_name?:                  string

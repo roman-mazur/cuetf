@@ -6,6 +6,6 @@ aws_organizations_policies: {
 	close({
 		filter!: string
 		id?:     string
-		ids?: [...string]
+		ids?:    [...string]
 	})
 }

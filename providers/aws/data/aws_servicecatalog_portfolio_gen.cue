@@ -21,7 +21,5 @@ aws_servicecatalog_portfolio: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

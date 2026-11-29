@@ -4,7 +4,7 @@ aws_cognito_managed_login_branding: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_cognito_managed_login_branding")
 	close({
-		asset?: matchN(1, [#asset, [...#asset]])
+		asset?:     matchN(1, [#asset, [...#asset]])
 		client_id!: string
 
 		// Region where this resource will be

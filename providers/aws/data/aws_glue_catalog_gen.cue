@@ -28,15 +28,11 @@ aws_glue_catalog: {
 		})]
 		create_database_default_permissions?: [...close({
 			permissions?: [...string]
-			principal?: [...close({
-				data_lake_principal_identifier?: string
-			})]
+			principal?:   [...close({data_lake_principal_identifier?: string})]
 		})]
 		create_table_default_permissions?: [...close({
 			permissions?: [...string]
-			principal?: [...close({
-				data_lake_principal_identifier?: string
-			})]
+			principal?:   [...close({data_lake_principal_identifier?: string})]
 		})]
 		create_time?: string
 		description?: string
@@ -54,9 +50,7 @@ aws_glue_catalog: {
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
 		region?: string
 		tags?: [string]: string
-		target_redshift_catalog?: [...close({
-			catalog_arn?: string
-		})]
-		update_time?: string
+		target_redshift_catalog?: [...close({catalog_arn?: string})]
+		update_time?:             string
 	})
 }

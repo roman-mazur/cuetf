@@ -4,7 +4,7 @@ aws_vpc_ipams: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_vpc_ipams")
 	close({
-		filter?: matchN(1, [#filter, [...#filter]])
+		filter?:   matchN(1, [#filter, [...#filter]])
 		ipam_ids?: [...string]
 
 		// Region where this resource will be
@@ -21,22 +21,20 @@ aws_vpc_ipams: {
 			id?:                                        string
 			ipam_region?:                               string
 			metered_account?:                           string
-			operating_regions?: [...close({
-				region_name?: string
-			})]
-			owner_id?:                             string
-			private_default_scope_id?:             string
-			public_default_scope_id?:              string
-			resource_discovery_association_count?: number
-			scope_count?:                          number
-			state?:                                string
-			state_message?:                        string
-			tier?:                                 string
+			operating_regions?:                         [...close({region_name?: string})]
+			owner_id?:                                  string
+			private_default_scope_id?:                  string
+			public_default_scope_id?:                   string
+			resource_discovery_association_count?:      number
+			scope_count?:                               number
+			state?:                                     string
+			state_message?:                             string
+			tier?:                                      string
 		})]
 	})
 
 	#filter: close({
-		name!: string
+		name!:   string
 		values!: [...string]
 	})
 }

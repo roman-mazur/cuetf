@@ -7,7 +7,10 @@ aws_internetmonitor_monitor: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_internetmonitor_monitor")
 	close({
 		health_events_config?: matchN(1, [#health_events_config, list.MaxItems(1) & [...#health_events_config]])
-		internet_measurements_log_delivery?: matchN(1, [#internet_measurements_log_delivery, list.MaxItems(1) & [...#internet_measurements_log_delivery]])
+		internet_measurements_log_delivery?: matchN(1, [
+			#internet_measurements_log_delivery,
+			list.MaxItems(1) & [...#internet_measurements_log_delivery],
+		])
 		arn?: string
 
 		// Region where this resource will be
@@ -18,8 +21,8 @@ aws_internetmonitor_monitor: {
 		id?:                           string
 		max_city_networks_to_monitor?: number
 		monitor_name!:                 string
-		resources?: [...string]
-		status?: string
+		resources?:                    [...string]
+		status?:                       string
 		tags?: [string]:     string
 		tags_all?: [string]: string
 		traffic_percentage_to_monitor?: number
@@ -31,7 +34,10 @@ aws_internetmonitor_monitor: {
 	})
 
 	#internet_measurements_log_delivery: close({
-		s3_config?: matchN(1, [_#defs."/$defs/internet_measurements_log_delivery/$defs/s3_config", list.MaxItems(1) & [..._#defs."/$defs/internet_measurements_log_delivery/$defs/s3_config"]])
+		s3_config?: matchN(1, [
+			_#defs."/$defs/internet_measurements_log_delivery/$defs/s3_config",
+			list.MaxItems(1) & [..._#defs."/$defs/internet_measurements_log_delivery/$defs/s3_config"],
+		])
 	})
 
 	_#defs: "/$defs/internet_measurements_log_delivery/$defs/s3_config": close({

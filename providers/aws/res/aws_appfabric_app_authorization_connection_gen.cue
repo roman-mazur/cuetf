@@ -5,8 +5,8 @@ aws_appfabric_app_authorization_connection: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_appfabric_app_authorization_connection")
 	close({
 		auth_request?: matchN(1, [#auth_request, [...#auth_request]])
-		timeouts?: #timeouts
-		app?:      string
+		timeouts?:     #timeouts
+		app?:          string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

@@ -13,7 +13,7 @@ aws_lightsail_lb: {
 		ip_address_type?:   string
 		name!:              string
 		protocol?:          string
-		public_ports?: [...number]
+		public_ports?:      [...number]
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

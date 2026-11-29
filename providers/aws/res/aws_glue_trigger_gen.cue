@@ -6,11 +6,11 @@ aws_glue_trigger: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_glue_trigger")
 	close({
-		actions!: matchN(1, [#actions, [_, ...] & [...#actions]])
+		actions!:                  matchN(1, [#actions, list.MinItems(1) & [...#actions]])
 		event_batching_condition?: matchN(1, [#event_batching_condition, [...#event_batching_condition]])
-		predicate?: matchN(1, [#predicate, list.MaxItems(1) & [...#predicate]])
-		timeouts?: #timeouts
-		arn?:      string
+		predicate?:                matchN(1, [#predicate, list.MaxItems(1) & [...#predicate]])
+		timeouts?:                 #timeouts
+		arn?:                      string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -31,7 +31,10 @@ aws_glue_trigger: {
 	})
 
 	#actions: close({
-		notification_property?: matchN(1, [_#defs."/$defs/actions/$defs/notification_property", list.MaxItems(1) & [..._#defs."/$defs/actions/$defs/notification_property"]])
+		notification_property?: matchN(1, [
+			_#defs."/$defs/actions/$defs/notification_property",
+			list.MaxItems(1) & [..._#defs."/$defs/actions/$defs/notification_property"],
+		])
 		arguments?: [string]: string
 		crawler_name?:           string
 		job_name?:               string
@@ -45,7 +48,10 @@ aws_glue_trigger: {
 	})
 
 	#predicate: close({
-		conditions!: matchN(1, [_#defs."/$defs/predicate/$defs/conditions", [_, ...] & [..._#defs."/$defs/predicate/$defs/conditions"]])
+		conditions!: matchN(1, [
+			_#defs."/$defs/predicate/$defs/conditions",
+			list.MinItems(1) & [..._#defs."/$defs/predicate/$defs/conditions"],
+		])
 		logical?: string
 	})
 
@@ -55,9 +61,7 @@ aws_glue_trigger: {
 		update?: string
 	})
 
-	_#defs: "/$defs/actions/$defs/notification_property": close({
-		notify_delay_after?: number
-	})
+	_#defs: "/$defs/actions/$defs/notification_property": close({notify_delay_after?: number})
 
 	_#defs: "/$defs/predicate/$defs/conditions": close({
 		crawl_state?:      string

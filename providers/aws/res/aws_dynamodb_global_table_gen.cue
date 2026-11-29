@@ -1,10 +1,12 @@
 package res
 
+import "list"
+
 aws_dynamodb_global_table: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_dynamodb_global_table")
 	close({
-		replica!: matchN(1, [#replica, [_, ...] & [...#replica]])
+		replica!:  matchN(1, [#replica, list.MinItems(1) & [...#replica]])
 		timeouts?: #timeouts
 		arn?:      string
 
@@ -17,9 +19,7 @@ aws_dynamodb_global_table: {
 		name!:   string
 	})
 
-	#replica: close({
-		region_name!: string
-	})
+	#replica: close({region_name!: string})
 
 	#timeouts: close({
 		create?: string

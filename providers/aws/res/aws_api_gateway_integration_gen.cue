@@ -6,7 +6,7 @@ aws_api_gateway_integration: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_api_gateway_integration")
 	close({
-		tls_config?: matchN(1, [#tls_config, list.MaxItems(1) & [...#tls_config]])
+		tls_config?:           matchN(1, [#tls_config, list.MaxItems(1) & [...#tls_config]])
 		cache_key_parameters?: [...string]
 
 		// Region where this resource will be
@@ -34,7 +34,5 @@ aws_api_gateway_integration: {
 		uri?:                    string
 	})
 
-	#tls_config: close({
-		insecure_skip_verification?: bool
-	})
+	#tls_config: close({insecure_skip_verification?: bool})
 }

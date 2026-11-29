@@ -13,9 +13,7 @@ aws_s3control_access_points: {
 			data_source_type?:  string
 			name?:              string
 			network_origin?:    string
-			vpc_configuration?: [...close({
-				vpc_id?: string
-			})]
+			vpc_configuration?: [...close({vpc_id?: string})]
 		})]
 		account_id?:       string
 		bucket?:           string

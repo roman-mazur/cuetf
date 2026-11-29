@@ -7,11 +7,11 @@ aws_lambda_function_url: {
 		authorization_type?: string
 		cors?: [...close({
 			allow_credentials?: bool
-			allow_headers?: [...string]
-			allow_methods?: [...string]
-			allow_origins?: [...string]
-			expose_headers?: [...string]
-			max_age?: number
+			allow_headers?:     [...string]
+			allow_methods?:     [...string]
+			allow_origins?:     [...string]
+			expose_headers?:    [...string]
+			max_age?:           number
 		})]
 		creation_time?:      string
 		function_arn?:       string

@@ -15,7 +15,10 @@ aws_xray_indexing_rule: {
 	})
 
 	#rule: close({
-		probabilistic?: matchN(1, [_#defs."/$defs/rule/$defs/probabilistic", [..._#defs."/$defs/rule/$defs/probabilistic"]])
+		probabilistic?: matchN(1, [
+			_#defs."/$defs/rule/$defs/probabilistic",
+			[..._#defs."/$defs/rule/$defs/probabilistic"],
+		])
 	})
 
 	_#defs: "/$defs/rule/$defs/probabilistic": close({

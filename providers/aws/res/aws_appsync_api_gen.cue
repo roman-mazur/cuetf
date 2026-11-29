@@ -5,7 +5,7 @@ aws_appsync_api: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_appsync_api")
 	close({
 		event_config?: matchN(1, [#event_config, [...#event_config]])
-		api_arn?: string
+		api_arn?:      string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -23,17 +23,41 @@ aws_appsync_api: {
 	})
 
 	#event_config: close({
-		auth_provider?: matchN(1, [_#defs."/$defs/event_config/$defs/auth_provider", [..._#defs."/$defs/event_config/$defs/auth_provider"]])
-		connection_auth_mode?: matchN(1, [_#defs."/$defs/event_config/$defs/connection_auth_mode", [..._#defs."/$defs/event_config/$defs/connection_auth_mode"]])
-		default_publish_auth_mode?: matchN(1, [_#defs."/$defs/event_config/$defs/default_publish_auth_mode", [..._#defs."/$defs/event_config/$defs/default_publish_auth_mode"]])
-		default_subscribe_auth_mode?: matchN(1, [_#defs."/$defs/event_config/$defs/default_subscribe_auth_mode", [..._#defs."/$defs/event_config/$defs/default_subscribe_auth_mode"]])
-		log_config?: matchN(1, [_#defs."/$defs/event_config/$defs/log_config", [..._#defs."/$defs/event_config/$defs/log_config"]])
+		auth_provider?: matchN(1, [
+			_#defs."/$defs/event_config/$defs/auth_provider",
+			[..._#defs."/$defs/event_config/$defs/auth_provider"],
+		])
+		connection_auth_mode?: matchN(1, [
+			_#defs."/$defs/event_config/$defs/connection_auth_mode",
+			[..._#defs."/$defs/event_config/$defs/connection_auth_mode"],
+		])
+		default_publish_auth_mode?: matchN(1, [
+			_#defs."/$defs/event_config/$defs/default_publish_auth_mode",
+			[..._#defs."/$defs/event_config/$defs/default_publish_auth_mode"],
+		])
+		default_subscribe_auth_mode?: matchN(1, [
+			_#defs."/$defs/event_config/$defs/default_subscribe_auth_mode",
+			[..._#defs."/$defs/event_config/$defs/default_subscribe_auth_mode"],
+		])
+		log_config?: matchN(1, [
+			_#defs."/$defs/event_config/$defs/log_config",
+			[..._#defs."/$defs/event_config/$defs/log_config"],
+		])
 	})
 
 	_#defs: "/$defs/event_config/$defs/auth_provider": close({
-		cognito_config?: matchN(1, [_#defs."/$defs/event_config/$defs/auth_provider/$defs/cognito_config", [..._#defs."/$defs/event_config/$defs/auth_provider/$defs/cognito_config"]])
-		lambda_authorizer_config?: matchN(1, [_#defs."/$defs/event_config/$defs/auth_provider/$defs/lambda_authorizer_config", [..._#defs."/$defs/event_config/$defs/auth_provider/$defs/lambda_authorizer_config"]])
-		openid_connect_config?: matchN(1, [_#defs."/$defs/event_config/$defs/auth_provider/$defs/openid_connect_config", [..._#defs."/$defs/event_config/$defs/auth_provider/$defs/openid_connect_config"]])
+		cognito_config?: matchN(1, [
+			_#defs."/$defs/event_config/$defs/auth_provider/$defs/cognito_config",
+			[..._#defs."/$defs/event_config/$defs/auth_provider/$defs/cognito_config"],
+		])
+		lambda_authorizer_config?: matchN(1, [
+			_#defs."/$defs/event_config/$defs/auth_provider/$defs/lambda_authorizer_config",
+			[..._#defs."/$defs/event_config/$defs/auth_provider/$defs/lambda_authorizer_config"],
+		])
+		openid_connect_config?: matchN(1, [
+			_#defs."/$defs/event_config/$defs/auth_provider/$defs/openid_connect_config",
+			[..._#defs."/$defs/event_config/$defs/auth_provider/$defs/openid_connect_config"],
+		])
 		auth_type!: string
 	})
 
@@ -56,17 +80,11 @@ aws_appsync_api: {
 		issuer!:    string
 	})
 
-	_#defs: "/$defs/event_config/$defs/connection_auth_mode": close({
-		auth_type!: string
-	})
+	_#defs: "/$defs/event_config/$defs/connection_auth_mode": close({auth_type!: string})
 
-	_#defs: "/$defs/event_config/$defs/default_publish_auth_mode": close({
-		auth_type!: string
-	})
+	_#defs: "/$defs/event_config/$defs/default_publish_auth_mode": close({auth_type!: string})
 
-	_#defs: "/$defs/event_config/$defs/default_subscribe_auth_mode": close({
-		auth_type!: string
-	})
+	_#defs: "/$defs/event_config/$defs/default_subscribe_auth_mode": close({auth_type!: string})
 
 	_#defs: "/$defs/event_config/$defs/log_config": close({
 		cloudwatch_logs_role_arn!: string

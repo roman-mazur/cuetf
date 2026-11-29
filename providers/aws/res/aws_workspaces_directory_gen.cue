@@ -7,11 +7,23 @@ aws_workspaces_directory: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_workspaces_directory")
 	close({
 		active_directory_config?: matchN(1, [#active_directory_config, list.MaxItems(1) & [...#active_directory_config]])
-		certificate_based_auth_properties?: matchN(1, [#certificate_based_auth_properties, list.MaxItems(1) & [...#certificate_based_auth_properties]])
+		certificate_based_auth_properties?: matchN(1, [
+			#certificate_based_auth_properties,
+			list.MaxItems(1) & [...#certificate_based_auth_properties],
+		])
 		saml_properties?: matchN(1, [#saml_properties, list.MaxItems(1) & [...#saml_properties]])
-		self_service_permissions?: matchN(1, [#self_service_permissions, list.MaxItems(1) & [...#self_service_permissions]])
-		workspace_access_properties?: matchN(1, [#workspace_access_properties, list.MaxItems(1) & [...#workspace_access_properties]])
-		workspace_creation_properties?: matchN(1, [#workspace_creation_properties, list.MaxItems(1) & [...#workspace_creation_properties]])
+		self_service_permissions?: matchN(1, [
+			#self_service_permissions,
+			list.MaxItems(1) & [...#self_service_permissions],
+		])
+		workspace_access_properties?: matchN(1, [
+			#workspace_access_properties,
+			list.MaxItems(1) & [...#workspace_access_properties],
+		])
+		workspace_creation_properties?: matchN(1, [
+			#workspace_creation_properties,
+			list.MaxItems(1) & [...#workspace_creation_properties],
+		])
 		alias?: string
 
 		// Region where this resource will be
@@ -23,12 +35,12 @@ aws_workspaces_directory: {
 		directory_id?:       string
 		directory_name?:     string
 		directory_type?:     string
-		dns_ip_addresses?: [...string]
-		iam_role_id?: string
-		id?:          string
-		ip_group_ids?: [...string]
-		registration_code?: string
-		subnet_ids?: [...string]
+		dns_ip_addresses?:   [...string]
+		iam_role_id?:        string
+		id?:                 string
+		ip_group_ids?:       [...string]
+		registration_code?:  string
+		subnet_ids?:         [...string]
 		tags?: [string]:     string
 		tags_all?: [string]: string
 		tenancy?:                         string
@@ -64,7 +76,10 @@ aws_workspaces_directory: {
 	})
 
 	#workspace_access_properties: close({
-		access_endpoint_config?: matchN(1, [_#defs."/$defs/workspace_access_properties/$defs/access_endpoint_config", list.MaxItems(1) & [..._#defs."/$defs/workspace_access_properties/$defs/access_endpoint_config"]])
+		access_endpoint_config?: matchN(1, [
+			_#defs."/$defs/workspace_access_properties/$defs/access_endpoint_config",
+			list.MaxItems(1) & [..._#defs."/$defs/workspace_access_properties/$defs/access_endpoint_config"],
+		])
 		device_type_android?:    string
 		device_type_chromeos?:   string
 		device_type_ios?:        string
@@ -84,7 +99,12 @@ aws_workspaces_directory: {
 	})
 
 	_#defs: "/$defs/workspace_access_properties/$defs/access_endpoint_config": close({
-		access_endpoints!: matchN(1, [_#defs."/$defs/workspace_access_properties/$defs/access_endpoint_config/$defs/access_endpoints", [_, ...] & [..._#defs."/$defs/workspace_access_properties/$defs/access_endpoint_config/$defs/access_endpoints"]])
+		access_endpoints!: matchN(1, [
+			_#defs."/$defs/workspace_access_properties/$defs/access_endpoint_config/$defs/access_endpoints",
+			list.MinItems(1) & [
+				..._#defs."/$defs/workspace_access_properties/$defs/access_endpoint_config/$defs/access_endpoints"
+			],
+		])
 		internet_fallback_protocols?: [...string]
 	})
 

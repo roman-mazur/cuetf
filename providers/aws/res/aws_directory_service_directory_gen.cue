@@ -7,9 +7,9 @@ aws_directory_service_directory: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_directory_service_directory")
 	close({
 		connect_settings?: matchN(1, [#connect_settings, list.MaxItems(1) & [...#connect_settings]])
-		timeouts?: #timeouts
-		vpc_settings?: matchN(1, [#vpc_settings, list.MaxItems(1) & [...#vpc_settings]])
-		access_url?: string
+		timeouts?:         #timeouts
+		vpc_settings?:     matchN(1, [#vpc_settings, list.MaxItems(1) & [...#vpc_settings]])
+		access_url?:       string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -19,16 +19,16 @@ aws_directory_service_directory: {
 		alias?:                                string
 		description?:                          string
 		desired_number_of_domain_controllers?: number
-		dns_ip_addresses?: [...string]
-		edition?:                      string
-		enable_directory_data_access?: bool
-		enable_sso?:                   bool
-		id?:                           string
-		name!:                         string
-		password!:                     string
-		security_group_id?:            string
-		short_name?:                   string
-		size?:                         string
+		dns_ip_addresses?:                     [...string]
+		edition?:                              string
+		enable_directory_data_access?:         bool
+		enable_sso?:                           bool
+		id?:                                   string
+		name!:                                 string
+		password!:                             string
+		security_group_id?:                    string
+		short_name?:                           string
+		size?:                                 string
 		tags?: [string]:     string
 		tags_all?: [string]: string
 		type?: string
@@ -36,11 +36,11 @@ aws_directory_service_directory: {
 
 	#connect_settings: close({
 		availability_zones?: [...string]
-		connect_ips?: [...string]
-		customer_dns_ips!: [...string]
-		customer_username!: string
-		subnet_ids!: [...string]
-		vpc_id!: string
+		connect_ips?:        [...string]
+		customer_dns_ips!:   [...string]
+		customer_username!:  string
+		subnet_ids!:         [...string]
+		vpc_id!:             string
 	})
 
 	#timeouts: close({
@@ -51,7 +51,7 @@ aws_directory_service_directory: {
 
 	#vpc_settings: close({
 		availability_zones?: [...string]
-		subnet_ids!: [...string]
-		vpc_id!: string
+		subnet_ids!:         [...string]
+		vpc_id!:             string
 	})
 }

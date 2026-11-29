@@ -4,7 +4,7 @@ aws_ami: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_ami")
 	close({
-		filter?: matchN(1, [#filter, [...#filter]])
+		filter?:              matchN(1, [#filter, [...#filter]])
 		timeouts?:            #timeouts
 		allow_unsafe_filter?: bool
 
@@ -21,12 +21,12 @@ aws_ami: {
 			no_device?:    string
 			virtual_name?: string
 		})]
-		boot_mode?:        string
-		creation_date?:    string
-		deprecation_time?: string
-		description?:      string
-		ena_support?:      bool
-		executable_users?: [...string]
+		boot_mode?:          string
+		creation_date?:      string
+		deprecation_time?:   string
+		description?:        string
+		ena_support?:        bool
+		executable_users?:   [...string]
 		hypervisor?:         string
 		id?:                 string
 		image_id?:           string
@@ -41,9 +41,9 @@ aws_ami: {
 		name?:               string
 		name_regex?:         string
 		owner_id?:           string
-		owners?: [...string]
-		platform?:         string
-		platform_details?: string
+		owners?:             [...string]
+		platform?:           string
+		platform_details?:   string
 		product_codes?: [...close({
 			product_code_id?:   string
 			product_code_type?: string
@@ -64,11 +64,9 @@ aws_ami: {
 	})
 
 	#filter: close({
-		name!: string
+		name!:   string
 		values!: [...string]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

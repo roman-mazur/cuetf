@@ -7,7 +7,7 @@ aws_dynamodb_table: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_dynamodb_table")
 	close({
 		server_side_encryption?: matchN(1, [#server_side_encryption, list.MaxItems(1) & [...#server_side_encryption]])
-		arn?: string
+		arn?:                    string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -26,7 +26,7 @@ aws_dynamodb_table: {
 				attribute_name?: string
 				key_type?:       string
 			})]
-			name?: string
+			name?:               string
 			non_key_attributes?: [...string]
 			on_demand_throughput?: [...close({
 				max_read_request_units?:  number
@@ -44,10 +44,10 @@ aws_dynamodb_table: {
 		hash_key?: string
 		id?:       string
 		local_secondary_index?: [...close({
-			name?: string
+			name?:               string
 			non_key_attributes?: [...string]
-			projection_type?: string
-			range_key?:       string
+			projection_type?:    string
+			range_key?:          string
 		})]
 		name!: string
 		on_demand_throughput?: [...close({

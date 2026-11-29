@@ -5,9 +5,9 @@ aws_lexv2models_bot: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_lexv2models_bot")
 	close({
 		data_privacy?: matchN(1, [#data_privacy, [...#data_privacy]])
-		members?: matchN(1, [#members, [...#members]])
-		timeouts?: #timeouts
-		arn?:      string
+		members?:      matchN(1, [#members, [...#members]])
+		timeouts?:     #timeouts
+		arn?:          string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -25,9 +25,7 @@ aws_lexv2models_bot: {
 		type?: string
 	})
 
-	#data_privacy: close({
-		child_directed!: bool
-	})
+	#data_privacy: close({child_directed!: bool})
 
 	#members: close({
 		alias_id!:   string

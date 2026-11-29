@@ -7,7 +7,7 @@ aws_ssm_document: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_ssm_document")
 	close({
 		attachments_source?: matchN(1, [#attachments_source, list.MaxItems(20) & [...#attachments_source]])
-		arn?: string
+		arn?:                string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -44,8 +44,8 @@ aws_ssm_document: {
 	})
 
 	#attachments_source: close({
-		key!:  string
-		name?: string
+		key!:    string
+		name?:   string
 		values!: [...string]
 	})
 }

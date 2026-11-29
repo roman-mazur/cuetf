@@ -6,8 +6,8 @@ aws_appmesh_route: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_appmesh_route")
 	close({
-		spec!: matchN(1, [#spec, list.MaxItems(1) & [_, ...] & [...#spec]])
-		arn?: string
+		spec!: matchN(1, [#spec, list.MaxItems(1) & list.MinItems(1) & [...#spec]])
+		arn?:  string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -27,22 +27,51 @@ aws_appmesh_route: {
 	})
 
 	#spec: close({
-		grpc_route?: matchN(1, [_#defs."/$defs/spec/$defs/grpc_route", list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/grpc_route"]])
-		http2_route?: matchN(1, [_#defs."/$defs/spec/$defs/http2_route", list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/http2_route"]])
-		http_route?: matchN(1, [_#defs."/$defs/spec/$defs/http_route", list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/http_route"]])
-		tcp_route?: matchN(1, [_#defs."/$defs/spec/$defs/tcp_route", list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/tcp_route"]])
+		grpc_route?: matchN(1, [
+			_#defs."/$defs/spec/$defs/grpc_route",
+			list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/grpc_route"],
+		])
+		http2_route?: matchN(1, [
+			_#defs."/$defs/spec/$defs/http2_route",
+			list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/http2_route"],
+		])
+		http_route?: matchN(1, [
+			_#defs."/$defs/spec/$defs/http_route",
+			list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/http_route"],
+		])
+		tcp_route?: matchN(1, [
+			_#defs."/$defs/spec/$defs/tcp_route",
+			list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/tcp_route"],
+		])
 		priority?: number
 	})
 
 	_#defs: "/$defs/spec/$defs/grpc_route": close({
-		action!: matchN(1, [_#defs."/$defs/spec/$defs/grpc_route/$defs/action", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/spec/$defs/grpc_route/$defs/action"]])
-		match?: matchN(1, [_#defs."/$defs/spec/$defs/grpc_route/$defs/match", list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/grpc_route/$defs/match"]])
-		retry_policy?: matchN(1, [_#defs."/$defs/spec/$defs/grpc_route/$defs/retry_policy", list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/grpc_route/$defs/retry_policy"]])
-		timeout?: matchN(1, [_#defs."/$defs/spec/$defs/grpc_route/$defs/timeout", list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/grpc_route/$defs/timeout"]])
+		action!: matchN(1, [
+			_#defs."/$defs/spec/$defs/grpc_route/$defs/action",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/spec/$defs/grpc_route/$defs/action"],
+		])
+		match?: matchN(1, [
+			_#defs."/$defs/spec/$defs/grpc_route/$defs/match",
+			list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/grpc_route/$defs/match"],
+		])
+		retry_policy?: matchN(1, [
+			_#defs."/$defs/spec/$defs/grpc_route/$defs/retry_policy",
+			list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/grpc_route/$defs/retry_policy"],
+		])
+		timeout?: matchN(1, [
+			_#defs."/$defs/spec/$defs/grpc_route/$defs/timeout",
+			list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/grpc_route/$defs/timeout"],
+		])
 	})
 
 	_#defs: "/$defs/spec/$defs/grpc_route/$defs/action": close({
-		weighted_target!: matchN(1, [_#defs."/$defs/spec/$defs/grpc_route/$defs/action/$defs/weighted_target", list.MaxItems(10) & [_, ...] & [..._#defs."/$defs/spec/$defs/grpc_route/$defs/action/$defs/weighted_target"]])
+		weighted_target!: matchN(1, [
+			_#defs."/$defs/spec/$defs/grpc_route/$defs/action/$defs/weighted_target",
+			list.MaxItems(10) & list.MinItems(1) & [
+				..._#defs."/$defs/spec/$defs/grpc_route/$defs/action/$defs/weighted_target"
+			],
+		])
 	})
 
 	_#defs: "/$defs/spec/$defs/grpc_route/$defs/action/$defs/weighted_target": close({
@@ -52,7 +81,10 @@ aws_appmesh_route: {
 	})
 
 	_#defs: "/$defs/spec/$defs/grpc_route/$defs/match": close({
-		metadata?: matchN(1, [_#defs."/$defs/spec/$defs/grpc_route/$defs/match/$defs/metadata", list.MaxItems(10) & [..._#defs."/$defs/spec/$defs/grpc_route/$defs/match/$defs/metadata"]])
+		metadata?: matchN(1, [
+			_#defs."/$defs/spec/$defs/grpc_route/$defs/match/$defs/metadata",
+			list.MaxItems(10) & [..._#defs."/$defs/spec/$defs/grpc_route/$defs/match/$defs/metadata"],
+		])
 		method_name?:  string
 		port?:         number
 		prefix?:       string
@@ -60,13 +92,21 @@ aws_appmesh_route: {
 	})
 
 	_#defs: "/$defs/spec/$defs/grpc_route/$defs/match/$defs/metadata": close({
-		match?: matchN(1, [_#defs."/$defs/spec/$defs/grpc_route/$defs/match/$defs/metadata/$defs/match", list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/grpc_route/$defs/match/$defs/metadata/$defs/match"]])
+		match?: matchN(1, [
+			_#defs."/$defs/spec/$defs/grpc_route/$defs/match/$defs/metadata/$defs/match",
+			list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/grpc_route/$defs/match/$defs/metadata/$defs/match"],
+		])
 		invert?: bool
 		name!:   string
 	})
 
 	_#defs: "/$defs/spec/$defs/grpc_route/$defs/match/$defs/metadata/$defs/match": close({
-		range?: matchN(1, [_#defs."/$defs/spec/$defs/grpc_route/$defs/match/$defs/metadata/$defs/match/$defs/range", list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/grpc_route/$defs/match/$defs/metadata/$defs/match/$defs/range"]])
+		range?: matchN(1, [
+			_#defs."/$defs/spec/$defs/grpc_route/$defs/match/$defs/metadata/$defs/match/$defs/range",
+			list.MaxItems(1) & [
+				..._#defs."/$defs/spec/$defs/grpc_route/$defs/match/$defs/metadata/$defs/match/$defs/range"
+			],
+		])
 		exact?:  string
 		prefix?: string
 		regex?:  string
@@ -79,11 +119,16 @@ aws_appmesh_route: {
 	})
 
 	_#defs: "/$defs/spec/$defs/grpc_route/$defs/retry_policy": close({
-		per_retry_timeout!: matchN(1, [_#defs."/$defs/spec/$defs/grpc_route/$defs/retry_policy/$defs/per_retry_timeout", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/spec/$defs/grpc_route/$defs/retry_policy/$defs/per_retry_timeout"]])
+		per_retry_timeout!: matchN(1, [
+			_#defs."/$defs/spec/$defs/grpc_route/$defs/retry_policy/$defs/per_retry_timeout",
+			list.MaxItems(1) & list.MinItems(1) & [
+				..._#defs."/$defs/spec/$defs/grpc_route/$defs/retry_policy/$defs/per_retry_timeout"
+			],
+		])
 		grpc_retry_events?: [...string]
 		http_retry_events?: [...string]
-		max_retries!: number
-		tcp_retry_events?: [...string]
+		max_retries!:       number
+		tcp_retry_events?:  [...string]
 	})
 
 	_#defs: "/$defs/spec/$defs/grpc_route/$defs/retry_policy/$defs/per_retry_timeout": close({
@@ -92,8 +137,14 @@ aws_appmesh_route: {
 	})
 
 	_#defs: "/$defs/spec/$defs/grpc_route/$defs/timeout": close({
-		idle?: matchN(1, [_#defs."/$defs/spec/$defs/grpc_route/$defs/timeout/$defs/idle", list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/grpc_route/$defs/timeout/$defs/idle"]])
-		per_request?: matchN(1, [_#defs."/$defs/spec/$defs/grpc_route/$defs/timeout/$defs/per_request", list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/grpc_route/$defs/timeout/$defs/per_request"]])
+		idle?: matchN(1, [
+			_#defs."/$defs/spec/$defs/grpc_route/$defs/timeout/$defs/idle",
+			list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/grpc_route/$defs/timeout/$defs/idle"],
+		])
+		per_request?: matchN(1, [
+			_#defs."/$defs/spec/$defs/grpc_route/$defs/timeout/$defs/per_request",
+			list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/grpc_route/$defs/timeout/$defs/per_request"],
+		])
 	})
 
 	_#defs: "/$defs/spec/$defs/grpc_route/$defs/timeout/$defs/idle": close({
@@ -107,14 +158,31 @@ aws_appmesh_route: {
 	})
 
 	_#defs: "/$defs/spec/$defs/http2_route": close({
-		action!: matchN(1, [_#defs."/$defs/spec/$defs/http2_route/$defs/action", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/spec/$defs/http2_route/$defs/action"]])
-		match!: matchN(1, [_#defs."/$defs/spec/$defs/http2_route/$defs/match", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/spec/$defs/http2_route/$defs/match"]])
-		retry_policy?: matchN(1, [_#defs."/$defs/spec/$defs/http2_route/$defs/retry_policy", list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/http2_route/$defs/retry_policy"]])
-		timeout?: matchN(1, [_#defs."/$defs/spec/$defs/http2_route/$defs/timeout", list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/http2_route/$defs/timeout"]])
+		action!: matchN(1, [
+			_#defs."/$defs/spec/$defs/http2_route/$defs/action",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/spec/$defs/http2_route/$defs/action"],
+		])
+		match!: matchN(1, [
+			_#defs."/$defs/spec/$defs/http2_route/$defs/match",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/spec/$defs/http2_route/$defs/match"],
+		])
+		retry_policy?: matchN(1, [
+			_#defs."/$defs/spec/$defs/http2_route/$defs/retry_policy",
+			list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/http2_route/$defs/retry_policy"],
+		])
+		timeout?: matchN(1, [
+			_#defs."/$defs/spec/$defs/http2_route/$defs/timeout",
+			list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/http2_route/$defs/timeout"],
+		])
 	})
 
 	_#defs: "/$defs/spec/$defs/http2_route/$defs/action": close({
-		weighted_target!: matchN(1, [_#defs."/$defs/spec/$defs/http2_route/$defs/action/$defs/weighted_target", list.MaxItems(10) & [_, ...] & [..._#defs."/$defs/spec/$defs/http2_route/$defs/action/$defs/weighted_target"]])
+		weighted_target!: matchN(1, [
+			_#defs."/$defs/spec/$defs/http2_route/$defs/action/$defs/weighted_target",
+			list.MaxItems(10) & list.MinItems(1) & [
+				..._#defs."/$defs/spec/$defs/http2_route/$defs/action/$defs/weighted_target"
+			],
+		])
 	})
 
 	_#defs: "/$defs/spec/$defs/http2_route/$defs/action/$defs/weighted_target": close({
@@ -124,9 +192,18 @@ aws_appmesh_route: {
 	})
 
 	_#defs: "/$defs/spec/$defs/http2_route/$defs/match": close({
-		header?: matchN(1, [_#defs."/$defs/spec/$defs/http2_route/$defs/match/$defs/header", list.MaxItems(10) & [..._#defs."/$defs/spec/$defs/http2_route/$defs/match/$defs/header"]])
-		path?: matchN(1, [_#defs."/$defs/spec/$defs/http2_route/$defs/match/$defs/path", list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/http2_route/$defs/match/$defs/path"]])
-		query_parameter?: matchN(1, [_#defs."/$defs/spec/$defs/http2_route/$defs/match/$defs/query_parameter", list.MaxItems(10) & [..._#defs."/$defs/spec/$defs/http2_route/$defs/match/$defs/query_parameter"]])
+		header?: matchN(1, [
+			_#defs."/$defs/spec/$defs/http2_route/$defs/match/$defs/header",
+			list.MaxItems(10) & [..._#defs."/$defs/spec/$defs/http2_route/$defs/match/$defs/header"],
+		])
+		path?: matchN(1, [
+			_#defs."/$defs/spec/$defs/http2_route/$defs/match/$defs/path",
+			list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/http2_route/$defs/match/$defs/path"],
+		])
+		query_parameter?: matchN(1, [
+			_#defs."/$defs/spec/$defs/http2_route/$defs/match/$defs/query_parameter",
+			list.MaxItems(10) & [..._#defs."/$defs/spec/$defs/http2_route/$defs/match/$defs/query_parameter"],
+		])
 		method?: string
 		port?:   number
 		prefix?: string
@@ -134,13 +211,21 @@ aws_appmesh_route: {
 	})
 
 	_#defs: "/$defs/spec/$defs/http2_route/$defs/match/$defs/header": close({
-		match?: matchN(1, [_#defs."/$defs/spec/$defs/http2_route/$defs/match/$defs/header/$defs/match", list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/http2_route/$defs/match/$defs/header/$defs/match"]])
+		match?: matchN(1, [
+			_#defs."/$defs/spec/$defs/http2_route/$defs/match/$defs/header/$defs/match",
+			list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/http2_route/$defs/match/$defs/header/$defs/match"],
+		])
 		invert?: bool
 		name!:   string
 	})
 
 	_#defs: "/$defs/spec/$defs/http2_route/$defs/match/$defs/header/$defs/match": close({
-		range?: matchN(1, [_#defs."/$defs/spec/$defs/http2_route/$defs/match/$defs/header/$defs/match/$defs/range", list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/http2_route/$defs/match/$defs/header/$defs/match/$defs/range"]])
+		range?: matchN(1, [
+			_#defs."/$defs/spec/$defs/http2_route/$defs/match/$defs/header/$defs/match/$defs/range",
+			list.MaxItems(1) & [
+				..._#defs."/$defs/spec/$defs/http2_route/$defs/match/$defs/header/$defs/match/$defs/range"
+			],
+		])
 		exact?:  string
 		prefix?: string
 		regex?:  string
@@ -158,19 +243,25 @@ aws_appmesh_route: {
 	})
 
 	_#defs: "/$defs/spec/$defs/http2_route/$defs/match/$defs/query_parameter": close({
-		match?: matchN(1, [_#defs."/$defs/spec/$defs/http2_route/$defs/match/$defs/query_parameter/$defs/match", list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/http2_route/$defs/match/$defs/query_parameter/$defs/match"]])
+		match?: matchN(1, [
+			_#defs."/$defs/spec/$defs/http2_route/$defs/match/$defs/query_parameter/$defs/match",
+			list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/http2_route/$defs/match/$defs/query_parameter/$defs/match"],
+		])
 		name!: string
 	})
 
-	_#defs: "/$defs/spec/$defs/http2_route/$defs/match/$defs/query_parameter/$defs/match": close({
-		exact?: string
-	})
+	_#defs: "/$defs/spec/$defs/http2_route/$defs/match/$defs/query_parameter/$defs/match": close({exact?: string})
 
 	_#defs: "/$defs/spec/$defs/http2_route/$defs/retry_policy": close({
-		per_retry_timeout!: matchN(1, [_#defs."/$defs/spec/$defs/http2_route/$defs/retry_policy/$defs/per_retry_timeout", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/spec/$defs/http2_route/$defs/retry_policy/$defs/per_retry_timeout"]])
+		per_retry_timeout!: matchN(1, [
+			_#defs."/$defs/spec/$defs/http2_route/$defs/retry_policy/$defs/per_retry_timeout",
+			list.MaxItems(1) & list.MinItems(1) & [
+				..._#defs."/$defs/spec/$defs/http2_route/$defs/retry_policy/$defs/per_retry_timeout"
+			],
+		])
 		http_retry_events?: [...string]
-		max_retries!: number
-		tcp_retry_events?: [...string]
+		max_retries!:       number
+		tcp_retry_events?:  [...string]
 	})
 
 	_#defs: "/$defs/spec/$defs/http2_route/$defs/retry_policy/$defs/per_retry_timeout": close({
@@ -179,8 +270,14 @@ aws_appmesh_route: {
 	})
 
 	_#defs: "/$defs/spec/$defs/http2_route/$defs/timeout": close({
-		idle?: matchN(1, [_#defs."/$defs/spec/$defs/http2_route/$defs/timeout/$defs/idle", list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/http2_route/$defs/timeout/$defs/idle"]])
-		per_request?: matchN(1, [_#defs."/$defs/spec/$defs/http2_route/$defs/timeout/$defs/per_request", list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/http2_route/$defs/timeout/$defs/per_request"]])
+		idle?: matchN(1, [
+			_#defs."/$defs/spec/$defs/http2_route/$defs/timeout/$defs/idle",
+			list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/http2_route/$defs/timeout/$defs/idle"],
+		])
+		per_request?: matchN(1, [
+			_#defs."/$defs/spec/$defs/http2_route/$defs/timeout/$defs/per_request",
+			list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/http2_route/$defs/timeout/$defs/per_request"],
+		])
 	})
 
 	_#defs: "/$defs/spec/$defs/http2_route/$defs/timeout/$defs/idle": close({
@@ -194,14 +291,31 @@ aws_appmesh_route: {
 	})
 
 	_#defs: "/$defs/spec/$defs/http_route": close({
-		action!: matchN(1, [_#defs."/$defs/spec/$defs/http_route/$defs/action", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/spec/$defs/http_route/$defs/action"]])
-		match!: matchN(1, [_#defs."/$defs/spec/$defs/http_route/$defs/match", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/spec/$defs/http_route/$defs/match"]])
-		retry_policy?: matchN(1, [_#defs."/$defs/spec/$defs/http_route/$defs/retry_policy", list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/http_route/$defs/retry_policy"]])
-		timeout?: matchN(1, [_#defs."/$defs/spec/$defs/http_route/$defs/timeout", list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/http_route/$defs/timeout"]])
+		action!: matchN(1, [
+			_#defs."/$defs/spec/$defs/http_route/$defs/action",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/spec/$defs/http_route/$defs/action"],
+		])
+		match!: matchN(1, [
+			_#defs."/$defs/spec/$defs/http_route/$defs/match",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/spec/$defs/http_route/$defs/match"],
+		])
+		retry_policy?: matchN(1, [
+			_#defs."/$defs/spec/$defs/http_route/$defs/retry_policy",
+			list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/http_route/$defs/retry_policy"],
+		])
+		timeout?: matchN(1, [
+			_#defs."/$defs/spec/$defs/http_route/$defs/timeout",
+			list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/http_route/$defs/timeout"],
+		])
 	})
 
 	_#defs: "/$defs/spec/$defs/http_route/$defs/action": close({
-		weighted_target!: matchN(1, [_#defs."/$defs/spec/$defs/http_route/$defs/action/$defs/weighted_target", list.MaxItems(10) & [_, ...] & [..._#defs."/$defs/spec/$defs/http_route/$defs/action/$defs/weighted_target"]])
+		weighted_target!: matchN(1, [
+			_#defs."/$defs/spec/$defs/http_route/$defs/action/$defs/weighted_target",
+			list.MaxItems(10) & list.MinItems(1) & [
+				..._#defs."/$defs/spec/$defs/http_route/$defs/action/$defs/weighted_target"
+			],
+		])
 	})
 
 	_#defs: "/$defs/spec/$defs/http_route/$defs/action/$defs/weighted_target": close({
@@ -211,9 +325,18 @@ aws_appmesh_route: {
 	})
 
 	_#defs: "/$defs/spec/$defs/http_route/$defs/match": close({
-		header?: matchN(1, [_#defs."/$defs/spec/$defs/http_route/$defs/match/$defs/header", list.MaxItems(10) & [..._#defs."/$defs/spec/$defs/http_route/$defs/match/$defs/header"]])
-		path?: matchN(1, [_#defs."/$defs/spec/$defs/http_route/$defs/match/$defs/path", list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/http_route/$defs/match/$defs/path"]])
-		query_parameter?: matchN(1, [_#defs."/$defs/spec/$defs/http_route/$defs/match/$defs/query_parameter", list.MaxItems(10) & [..._#defs."/$defs/spec/$defs/http_route/$defs/match/$defs/query_parameter"]])
+		header?: matchN(1, [
+			_#defs."/$defs/spec/$defs/http_route/$defs/match/$defs/header",
+			list.MaxItems(10) & [..._#defs."/$defs/spec/$defs/http_route/$defs/match/$defs/header"],
+		])
+		path?: matchN(1, [
+			_#defs."/$defs/spec/$defs/http_route/$defs/match/$defs/path",
+			list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/http_route/$defs/match/$defs/path"],
+		])
+		query_parameter?: matchN(1, [
+			_#defs."/$defs/spec/$defs/http_route/$defs/match/$defs/query_parameter",
+			list.MaxItems(10) & [..._#defs."/$defs/spec/$defs/http_route/$defs/match/$defs/query_parameter"],
+		])
 		method?: string
 		port?:   number
 		prefix?: string
@@ -221,13 +344,21 @@ aws_appmesh_route: {
 	})
 
 	_#defs: "/$defs/spec/$defs/http_route/$defs/match/$defs/header": close({
-		match?: matchN(1, [_#defs."/$defs/spec/$defs/http_route/$defs/match/$defs/header/$defs/match", list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/http_route/$defs/match/$defs/header/$defs/match"]])
+		match?: matchN(1, [
+			_#defs."/$defs/spec/$defs/http_route/$defs/match/$defs/header/$defs/match",
+			list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/http_route/$defs/match/$defs/header/$defs/match"],
+		])
 		invert?: bool
 		name!:   string
 	})
 
 	_#defs: "/$defs/spec/$defs/http_route/$defs/match/$defs/header/$defs/match": close({
-		range?: matchN(1, [_#defs."/$defs/spec/$defs/http_route/$defs/match/$defs/header/$defs/match/$defs/range", list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/http_route/$defs/match/$defs/header/$defs/match/$defs/range"]])
+		range?: matchN(1, [
+			_#defs."/$defs/spec/$defs/http_route/$defs/match/$defs/header/$defs/match/$defs/range",
+			list.MaxItems(1) & [
+				..._#defs."/$defs/spec/$defs/http_route/$defs/match/$defs/header/$defs/match/$defs/range"
+			],
+		])
 		exact?:  string
 		prefix?: string
 		regex?:  string
@@ -245,19 +376,25 @@ aws_appmesh_route: {
 	})
 
 	_#defs: "/$defs/spec/$defs/http_route/$defs/match/$defs/query_parameter": close({
-		match?: matchN(1, [_#defs."/$defs/spec/$defs/http_route/$defs/match/$defs/query_parameter/$defs/match", list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/http_route/$defs/match/$defs/query_parameter/$defs/match"]])
+		match?: matchN(1, [
+			_#defs."/$defs/spec/$defs/http_route/$defs/match/$defs/query_parameter/$defs/match",
+			list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/http_route/$defs/match/$defs/query_parameter/$defs/match"],
+		])
 		name!: string
 	})
 
-	_#defs: "/$defs/spec/$defs/http_route/$defs/match/$defs/query_parameter/$defs/match": close({
-		exact?: string
-	})
+	_#defs: "/$defs/spec/$defs/http_route/$defs/match/$defs/query_parameter/$defs/match": close({exact?: string})
 
 	_#defs: "/$defs/spec/$defs/http_route/$defs/retry_policy": close({
-		per_retry_timeout!: matchN(1, [_#defs."/$defs/spec/$defs/http_route/$defs/retry_policy/$defs/per_retry_timeout", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/spec/$defs/http_route/$defs/retry_policy/$defs/per_retry_timeout"]])
+		per_retry_timeout!: matchN(1, [
+			_#defs."/$defs/spec/$defs/http_route/$defs/retry_policy/$defs/per_retry_timeout",
+			list.MaxItems(1) & list.MinItems(1) & [
+				..._#defs."/$defs/spec/$defs/http_route/$defs/retry_policy/$defs/per_retry_timeout"
+			],
+		])
 		http_retry_events?: [...string]
-		max_retries!: number
-		tcp_retry_events?: [...string]
+		max_retries!:       number
+		tcp_retry_events?:  [...string]
 	})
 
 	_#defs: "/$defs/spec/$defs/http_route/$defs/retry_policy/$defs/per_retry_timeout": close({
@@ -266,8 +403,14 @@ aws_appmesh_route: {
 	})
 
 	_#defs: "/$defs/spec/$defs/http_route/$defs/timeout": close({
-		idle?: matchN(1, [_#defs."/$defs/spec/$defs/http_route/$defs/timeout/$defs/idle", list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/http_route/$defs/timeout/$defs/idle"]])
-		per_request?: matchN(1, [_#defs."/$defs/spec/$defs/http_route/$defs/timeout/$defs/per_request", list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/http_route/$defs/timeout/$defs/per_request"]])
+		idle?: matchN(1, [
+			_#defs."/$defs/spec/$defs/http_route/$defs/timeout/$defs/idle",
+			list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/http_route/$defs/timeout/$defs/idle"],
+		])
+		per_request?: matchN(1, [
+			_#defs."/$defs/spec/$defs/http_route/$defs/timeout/$defs/per_request",
+			list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/http_route/$defs/timeout/$defs/per_request"],
+		])
 	})
 
 	_#defs: "/$defs/spec/$defs/http_route/$defs/timeout/$defs/idle": close({
@@ -281,13 +424,27 @@ aws_appmesh_route: {
 	})
 
 	_#defs: "/$defs/spec/$defs/tcp_route": close({
-		action!: matchN(1, [_#defs."/$defs/spec/$defs/tcp_route/$defs/action", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/spec/$defs/tcp_route/$defs/action"]])
-		match?: matchN(1, [_#defs."/$defs/spec/$defs/tcp_route/$defs/match", list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/tcp_route/$defs/match"]])
-		timeout?: matchN(1, [_#defs."/$defs/spec/$defs/tcp_route/$defs/timeout", list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/tcp_route/$defs/timeout"]])
+		action!: matchN(1, [
+			_#defs."/$defs/spec/$defs/tcp_route/$defs/action",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/spec/$defs/tcp_route/$defs/action"],
+		])
+		match?: matchN(1, [
+			_#defs."/$defs/spec/$defs/tcp_route/$defs/match",
+			list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/tcp_route/$defs/match"],
+		])
+		timeout?: matchN(1, [
+			_#defs."/$defs/spec/$defs/tcp_route/$defs/timeout",
+			list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/tcp_route/$defs/timeout"],
+		])
 	})
 
 	_#defs: "/$defs/spec/$defs/tcp_route/$defs/action": close({
-		weighted_target!: matchN(1, [_#defs."/$defs/spec/$defs/tcp_route/$defs/action/$defs/weighted_target", list.MaxItems(10) & [_, ...] & [..._#defs."/$defs/spec/$defs/tcp_route/$defs/action/$defs/weighted_target"]])
+		weighted_target!: matchN(1, [
+			_#defs."/$defs/spec/$defs/tcp_route/$defs/action/$defs/weighted_target",
+			list.MaxItems(10) & list.MinItems(1) & [
+				..._#defs."/$defs/spec/$defs/tcp_route/$defs/action/$defs/weighted_target"
+			],
+		])
 	})
 
 	_#defs: "/$defs/spec/$defs/tcp_route/$defs/action/$defs/weighted_target": close({
@@ -296,12 +453,13 @@ aws_appmesh_route: {
 		weight!:       number
 	})
 
-	_#defs: "/$defs/spec/$defs/tcp_route/$defs/match": close({
-		port?: number
-	})
+	_#defs: "/$defs/spec/$defs/tcp_route/$defs/match": close({port?: number})
 
 	_#defs: "/$defs/spec/$defs/tcp_route/$defs/timeout": close({
-		idle?: matchN(1, [_#defs."/$defs/spec/$defs/tcp_route/$defs/timeout/$defs/idle", list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/tcp_route/$defs/timeout/$defs/idle"]])
+		idle?: matchN(1, [
+			_#defs."/$defs/spec/$defs/tcp_route/$defs/timeout/$defs/idle",
+			list.MaxItems(1) & [..._#defs."/$defs/spec/$defs/tcp_route/$defs/timeout/$defs/idle"],
+		])
 	})
 
 	_#defs: "/$defs/spec/$defs/tcp_route/$defs/timeout/$defs/idle": close({

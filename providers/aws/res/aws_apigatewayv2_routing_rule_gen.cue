@@ -4,8 +4,8 @@ aws_apigatewayv2_routing_rule: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_apigatewayv2_routing_rule")
 	close({
-		action?: matchN(1, [#action, [...#action]])
-		condition?: matchN(1, [#condition, [...#condition]])
+		action?:      matchN(1, [#action, [...#action]])
+		condition?:   matchN(1, [#condition, [...#condition]])
 		domain_name!: string
 
 		// Region where this resource will be
@@ -23,8 +23,14 @@ aws_apigatewayv2_routing_rule: {
 	})
 
 	#condition: close({
-		match_base_paths?: matchN(1, [_#defs."/$defs/condition/$defs/match_base_paths", [..._#defs."/$defs/condition/$defs/match_base_paths"]])
-		match_headers?: matchN(1, [_#defs."/$defs/condition/$defs/match_headers", [..._#defs."/$defs/condition/$defs/match_headers"]])
+		match_base_paths?: matchN(1, [
+			_#defs."/$defs/condition/$defs/match_base_paths",
+			[..._#defs."/$defs/condition/$defs/match_base_paths"],
+		])
+		match_headers?: matchN(1, [
+			_#defs."/$defs/condition/$defs/match_headers",
+			[..._#defs."/$defs/condition/$defs/match_headers"],
+		])
 	})
 
 	_#defs: "/$defs/action/$defs/invoke_api": close({
@@ -33,12 +39,13 @@ aws_apigatewayv2_routing_rule: {
 		strip_base_path?: bool
 	})
 
-	_#defs: "/$defs/condition/$defs/match_base_paths": close({
-		any_of!: [...string]
-	})
+	_#defs: "/$defs/condition/$defs/match_base_paths": close({any_of!: [...string]})
 
 	_#defs: "/$defs/condition/$defs/match_headers": close({
-		any_of?: matchN(1, [_#defs."/$defs/condition/$defs/match_headers/$defs/any_of", [..._#defs."/$defs/condition/$defs/match_headers/$defs/any_of"]])
+		any_of?: matchN(1, [
+			_#defs."/$defs/condition/$defs/match_headers/$defs/any_of",
+			[..._#defs."/$defs/condition/$defs/match_headers/$defs/any_of"],
+		])
 	})
 
 	_#defs: "/$defs/condition/$defs/match_headers/$defs/any_of": close({

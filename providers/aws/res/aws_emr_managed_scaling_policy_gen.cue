@@ -1,11 +1,13 @@
 package res
 
+import "list"
+
 aws_emr_managed_scaling_policy: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_emr_managed_scaling_policy")
 	close({
-		compute_limits!: matchN(1, [#compute_limits, [_, ...] & [...#compute_limits]])
-		cluster_id!: string
+		compute_limits!: matchN(1, [#compute_limits, list.MinItems(1) & [...#compute_limits]])
+		cluster_id!:     string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

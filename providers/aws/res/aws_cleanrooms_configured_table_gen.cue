@@ -6,8 +6,8 @@ aws_cleanrooms_configured_table: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_cleanrooms_configured_table")
 	close({
-		table_reference!: matchN(1, [#table_reference, list.MaxItems(1) & [_, ...] & [...#table_reference]])
-		timeouts?: #timeouts
+		table_reference!: matchN(1, [#table_reference, list.MaxItems(1) & list.MinItems(1) & [...#table_reference]])
+		timeouts?:        #timeouts
 		allowed_columns!: [...string]
 
 		// Region where this resource will be

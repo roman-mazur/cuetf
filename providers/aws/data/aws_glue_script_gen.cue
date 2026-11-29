@@ -1,12 +1,14 @@
 package data
 
+import "list"
+
 aws_glue_script: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_glue_script")
 	close({
-		dag_edge!: matchN(1, [#dag_edge, [_, ...] & [...#dag_edge]])
-		dag_node!: matchN(1, [#dag_node, [_, ...] & [...#dag_node]])
-		id?: string
+		dag_edge!: matchN(1, [#dag_edge, list.MinItems(1) & [...#dag_edge]])
+		dag_node!: matchN(1, [#dag_node, list.MinItems(1) & [...#dag_node]])
+		id?:       string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -25,7 +27,10 @@ aws_glue_script: {
 	})
 
 	#dag_node: close({
-		args!: matchN(1, [_#defs."/$defs/dag_node/$defs/args", [_, ...] & [..._#defs."/$defs/dag_node/$defs/args"]])
+		args!: matchN(1, [
+			_#defs."/$defs/dag_node/$defs/args",
+			list.MinItems(1) & [..._#defs."/$defs/dag_node/$defs/args"],
+		])
 		id!:          string
 		line_number?: number
 		node_type!:   string

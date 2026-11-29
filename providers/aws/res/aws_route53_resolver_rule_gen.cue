@@ -5,8 +5,8 @@ aws_route53_resolver_rule: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_route53_resolver_rule")
 	close({
 		target_ip?: matchN(1, [#target_ip, [...#target_ip]])
-		timeouts?: #timeouts
-		arn?:      string
+		timeouts?:  #timeouts
+		arn?:       string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

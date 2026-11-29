@@ -5,7 +5,7 @@ aws_secretsmanager_secret: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_secretsmanager_secret")
 	close({
 		replica?: matchN(1, [#replica, [...#replica]])
-		arn?: string
+		arn?:     string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

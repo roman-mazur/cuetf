@@ -4,12 +4,12 @@ aws_eks_node_group: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_eks_node_group")
 	close({
-		ami_type?:      string
-		arn?:           string
-		capacity_type?: string
-		cluster_name!:  string
-		disk_size?:     number
-		id?:            string
+		ami_type?:       string
+		arn?:            string
+		capacity_type?:  string
+		cluster_name!:   string
+		disk_size?:      number
+		id?:             string
 		instance_types?: [...string]
 		labels?: [string]: string
 		launch_template?: [...close({
@@ -27,13 +27,11 @@ aws_eks_node_group: {
 		region?:          string
 		release_version?: string
 		remote_access?: [...close({
-			ec2_ssh_key?: string
+			ec2_ssh_key?:               string
 			source_security_group_ids?: [...string]
 		})]
 		resources?: [...close({
-			autoscaling_groups?: [...close({
-				name?: string
-			})]
+			autoscaling_groups?:              [...close({name?: string})]
 			remote_access_security_group_id?: string
 		})]
 		scaling_config?: [...close({
@@ -41,7 +39,7 @@ aws_eks_node_group: {
 			max_size?:     number
 			min_size?:     number
 		})]
-		status?: string
+		status?:     string
 		subnet_ids?: [...string]
 		tags?: [string]: string
 		taints?: [...close({

@@ -7,6 +7,6 @@ aws_route53_delegation_set: {
 		arn?:              string
 		caller_reference?: string
 		id!:               string
-		name_servers?: [...string]
+		name_servers?:     [...string]
 	})
 }

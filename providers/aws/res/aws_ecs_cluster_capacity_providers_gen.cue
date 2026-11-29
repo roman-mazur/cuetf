@@ -4,7 +4,10 @@ aws_ecs_cluster_capacity_providers: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_ecs_cluster_capacity_providers")
 	close({
-		default_capacity_provider_strategy?: matchN(1, [#default_capacity_provider_strategy, [...#default_capacity_provider_strategy]])
+		default_capacity_provider_strategy?: matchN(1, [
+			#default_capacity_provider_strategy,
+			[...#default_capacity_provider_strategy],
+		])
 		capacity_providers?: [...string]
 
 		// Region where this resource will be

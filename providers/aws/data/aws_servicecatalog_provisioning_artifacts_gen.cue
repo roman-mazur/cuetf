@@ -25,7 +25,5 @@ aws_servicecatalog_provisioning_artifacts: {
 		})]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

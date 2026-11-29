@@ -6,16 +6,16 @@ aws_budgets_budget_action: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_budgets_budget_action")
 	close({
-		action_threshold!: matchN(1, [#action_threshold, list.MaxItems(1) & [_, ...] & [...#action_threshold]])
-		definition!: matchN(1, [#definition, list.MaxItems(1) & [_, ...] & [...#definition]])
-		subscriber!: matchN(1, [#subscriber, list.MaxItems(11) & [_, ...] & [...#subscriber]])
-		timeouts?:           #timeouts
-		account_id?:         string
-		action_id?:          string
-		action_type!:        string
-		approval_model!:     string
-		arn?:                string
-		budget_name!:        string
+		action_threshold!: matchN(1, [#action_threshold, list.MaxItems(1) & list.MinItems(1) & [...#action_threshold]])
+		definition!:       matchN(1, [#definition, list.MaxItems(1) & list.MinItems(1) & [...#definition]])
+		subscriber!:       matchN(1, [#subscriber, list.MaxItems(11) & list.MinItems(1) & [...#subscriber]])
+		timeouts?:         #timeouts
+		account_id?:       string
+		action_id?:        string
+		action_type!:      string
+		approval_model!:   string
+		arn?:              string
+		budget_name!:      string
 		execution_role_arn!: string
 		id?:                 string
 		notification_type!:  string
@@ -30,9 +30,18 @@ aws_budgets_budget_action: {
 	})
 
 	#definition: close({
-		iam_action_definition?: matchN(1, [_#defs."/$defs/definition/$defs/iam_action_definition", list.MaxItems(1) & [..._#defs."/$defs/definition/$defs/iam_action_definition"]])
-		scp_action_definition?: matchN(1, [_#defs."/$defs/definition/$defs/scp_action_definition", list.MaxItems(1) & [..._#defs."/$defs/definition/$defs/scp_action_definition"]])
-		ssm_action_definition?: matchN(1, [_#defs."/$defs/definition/$defs/ssm_action_definition", list.MaxItems(1) & [..._#defs."/$defs/definition/$defs/ssm_action_definition"]])
+		iam_action_definition?: matchN(1, [
+			_#defs."/$defs/definition/$defs/iam_action_definition",
+			list.MaxItems(1) & [..._#defs."/$defs/definition/$defs/iam_action_definition"],
+		])
+		scp_action_definition?: matchN(1, [
+			_#defs."/$defs/definition/$defs/scp_action_definition",
+			list.MaxItems(1) & [..._#defs."/$defs/definition/$defs/scp_action_definition"],
+		])
+		ssm_action_definition?: matchN(1, [
+			_#defs."/$defs/definition/$defs/ssm_action_definition",
+			list.MaxItems(1) & [..._#defs."/$defs/definition/$defs/ssm_action_definition"],
+		])
 	})
 
 	#subscriber: close({
@@ -47,20 +56,20 @@ aws_budgets_budget_action: {
 	})
 
 	_#defs: "/$defs/definition/$defs/iam_action_definition": close({
-		groups?: [...string]
+		groups?:     [...string]
 		policy_arn!: string
-		roles?: [...string]
-		users?: [...string]
+		roles?:      [...string]
+		users?:      [...string]
 	})
 
 	_#defs: "/$defs/definition/$defs/scp_action_definition": close({
-		policy_id!: string
+		policy_id!:  string
 		target_ids!: [...string]
 	})
 
 	_#defs: "/$defs/definition/$defs/ssm_action_definition": close({
 		action_sub_type!: string
-		instance_ids!: [...string]
-		region!: string
+		instance_ids!:    [...string]
+		region!:          string
 	})
 }

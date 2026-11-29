@@ -5,8 +5,8 @@ aws_ecs_express_gateway_service: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_ecs_express_gateway_service")
 	close({
 		primary_container?: matchN(1, [#primary_container, [...#primary_container]])
-		timeouts?: #timeouts
-		cluster?:  string
+		timeouts?:          #timeouts
+		cluster?:           string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -25,7 +25,7 @@ aws_ecs_express_gateway_service: {
 		memory?: string
 		network_configuration?: [...close({
 			security_groups?: [...string]
-			subnets?: [...string]
+			subnets?:         [...string]
 		})]
 		scaling_target?: [...close({
 			auto_scaling_metric?:       string
@@ -43,14 +43,23 @@ aws_ecs_express_gateway_service: {
 	})
 
 	#primary_container: close({
-		environment?: matchN(1, [_#defs."/$defs/primary_container/$defs/environment", [..._#defs."/$defs/primary_container/$defs/environment"]])
-		repository_credentials?: matchN(1, [_#defs."/$defs/primary_container/$defs/repository_credentials", [..._#defs."/$defs/primary_container/$defs/repository_credentials"]])
-		secret?: matchN(1, [_#defs."/$defs/primary_container/$defs/secret", [..._#defs."/$defs/primary_container/$defs/secret"]])
+		environment?: matchN(1, [
+			_#defs."/$defs/primary_container/$defs/environment",
+			[..._#defs."/$defs/primary_container/$defs/environment"],
+		])
+		repository_credentials?: matchN(1, [
+			_#defs."/$defs/primary_container/$defs/repository_credentials",
+			[..._#defs."/$defs/primary_container/$defs/repository_credentials"],
+		])
+		secret?: matchN(1, [
+			_#defs."/$defs/primary_container/$defs/secret",
+			[..._#defs."/$defs/primary_container/$defs/secret"],
+		])
 		aws_logs_configuration?: [...close({
 			log_group?:         string
 			log_stream_prefix?: string
 		})]
-		command?: [...string]
+		command?:        [...string]
 		container_port?: number
 		image!:          string
 	})
@@ -82,9 +91,7 @@ aws_ecs_express_gateway_service: {
 		value!: string
 	})
 
-	_#defs: "/$defs/primary_container/$defs/repository_credentials": close({
-		credentials_parameter!: string
-	})
+	_#defs: "/$defs/primary_container/$defs/repository_credentials": close({credentials_parameter!: string})
 
 	_#defs: "/$defs/primary_container/$defs/secret": close({
 		name!:       string

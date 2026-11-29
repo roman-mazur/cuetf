@@ -31,7 +31,7 @@ aws_db_proxy: {
 		role_arn?:                       string
 		target_connection_network_type?: string
 		vpc_id?:                         string
-		vpc_security_group_ids?: [...string]
-		vpc_subnet_ids?: [...string]
+		vpc_security_group_ids?:         [...string]
+		vpc_subnet_ids?:                 [...string]
 	})
 }

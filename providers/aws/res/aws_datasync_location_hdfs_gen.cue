@@ -6,9 +6,9 @@ aws_datasync_location_hdfs: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_datasync_location_hdfs")
 	close({
-		name_node!: matchN(1, [#name_node, [_, ...] & [...#name_node]])
+		name_node!:         matchN(1, [#name_node, list.MinItems(1) & [...#name_node]])
 		qop_configuration?: matchN(1, [#qop_configuration, list.MaxItems(1) & [...#qop_configuration]])
-		agent_arns!: [...string]
+		agent_arns!:        [...string]
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

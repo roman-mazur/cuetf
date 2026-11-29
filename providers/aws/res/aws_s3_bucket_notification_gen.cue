@@ -5,9 +5,9 @@ aws_s3_bucket_notification: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_s3_bucket_notification")
 	close({
 		lambda_function?: matchN(1, [#lambda_function, [...#lambda_function]])
-		queue?: matchN(1, [#queue, [...#queue]])
-		topic?: matchN(1, [#topic, [...#topic]])
-		bucket!: string
+		queue?:           matchN(1, [#queue, [...#queue]])
+		topic?:           matchN(1, [#topic, [...#topic]])
+		bucket!:          string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -19,7 +19,7 @@ aws_s3_bucket_notification: {
 	})
 
 	#lambda_function: close({
-		events!: [...string]
+		events!:              [...string]
 		filter_prefix?:       string
 		filter_suffix?:       string
 		id?:                  string
@@ -27,7 +27,7 @@ aws_s3_bucket_notification: {
 	})
 
 	#queue: close({
-		events!: [...string]
+		events!:        [...string]
 		filter_prefix?: string
 		filter_suffix?: string
 		id?:            string
@@ -35,7 +35,7 @@ aws_s3_bucket_notification: {
 	})
 
 	#topic: close({
-		events!: [...string]
+		events!:        [...string]
 		filter_prefix?: string
 		filter_suffix?: string
 		id?:            string

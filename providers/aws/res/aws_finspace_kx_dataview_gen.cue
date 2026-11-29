@@ -5,8 +5,8 @@ aws_finspace_kx_dataview: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_finspace_kx_dataview")
 	close({
 		segment_configurations?: matchN(1, [#segment_configurations, [...#segment_configurations]])
-		timeouts?: #timeouts
-		arn?:      string
+		timeouts?:               #timeouts
+		arn?:                    string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -31,7 +31,7 @@ aws_finspace_kx_dataview: {
 	})
 
 	#segment_configurations: close({
-		db_paths!: [...string]
+		db_paths!:    [...string]
 		on_demand?:   bool
 		volume_name!: string
 	})

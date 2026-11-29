@@ -5,10 +5,8 @@ aws_mq_broker_engine_types: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_mq_broker_engine_types")
 	close({
 		broker_engine_types?: [...close({
-			engine_type?: string
-			engine_versions?: [...close({
-				name?: string
-			})]
+			engine_type?:     string
+			engine_versions?: [...close({name?: string})]
 		})]
 		engine_type?: string
 		id?:          string

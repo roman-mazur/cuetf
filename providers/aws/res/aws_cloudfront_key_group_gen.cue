@@ -7,7 +7,7 @@ aws_cloudfront_key_group: {
 		comment?: string
 		etag?:    string
 		id?:      string
-		items!: [...string]
-		name!: string
+		items!:   [...string]
+		name!:    string
 	})
 }

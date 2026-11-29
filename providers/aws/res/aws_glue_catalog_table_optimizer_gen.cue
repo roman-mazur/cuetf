@@ -5,7 +5,7 @@ aws_glue_catalog_table_optimizer: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_glue_catalog_table_optimizer")
 	close({
 		configuration?: matchN(1, [#configuration, [...#configuration]])
-		catalog_id!: string
+		catalog_id!:    string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -18,15 +18,27 @@ aws_glue_catalog_table_optimizer: {
 	})
 
 	#configuration: close({
-		compaction_configuration?: matchN(1, [_#defs."/$defs/configuration/$defs/compaction_configuration", [..._#defs."/$defs/configuration/$defs/compaction_configuration"]])
-		orphan_file_deletion_configuration?: matchN(1, [_#defs."/$defs/configuration/$defs/orphan_file_deletion_configuration", [..._#defs."/$defs/configuration/$defs/orphan_file_deletion_configuration"]])
-		retention_configuration?: matchN(1, [_#defs."/$defs/configuration/$defs/retention_configuration", [..._#defs."/$defs/configuration/$defs/retention_configuration"]])
+		compaction_configuration?: matchN(1, [
+			_#defs."/$defs/configuration/$defs/compaction_configuration",
+			[..._#defs."/$defs/configuration/$defs/compaction_configuration"],
+		])
+		orphan_file_deletion_configuration?: matchN(1, [
+			_#defs."/$defs/configuration/$defs/orphan_file_deletion_configuration",
+			[..._#defs."/$defs/configuration/$defs/orphan_file_deletion_configuration"],
+		])
+		retention_configuration?: matchN(1, [
+			_#defs."/$defs/configuration/$defs/retention_configuration",
+			[..._#defs."/$defs/configuration/$defs/retention_configuration"],
+		])
 		enabled!:  bool
 		role_arn!: string
 	})
 
 	_#defs: "/$defs/configuration/$defs/compaction_configuration": close({
-		iceberg_configuration?: matchN(1, [_#defs."/$defs/configuration/$defs/compaction_configuration/$defs/iceberg_configuration", [..._#defs."/$defs/configuration/$defs/compaction_configuration/$defs/iceberg_configuration"]])
+		iceberg_configuration?: matchN(1, [
+			_#defs."/$defs/configuration/$defs/compaction_configuration/$defs/iceberg_configuration",
+			[..._#defs."/$defs/configuration/$defs/compaction_configuration/$defs/iceberg_configuration"],
+		])
 	})
 
 	_#defs: "/$defs/configuration/$defs/compaction_configuration/$defs/iceberg_configuration": close({
@@ -36,7 +48,10 @@ aws_glue_catalog_table_optimizer: {
 	})
 
 	_#defs: "/$defs/configuration/$defs/orphan_file_deletion_configuration": close({
-		iceberg_configuration?: matchN(1, [_#defs."/$defs/configuration/$defs/orphan_file_deletion_configuration/$defs/iceberg_configuration", [..._#defs."/$defs/configuration/$defs/orphan_file_deletion_configuration/$defs/iceberg_configuration"]])
+		iceberg_configuration?: matchN(1, [
+			_#defs."/$defs/configuration/$defs/orphan_file_deletion_configuration/$defs/iceberg_configuration",
+			[..._#defs."/$defs/configuration/$defs/orphan_file_deletion_configuration/$defs/iceberg_configuration"],
+		])
 	})
 
 	_#defs: "/$defs/configuration/$defs/orphan_file_deletion_configuration/$defs/iceberg_configuration": close({
@@ -46,7 +61,10 @@ aws_glue_catalog_table_optimizer: {
 	})
 
 	_#defs: "/$defs/configuration/$defs/retention_configuration": close({
-		iceberg_configuration?: matchN(1, [_#defs."/$defs/configuration/$defs/retention_configuration/$defs/iceberg_configuration", [..._#defs."/$defs/configuration/$defs/retention_configuration/$defs/iceberg_configuration"]])
+		iceberg_configuration?: matchN(1, [
+			_#defs."/$defs/configuration/$defs/retention_configuration/$defs/iceberg_configuration",
+			[..._#defs."/$defs/configuration/$defs/retention_configuration/$defs/iceberg_configuration"],
+		])
 	})
 
 	_#defs: "/$defs/configuration/$defs/retention_configuration/$defs/iceberg_configuration": close({

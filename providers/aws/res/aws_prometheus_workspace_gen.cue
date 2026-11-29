@@ -7,7 +7,7 @@ aws_prometheus_workspace: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_prometheus_workspace")
 	close({
 		logging_configuration?: matchN(1, [#logging_configuration, list.MaxItems(1) & [...#logging_configuration]])
-		alias?: string
+		alias?:                 string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -22,7 +22,5 @@ aws_prometheus_workspace: {
 		tags_all?: [string]: string
 	})
 
-	#logging_configuration: close({
-		log_group_arn!: string
-	})
+	#logging_configuration: close({log_group_arn!: string})
 }

@@ -5,7 +5,7 @@ aws_workspacesweb_user_access_logging_settings: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_workspacesweb_user_access_logging_settings")
 	close({
 		associated_portal_arns?: [...string]
-		kinesis_stream_arn!: string
+		kinesis_stream_arn!:     string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

@@ -6,7 +6,10 @@ aws_keyspaces_keyspace: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_keyspaces_keyspace")
 	close({
-		replication_specification?: matchN(1, [#replication_specification, list.MaxItems(1) & [...#replication_specification]])
+		replication_specification?: matchN(1, [
+			#replication_specification,
+			list.MaxItems(1) & [...#replication_specification],
+		])
 		timeouts?: #timeouts
 		arn?:      string
 
@@ -22,7 +25,7 @@ aws_keyspaces_keyspace: {
 	})
 
 	#replication_specification: close({
-		region_list?: [...string]
+		region_list?:          [...string]
 		replication_strategy?: string
 	})
 

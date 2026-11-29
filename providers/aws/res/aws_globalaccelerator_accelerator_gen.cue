@@ -6,7 +6,7 @@ aws_globalaccelerator_accelerator: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_globalaccelerator_accelerator")
 	close({
-		attributes?: matchN(1, [#attributes, list.MaxItems(1) & [...#attributes]])
+		attributes?:          matchN(1, [#attributes, list.MaxItems(1) & [...#attributes]])
 		timeouts?:            #timeouts
 		arn?:                 string
 		dns_name?:            string
@@ -15,10 +15,10 @@ aws_globalaccelerator_accelerator: {
 		hosted_zone_id?:      string
 		id?:                  string
 		ip_address_type?:     string
-		ip_addresses?: [...string]
+		ip_addresses?:        [...string]
 		ip_sets?: [...close({
 			ip_addresses?: [...string]
-			ip_family?: string
+			ip_family?:    string
 		})]
 		name!: string
 		tags?: [string]:     string

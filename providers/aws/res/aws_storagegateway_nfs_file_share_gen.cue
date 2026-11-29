@@ -15,10 +15,10 @@ aws_storagegateway_nfs_file_share: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?:                string
-		audit_destination_arn?: string
-		bucket_region?:         string
-		client_list!: [...string]
+		region?:                  string
+		audit_destination_arn?:   string
+		bucket_region?:           string
+		client_list!:             [...string]
 		default_storage_class?:   string
 		file_share_name?:         string
 		fileshare_id?:            string
@@ -40,9 +40,7 @@ aws_storagegateway_nfs_file_share: {
 		vpc_endpoint_dns_name?: string
 	})
 
-	#cache_attributes: close({
-		cache_stale_timeout_in_seconds?: number
-	})
+	#cache_attributes: close({cache_stale_timeout_in_seconds?: number})
 
 	#nfs_file_share_defaults: close({
 		directory_mode?: string

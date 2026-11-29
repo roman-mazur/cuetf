@@ -9,22 +9,22 @@ aws_networkmanager_core_network: {
 		created_at?:      string
 		description?:     string
 		edges?: [...close({
-			asn?:           number
-			edge_location?: string
+			asn?:                number
+			edge_location?:      string
 			inside_cidr_blocks?: [...string]
 		})]
 		global_network_id?: string
 		network_function_groups?: [...close({
 			edge_locations?: [...string]
-			name?: string
+			name?:           string
 			segments?: [...close({
-				send_to?: [...string]
+				send_to?:  [...string]
 				send_via?: [...string]
 			})]
 		})]
 		segments?: [...close({
-			edge_locations?: [...string]
-			name?: string
+			edge_locations?:  [...string]
+			name?:            string
 			shared_segments?: [...string]
 		})]
 		state?: string

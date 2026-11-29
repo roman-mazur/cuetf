@@ -79,16 +79,12 @@ aws_odb_cloud_autonomous_vm_cluster: {
 
 		// The maintenance window for the Autonomous VM cluster.
 		maintenance_window?: [...close({
-			days_of_week?: [...close({
-				name?: string
-			})]
-			hours_of_day?: [...number]
+			days_of_week?:       [...close({name?: string})]
+			hours_of_day?:       [...number]
 			lead_time_in_weeks?: number
-			months?: [...close({
-				name?: string
-			})]
-			preference?: string
-			weeks_of_month?: [...number]
+			months?:             [...close({name?: string})]
+			preference?:         string
+			weeks_of_month?:     [...number]
 		})]
 
 		// The minimum value to which you can scale down the maximum number of Autonomous CDBs.

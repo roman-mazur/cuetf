@@ -6,13 +6,13 @@ aws_sesv2_configuration_set: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_sesv2_configuration_set")
 	close({
-		delivery_options?: matchN(1, [#delivery_options, list.MaxItems(1) & [...#delivery_options]])
-		reputation_options?: matchN(1, [#reputation_options, list.MaxItems(1) & [...#reputation_options]])
-		sending_options?: matchN(1, [#sending_options, list.MaxItems(1) & [...#sending_options]])
+		delivery_options?:    matchN(1, [#delivery_options, list.MaxItems(1) & [...#delivery_options]])
+		reputation_options?:  matchN(1, [#reputation_options, list.MaxItems(1) & [...#reputation_options]])
+		sending_options?:     matchN(1, [#sending_options, list.MaxItems(1) & [...#sending_options]])
 		suppression_options?: matchN(1, [#suppression_options, list.MaxItems(1) & [...#suppression_options]])
-		tracking_options?: matchN(1, [#tracking_options, list.MaxItems(1) & [...#tracking_options]])
-		vdm_options?: matchN(1, [#vdm_options, list.MaxItems(1) & [...#vdm_options]])
-		arn?: string
+		tracking_options?:    matchN(1, [#tracking_options, list.MaxItems(1) & [...#tracking_options]])
+		vdm_options?:         matchN(1, [#vdm_options, list.MaxItems(1) & [...#vdm_options]])
+		arn?:                 string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -36,13 +36,9 @@ aws_sesv2_configuration_set: {
 		reputation_metrics_enabled?: bool
 	})
 
-	#sending_options: close({
-		sending_enabled?: bool
-	})
+	#sending_options: close({sending_enabled?: bool})
 
-	#suppression_options: close({
-		suppressed_reasons?: [...string]
-	})
+	#suppression_options: close({suppressed_reasons?: [...string]})
 
 	#tracking_options: close({
 		custom_redirect_domain!: string
@@ -50,15 +46,17 @@ aws_sesv2_configuration_set: {
 	})
 
 	#vdm_options: close({
-		dashboard_options?: matchN(1, [_#defs."/$defs/vdm_options/$defs/dashboard_options", list.MaxItems(1) & [..._#defs."/$defs/vdm_options/$defs/dashboard_options"]])
-		guardian_options?: matchN(1, [_#defs."/$defs/vdm_options/$defs/guardian_options", list.MaxItems(1) & [..._#defs."/$defs/vdm_options/$defs/guardian_options"]])
+		dashboard_options?: matchN(1, [
+			_#defs."/$defs/vdm_options/$defs/dashboard_options",
+			list.MaxItems(1) & [..._#defs."/$defs/vdm_options/$defs/dashboard_options"],
+		])
+		guardian_options?: matchN(1, [
+			_#defs."/$defs/vdm_options/$defs/guardian_options",
+			list.MaxItems(1) & [..._#defs."/$defs/vdm_options/$defs/guardian_options"],
+		])
 	})
 
-	_#defs: "/$defs/vdm_options/$defs/dashboard_options": close({
-		engagement_metrics?: string
-	})
+	_#defs: "/$defs/vdm_options/$defs/dashboard_options": close({engagement_metrics?: string})
 
-	_#defs: "/$defs/vdm_options/$defs/guardian_options": close({
-		optimized_shared_delivery?: string
-	})
+	_#defs: "/$defs/vdm_options/$defs/guardian_options": close({optimized_shared_delivery?: string})
 }

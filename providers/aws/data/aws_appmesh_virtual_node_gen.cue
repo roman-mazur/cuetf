@@ -28,28 +28,16 @@ aws_appmesh_virtual_node: {
 									certificate_chain?: string
 									private_key?:       string
 								})]
-								sds?: [...close({
-									secret_name?: string
-								})]
+								sds?: [...close({secret_name?: string})]
 							})]
 							enforce?: bool
-							ports?: [...number]
+							ports?:   [...number]
 							validation?: [...close({
-								subject_alternative_names?: [...close({
-									match?: [...close({
-										exact?: [...string]
-									})]
-								})]
+								subject_alternative_names?: [...close({match?: [...close({exact?: [...string]})]})]
 								trust?: [...close({
-									acm?: [...close({
-										certificate_authority_arns?: [...string]
-									})]
-									file?: [...close({
-										certificate_chain?: string
-									})]
-									sds?: [...close({
-										secret_name?: string
-									})]
+									acm?:  [...close({certificate_authority_arns?: [...string]})]
+									file?: [...close({certificate_chain?: string})]
+									sds?:  [...close({secret_name?: string})]
 								})]
 							})]
 						})]
@@ -65,28 +53,16 @@ aws_appmesh_virtual_node: {
 								certificate_chain?: string
 								private_key?:       string
 							})]
-							sds?: [...close({
-								secret_name?: string
-							})]
+							sds?: [...close({secret_name?: string})]
 						})]
 						enforce?: bool
-						ports?: [...number]
+						ports?:   [...number]
 						validation?: [...close({
-							subject_alternative_names?: [...close({
-								match?: [...close({
-									exact?: [...string]
-								})]
-							})]
+							subject_alternative_names?: [...close({match?: [...close({exact?: [...string]})]})]
 							trust?: [...close({
-								acm?: [...close({
-									certificate_authority_arns?: [...string]
-								})]
-								file?: [...close({
-									certificate_chain?: string
-								})]
-								sds?: [...close({
-									secret_name?: string
-								})]
+								acm?:  [...close({certificate_authority_arns?: [...string]})]
+								file?: [...close({certificate_chain?: string})]
+								sds?:  [...close({secret_name?: string})]
 							})]
 						})]
 					})]
@@ -94,19 +70,13 @@ aws_appmesh_virtual_node: {
 			})]
 			listener?: [...close({
 				connection_pool?: [...close({
-					grpc?: [...close({
-						max_requests?: number
-					})]
+					grpc?: [...close({max_requests?: number})]
 					http?: [...close({
 						max_connections?:      number
 						max_pending_requests?: number
 					})]
-					http2?: [...close({
-						max_requests?: number
-					})]
-					tcp?: [...close({
-						max_connections?: number
-					})]
+					http2?: [...close({max_requests?: number})]
+					tcp?:   [...close({max_connections?: number})]
 				})]
 				health_check?: [...close({
 					healthy_threshold?:   number
@@ -173,31 +143,19 @@ aws_appmesh_virtual_node: {
 				})]
 				tls?: [...close({
 					certificate?: [...close({
-						acm?: [...close({
-							certificate_arn?: string
-						})]
+						acm?: [...close({certificate_arn?: string})]
 						file?: [...close({
 							certificate_chain?: string
 							private_key?:       string
 						})]
-						sds?: [...close({
-							secret_name?: string
-						})]
+						sds?: [...close({secret_name?: string})]
 					})]
 					mode?: string
 					validation?: [...close({
-						subject_alternative_names?: [...close({
-							match?: [...close({
-								exact?: [...string]
-							})]
-						})]
+						subject_alternative_names?: [...close({match?: [...close({exact?: [...string]})]})]
 						trust?: [...close({
-							file?: [...close({
-								certificate_chain?: string
-							})]
-							sds?: [...close({
-								secret_name?: string
-							})]
+							file?: [...close({certificate_chain?: string})]
+							sds?:  [...close({secret_name?: string})]
 						})]
 					})]
 				})]

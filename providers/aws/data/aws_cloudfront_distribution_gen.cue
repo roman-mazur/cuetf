@@ -4,7 +4,7 @@ aws_cloudfront_distribution: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_cloudfront_distribution")
 	close({
-		aliases?: [...string]
+		aliases?:                        [...string]
 		anycast_ip_list_id?:             string
 		arn?:                            string
 		domain_name?:                    string

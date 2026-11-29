@@ -5,7 +5,7 @@ aws_cognito_identity_provider: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_cognito_identity_provider")
 	close({
 		attribute_mapping?: [string]: string
-		id?: string
+		id?:              string
 		idp_identifiers?: [...string]
 		provider_details!: [string]: string
 		provider_name!: string

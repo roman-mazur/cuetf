@@ -17,9 +17,9 @@ aws_vpclattice_resource_gateway: {
 		ipv4_addresses_per_eni?:         number
 		name!:                           string
 		resource_config_dns_resolution?: string
-		security_group_ids?: [...string]
-		status?: string
-		subnet_ids!: [...string]
+		security_group_ids?:             [...string]
+		status?:                         string
+		subnet_ids!:                     [...string]
 		tags?: [string]:     string
 		tags_all?: [string]: string
 		vpc_id!: string

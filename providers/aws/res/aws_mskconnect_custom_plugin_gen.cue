@@ -6,7 +6,7 @@ aws_mskconnect_custom_plugin: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_mskconnect_custom_plugin")
 	close({
-		location!: matchN(1, [#location, list.MaxItems(1) & [_, ...] & [...#location]])
+		location!: matchN(1, [#location, list.MaxItems(1) & list.MinItems(1) & [...#location]])
 		timeouts?: #timeouts
 		arn?:      string
 
@@ -26,7 +26,10 @@ aws_mskconnect_custom_plugin: {
 	})
 
 	#location: close({
-		s3!: matchN(1, [_#defs."/$defs/location/$defs/s3", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/location/$defs/s3"]])
+		s3!: matchN(1, [
+			_#defs."/$defs/location/$defs/s3",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/location/$defs/s3"],
+		])
 	})
 
 	#timeouts: close({

@@ -6,8 +6,8 @@ aws_appintegrations_event_integration: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_appintegrations_event_integration")
 	close({
-		event_filter!: matchN(1, [#event_filter, list.MaxItems(1) & [_, ...] & [...#event_filter]])
-		arn?: string
+		event_filter!: matchN(1, [#event_filter, list.MaxItems(1) & list.MinItems(1) & [...#event_filter]])
+		arn?:          string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -22,7 +22,5 @@ aws_appintegrations_event_integration: {
 		tags_all?: [string]: string
 	})
 
-	#event_filter: close({
-		source!: string
-	})
+	#event_filter: close({source!: string})
 }

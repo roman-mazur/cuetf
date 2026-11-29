@@ -6,7 +6,10 @@ aws_dynamodb_table_export: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_dynamodb_table_export")
 	close({
-		incremental_export_specification?: matchN(1, [#incremental_export_specification, list.MaxItems(1) & [...#incremental_export_specification]])
+		incremental_export_specification?: matchN(1, [
+			#incremental_export_specification,
+			list.MaxItems(1) & [...#incremental_export_specification],
+		])
 		timeouts?: #timeouts
 		arn?:      string
 

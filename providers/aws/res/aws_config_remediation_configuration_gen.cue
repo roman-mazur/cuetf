@@ -7,8 +7,8 @@ aws_config_remediation_configuration: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_config_remediation_configuration")
 	close({
 		execution_controls?: matchN(1, [#execution_controls, list.MaxItems(1) & [...#execution_controls]])
-		parameter?: matchN(1, [#parameter, list.MaxItems(25) & [...#parameter]])
-		arn?: string
+		parameter?:          matchN(1, [#parameter, list.MaxItems(25) & [...#parameter]])
+		arn?:                string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -27,14 +27,17 @@ aws_config_remediation_configuration: {
 	})
 
 	#execution_controls: close({
-		ssm_controls?: matchN(1, [_#defs."/$defs/execution_controls/$defs/ssm_controls", list.MaxItems(1) & [..._#defs."/$defs/execution_controls/$defs/ssm_controls"]])
+		ssm_controls?: matchN(1, [
+			_#defs."/$defs/execution_controls/$defs/ssm_controls",
+			list.MaxItems(1) & [..._#defs."/$defs/execution_controls/$defs/ssm_controls"],
+		])
 	})
 
 	#parameter: close({
 		name!:           string
 		resource_value?: string
 		static_value?:   string
-		static_values?: [...string]
+		static_values?:  [...string]
 	})
 
 	_#defs: "/$defs/execution_controls/$defs/ssm_controls": close({

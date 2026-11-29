@@ -16,7 +16,5 @@ aws_guardduty_invite_accepter: {
 		master_account_id!: string
 	})
 
-	#timeouts: close({
-		create?: string
-	})
+	#timeouts: close({create?: string})
 }

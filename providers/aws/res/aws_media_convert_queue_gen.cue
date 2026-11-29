@@ -6,7 +6,10 @@ aws_media_convert_queue: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_media_convert_queue")
 	close({
-		reservation_plan_settings?: matchN(1, [#reservation_plan_settings, list.MaxItems(1) & [...#reservation_plan_settings]])
+		reservation_plan_settings?: matchN(1, [
+			#reservation_plan_settings,
+			list.MaxItems(1) & [...#reservation_plan_settings],
+		])
 		arn?: string
 
 		// Region where this resource will be

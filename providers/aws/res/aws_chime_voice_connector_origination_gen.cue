@@ -6,7 +6,7 @@ aws_chime_voice_connector_origination: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_chime_voice_connector_origination")
 	close({
-		route!: matchN(1, [#route, list.MaxItems(20) & [_, ...] & [...#route]])
+		route!:    matchN(1, [#route, list.MaxItems(20) & list.MinItems(1) & [...#route]])
 		disabled?: bool
 
 		// Region where this resource will be

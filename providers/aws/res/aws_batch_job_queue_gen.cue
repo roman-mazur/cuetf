@@ -4,10 +4,10 @@ aws_batch_job_queue: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_batch_job_queue")
 	close({
-		compute_environment_order?: matchN(1, [#compute_environment_order, [...#compute_environment_order]])
+		compute_environment_order?:   matchN(1, [#compute_environment_order, [...#compute_environment_order]])
 		job_state_time_limit_action?: matchN(1, [#job_state_time_limit_action, [...#job_state_time_limit_action]])
-		timeouts?: #timeouts
-		arn?:      string
+		timeouts?:                    #timeouts
+		arn?:                         string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

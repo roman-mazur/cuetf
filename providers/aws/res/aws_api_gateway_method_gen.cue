@@ -4,13 +4,13 @@ aws_api_gateway_method: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_api_gateway_method")
 	close({
-		api_key_required?: bool
-		authorization!:    string
+		api_key_required?:     bool
+		authorization!:        string
 		authorization_scopes?: [...string]
-		authorizer_id?:  string
-		http_method!:    string
-		id?:             string
-		operation_name?: string
+		authorizer_id?:        string
+		http_method!:          string
+		id?:                   string
+		operation_name?:       string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

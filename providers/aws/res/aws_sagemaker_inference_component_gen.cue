@@ -5,11 +5,11 @@ aws_sagemaker_inference_component: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_sagemaker_inference_component")
 	close({
 		deployment_config?: matchN(1, [#deployment_config, [...#deployment_config]])
-		runtime_config?: matchN(1, [#runtime_config, [...#runtime_config]])
-		specification?: matchN(1, [#specification, [...#specification]])
-		specifications?: matchN(1, [#specifications, [...#specifications]])
-		timeouts?: #timeouts
-		arn?:      string
+		runtime_config?:    matchN(1, [#runtime_config, [...#runtime_config]])
+		specification?:     matchN(1, [#specification, [...#specification]])
+		specifications?:    matchN(1, [#specifications, [...#specifications]])
+		timeouts?:          #timeouts
+		arn?:               string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -29,8 +29,14 @@ aws_sagemaker_inference_component: {
 	})
 
 	#deployment_config: close({
-		auto_rollback_configuration?: matchN(1, [_#defs."/$defs/deployment_config/$defs/auto_rollback_configuration", [..._#defs."/$defs/deployment_config/$defs/auto_rollback_configuration"]])
-		rolling_update_policy?: matchN(1, [_#defs."/$defs/deployment_config/$defs/rolling_update_policy", [..._#defs."/$defs/deployment_config/$defs/rolling_update_policy"]])
+		auto_rollback_configuration?: matchN(1, [
+			_#defs."/$defs/deployment_config/$defs/auto_rollback_configuration",
+			[..._#defs."/$defs/deployment_config/$defs/auto_rollback_configuration"],
+		])
+		rolling_update_policy?: matchN(1, [
+			_#defs."/$defs/deployment_config/$defs/rolling_update_policy",
+			[..._#defs."/$defs/deployment_config/$defs/rolling_update_policy"],
+		])
 	})
 
 	#runtime_config: close({
@@ -44,22 +50,52 @@ aws_sagemaker_inference_component: {
 	})
 
 	#specification: close({
-		compute_resource_requirements?: matchN(1, [_#defs."/$defs/specification/$defs/compute_resource_requirements", [..._#defs."/$defs/specification/$defs/compute_resource_requirements"]])
-		container?: matchN(1, [_#defs."/$defs/specification/$defs/container", [..._#defs."/$defs/specification/$defs/container"]])
-		data_cache_config?: matchN(1, [_#defs."/$defs/specification/$defs/data_cache_config", [..._#defs."/$defs/specification/$defs/data_cache_config"]])
-		scheduling_config?: matchN(1, [_#defs."/$defs/specification/$defs/scheduling_config", [..._#defs."/$defs/specification/$defs/scheduling_config"]])
-		startup_parameters?: matchN(1, [_#defs."/$defs/specification/$defs/startup_parameters", [..._#defs."/$defs/specification/$defs/startup_parameters"]])
+		compute_resource_requirements?: matchN(1, [
+			_#defs."/$defs/specification/$defs/compute_resource_requirements",
+			[..._#defs."/$defs/specification/$defs/compute_resource_requirements"],
+		])
+		container?: matchN(1, [
+			_#defs."/$defs/specification/$defs/container",
+			[..._#defs."/$defs/specification/$defs/container"],
+		])
+		data_cache_config?: matchN(1, [
+			_#defs."/$defs/specification/$defs/data_cache_config",
+			[..._#defs."/$defs/specification/$defs/data_cache_config"],
+		])
+		scheduling_config?: matchN(1, [
+			_#defs."/$defs/specification/$defs/scheduling_config",
+			[..._#defs."/$defs/specification/$defs/scheduling_config"],
+		])
+		startup_parameters?: matchN(1, [
+			_#defs."/$defs/specification/$defs/startup_parameters",
+			[..._#defs."/$defs/specification/$defs/startup_parameters"],
+		])
 		base_inference_component_name?: string
 		instance_type?:                 string
 		model_name?:                    string
 	})
 
 	#specifications: close({
-		compute_resource_requirements?: matchN(1, [_#defs."/$defs/specifications/$defs/compute_resource_requirements", [..._#defs."/$defs/specifications/$defs/compute_resource_requirements"]])
-		container?: matchN(1, [_#defs."/$defs/specifications/$defs/container", [..._#defs."/$defs/specifications/$defs/container"]])
-		data_cache_config?: matchN(1, [_#defs."/$defs/specifications/$defs/data_cache_config", [..._#defs."/$defs/specifications/$defs/data_cache_config"]])
-		scheduling_config?: matchN(1, [_#defs."/$defs/specifications/$defs/scheduling_config", [..._#defs."/$defs/specifications/$defs/scheduling_config"]])
-		startup_parameters?: matchN(1, [_#defs."/$defs/specifications/$defs/startup_parameters", [..._#defs."/$defs/specifications/$defs/startup_parameters"]])
+		compute_resource_requirements?: matchN(1, [
+			_#defs."/$defs/specifications/$defs/compute_resource_requirements",
+			[..._#defs."/$defs/specifications/$defs/compute_resource_requirements"],
+		])
+		container?: matchN(1, [
+			_#defs."/$defs/specifications/$defs/container",
+			[..._#defs."/$defs/specifications/$defs/container"],
+		])
+		data_cache_config?: matchN(1, [
+			_#defs."/$defs/specifications/$defs/data_cache_config",
+			[..._#defs."/$defs/specifications/$defs/data_cache_config"],
+		])
+		scheduling_config?: matchN(1, [
+			_#defs."/$defs/specifications/$defs/scheduling_config",
+			[..._#defs."/$defs/specifications/$defs/scheduling_config"],
+		])
+		startup_parameters?: matchN(1, [
+			_#defs."/$defs/specifications/$defs/startup_parameters",
+			[..._#defs."/$defs/specifications/$defs/startup_parameters"],
+		])
 		base_inference_component_name?: string
 		instance_type?:                 string
 		model_name?:                    string
@@ -88,16 +124,23 @@ aws_sagemaker_inference_component: {
 	})
 
 	_#defs: "/$defs/deployment_config/$defs/auto_rollback_configuration": close({
-		alarms?: matchN(1, [_#defs."/$defs/deployment_config/$defs/auto_rollback_configuration/$defs/alarms", [..._#defs."/$defs/deployment_config/$defs/auto_rollback_configuration/$defs/alarms"]])
+		alarms?: matchN(1, [
+			_#defs."/$defs/deployment_config/$defs/auto_rollback_configuration/$defs/alarms",
+			[..._#defs."/$defs/deployment_config/$defs/auto_rollback_configuration/$defs/alarms"],
+		])
 	})
 
-	_#defs: "/$defs/deployment_config/$defs/auto_rollback_configuration/$defs/alarms": close({
-		alarm_name!: string
-	})
+	_#defs: "/$defs/deployment_config/$defs/auto_rollback_configuration/$defs/alarms": close({alarm_name!: string})
 
 	_#defs: "/$defs/deployment_config/$defs/rolling_update_policy": close({
-		maximum_batch_size?: matchN(1, [_#defs."/$defs/deployment_config/$defs/rolling_update_policy/$defs/maximum_batch_size", [..._#defs."/$defs/deployment_config/$defs/rolling_update_policy/$defs/maximum_batch_size"]])
-		rollback_maximum_batch_size?: matchN(1, [_#defs."/$defs/deployment_config/$defs/rolling_update_policy/$defs/rollback_maximum_batch_size", [..._#defs."/$defs/deployment_config/$defs/rolling_update_policy/$defs/rollback_maximum_batch_size"]])
+		maximum_batch_size?: matchN(1, [
+			_#defs."/$defs/deployment_config/$defs/rolling_update_policy/$defs/maximum_batch_size",
+			[..._#defs."/$defs/deployment_config/$defs/rolling_update_policy/$defs/maximum_batch_size"],
+		])
+		rollback_maximum_batch_size?: matchN(1, [
+			_#defs."/$defs/deployment_config/$defs/rolling_update_policy/$defs/rollback_maximum_batch_size",
+			[..._#defs."/$defs/deployment_config/$defs/rolling_update_policy/$defs/rollback_maximum_batch_size"],
+		])
 		maximum_execution_timeout_in_seconds?: number
 		wait_interval_in_seconds!:             number
 	})
@@ -120,7 +163,10 @@ aws_sagemaker_inference_component: {
 	})
 
 	_#defs: "/$defs/specification/$defs/container": close({
-		container_metrics_config?: matchN(1, [_#defs."/$defs/specification/$defs/container/$defs/container_metrics_config", [..._#defs."/$defs/specification/$defs/container/$defs/container_metrics_config"]])
+		container_metrics_config?: matchN(1, [
+			_#defs."/$defs/specification/$defs/container/$defs/container_metrics_config",
+			[..._#defs."/$defs/specification/$defs/container/$defs/container_metrics_config"],
+		])
 		artifact_url?: string
 		environment?: [string]: string
 		image?:          string
@@ -128,7 +174,10 @@ aws_sagemaker_inference_component: {
 	})
 
 	_#defs: "/$defs/specification/$defs/container/$defs/container_metrics_config": close({
-		metrics_endpoint?: matchN(1, [_#defs."/$defs/specification/$defs/container/$defs/container_metrics_config/$defs/metrics_endpoint", [..._#defs."/$defs/specification/$defs/container/$defs/container_metrics_config/$defs/metrics_endpoint"]])
+		metrics_endpoint?: matchN(1, [
+			_#defs."/$defs/specification/$defs/container/$defs/container_metrics_config/$defs/metrics_endpoint",
+			[..._#defs."/$defs/specification/$defs/container/$defs/container_metrics_config/$defs/metrics_endpoint"],
+		])
 	})
 
 	_#defs: "/$defs/specification/$defs/container/$defs/container_metrics_config/$defs/metrics_endpoint": close({
@@ -136,12 +185,13 @@ aws_sagemaker_inference_component: {
 		metrics_endpoint_path!:               string
 	})
 
-	_#defs: "/$defs/specification/$defs/data_cache_config": close({
-		enable_caching!: bool
-	})
+	_#defs: "/$defs/specification/$defs/data_cache_config": close({enable_caching!: bool})
 
 	_#defs: "/$defs/specification/$defs/scheduling_config": close({
-		availability_zone_balance?: matchN(1, [_#defs."/$defs/specification/$defs/scheduling_config/$defs/availability_zone_balance", [..._#defs."/$defs/specification/$defs/scheduling_config/$defs/availability_zone_balance"]])
+		availability_zone_balance?: matchN(1, [
+			_#defs."/$defs/specification/$defs/scheduling_config/$defs/availability_zone_balance",
+			[..._#defs."/$defs/specification/$defs/scheduling_config/$defs/availability_zone_balance"],
+		])
 		placement_strategy!: string
 	})
 
@@ -163,7 +213,10 @@ aws_sagemaker_inference_component: {
 	})
 
 	_#defs: "/$defs/specifications/$defs/container": close({
-		container_metrics_config?: matchN(1, [_#defs."/$defs/specifications/$defs/container/$defs/container_metrics_config", [..._#defs."/$defs/specifications/$defs/container/$defs/container_metrics_config"]])
+		container_metrics_config?: matchN(1, [
+			_#defs."/$defs/specifications/$defs/container/$defs/container_metrics_config",
+			[..._#defs."/$defs/specifications/$defs/container/$defs/container_metrics_config"],
+		])
 		artifact_url?: string
 		environment?: [string]: string
 		image?:          string
@@ -171,7 +224,10 @@ aws_sagemaker_inference_component: {
 	})
 
 	_#defs: "/$defs/specifications/$defs/container/$defs/container_metrics_config": close({
-		metrics_endpoint?: matchN(1, [_#defs."/$defs/specifications/$defs/container/$defs/container_metrics_config/$defs/metrics_endpoint", [..._#defs."/$defs/specifications/$defs/container/$defs/container_metrics_config/$defs/metrics_endpoint"]])
+		metrics_endpoint?: matchN(1, [
+			_#defs."/$defs/specifications/$defs/container/$defs/container_metrics_config/$defs/metrics_endpoint",
+			[..._#defs."/$defs/specifications/$defs/container/$defs/container_metrics_config/$defs/metrics_endpoint"],
+		])
 	})
 
 	_#defs: "/$defs/specifications/$defs/container/$defs/container_metrics_config/$defs/metrics_endpoint": close({
@@ -179,12 +235,13 @@ aws_sagemaker_inference_component: {
 		metrics_endpoint_path!:               string
 	})
 
-	_#defs: "/$defs/specifications/$defs/data_cache_config": close({
-		enable_caching!: bool
-	})
+	_#defs: "/$defs/specifications/$defs/data_cache_config": close({enable_caching!: bool})
 
 	_#defs: "/$defs/specifications/$defs/scheduling_config": close({
-		availability_zone_balance?: matchN(1, [_#defs."/$defs/specifications/$defs/scheduling_config/$defs/availability_zone_balance", [..._#defs."/$defs/specifications/$defs/scheduling_config/$defs/availability_zone_balance"]])
+		availability_zone_balance?: matchN(1, [
+			_#defs."/$defs/specifications/$defs/scheduling_config/$defs/availability_zone_balance",
+			[..._#defs."/$defs/specifications/$defs/scheduling_config/$defs/availability_zone_balance"],
+		])
 		placement_strategy!: string
 	})
 

@@ -7,9 +7,9 @@ aws_ses_event_destination: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_ses_event_destination")
 	close({
 		cloudwatch_destination?: matchN(1, [#cloudwatch_destination, [...#cloudwatch_destination]])
-		kinesis_destination?: matchN(1, [#kinesis_destination, list.MaxItems(1) & [...#kinesis_destination]])
-		sns_destination?: matchN(1, [#sns_destination, list.MaxItems(1) & [...#sns_destination]])
-		arn?: string
+		kinesis_destination?:    matchN(1, [#kinesis_destination, list.MaxItems(1) & [...#kinesis_destination]])
+		sns_destination?:        matchN(1, [#sns_destination, list.MaxItems(1) & [...#sns_destination]])
+		arn?:                    string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -19,8 +19,8 @@ aws_ses_event_destination: {
 		configuration_set_name!: string
 		enabled?:                bool
 		id?:                     string
-		matching_types!: [...string]
-		name!: string
+		matching_types!:         [...string]
+		name!:                   string
 	})
 
 	#cloudwatch_destination: close({
@@ -34,7 +34,5 @@ aws_ses_event_destination: {
 		stream_arn!: string
 	})
 
-	#sns_destination: close({
-		topic_arn!: string
-	})
+	#sns_destination: close({topic_arn!: string})
 }

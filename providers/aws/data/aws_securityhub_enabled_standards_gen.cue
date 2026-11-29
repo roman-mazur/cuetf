@@ -8,16 +8,14 @@ aws_securityhub_enabled_standards: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?: string
+		region?:                      string
 		standards_subscription_arns?: [...string]
 		standards_subscriptions?: [...close({
 			standards_arn?:                string
 			standards_controls_updatable?: string
 			standards_inputs?: [string]: string
-			standards_status?: string
-			standards_status_reason?: [...close({
-				status_reason_code?: string
-			})]
+			standards_status?:           string
+			standards_status_reason?:    [...close({status_reason_code?: string})]
 			standards_subscription_arn?: string
 		})]
 	})

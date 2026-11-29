@@ -10,9 +10,9 @@ aws_ram_resource_share_associations_exclusive: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?: string
-		resource_arns?: [...string]
+		region?:             string
+		resource_arns?:      [...string]
 		resource_share_arn!: string
-		sources?: [...string]
+		sources?:            [...string]
 	})
 }

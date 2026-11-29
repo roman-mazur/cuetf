@@ -11,16 +11,16 @@ aws_chatbot_slack_channel_configuration: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?:             string
-		configuration_name!: string
+		region?:                string
+		configuration_name!:    string
 		guardrail_policy_arns?: [...string]
-		iam_role_arn!:       string
-		logging_level?:      string
-		slack_channel_id!:   string
-		slack_channel_name?: string
-		slack_team_id!:      string
-		slack_team_name?:    string
-		sns_topic_arns?: [...string]
+		iam_role_arn!:          string
+		logging_level?:         string
+		slack_channel_id!:      string
+		slack_channel_name?:    string
+		slack_team_id!:         string
+		slack_team_name?:       string
+		sns_topic_arns?:        [...string]
 		tags?: [string]:     string
 		tags_all?: [string]: string
 		user_authorization_required?: bool

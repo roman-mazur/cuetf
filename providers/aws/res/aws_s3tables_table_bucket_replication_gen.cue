@@ -16,11 +16,9 @@ aws_s3tables_table_bucket_replication: {
 		version_token?:    string
 	})
 
-	#rule: close({
-		destination?: matchN(1, [_#defs."/$defs/rule/$defs/destination", [..._#defs."/$defs/rule/$defs/destination"]])
-	})
+	#rule: close(
+		{destination?: matchN(1, [_#defs."/$defs/rule/$defs/destination", [..._#defs."/$defs/rule/$defs/destination"]])},
+	)
 
-	_#defs: "/$defs/rule/$defs/destination": close({
-		destination_table_bucket_arn!: string
-	})
+	_#defs: "/$defs/rule/$defs/destination": close({destination_table_bucket_arn!: string})
 }

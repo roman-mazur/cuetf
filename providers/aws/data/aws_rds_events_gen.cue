@@ -4,12 +4,12 @@ aws_rds_events: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_rds_events")
 	close({
-		duration?: number
-		end_time?: string
+		duration?:         number
+		end_time?:         string
 		event_categories?: [...string]
 		events?: [...close({
-			date?: string
-			event_categories?: [...string]
+			date?:              string
+			event_categories?:  [...string]
 			message?:           string
 			source_arn?:        string
 			source_identifier?: string

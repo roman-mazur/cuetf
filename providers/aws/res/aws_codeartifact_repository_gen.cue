@@ -6,8 +6,8 @@ aws_codeartifact_repository: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_codeartifact_repository")
 	close({
-		external_connections?: matchN(1, [#external_connections, list.MaxItems(1) & [...#external_connections]])
-		upstream?: matchN(1, [#upstream, [...#upstream]])
+		external_connections?:  matchN(1, [#external_connections, list.MaxItems(1) & [...#external_connections]])
+		upstream?:              matchN(1, [#upstream, [...#upstream]])
 		administrator_account?: string
 
 		// Region where this resource will be
@@ -31,7 +31,5 @@ aws_codeartifact_repository: {
 		status?:                   string
 	})
 
-	#upstream: close({
-		repository_name!: string
-	})
+	#upstream: close({repository_name!: string})
 }

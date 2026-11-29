@@ -6,13 +6,19 @@ aws_appsync_datasource: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_appsync_datasource")
 	close({
-		dynamodb_config?: matchN(1, [#dynamodb_config, list.MaxItems(1) & [...#dynamodb_config]])
+		dynamodb_config?:      matchN(1, [#dynamodb_config, list.MaxItems(1) & [...#dynamodb_config]])
 		elasticsearch_config?: matchN(1, [#elasticsearch_config, list.MaxItems(1) & [...#elasticsearch_config]])
-		event_bridge_config?: matchN(1, [#event_bridge_config, list.MaxItems(1) & [...#event_bridge_config]])
-		http_config?: matchN(1, [#http_config, list.MaxItems(1) & [...#http_config]])
-		lambda_config?: matchN(1, [#lambda_config, list.MaxItems(1) & [...#lambda_config]])
-		opensearchservice_config?: matchN(1, [#opensearchservice_config, list.MaxItems(1) & [...#opensearchservice_config]])
-		relational_database_config?: matchN(1, [#relational_database_config, list.MaxItems(1) & [...#relational_database_config]])
+		event_bridge_config?:  matchN(1, [#event_bridge_config, list.MaxItems(1) & [...#event_bridge_config]])
+		http_config?:          matchN(1, [#http_config, list.MaxItems(1) & [...#http_config]])
+		lambda_config?:        matchN(1, [#lambda_config, list.MaxItems(1) & [...#lambda_config]])
+		opensearchservice_config?: matchN(1, [
+			#opensearchservice_config,
+			list.MaxItems(1) & [...#opensearchservice_config],
+		])
+		relational_database_config?: matchN(1, [
+			#relational_database_config,
+			list.MaxItems(1) & [...#relational_database_config],
+		])
 		api_id!: string
 
 		// Region where this resource will be
@@ -29,7 +35,10 @@ aws_appsync_datasource: {
 	})
 
 	#dynamodb_config: close({
-		delta_sync_config?: matchN(1, [_#defs."/$defs/dynamodb_config/$defs/delta_sync_config", list.MaxItems(1) & [..._#defs."/$defs/dynamodb_config/$defs/delta_sync_config"]])
+		delta_sync_config?: matchN(1, [
+			_#defs."/$defs/dynamodb_config/$defs/delta_sync_config",
+			list.MaxItems(1) & [..._#defs."/$defs/dynamodb_config/$defs/delta_sync_config"],
+		])
 		region?:                 string
 		table_name!:             string
 		use_caller_credentials?: bool
@@ -41,18 +50,17 @@ aws_appsync_datasource: {
 		region?:   string
 	})
 
-	#event_bridge_config: close({
-		event_bus_arn!: string
-	})
+	#event_bridge_config: close({event_bus_arn!: string})
 
 	#http_config: close({
-		authorization_config?: matchN(1, [_#defs."/$defs/http_config/$defs/authorization_config", list.MaxItems(1) & [..._#defs."/$defs/http_config/$defs/authorization_config"]])
+		authorization_config?: matchN(1, [
+			_#defs."/$defs/http_config/$defs/authorization_config",
+			list.MaxItems(1) & [..._#defs."/$defs/http_config/$defs/authorization_config"],
+		])
 		endpoint!: string
 	})
 
-	#lambda_config: close({
-		function_arn!: string
-	})
+	#lambda_config: close({function_arn!: string})
 
 	#opensearchservice_config: close({
 		endpoint!: string
@@ -60,7 +68,10 @@ aws_appsync_datasource: {
 	})
 
 	#relational_database_config: close({
-		http_endpoint_config?: matchN(1, [_#defs."/$defs/relational_database_config/$defs/http_endpoint_config", list.MaxItems(1) & [..._#defs."/$defs/relational_database_config/$defs/http_endpoint_config"]])
+		http_endpoint_config?: matchN(1, [
+			_#defs."/$defs/relational_database_config/$defs/http_endpoint_config",
+			list.MaxItems(1) & [..._#defs."/$defs/relational_database_config/$defs/http_endpoint_config"],
+		])
 		source_type?: string
 	})
 
@@ -71,7 +82,10 @@ aws_appsync_datasource: {
 	})
 
 	_#defs: "/$defs/http_config/$defs/authorization_config": close({
-		aws_iam_config?: matchN(1, [_#defs."/$defs/http_config/$defs/authorization_config/$defs/aws_iam_config", list.MaxItems(1) & [..._#defs."/$defs/http_config/$defs/authorization_config/$defs/aws_iam_config"]])
+		aws_iam_config?: matchN(1, [
+			_#defs."/$defs/http_config/$defs/authorization_config/$defs/aws_iam_config",
+			list.MaxItems(1) & [..._#defs."/$defs/http_config/$defs/authorization_config/$defs/aws_iam_config"],
+		])
 		authorization_type?: string
 	})
 

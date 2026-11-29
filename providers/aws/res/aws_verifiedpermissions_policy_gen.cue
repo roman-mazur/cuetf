@@ -4,7 +4,7 @@ aws_verifiedpermissions_policy: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_verifiedpermissions_policy")
 	close({
-		definition?: matchN(1, [#definition, [...#definition]])
+		definition?:   matchN(1, [#definition, [...#definition]])
 		created_date?: string
 
 		// Region where this resource will be
@@ -19,7 +19,10 @@ aws_verifiedpermissions_policy: {
 
 	#definition: close({
 		static?: matchN(1, [_#defs."/$defs/definition/$defs/static", [..._#defs."/$defs/definition/$defs/static"]])
-		template_linked?: matchN(1, [_#defs."/$defs/definition/$defs/template_linked", [..._#defs."/$defs/definition/$defs/template_linked"]])
+		template_linked?: matchN(1, [
+			_#defs."/$defs/definition/$defs/template_linked",
+			[..._#defs."/$defs/definition/$defs/template_linked"],
+		])
 	})
 
 	_#defs: "/$defs/definition/$defs/static": close({
@@ -28,8 +31,14 @@ aws_verifiedpermissions_policy: {
 	})
 
 	_#defs: "/$defs/definition/$defs/template_linked": close({
-		principal?: matchN(1, [_#defs."/$defs/definition/$defs/template_linked/$defs/principal", [..._#defs."/$defs/definition/$defs/template_linked/$defs/principal"]])
-		resource?: matchN(1, [_#defs."/$defs/definition/$defs/template_linked/$defs/resource", [..._#defs."/$defs/definition/$defs/template_linked/$defs/resource"]])
+		principal?: matchN(1, [
+			_#defs."/$defs/definition/$defs/template_linked/$defs/principal",
+			[..._#defs."/$defs/definition/$defs/template_linked/$defs/principal"],
+		])
+		resource?: matchN(1, [
+			_#defs."/$defs/definition/$defs/template_linked/$defs/resource",
+			[..._#defs."/$defs/definition/$defs/template_linked/$defs/resource"],
+		])
 		policy_template_id!: string
 	})
 

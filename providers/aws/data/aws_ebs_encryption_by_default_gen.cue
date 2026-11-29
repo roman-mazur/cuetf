@@ -15,7 +15,5 @@ aws_ebs_encryption_by_default: {
 		id?:     string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

@@ -6,7 +6,10 @@ aws_sagemaker_project: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_sagemaker_project")
 	close({
-		service_catalog_provisioning_details!: matchN(1, [#service_catalog_provisioning_details, list.MaxItems(1) & [_, ...] & [...#service_catalog_provisioning_details]])
+		service_catalog_provisioning_details!: matchN(1, [
+			#service_catalog_provisioning_details,
+			list.MaxItems(1) & list.MinItems(1) & [...#service_catalog_provisioning_details],
+		])
 		arn?: string
 
 		// Region where this resource will be
@@ -23,7 +26,10 @@ aws_sagemaker_project: {
 	})
 
 	#service_catalog_provisioning_details: close({
-		provisioning_parameter?: matchN(1, [_#defs."/$defs/service_catalog_provisioning_details/$defs/provisioning_parameter", [..._#defs."/$defs/service_catalog_provisioning_details/$defs/provisioning_parameter"]])
+		provisioning_parameter?: matchN(1, [
+			_#defs."/$defs/service_catalog_provisioning_details/$defs/provisioning_parameter",
+			[..._#defs."/$defs/service_catalog_provisioning_details/$defs/provisioning_parameter"],
+		])
 		path_id?:                  string
 		product_id!:               string
 		provisioning_artifact_id?: string

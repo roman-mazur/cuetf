@@ -8,13 +8,19 @@ aws_keyspaces_table: {
 	close({
 		capacity_specification?: matchN(1, [#capacity_specification, list.MaxItems(1) & [...#capacity_specification]])
 		client_side_timestamps?: matchN(1, [#client_side_timestamps, list.MaxItems(1) & [...#client_side_timestamps]])
-		comment?: matchN(1, [#comment, list.MaxItems(1) & [...#comment]])
-		encryption_specification?: matchN(1, [#encryption_specification, list.MaxItems(1) & [...#encryption_specification]])
+		comment?:                matchN(1, [#comment, list.MaxItems(1) & [...#comment]])
+		encryption_specification?: matchN(1, [
+			#encryption_specification,
+			list.MaxItems(1) & [...#encryption_specification],
+		])
 		point_in_time_recovery?: matchN(1, [#point_in_time_recovery, list.MaxItems(1) & [...#point_in_time_recovery]])
-		schema_definition!: matchN(1, [#schema_definition, list.MaxItems(1) & [_, ...] & [...#schema_definition]])
+		schema_definition!: matchN(1, [
+			#schema_definition,
+			list.MaxItems(1) & list.MinItems(1) & [...#schema_definition],
+		])
 		timeouts?: #timeouts
-		ttl?: matchN(1, [#ttl, list.MaxItems(1) & [...#ttl]])
-		arn?: string
+		ttl?:      matchN(1, [#ttl, list.MaxItems(1) & [...#ttl]])
+		arn?:      string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -35,28 +41,34 @@ aws_keyspaces_table: {
 		write_capacity_units?: number
 	})
 
-	#client_side_timestamps: close({
-		status!: string
-	})
+	#client_side_timestamps: close({status!: string})
 
-	#comment: close({
-		message?: string
-	})
+	#comment: close({message?: string})
 
 	#encryption_specification: close({
 		kms_key_identifier?: string
 		type?:               string
 	})
 
-	#point_in_time_recovery: close({
-		status?: string
-	})
+	#point_in_time_recovery: close({status?: string})
 
 	#schema_definition: close({
-		clustering_key?: matchN(1, [_#defs."/$defs/schema_definition/$defs/clustering_key", [..._#defs."/$defs/schema_definition/$defs/clustering_key"]])
-		column!: matchN(1, [_#defs."/$defs/schema_definition/$defs/column", [_, ...] & [..._#defs."/$defs/schema_definition/$defs/column"]])
-		partition_key!: matchN(1, [_#defs."/$defs/schema_definition/$defs/partition_key", [_, ...] & [..._#defs."/$defs/schema_definition/$defs/partition_key"]])
-		static_column?: matchN(1, [_#defs."/$defs/schema_definition/$defs/static_column", [..._#defs."/$defs/schema_definition/$defs/static_column"]])
+		clustering_key?: matchN(1, [
+			_#defs."/$defs/schema_definition/$defs/clustering_key",
+			[..._#defs."/$defs/schema_definition/$defs/clustering_key"],
+		])
+		column!: matchN(1, [
+			_#defs."/$defs/schema_definition/$defs/column",
+			list.MinItems(1) & [..._#defs."/$defs/schema_definition/$defs/column"],
+		])
+		partition_key!: matchN(1, [
+			_#defs."/$defs/schema_definition/$defs/partition_key",
+			list.MinItems(1) & [..._#defs."/$defs/schema_definition/$defs/partition_key"],
+		])
+		static_column?: matchN(1, [
+			_#defs."/$defs/schema_definition/$defs/static_column",
+			[..._#defs."/$defs/schema_definition/$defs/static_column"],
+		])
 	})
 
 	#timeouts: close({
@@ -65,9 +77,7 @@ aws_keyspaces_table: {
 		update?: string
 	})
 
-	#ttl: close({
-		status!: string
-	})
+	#ttl: close({status!: string})
 
 	_#defs: "/$defs/schema_definition/$defs/clustering_key": close({
 		name!:     string
@@ -79,11 +89,7 @@ aws_keyspaces_table: {
 		type!: string
 	})
 
-	_#defs: "/$defs/schema_definition/$defs/partition_key": close({
-		name!: string
-	})
+	_#defs: "/$defs/schema_definition/$defs/partition_key": close({name!: string})
 
-	_#defs: "/$defs/schema_definition/$defs/static_column": close({
-		name!: string
-	})
+	_#defs: "/$defs/schema_definition/$defs/static_column": close({name!: string})
 }

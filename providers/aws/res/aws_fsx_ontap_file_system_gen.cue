@@ -22,27 +22,27 @@ aws_fsx_ontap_file_system: {
 		endpoint_ip_address_range?:         string
 		endpoints?: [...close({
 			intercluster?: [...close({
-				dns_name?: string
+				dns_name?:     string
 				ip_addresses?: [...string]
 			})]
 			management?: [...close({
-				dns_name?: string
+				dns_name?:     string
 				ip_addresses?: [...string]
 			})]
 		})]
-		fsx_admin_password?: string
-		ha_pairs?:           number
-		id?:                 string
-		kms_key_id?:         string
+		fsx_admin_password?:    string
+		ha_pairs?:              number
+		id?:                    string
+		kms_key_id?:            string
 		network_interface_ids?: [...string]
-		network_type?:        string
-		owner_id?:            string
-		preferred_subnet_id!: string
-		route_table_ids?: [...string]
-		security_group_ids?: [...string]
-		storage_capacity!: number
-		storage_type?:     string
-		subnet_ids!: [...string]
+		network_type?:          string
+		owner_id?:              string
+		preferred_subnet_id!:   string
+		route_table_ids?:       [...string]
+		security_group_ids?:    [...string]
+		storage_capacity!:      number
+		storage_type?:          string
+		subnet_ids!:            [...string]
 		tags?: [string]:     string
 		tags_all?: [string]: string
 		throughput_capacity?:             number

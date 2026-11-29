@@ -9,12 +9,8 @@ aws_oam_link: {
 		label?:          string
 		label_template?: string
 		link_configuration?: [...close({
-			log_group_configuration?: [...close({
-				filter?: string
-			})]
-			metric_configuration?: [...close({
-				filter?: string
-			})]
+			log_group_configuration?: [...close({filter?: string})]
+			metric_configuration?:    [...close({filter?: string})]
 		})]
 		link_id?:         string
 		link_identifier!: string
@@ -23,9 +19,9 @@ aws_oam_link: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?: string
+		region?:         string
 		resource_types?: [...string]
-		sink_arn?: string
+		sink_arn?:       string
 		tags?: [string]: string
 	})
 }

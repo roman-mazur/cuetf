@@ -7,7 +7,7 @@ aws_batch_scheduling_policy: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_batch_scheduling_policy")
 	close({
 		fair_share_policy?: matchN(1, [#fair_share_policy, list.MaxItems(1) & [...#fair_share_policy]])
-		arn?: string
+		arn?:               string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -21,7 +21,10 @@ aws_batch_scheduling_policy: {
 	})
 
 	#fair_share_policy: close({
-		share_distribution?: matchN(1, [_#defs."/$defs/fair_share_policy/$defs/share_distribution", list.MaxItems(500) & [..._#defs."/$defs/fair_share_policy/$defs/share_distribution"]])
+		share_distribution?: matchN(1, [
+			_#defs."/$defs/fair_share_policy/$defs/share_distribution",
+			list.MaxItems(500) & [..._#defs."/$defs/fair_share_policy/$defs/share_distribution"],
+		])
 		compute_reservation?: number
 		share_decay_seconds?: number
 	})

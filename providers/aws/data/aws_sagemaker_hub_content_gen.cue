@@ -13,18 +13,18 @@ aws_sagemaker_hub_content: {
 			dependency_copy_path?:   string
 			dependency_origin_path?: string
 		})]
-		hub_content_description?:  string
-		hub_content_display_name?: string
-		hub_content_document?:     string
-		hub_content_markdown?:     string
-		hub_content_name!:         string
+		hub_content_description?:     string
+		hub_content_display_name?:    string
+		hub_content_document?:        string
+		hub_content_markdown?:        string
+		hub_content_name!:            string
 		hub_content_search_keywords?: [...string]
-		hub_content_status?:    string
-		hub_content_type!:      string
-		hub_content_version?:   string
-		hub_name!:              string
-		last_modified_time?:    string
-		reference_min_version?: string
+		hub_content_status?:          string
+		hub_content_type!:            string
+		hub_content_version?:         string
+		hub_name!:                    string
+		last_modified_time?:          string
+		reference_min_version?:       string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

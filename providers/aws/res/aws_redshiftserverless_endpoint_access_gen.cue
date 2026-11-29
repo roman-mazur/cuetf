@@ -15,7 +15,7 @@ aws_redshiftserverless_endpoint_access: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?: string
+		region?:     string
 		subnet_ids!: [...string]
 		vpc_endpoint?: [...close({
 			network_interface?: [...close({
@@ -28,6 +28,6 @@ aws_redshiftserverless_endpoint_access: {
 			vpc_id?:          string
 		})]
 		vpc_security_group_ids?: [...string]
-		workgroup_name!: string
+		workgroup_name!:         string
 	})
 }

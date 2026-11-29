@@ -20,12 +20,8 @@ aws_appmesh_virtual_service: {
 		resource_owner?: string
 		spec?: [...close({
 			provider?: [...close({
-				virtual_node?: [...close({
-					virtual_node_name?: string
-				})]
-				virtual_router?: [...close({
-					virtual_router_name?: string
-				})]
+				virtual_node?:   [...close({virtual_node_name?: string})]
+				virtual_router?: [...close({virtual_router_name?: string})]
 			})]
 		})]
 		tags?: [string]: string

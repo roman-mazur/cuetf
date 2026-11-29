@@ -4,12 +4,12 @@ aws_bedrock_custom_model: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_bedrock_custom_model")
 	close({
-		output_data_config?: matchN(1, [#output_data_config, [...#output_data_config]])
-		timeouts?: #timeouts
-		training_data_config?: matchN(1, [#training_data_config, [...#training_data_config]])
+		output_data_config?:     matchN(1, [#output_data_config, [...#output_data_config]])
+		timeouts?:               #timeouts
+		training_data_config?:   matchN(1, [#training_data_config, [...#training_data_config]])
 		validation_data_config?: matchN(1, [#validation_data_config, [...#validation_data_config]])
-		vpc_config?: matchN(1, [#vpc_config, [...#vpc_config]])
-		base_model_identifier!: string
+		vpc_config?:             matchN(1, [#vpc_config, [...#vpc_config]])
+		base_model_identifier!:  string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -27,17 +27,11 @@ aws_bedrock_custom_model: {
 		role_arn!:   string
 		tags?: [string]:     string
 		tags_all?: [string]: string
-		training_metrics?: [...close({
-			training_loss?: number
-		})]
-		validation_metrics?: [...close({
-			validation_loss?: number
-		})]
+		training_metrics?:   [...close({training_loss?: number})]
+		validation_metrics?: [...close({validation_loss?: number})]
 	})
 
-	#output_data_config: close({
-		s3_uri!: string
-	})
+	#output_data_config: close({s3_uri!: string})
 
 	#timeouts: close({
 		// A string that can be [parsed as a
@@ -55,20 +49,19 @@ aws_bedrock_custom_model: {
 		delete?: string
 	})
 
-	#training_data_config: close({
-		s3_uri!: string
-	})
+	#training_data_config: close({s3_uri!: string})
 
 	#validation_data_config: close({
-		validator?: matchN(1, [_#defs."/$defs/validation_data_config/$defs/validator", [..._#defs."/$defs/validation_data_config/$defs/validator"]])
+		validator?: matchN(1, [
+			_#defs."/$defs/validation_data_config/$defs/validator",
+			[..._#defs."/$defs/validation_data_config/$defs/validator"],
+		])
 	})
 
 	#vpc_config: close({
 		security_group_ids!: [...string]
-		subnet_ids!: [...string]
+		subnet_ids!:         [...string]
 	})
 
-	_#defs: "/$defs/validation_data_config/$defs/validator": close({
-		s3_uri!: string
-	})
+	_#defs: "/$defs/validation_data_config/$defs/validator": close({s3_uri!: string})
 }

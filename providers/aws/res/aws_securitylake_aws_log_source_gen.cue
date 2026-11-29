@@ -5,7 +5,7 @@ aws_securitylake_aws_log_source: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_securitylake_aws_log_source")
 	close({
 		source?: matchN(1, [#source, [...#source]])
-		id?: string
+		id?:     string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -15,8 +15,8 @@ aws_securitylake_aws_log_source: {
 	})
 
 	#source: close({
-		accounts?: [...string]
-		regions!: [...string]
+		accounts?:       [...string]
+		regions!:        [...string]
 		source_name!:    string
 		source_version?: string
 	})

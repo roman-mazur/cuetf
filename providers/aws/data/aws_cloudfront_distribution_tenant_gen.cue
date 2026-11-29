@@ -7,11 +7,9 @@ aws_cloudfront_distribution_tenant: {
 		arn?:                 string
 		connection_group_id?: string
 		customizations?: [...close({
-			certificate?: [...close({
-				arn?: string
-			})]
+			certificate?: [...close({arn?: string})]
 			geo_restriction?: [...close({
-				locations?: [...string]
+				locations?:        [...string]
 				restriction_type?: string
 			})]
 			web_acl?: [...close({

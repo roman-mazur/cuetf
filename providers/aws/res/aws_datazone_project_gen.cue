@@ -19,7 +19,7 @@ aws_datazone_project: {
 			code?:    string
 			message?: string
 		})]
-		glossary_terms?: [...string]
+		glossary_terms?:      [...string]
 		id?:                  string
 		last_updated_at?:     string
 		name!:                string

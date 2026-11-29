@@ -7,7 +7,7 @@ aws_apigatewayv2_api: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_apigatewayv2_api")
 	close({
 		cors_configuration?: matchN(1, [#cors_configuration, list.MaxItems(1) & [...#cors_configuration]])
-		api_endpoint?: string
+		api_endpoint?:       string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -36,10 +36,10 @@ aws_apigatewayv2_api: {
 
 	#cors_configuration: close({
 		allow_credentials?: bool
-		allow_headers?: [...string]
-		allow_methods?: [...string]
-		allow_origins?: [...string]
-		expose_headers?: [...string]
-		max_age?: number
+		allow_headers?:     [...string]
+		allow_methods?:     [...string]
+		allow_origins?:     [...string]
+		expose_headers?:    [...string]
+		max_age?:           number
 	})
 }

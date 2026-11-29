@@ -14,7 +14,7 @@ aws_sesv2_email_identity: {
 			next_signing_key_length?:       string
 			signing_attributes_origin?:     string
 			status?:                        string
-			tokens?: [...string]
+			tokens?:                        [...string]
 		})]
 		email_identity!: string
 		id?:             string

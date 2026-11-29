@@ -5,8 +5,8 @@ aws_datazone_glossary_term: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_datazone_glossary_term")
 	close({
 		term_relations?: matchN(1, [#term_relations, [...#term_relations]])
-		timeouts?:   #timeouts
-		created_at?: string
+		timeouts?:       #timeouts
+		created_at?:     string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -25,7 +25,7 @@ aws_datazone_glossary_term: {
 
 	#term_relations: close({
 		classifies?: [...string]
-		is_a?: [...string]
+		is_a?:       [...string]
 	})
 
 	#timeouts: close({

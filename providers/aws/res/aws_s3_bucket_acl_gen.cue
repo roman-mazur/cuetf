@@ -7,7 +7,7 @@ aws_s3_bucket_acl: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_s3_bucket_acl")
 	close({
 		access_control_policy?: matchN(1, [#access_control_policy, list.MaxItems(1) & [...#access_control_policy]])
-		acl?: string
+		acl?:                   string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -19,12 +19,21 @@ aws_s3_bucket_acl: {
 	})
 
 	#access_control_policy: close({
-		grant?: matchN(1, [_#defs."/$defs/access_control_policy/$defs/grant", [..._#defs."/$defs/access_control_policy/$defs/grant"]])
-		owner!: matchN(1, [_#defs."/$defs/access_control_policy/$defs/owner", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/access_control_policy/$defs/owner"]])
+		grant?: matchN(1, [
+			_#defs."/$defs/access_control_policy/$defs/grant",
+			[..._#defs."/$defs/access_control_policy/$defs/grant"],
+		])
+		owner!: matchN(1, [
+			_#defs."/$defs/access_control_policy/$defs/owner",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/access_control_policy/$defs/owner"],
+		])
 	})
 
 	_#defs: "/$defs/access_control_policy/$defs/grant": close({
-		grantee?: matchN(1, [_#defs."/$defs/access_control_policy/$defs/grant/$defs/grantee", list.MaxItems(1) & [..._#defs."/$defs/access_control_policy/$defs/grant/$defs/grantee"]])
+		grantee?: matchN(1, [
+			_#defs."/$defs/access_control_policy/$defs/grant/$defs/grantee",
+			list.MaxItems(1) & [..._#defs."/$defs/access_control_policy/$defs/grant/$defs/grantee"],
+		])
 		permission!: string
 	})
 
@@ -35,7 +44,5 @@ aws_s3_bucket_acl: {
 		uri?:           string
 	})
 
-	_#defs: "/$defs/access_control_policy/$defs/owner": close({
-		id!: string
-	})
+	_#defs: "/$defs/access_control_policy/$defs/owner": close({id!: string})
 }

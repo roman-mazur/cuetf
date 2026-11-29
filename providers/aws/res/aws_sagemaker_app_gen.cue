@@ -7,7 +7,7 @@ aws_sagemaker_app: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_sagemaker_app")
 	close({
 		resource_spec?: matchN(1, [#resource_spec, list.MaxItems(1) & [...#resource_spec]])
-		app_name!: string
+		app_name!:      string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

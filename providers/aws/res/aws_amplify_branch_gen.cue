@@ -4,13 +4,13 @@ aws_amplify_branch: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_amplify_branch")
 	close({
-		app_id!: string
-		arn?:    string
-		associated_resources?: [...string]
-		backend_environment_arn?: string
-		basic_auth_credentials?:  string
-		branch_name!:             string
-		custom_domains?: [...string]
+		app_id!:                      string
+		arn?:                         string
+		associated_resources?:        [...string]
+		backend_environment_arn?:     string
+		basic_auth_credentials?:      string
+		branch_name!:                 string
+		custom_domains?:              [...string]
 		description?:                 string
 		destination_branch?:          string
 		display_name?:                string

@@ -18,7 +18,7 @@ aws_glue_dev_endpoint: {
 		private_address?:           string
 		public_address?:            string
 		public_key?:                string
-		public_keys?: [...string]
+		public_keys?:               [...string]
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -27,9 +27,9 @@ aws_glue_dev_endpoint: {
 		region?:                 string
 		role_arn!:               string
 		security_configuration?: string
-		security_group_ids?: [...string]
-		status?:    string
-		subnet_id?: string
+		security_group_ids?:     [...string]
+		status?:                 string
+		subnet_id?:              string
 		tags?: [string]:     string
 		tags_all?: [string]: string
 		vpc_id?:                                 string

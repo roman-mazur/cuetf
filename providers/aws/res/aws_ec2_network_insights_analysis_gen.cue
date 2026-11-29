@@ -26,7 +26,7 @@ aws_ec2_network_insights_analysis: {
 				rule_action?: string
 				rule_number?: number
 			})]
-			address?: string
+			address?:   string
 			addresses?: [...string]
 			attached_to?: [...close({
 				arn?:  string
@@ -34,7 +34,7 @@ aws_ec2_network_insights_analysis: {
 				name?: string
 			})]
 			availability_zones?: [...string]
-			cidrs?: [...string]
+			cidrs?:              [...string]
 			classic_load_balancer_listener?: [...close({
 				instance_port?:      number
 				load_balancer_port?: number
@@ -258,7 +258,7 @@ aws_ec2_network_insights_analysis: {
 					from?: number
 					to?:   number
 				})]
-				protocol?: string
+				protocol?:         string
 				source_addresses?: [...string]
 				source_port_ranges?: [...close({
 					from?: number
@@ -271,7 +271,7 @@ aws_ec2_network_insights_analysis: {
 					from?: number
 					to?:   number
 				})]
-				protocol?: string
+				protocol?:         string
 				source_addresses?: [...string]
 				source_port_ranges?: [...close({
 					from?: number
@@ -382,7 +382,7 @@ aws_ec2_network_insights_analysis: {
 					from?: number
 					to?:   number
 				})]
-				protocol?: string
+				protocol?:         string
 				source_addresses?: [...string]
 				source_port_ranges?: [...close({
 					from?: number
@@ -395,7 +395,7 @@ aws_ec2_network_insights_analysis: {
 					from?: number
 					to?:   number
 				})]
-				protocol?: string
+				protocol?:         string
 				source_addresses?: [...string]
 				source_port_ranges?: [...close({
 					from?: number

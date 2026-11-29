@@ -15,7 +15,7 @@ aws_api_gateway_api_keys: {
 			id?:                string
 			last_updated_date?: string
 			name?:              string
-			stage_keys?: [...string]
+			stage_keys?:        [...string]
 			tags?: [string]: string
 			value?: string
 		})]

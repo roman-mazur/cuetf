@@ -6,13 +6,19 @@ aws_appsync_graphql_api: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_appsync_graphql_api")
 	close({
-		additional_authentication_provider?: matchN(1, [#additional_authentication_provider, [...#additional_authentication_provider]])
+		additional_authentication_provider?: matchN(1, [
+			#additional_authentication_provider,
+			[...#additional_authentication_provider],
+		])
 		enhanced_metrics_config?: matchN(1, [#enhanced_metrics_config, list.MaxItems(1) & [...#enhanced_metrics_config]])
-		lambda_authorizer_config?: matchN(1, [#lambda_authorizer_config, list.MaxItems(1) & [...#lambda_authorizer_config]])
-		log_config?: matchN(1, [#log_config, list.MaxItems(1) & [...#log_config]])
+		lambda_authorizer_config?: matchN(1, [
+			#lambda_authorizer_config,
+			list.MaxItems(1) & [...#lambda_authorizer_config],
+		])
+		log_config?:            matchN(1, [#log_config, list.MaxItems(1) & [...#log_config]])
 		openid_connect_config?: matchN(1, [#openid_connect_config, list.MaxItems(1) & [...#openid_connect_config]])
-		user_pool_config?: matchN(1, [#user_pool_config, list.MaxItems(1) & [...#user_pool_config]])
-		api_type?: string
+		user_pool_config?:      matchN(1, [#user_pool_config, list.MaxItems(1) & [...#user_pool_config]])
+		api_type?:              string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -36,9 +42,18 @@ aws_appsync_graphql_api: {
 	})
 
 	#additional_authentication_provider: close({
-		lambda_authorizer_config?: matchN(1, [_#defs."/$defs/additional_authentication_provider/$defs/lambda_authorizer_config", list.MaxItems(1) & [..._#defs."/$defs/additional_authentication_provider/$defs/lambda_authorizer_config"]])
-		openid_connect_config?: matchN(1, [_#defs."/$defs/additional_authentication_provider/$defs/openid_connect_config", list.MaxItems(1) & [..._#defs."/$defs/additional_authentication_provider/$defs/openid_connect_config"]])
-		user_pool_config?: matchN(1, [_#defs."/$defs/additional_authentication_provider/$defs/user_pool_config", list.MaxItems(1) & [..._#defs."/$defs/additional_authentication_provider/$defs/user_pool_config"]])
+		lambda_authorizer_config?: matchN(1, [
+			_#defs."/$defs/additional_authentication_provider/$defs/lambda_authorizer_config",
+			list.MaxItems(1) & [..._#defs."/$defs/additional_authentication_provider/$defs/lambda_authorizer_config"],
+		])
+		openid_connect_config?: matchN(1, [
+			_#defs."/$defs/additional_authentication_provider/$defs/openid_connect_config",
+			list.MaxItems(1) & [..._#defs."/$defs/additional_authentication_provider/$defs/openid_connect_config"],
+		])
+		user_pool_config?: matchN(1, [
+			_#defs."/$defs/additional_authentication_provider/$defs/user_pool_config",
+			list.MaxItems(1) & [..._#defs."/$defs/additional_authentication_provider/$defs/user_pool_config"],
+		])
 		authentication_type!: string
 	})
 

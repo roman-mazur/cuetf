@@ -31,6 +31,7 @@ aws_subnet: {
 		ipv6_netmask_length?:                            number
 		map_customer_owned_ip_on_launch?:                bool
 		map_public_ip_on_launch?:                        bool
+		network_firewall_connectivity_type?:             string
 		outpost_arn?:                                    string
 		owner_id?:                                       string
 		private_dns_hostname_type_on_launch?:            string

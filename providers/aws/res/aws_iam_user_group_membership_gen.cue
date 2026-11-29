@@ -5,7 +5,7 @@ aws_iam_user_group_membership: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_iam_user_group_membership")
 	close({
 		groups!: [...string]
-		id?:   string
-		user!: string
+		id?:     string
+		user!:   string
 	})
 }

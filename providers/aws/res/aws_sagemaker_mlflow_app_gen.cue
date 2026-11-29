@@ -11,10 +11,10 @@ aws_sagemaker_mlflow_app: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?:             string
-		arn?:                string
-		artifact_store_uri!: string
-		default_domain_id_list?: [...string]
+		region?:                  string
+		arn?:                     string
+		artifact_store_uri!:      string
+		default_domain_id_list?:  [...string]
 		model_registration_mode?: string
 		name!:                    string
 		role_arn!:                string

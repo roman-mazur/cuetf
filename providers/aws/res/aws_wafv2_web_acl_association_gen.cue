@@ -16,7 +16,5 @@ aws_wafv2_web_acl_association: {
 		web_acl_arn!:  string
 	})
 
-	#timeouts: close({
-		create?: string
-	})
+	#timeouts: close({create?: string})
 }

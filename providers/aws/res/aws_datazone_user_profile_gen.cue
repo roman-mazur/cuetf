@@ -6,9 +6,7 @@ aws_datazone_user_profile: {
 	close({
 		timeouts?: #timeouts
 		details?: [...close({
-			iam?: [...close({
-				arn?: string
-			})]
+			iam?: [...close({arn?: string})]
 			sso?: [...close({
 				first_name?: string
 				last_name?:  string

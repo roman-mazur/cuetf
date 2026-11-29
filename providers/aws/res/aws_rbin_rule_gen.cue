@@ -7,11 +7,11 @@ aws_rbin_rule: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_rbin_rule")
 	close({
 		exclude_resource_tags?: matchN(1, [#exclude_resource_tags, list.MaxItems(5) & [...#exclude_resource_tags]])
-		lock_configuration?: matchN(1, [#lock_configuration, list.MaxItems(1) & [...#lock_configuration]])
-		resource_tags?: matchN(1, [#resource_tags, list.MaxItems(50) & [...#resource_tags]])
-		retention_period!: matchN(1, [#retention_period, list.MaxItems(1) & [_, ...] & [...#retention_period]])
-		timeouts?: #timeouts
-		arn?:      string
+		lock_configuration?:    matchN(1, [#lock_configuration, list.MaxItems(1) & [...#lock_configuration]])
+		resource_tags?:         matchN(1, [#resource_tags, list.MaxItems(50) & [...#resource_tags]])
+		retention_period!: matchN(1, [#retention_period, list.MaxItems(1) & list.MinItems(1) & [...#retention_period]])
+		timeouts?:         #timeouts
+		arn?:              string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -34,7 +34,10 @@ aws_rbin_rule: {
 	})
 
 	#lock_configuration: close({
-		unlock_delay!: matchN(1, [_#defs."/$defs/lock_configuration/$defs/unlock_delay", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/lock_configuration/$defs/unlock_delay"]])
+		unlock_delay!: matchN(1, [
+			_#defs."/$defs/lock_configuration/$defs/unlock_delay",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/lock_configuration/$defs/unlock_delay"],
+		])
 	})
 
 	#resource_tags: close({

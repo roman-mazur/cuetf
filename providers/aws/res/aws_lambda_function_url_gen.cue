@@ -6,7 +6,7 @@ aws_lambda_function_url: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_lambda_function_url")
 	close({
-		cors?: matchN(1, [#cors, list.MaxItems(1) & [...#cors]])
+		cors?:               matchN(1, [#cors, list.MaxItems(1) & [...#cors]])
 		timeouts?:           #timeouts
 		authorization_type!: string
 
@@ -26,14 +26,12 @@ aws_lambda_function_url: {
 
 	#cors: close({
 		allow_credentials?: bool
-		allow_headers?: [...string]
-		allow_methods?: [...string]
-		allow_origins?: [...string]
-		expose_headers?: [...string]
-		max_age?: number
+		allow_headers?:     [...string]
+		allow_methods?:     [...string]
+		allow_origins?:     [...string]
+		expose_headers?:    [...string]
+		max_age?:           number
 	})
 
-	#timeouts: close({
-		create?: string
-	})
+	#timeouts: close({create?: string})
 }

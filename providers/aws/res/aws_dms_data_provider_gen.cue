@@ -5,7 +5,7 @@ aws_dms_data_provider: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_dms_data_provider")
 	close({
 		settings?: matchN(1, [#settings, [...#settings]])
-		arn?: string
+		arn?:      string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -22,17 +22,50 @@ aws_dms_data_provider: {
 	})
 
 	#settings: close({
-		doc_db_settings?: matchN(1, [_#defs."/$defs/settings/$defs/doc_db_settings", [..._#defs."/$defs/settings/$defs/doc_db_settings"]])
-		ibm_db2_luw_settings?: matchN(1, [_#defs."/$defs/settings/$defs/ibm_db2_luw_settings", [..._#defs."/$defs/settings/$defs/ibm_db2_luw_settings"]])
-		ibm_db2_zos_settings?: matchN(1, [_#defs."/$defs/settings/$defs/ibm_db2_zos_settings", [..._#defs."/$defs/settings/$defs/ibm_db2_zos_settings"]])
-		maria_db_settings?: matchN(1, [_#defs."/$defs/settings/$defs/maria_db_settings", [..._#defs."/$defs/settings/$defs/maria_db_settings"]])
-		microsoft_sql_server_settings?: matchN(1, [_#defs."/$defs/settings/$defs/microsoft_sql_server_settings", [..._#defs."/$defs/settings/$defs/microsoft_sql_server_settings"]])
-		mongo_db_settings?: matchN(1, [_#defs."/$defs/settings/$defs/mongo_db_settings", [..._#defs."/$defs/settings/$defs/mongo_db_settings"]])
-		mysql_settings?: matchN(1, [_#defs."/$defs/settings/$defs/mysql_settings", [..._#defs."/$defs/settings/$defs/mysql_settings"]])
-		oracle_settings?: matchN(1, [_#defs."/$defs/settings/$defs/oracle_settings", [..._#defs."/$defs/settings/$defs/oracle_settings"]])
-		postgresql_settings?: matchN(1, [_#defs."/$defs/settings/$defs/postgresql_settings", [..._#defs."/$defs/settings/$defs/postgresql_settings"]])
-		redshift_settings?: matchN(1, [_#defs."/$defs/settings/$defs/redshift_settings", [..._#defs."/$defs/settings/$defs/redshift_settings"]])
-		sybase_ase_settings?: matchN(1, [_#defs."/$defs/settings/$defs/sybase_ase_settings", [..._#defs."/$defs/settings/$defs/sybase_ase_settings"]])
+		doc_db_settings?: matchN(1, [
+			_#defs."/$defs/settings/$defs/doc_db_settings",
+			[..._#defs."/$defs/settings/$defs/doc_db_settings"],
+		])
+		ibm_db2_luw_settings?: matchN(1, [
+			_#defs."/$defs/settings/$defs/ibm_db2_luw_settings",
+			[..._#defs."/$defs/settings/$defs/ibm_db2_luw_settings"],
+		])
+		ibm_db2_zos_settings?: matchN(1, [
+			_#defs."/$defs/settings/$defs/ibm_db2_zos_settings",
+			[..._#defs."/$defs/settings/$defs/ibm_db2_zos_settings"],
+		])
+		maria_db_settings?: matchN(1, [
+			_#defs."/$defs/settings/$defs/maria_db_settings",
+			[..._#defs."/$defs/settings/$defs/maria_db_settings"],
+		])
+		microsoft_sql_server_settings?: matchN(1, [
+			_#defs."/$defs/settings/$defs/microsoft_sql_server_settings",
+			[..._#defs."/$defs/settings/$defs/microsoft_sql_server_settings"],
+		])
+		mongo_db_settings?: matchN(1, [
+			_#defs."/$defs/settings/$defs/mongo_db_settings",
+			[..._#defs."/$defs/settings/$defs/mongo_db_settings"],
+		])
+		mysql_settings?: matchN(1, [
+			_#defs."/$defs/settings/$defs/mysql_settings",
+			[..._#defs."/$defs/settings/$defs/mysql_settings"],
+		])
+		oracle_settings?: matchN(1, [
+			_#defs."/$defs/settings/$defs/oracle_settings",
+			[..._#defs."/$defs/settings/$defs/oracle_settings"],
+		])
+		postgresql_settings?: matchN(1, [
+			_#defs."/$defs/settings/$defs/postgresql_settings",
+			[..._#defs."/$defs/settings/$defs/postgresql_settings"],
+		])
+		redshift_settings?: matchN(1, [
+			_#defs."/$defs/settings/$defs/redshift_settings",
+			[..._#defs."/$defs/settings/$defs/redshift_settings"],
+		])
+		sybase_ase_settings?: matchN(1, [
+			_#defs."/$defs/settings/$defs/sybase_ase_settings",
+			[..._#defs."/$defs/settings/$defs/sybase_ase_settings"],
+		])
 	})
 
 	_#defs: "/$defs/settings/$defs/doc_db_settings": close({

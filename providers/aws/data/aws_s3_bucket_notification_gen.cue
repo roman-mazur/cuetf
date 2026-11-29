@@ -7,14 +7,14 @@ aws_s3_bucket_notification: {
 		bucket!:      string
 		eventbridge?: bool
 		lambda_function?: [...close({
-			events?: [...string]
+			events?:              [...string]
 			filter_prefix?:       string
 			filter_suffix?:       string
 			id?:                  string
 			lambda_function_arn?: string
 		})]
 		queue?: [...close({
-			events?: [...string]
+			events?:        [...string]
 			filter_prefix?: string
 			filter_suffix?: string
 			id?:            string
@@ -27,7 +27,7 @@ aws_s3_bucket_notification: {
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
 		region?: string
 		topic?: [...close({
-			events?: [...string]
+			events?:        [...string]
 			filter_prefix?: string
 			filter_suffix?: string
 			id?:            string

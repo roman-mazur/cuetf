@@ -4,7 +4,7 @@ aws_bedrockagentcore_policy: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_bedrockagentcore_policy")
 	close({
-		definition?: matchN(1, [#definition, [...#definition]])
+		definition?:  matchN(1, [#definition, [...#definition]])
 		timeouts?:    #timeouts
 		description?: string
 
@@ -20,9 +20,9 @@ aws_bedrockagentcore_policy: {
 		validation_mode?:  string
 	})
 
-	#definition: close({
-		cedar?: matchN(1, [_#defs."/$defs/definition/$defs/cedar", [..._#defs."/$defs/definition/$defs/cedar"]])
-	})
+	#definition: close(
+		{cedar?: matchN(1, [_#defs."/$defs/definition/$defs/cedar", [..._#defs."/$defs/definition/$defs/cedar"]])},
+	)
 
 	#timeouts: close({
 		// A string that can be [parsed as a
@@ -46,7 +46,5 @@ aws_bedrockagentcore_policy: {
 		update?: string
 	})
 
-	_#defs: "/$defs/definition/$defs/cedar": close({
-		statement!: string
-	})
+	_#defs: "/$defs/definition/$defs/cedar": close({statement!: string})
 }

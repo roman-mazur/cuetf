@@ -5,18 +5,14 @@ aws_lambdamicrovms_image_version: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_lambdamicrovms_image_version")
 	close({
 		additional_os_capabilities?: [...string]
-		base_image_arn?:     string
-		base_image_version?: string
-		build_role_arn?:     string
-		code_artifact?: [...close({
-			uri?: string
-		})]
-		cpu_configuration?: [...close({
-			architecture?: string
-		})]
-		created_at?:  string
-		description?: string
-		egress_network_connectors?: [...string]
+		base_image_arn?:             string
+		base_image_version?:         string
+		build_role_arn?:             string
+		code_artifact?:              [...close({uri?: string})]
+		cpu_configuration?:          [...close({architecture?: string})]
+		created_at?:                 string
+		description?:                string
+		egress_network_connectors?:  [...string]
 		environment_variables?: [string]: string
 		hooks?: [...close({
 			microvm_hooks?: [...close({
@@ -52,10 +48,8 @@ aws_lambdamicrovms_image_version: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?: string
-		resources?: [...close({
-			minimum_memory_in_mib?: number
-		})]
+		region?:       string
+		resources?:    [...close({minimum_memory_in_mib?: number})]
 		state?:        string
 		state_reason?: string
 		status?:       string

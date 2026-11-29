@@ -7,7 +7,7 @@ aws_networkmanager_connections: {
 		device_id?:         string
 		global_network_id!: string
 		id?:                string
-		ids?: [...string]
+		ids?:               [...string]
 		tags?: [string]: string
 	})
 }

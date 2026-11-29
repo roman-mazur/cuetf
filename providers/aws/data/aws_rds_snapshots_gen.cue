@@ -4,7 +4,7 @@ aws_rds_snapshots: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_rds_snapshots")
 	close({
-		filter?: matchN(1, [#filter, [...#filter]])
+		filter?:                 matchN(1, [#filter, [...#filter]])
 		db_instance_identifier?: string
 
 		// Region where this resource will be
@@ -46,7 +46,7 @@ aws_rds_snapshots: {
 	})
 
 	#filter: close({
-		name!: string
+		name!:   string
 		values!: [...string]
 	})
 }

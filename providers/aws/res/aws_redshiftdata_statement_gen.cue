@@ -4,7 +4,7 @@ aws_redshiftdata_statement: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_redshiftdata_statement")
 	close({
-		parameters?: matchN(1, [#parameters, [...#parameters]])
+		parameters?:         matchN(1, [#parameters, [...#parameters]])
 		timeouts?:           #timeouts
 		cluster_identifier?: string
 
@@ -28,7 +28,5 @@ aws_redshiftdata_statement: {
 		value!: string
 	})
 
-	#timeouts: close({
-		create?: string
-	})
+	#timeouts: close({create?: string})
 }

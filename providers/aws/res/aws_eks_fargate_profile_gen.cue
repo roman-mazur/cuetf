@@ -1,10 +1,12 @@
 package res
 
+import "list"
+
 aws_eks_fargate_profile: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_eks_fargate_profile")
 	close({
-		selector!: matchN(1, [#selector, [_, ...] & [...#selector]])
+		selector!: matchN(1, [#selector, list.MinItems(1) & [...#selector]])
 		timeouts?: #timeouts
 		arn?:      string
 
@@ -18,7 +20,7 @@ aws_eks_fargate_profile: {
 		id?:                     string
 		pod_execution_role_arn!: string
 		status?:                 string
-		subnet_ids?: [...string]
+		subnet_ids?:             [...string]
 		tags?: [string]:     string
 		tags_all?: [string]: string
 	})

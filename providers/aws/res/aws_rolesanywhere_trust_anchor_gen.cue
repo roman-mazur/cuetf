@@ -7,11 +7,11 @@ aws_rolesanywhere_trust_anchor: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_rolesanywhere_trust_anchor")
 	close({
 		notification_settings?: matchN(1, [#notification_settings, list.MaxItems(50) & [...#notification_settings]])
-		source!: matchN(1, [#source, list.MaxItems(1) & [_, ...] & [...#source]])
-		arn?:     string
-		enabled?: bool
-		id?:      string
-		name!:    string
+		source!:                matchN(1, [#source, list.MaxItems(1) & list.MinItems(1) & [...#source]])
+		arn?:                   string
+		enabled?:               bool
+		id?:                    string
+		name!:                  string
 		tags?: [string]:     string
 		tags_all?: [string]: string
 	})
@@ -25,7 +25,10 @@ aws_rolesanywhere_trust_anchor: {
 	})
 
 	#source: close({
-		source_data!: matchN(1, [_#defs."/$defs/source/$defs/source_data", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/source/$defs/source_data"]])
+		source_data!: matchN(1, [
+			_#defs."/$defs/source/$defs/source_data",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/source/$defs/source_data"],
+		])
 		source_type!: string
 	})
 

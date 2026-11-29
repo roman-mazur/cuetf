@@ -8,14 +8,14 @@ aws_quicksight_data_set: {
 		aws_account_id?: string
 		column_groups?: [...close({
 			geo_spatial_column_group?: [...close({
-				columns?: [...string]
+				columns?:      [...string]
 				country_code?: string
 				name?:         string
 			})]
 		})]
 		column_level_permission_rules?: [...close({
 			column_names?: [...string]
-			principals?: [...string]
+			principals?:   [...string]
 		})]
 		data_set_id!: string
 		data_set_usage_configuration?: [...close({
@@ -23,7 +23,7 @@ aws_quicksight_data_set: {
 			disable_use_as_imported_source?:     bool
 		})]
 		field_folders?: [...close({
-			columns?: [...string]
+			columns?:          [...string]
 			description?:      string
 			field_folders_id?: string
 		})]
@@ -44,12 +44,8 @@ aws_quicksight_data_set: {
 						expression?:  string
 					})]
 				})]
-				filter_operation?: [...close({
-					condition_expression?: string
-				})]
-				project_operation?: [...close({
-					projected_columns?: [...string]
-				})]
+				filter_operation?:  [...close({condition_expression?: string})]
+				project_operation?: [...close({projected_columns?: [...string]})]
 				rename_column_operation?: [...close({
 					column_name?:     string
 					new_column_name?: string
@@ -57,38 +53,32 @@ aws_quicksight_data_set: {
 				tag_column_operation?: [...close({
 					column_name?: string
 					tags?: [...close({
-						column_description?: [...close({
-							text?: string
-						})]
+						column_description?:     [...close({text?: string})]
 						column_geographic_role?: string
 					})]
 				})]
 				untag_column_operation?: [...close({
 					column_name?: string
-					tag_names?: [...string]
+					tag_names?:   [...string]
 				})]
 			})]
 			logical_table_map_id?: string
 			source?: [...close({
 				data_set_arn?: string
 				join_instruction?: [...close({
-					left_join_key_properties?: [...close({
-						unique_key?: bool
-					})]
-					left_operand?: string
-					on_clause?:    string
-					right_join_key_properties?: [...close({
-						unique_key?: bool
-					})]
-					right_operand?: string
-					type?:          string
+					left_join_key_properties?:  [...close({unique_key?: bool})]
+					left_operand?:              string
+					on_clause?:                 string
+					right_join_key_properties?: [...close({unique_key?: bool})]
+					right_operand?:             string
+					type?:                      string
 				})]
 				physical_table_id?: string
 			})]
 		})]
 		name?: string
 		permissions?: [...close({
-			actions?: [...string]
+			actions?:   [...string]
 			principal?: string
 		})]
 		physical_table_map?: [...close({

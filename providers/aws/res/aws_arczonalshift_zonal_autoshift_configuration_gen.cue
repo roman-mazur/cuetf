@@ -5,7 +5,7 @@ aws_arczonalshift_zonal_autoshift_configuration: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_arczonalshift_zonal_autoshift_configuration")
 	close({
 		blocking_alarms?: matchN(1, [#blocking_alarms, [...#blocking_alarms]])
-		outcome_alarms?: matchN(1, [#outcome_alarms, [...#outcome_alarms]])
+		outcome_alarms?:  matchN(1, [#outcome_alarms, [...#outcome_alarms]])
 
 		// List of time windows during which practice runs are allowed, in the format
 		// `Day:HH:MM-Day:HH:MM` (e.g., `Mon:09:00-Mon:17:00`). Cannot be used together

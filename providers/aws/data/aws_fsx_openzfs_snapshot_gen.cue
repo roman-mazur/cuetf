@@ -5,7 +5,7 @@ aws_fsx_openzfs_snapshot: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_fsx_openzfs_snapshot")
 	close({
 		filter?: matchN(1, [#filter, [...#filter]])
-		arn?: string
+		arn?:    string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -17,13 +17,13 @@ aws_fsx_openzfs_snapshot: {
 		most_recent?:   bool
 		name?:          string
 		snapshot_id?:   string
-		snapshot_ids?: [...string]
+		snapshot_ids?:  [...string]
 		tags?: [string]: string
 		volume_id?: string
 	})
 
 	#filter: close({
-		name!: string
+		name!:   string
 		values!: [...string]
 	})
 }

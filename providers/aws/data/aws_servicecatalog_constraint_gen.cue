@@ -22,7 +22,5 @@ aws_servicecatalog_constraint: {
 		type?:         string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

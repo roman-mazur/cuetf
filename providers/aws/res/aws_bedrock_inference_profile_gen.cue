@@ -5,8 +5,8 @@ aws_bedrock_inference_profile: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_bedrock_inference_profile")
 	close({
 		model_source?: matchN(1, [#model_source, [...#model_source]])
-		timeouts?: #timeouts
-		arn?:      string
+		timeouts?:     #timeouts
+		arn?:          string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -16,20 +16,16 @@ aws_bedrock_inference_profile: {
 		created_at?:  string
 		description?: string
 		id?:          string
-		models?: [...close({
-			model_arn?: string
-		})]
-		name!:   string
-		status?: string
+		models?:      [...close({model_arn?: string})]
+		name!:        string
+		status?:      string
 		tags?: [string]:     string
 		tags_all?: [string]: string
 		type?:       string
 		updated_at?: string
 	})
 
-	#model_source: close({
-		copy_from!: string
-	})
+	#model_source: close({copy_from!: string})
 
 	#timeouts: close({
 		// A string that can be [parsed as a

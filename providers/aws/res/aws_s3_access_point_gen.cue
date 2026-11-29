@@ -6,9 +6,12 @@ aws_s3_access_point: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_s3_access_point")
 	close({
-		public_access_block_configuration?: matchN(1, [#public_access_block_configuration, list.MaxItems(1) & [...#public_access_block_configuration]])
+		public_access_block_configuration?: matchN(1, [
+			#public_access_block_configuration,
+			list.MaxItems(1) & [...#public_access_block_configuration],
+		])
 		vpc_configuration?: matchN(1, [#vpc_configuration, list.MaxItems(1) & [...#vpc_configuration]])
-		account_id?: string
+		account_id?:        string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -37,7 +40,5 @@ aws_s3_access_point: {
 		restrict_public_buckets?: bool
 	})
 
-	#vpc_configuration: close({
-		vpc_id!: string
-	})
+	#vpc_configuration: close({vpc_id!: string})
 }

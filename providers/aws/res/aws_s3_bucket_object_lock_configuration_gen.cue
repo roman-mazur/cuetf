@@ -6,7 +6,7 @@ aws_s3_bucket_object_lock_configuration: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_s3_bucket_object_lock_configuration")
 	close({
-		rule?: matchN(1, [#rule, list.MaxItems(1) & [...#rule]])
+		rule?:   matchN(1, [#rule, list.MaxItems(1) & [...#rule]])
 		bucket!: string
 
 		// Region where this resource will be
@@ -20,12 +20,24 @@ aws_s3_bucket_object_lock_configuration: {
 	})
 
 	#rule: close({
-		default_retention!: matchN(1, [_#defs."/$defs/rule/$defs/default_retention", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/rule/$defs/default_retention"]])
+		default_retention!: matchN(1, [
+			_#defs."/$defs/rule/$defs/default_retention",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/rule/$defs/default_retention"],
+		])
 	})
 
 	_#defs: "/$defs/rule/$defs/default_retention": close({
+		default_event_hold?: matchN(1, [
+			_#defs."/$defs/rule/$defs/default_retention/$defs/default_event_hold",
+			list.MaxItems(1) & [..._#defs."/$defs/rule/$defs/default_retention/$defs/default_event_hold"],
+		])
 		days?:  number
 		mode?:  string
+		years?: number
+	})
+
+	_#defs: "/$defs/rule/$defs/default_retention/$defs/default_event_hold": close({
+		days?:  number
 		years?: number
 	})
 }

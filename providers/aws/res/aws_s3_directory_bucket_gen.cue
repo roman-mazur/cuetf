@@ -5,7 +5,7 @@ aws_s3_directory_bucket: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_s3_directory_bucket")
 	close({
 		location?: matchN(1, [#location, [...#location]])
-		arn?: string
+		arn?:      string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

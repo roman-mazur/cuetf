@@ -33,9 +33,7 @@ aws_opensearch_domain: {
 			use_off_peak_window?: bool
 		})]
 		cluster_config?: [...close({
-			cold_storage_options?: [...close({
-				enabled?: bool
-			})]
+			cold_storage_options?:          [...close({enabled?: bool})]
 			dedicated_master_count?:        number
 			dedicated_master_enabled?:      bool
 			dedicated_master_type?:         string
@@ -50,12 +48,10 @@ aws_opensearch_domain: {
 				})]
 				node_type?: string
 			})]
-			warm_count?:   number
-			warm_enabled?: bool
-			warm_type?:    string
-			zone_awareness_config?: [...close({
-				availability_zone_count?: number
-			})]
+			warm_count?:             number
+			warm_enabled?:           bool
+			warm_type?:              string
+			zone_awareness_config?:  [...close({availability_zone_count?: number})]
 			zone_awareness_enabled?: bool
 		})]
 		cognito_options?: [...close({
@@ -64,13 +60,11 @@ aws_opensearch_domain: {
 			role_arn?:         string
 			user_pool_id?:     string
 		})]
-		created?:               bool
-		dashboard_endpoint?:    string
-		dashboard_endpoint_v2?: string
-		deleted?:               bool
-		deployment_strategy_options?: [...close({
-			deployment_strategy?: string
-		})]
+		created?:                           bool
+		dashboard_endpoint?:                string
+		dashboard_endpoint_v2?:             string
+		deleted?:                           bool
+		deployment_strategy_options?:       [...close({deployment_strategy?: string})]
 		domain_endpoint_v2_hosted_zone_id?: string
 		domain_id?:                         string
 		domain_name!:                       string
@@ -101,9 +95,7 @@ aws_opensearch_domain: {
 			enabled?:                  bool
 			log_type?:                 string
 		})]
-		node_to_node_encryption?: [...close({
-			enabled?: bool
-		})]
+		node_to_node_encryption?: [...close({enabled?: bool})]
 		off_peak_window_options?: [...close({
 			enabled?: bool
 			off_peak_window?: [...close({
@@ -119,19 +111,15 @@ aws_opensearch_domain: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?: string
-		snapshot_options?: [...close({
-			automated_snapshot_start_hour?: number
-		})]
-		software_update_options?: [...close({
-			auto_software_update_enabled?: bool
-		})]
+		region?:                  string
+		snapshot_options?:        [...close({automated_snapshot_start_hour?: number})]
+		software_update_options?: [...close({auto_software_update_enabled?: bool})]
 		tags?: [string]: string
 		vpc_options?: [...close({
 			availability_zones?: [...string]
 			security_group_ids?: [...string]
-			subnet_ids?: [...string]
-			vpc_id?: string
+			subnet_ids?:         [...string]
+			vpc_id?:             string
 		})]
 	})
 }

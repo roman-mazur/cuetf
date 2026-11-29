@@ -24,7 +24,12 @@ aws_vpc: {
 		ipv6_ipam_pool_id?:                    string
 		ipv6_netmask_length?:                  number
 		main_route_table_id?:                  string
-		owner_id?:                             string
+		network_firewall_association?: [...close({
+			firewall_arn?:               string
+			firewall_mode?:              string
+			firewall_onboarding_status?: string
+		})]
+		owner_id?: string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

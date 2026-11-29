@@ -6,11 +6,14 @@ aws_sfn_state_machine: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_sfn_state_machine")
 	close({
-		encryption_configuration?: matchN(1, [#encryption_configuration, list.MaxItems(1) & [...#encryption_configuration]])
+		encryption_configuration?: matchN(1, [
+			#encryption_configuration,
+			list.MaxItems(1) & [...#encryption_configuration],
+		])
 		logging_configuration?: matchN(1, [#logging_configuration, list.MaxItems(1) & [...#logging_configuration]])
-		timeouts?: #timeouts
+		timeouts?:              #timeouts
 		tracing_configuration?: matchN(1, [#tracing_configuration, list.MaxItems(1) & [...#tracing_configuration]])
-		arn?: string
+		arn?:                   string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -52,7 +55,5 @@ aws_sfn_state_machine: {
 		update?: string
 	})
 
-	#tracing_configuration: close({
-		enabled?: bool
-	})
+	#tracing_configuration: close({enabled?: bool})
 }

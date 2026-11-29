@@ -11,9 +11,9 @@ aws_efs_access_point: {
 		id?:              string
 		owner_id?:        string
 		posix_user?: [...close({
-			gid?: number
+			gid?:            number
 			secondary_gids?: [...number]
-			uid?: number
+			uid?:            number
 		})]
 
 		// Region where this resource will be

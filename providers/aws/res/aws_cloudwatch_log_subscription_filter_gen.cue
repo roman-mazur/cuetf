@@ -7,11 +7,11 @@ aws_cloudwatch_log_subscription_filter: {
 		apply_on_transformed_logs?: bool
 		destination_arn!:           string
 		distribution?:              string
-		emit_system_fields?: [...string]
-		filter_pattern!: string
-		id?:             string
-		log_group_name!: string
-		name!:           string
+		emit_system_fields?:        [...string]
+		filter_pattern!:            string
+		id?:                        string
+		log_group_name!:            string
+		name!:                      string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

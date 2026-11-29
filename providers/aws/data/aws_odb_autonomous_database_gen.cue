@@ -21,7 +21,7 @@ aws_odb_autonomous_database: {
 
 		// IP addresses allowed to access the Autonomous Database.
 		allowlisted_ips?: [...string]
-		arn?: string
+		arn?:             string
 
 		// Automatic refresh frequency, in seconds.
 		auto_refresh_frequency_in_seconds?: number
@@ -63,9 +63,7 @@ aws_odb_autonomous_database: {
 		created_at?: string
 
 		// Customer contacts that receive operational notifications from OCI.
-		customer_contacts_to_send_to_oci?: [...close({
-			email?: string
-		})]
+		customer_contacts_to_send_to_oci?: [...close({email?: string})]
 
 		// Data volume size in GB.
 		data_storage_size_in_gbs?: number

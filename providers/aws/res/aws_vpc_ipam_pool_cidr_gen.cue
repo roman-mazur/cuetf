@@ -6,7 +6,10 @@ aws_vpc_ipam_pool_cidr: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_vpc_ipam_pool_cidr")
 	close({
-		cidr_authorization_context?: matchN(1, [#cidr_authorization_context, list.MaxItems(1) & [...#cidr_authorization_context]])
+		cidr_authorization_context?: matchN(1, [
+			#cidr_authorization_context,
+			list.MaxItems(1) & [...#cidr_authorization_context],
+		])
 		timeouts?: #timeouts
 		cidr?:     string
 

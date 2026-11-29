@@ -9,9 +9,7 @@ aws_bedrock_inference_profile: {
 		inference_profile_arn?:  string
 		inference_profile_id!:   string
 		inference_profile_name?: string
-		models?: [...close({
-			model_arn?: string
-		})]
+		models?:                 [...close({model_arn?: string})]
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

@@ -7,8 +7,8 @@ aws_elasticache_user: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_elasticache_user")
 	close({
 		authentication_mode?: matchN(1, [#authentication_mode, list.MaxItems(1) & [...#authentication_mode]])
-		timeouts?:      #timeouts
-		access_string!: string
+		timeouts?:            #timeouts
+		access_string!:       string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -19,7 +19,7 @@ aws_elasticache_user: {
 		engine!:               string
 		id?:                   string
 		no_password_required?: bool
-		passwords?: [...string]
+		passwords?:            [...string]
 		passwords_wo?:         string
 		passwords_wo_version?: number
 		tags?: [string]:     string
@@ -30,8 +30,8 @@ aws_elasticache_user: {
 
 	#authentication_mode: close({
 		password_count?: number
-		passwords?: [...string]
-		type!: string
+		passwords?:      [...string]
+		type!:           string
 	})
 
 	#timeouts: close({

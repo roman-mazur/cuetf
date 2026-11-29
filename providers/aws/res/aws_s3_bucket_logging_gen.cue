@@ -7,7 +7,10 @@ aws_s3_bucket_logging: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_s3_bucket_logging")
 	close({
 		target_grant?: matchN(1, [#target_grant, [...#target_grant]])
-		target_object_key_format?: matchN(1, [#target_object_key_format, list.MaxItems(1) & [...#target_object_key_format]])
+		target_object_key_format?: matchN(1, [
+			#target_object_key_format,
+			list.MaxItems(1) & [...#target_object_key_format],
+		])
 		bucket!: string
 
 		// Region where this resource will be
@@ -21,13 +24,22 @@ aws_s3_bucket_logging: {
 	})
 
 	#target_grant: close({
-		grantee!: matchN(1, [_#defs."/$defs/target_grant/$defs/grantee", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/target_grant/$defs/grantee"]])
+		grantee!: matchN(1, [
+			_#defs."/$defs/target_grant/$defs/grantee",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/target_grant/$defs/grantee"],
+		])
 		permission!: string
 	})
 
 	#target_object_key_format: close({
-		partitioned_prefix?: matchN(1, [_#defs."/$defs/target_object_key_format/$defs/partitioned_prefix", list.MaxItems(1) & [..._#defs."/$defs/target_object_key_format/$defs/partitioned_prefix"]])
-		simple_prefix?: matchN(1, [_#defs."/$defs/target_object_key_format/$defs/simple_prefix", list.MaxItems(1) & [..._#defs."/$defs/target_object_key_format/$defs/simple_prefix"]])
+		partitioned_prefix?: matchN(1, [
+			_#defs."/$defs/target_object_key_format/$defs/partitioned_prefix",
+			list.MaxItems(1) & [..._#defs."/$defs/target_object_key_format/$defs/partitioned_prefix"],
+		])
+		simple_prefix?: matchN(1, [
+			_#defs."/$defs/target_object_key_format/$defs/simple_prefix",
+			list.MaxItems(1) & [..._#defs."/$defs/target_object_key_format/$defs/simple_prefix"],
+		])
 	})
 
 	_#defs: "/$defs/target_grant/$defs/grantee": close({
@@ -37,9 +49,7 @@ aws_s3_bucket_logging: {
 		uri?:           string
 	})
 
-	_#defs: "/$defs/target_object_key_format/$defs/partitioned_prefix": close({
-		partition_date_source!: string
-	})
+	_#defs: "/$defs/target_object_key_format/$defs/partitioned_prefix": close({partition_date_source!: string})
 
 	_#defs: "/$defs/target_object_key_format/$defs/simple_prefix": close({})
 }

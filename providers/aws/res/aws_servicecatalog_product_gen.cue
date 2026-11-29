@@ -6,7 +6,10 @@ aws_servicecatalog_product: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_servicecatalog_product")
 	close({
-		provisioning_artifact_parameters!: matchN(1, [#provisioning_artifact_parameters, list.MaxItems(1) & [_, ...] & [...#provisioning_artifact_parameters]])
+		provisioning_artifact_parameters!: matchN(1, [
+			#provisioning_artifact_parameters,
+			list.MaxItems(1) & list.MinItems(1) & [...#provisioning_artifact_parameters],
+		])
 		timeouts?:        #timeouts
 		accept_language?: string
 

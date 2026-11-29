@@ -4,7 +4,7 @@ aws_s3control_multi_region_access_point_routes: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_s3control_multi_region_access_point_routes")
 	close({
-		route?: matchN(1, [#route, [...#route]])
+		route?:      matchN(1, [#route, [...#route]])
 		account_id?: string
 
 		// Region where this resource will be

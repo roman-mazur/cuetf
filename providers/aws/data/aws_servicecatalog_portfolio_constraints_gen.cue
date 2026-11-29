@@ -25,7 +25,5 @@ aws_servicecatalog_portfolio_constraints: {
 		product_id?:   string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

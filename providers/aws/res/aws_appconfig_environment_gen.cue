@@ -4,7 +4,7 @@ aws_appconfig_environment: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_appconfig_environment")
 	close({
-		monitor?: matchN(1, [#monitor, [...#monitor]])
+		monitor?:        matchN(1, [#monitor, [...#monitor]])
 		application_id!: string
 
 		// Region where this resource will be

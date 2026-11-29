@@ -11,14 +11,14 @@ aws_quicksight_account_subscription: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?:                      string
-		account_subscription_status?: string
-		active_directory_name?:       string
-		admin_group?: [...string]
-		admin_pro_group?: [...string]
-		authentication_method!: string
-		author_group?: [...string]
-		author_pro_group?: [...string]
+		region?:                           string
+		account_subscription_status?:      string
+		active_directory_name?:            string
+		admin_group?:                      [...string]
+		admin_pro_group?:                  [...string]
+		authentication_method!:            string
+		author_group?:                     [...string]
+		author_pro_group?:                 [...string]
 		aws_account_id?:                   string
 		contact_number?:                   string
 		directory_id?:                     string
@@ -29,9 +29,9 @@ aws_quicksight_account_subscription: {
 		id?:                               string
 		last_name?:                        string
 		notification_email!:               string
-		reader_group?: [...string]
-		reader_pro_group?: [...string]
-		realm?: string
+		reader_group?:                     [...string]
+		reader_pro_group?:                 [...string]
+		realm?:                            string
 	})
 
 	#timeouts: close({

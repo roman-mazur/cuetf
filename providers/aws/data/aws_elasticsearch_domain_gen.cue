@@ -24,9 +24,7 @@ aws_elasticsearch_domain: {
 			rollback_on_disable?: string
 		})]
 		cluster_config?: [...close({
-			cold_storage_options?: [...close({
-				enabled?: bool
-			})]
+			cold_storage_options?:     [...close({enabled?: bool})]
 			dedicated_master_count?:   number
 			dedicated_master_enabled?: bool
 			dedicated_master_type?:    string
@@ -35,10 +33,8 @@ aws_elasticsearch_domain: {
 			warm_count?:               number
 			warm_enabled?:             bool
 			warm_type?:                string
-			zone_awareness_config?: [...close({
-				availability_zone_count?: number
-			})]
-			zone_awareness_enabled?: bool
+			zone_awareness_config?:    [...close({availability_zone_count?: number})]
+			zone_awareness_enabled?:   bool
 		})]
 		cognito_options?: [...close({
 			enabled?:          bool
@@ -70,25 +66,21 @@ aws_elasticsearch_domain: {
 			enabled?:                  bool
 			log_type?:                 string
 		})]
-		node_to_node_encryption?: [...close({
-			enabled?: bool
-		})]
-		processing?: bool
+		node_to_node_encryption?: [...close({enabled?: bool})]
+		processing?:              bool
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?: string
-		snapshot_options?: [...close({
-			automated_snapshot_start_hour?: number
-		})]
+		region?:           string
+		snapshot_options?: [...close({automated_snapshot_start_hour?: number})]
 		tags?: [string]: string
 		vpc_options?: [...close({
 			availability_zones?: [...string]
 			security_group_ids?: [...string]
-			subnet_ids?: [...string]
-			vpc_id?: string
+			subnet_ids?:         [...string]
+			vpc_id?:             string
 		})]
 	})
 }

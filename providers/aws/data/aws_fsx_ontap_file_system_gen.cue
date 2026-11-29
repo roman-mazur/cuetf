@@ -16,31 +16,31 @@ aws_fsx_ontap_file_system: {
 		endpoint_ip_address_range?: string
 		endpoints?: [...close({
 			intercluster?: [...close({
-				dns_name?: string
+				dns_name?:     string
 				ip_addresses?: [...string]
 			})]
 			management?: [...close({
-				dns_name?: string
+				dns_name?:     string
 				ip_addresses?: [...string]
 			})]
 		})]
-		ha_pairs?:   number
-		id!:         string
-		kms_key_id?: string
+		ha_pairs?:              number
+		id!:                    string
+		kms_key_id?:            string
 		network_interface_ids?: [...string]
-		network_type?:        string
-		owner_id?:            string
-		preferred_subnet_id?: string
+		network_type?:          string
+		owner_id?:              string
+		preferred_subnet_id?:   string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?: string
-		route_table_ids?: [...string]
+		region?:           string
+		route_table_ids?:  [...string]
 		storage_capacity?: number
 		storage_type?:     string
-		subnet_ids?: [...string]
+		subnet_ids?:       [...string]
 		tags?: [string]: string
 		throughput_capacity?:             number
 		throughput_capacity_per_ha_pair?: number

@@ -6,9 +6,9 @@ aws_flow_log: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_flow_log")
 	close({
-		destination_options?: matchN(1, [#destination_options, list.MaxItems(1) & [...#destination_options]])
+		destination_options?:     matchN(1, [#destination_options, list.MaxItems(1) & [...#destination_options]])
 		tag_field_specification?: matchN(1, [#tag_field_specification, [...#tag_field_specification]])
-		arn?: string
+		arn?:                     string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -41,6 +41,6 @@ aws_flow_log: {
 
 	#tag_field_specification: close({
 		resource_type!: string
-		tag_keys!: [...string]
+		tag_keys!:      [...string]
 	})
 }

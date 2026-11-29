@@ -4,9 +4,9 @@ aws_securityhub_automation_rule_v2: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_securityhub_automation_rule_v2")
 	close({
-		action?: matchN(1, [#action, [...#action]])
+		action?:   matchN(1, [#action, [...#action]])
 		criteria?: matchN(1, [#criteria, [...#criteria]])
-		arn?: string
+		arn?:      string
 
 		// A description of the automation rule.
 		description!: string
@@ -31,8 +31,14 @@ aws_securityhub_automation_rule_v2: {
 	})
 
 	#action: close({
-		external_integration_configuration?: matchN(1, [_#defs."/$defs/action/$defs/external_integration_configuration", [..._#defs."/$defs/action/$defs/external_integration_configuration"]])
-		finding_fields_update?: matchN(1, [_#defs."/$defs/action/$defs/finding_fields_update", [..._#defs."/$defs/action/$defs/finding_fields_update"]])
+		external_integration_configuration?: matchN(1, [
+			_#defs."/$defs/action/$defs/external_integration_configuration",
+			[..._#defs."/$defs/action/$defs/external_integration_configuration"],
+		])
+		finding_fields_update?: matchN(1, [
+			_#defs."/$defs/action/$defs/finding_fields_update",
+			[..._#defs."/$defs/action/$defs/finding_fields_update"],
+		])
 
 		// The action type: FINDING_FIELDS_UPDATE or EXTERNAL_INTEGRATION.
 		type!: string

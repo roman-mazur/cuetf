@@ -5,8 +5,8 @@ aws_cognito_user_pools: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_cognito_user_pools")
 	close({
 		arns?: [...string]
-		id?: string
-		ids?: [...string]
+		id?:   string
+		ids?:  [...string]
 		name!: string
 
 		// Region where this resource will be

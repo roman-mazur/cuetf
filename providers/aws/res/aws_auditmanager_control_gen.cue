@@ -4,7 +4,7 @@ aws_auditmanager_control: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_auditmanager_control")
 	close({
-		control_mapping_sources?: matchN(1, [#control_mapping_sources, [...#control_mapping_sources]])
+		control_mapping_sources?:  matchN(1, [#control_mapping_sources, [...#control_mapping_sources]])
 		action_plan_instructions?: string
 
 		// Region where this resource will be

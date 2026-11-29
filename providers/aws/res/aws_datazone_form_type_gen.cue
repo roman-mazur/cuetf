@@ -4,7 +4,7 @@ aws_datazone_form_type: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_datazone_form_type")
 	close({
-		model?: matchN(1, [#model, [...#model]])
+		model?:      matchN(1, [#model, [...#model]])
 		timeouts?:   #timeouts
 		created_at?: string
 
@@ -28,9 +28,7 @@ aws_datazone_form_type: {
 		status?:                    string
 	})
 
-	#model: close({
-		smithy!: string
-	})
+	#model: close({smithy!: string})
 
 	#timeouts: close({
 		// A string that can be [parsed as a

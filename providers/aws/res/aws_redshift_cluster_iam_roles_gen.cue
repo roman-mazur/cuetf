@@ -13,8 +13,8 @@ aws_redshift_cluster_iam_roles: {
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
 		region?:               string
 		default_iam_role_arn?: string
-		iam_role_arns?: [...string]
-		id?: string
+		iam_role_arns?:        [...string]
+		id?:                   string
 	})
 
 	#timeouts: close({

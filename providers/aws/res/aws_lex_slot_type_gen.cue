@@ -6,7 +6,10 @@ aws_lex_slot_type: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_lex_slot_type")
 	close({
-		enumeration_value!: matchN(1, [#enumeration_value, list.MaxItems(10000) & [_, ...] & [...#enumeration_value]])
+		enumeration_value!: matchN(1, [
+			#enumeration_value,
+			list.MaxItems(10000) & list.MinItems(1) & [...#enumeration_value],
+		])
 		timeouts?: #timeouts
 		checksum?: string
 
@@ -27,7 +30,7 @@ aws_lex_slot_type: {
 
 	#enumeration_value: close({
 		synonyms?: [...string]
-		value!: string
+		value!:    string
 	})
 
 	#timeouts: close({

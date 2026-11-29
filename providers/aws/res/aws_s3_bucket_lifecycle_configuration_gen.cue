@@ -4,7 +4,7 @@ aws_s3_bucket_lifecycle_configuration: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_s3_bucket_lifecycle_configuration")
 	close({
-		rule?: matchN(1, [#rule, [...#rule]])
+		rule?:     matchN(1, [#rule, [...#rule]])
 		timeouts?: #timeouts
 		bucket!:   string
 
@@ -17,14 +17,23 @@ aws_s3_bucket_lifecycle_configuration: {
 	})
 
 	#rule: close({
-		abort_incomplete_multipart_upload?: matchN(1, [_#defs."/$defs/rule/$defs/abort_incomplete_multipart_upload", [..._#defs."/$defs/rule/$defs/abort_incomplete_multipart_upload"]])
+		abort_incomplete_multipart_upload?: matchN(1, [
+			_#defs."/$defs/rule/$defs/abort_incomplete_multipart_upload",
+			[..._#defs."/$defs/rule/$defs/abort_incomplete_multipart_upload"],
+		])
 		expiration?: matchN(1, [_#defs."/$defs/rule/$defs/expiration", [..._#defs."/$defs/rule/$defs/expiration"]])
-		filter?: matchN(1, [_#defs."/$defs/rule/$defs/filter", [..._#defs."/$defs/rule/$defs/filter"]])
-		noncurrent_version_expiration?: matchN(1, [_#defs."/$defs/rule/$defs/noncurrent_version_expiration", [..._#defs."/$defs/rule/$defs/noncurrent_version_expiration"]])
-		noncurrent_version_transition?: matchN(1, [_#defs."/$defs/rule/$defs/noncurrent_version_transition", [..._#defs."/$defs/rule/$defs/noncurrent_version_transition"]])
+		filter?:     matchN(1, [_#defs."/$defs/rule/$defs/filter", [..._#defs."/$defs/rule/$defs/filter"]])
+		noncurrent_version_expiration?: matchN(1, [
+			_#defs."/$defs/rule/$defs/noncurrent_version_expiration",
+			[..._#defs."/$defs/rule/$defs/noncurrent_version_expiration"],
+		])
+		noncurrent_version_transition?: matchN(1, [
+			_#defs."/$defs/rule/$defs/noncurrent_version_transition",
+			[..._#defs."/$defs/rule/$defs/noncurrent_version_transition"],
+		])
 		transition?: matchN(1, [_#defs."/$defs/rule/$defs/transition", [..._#defs."/$defs/rule/$defs/transition"]])
-		id!:     string
-		status!: string
+		id!:         string
+		status!:     string
 	})
 
 	#timeouts: close({
@@ -41,9 +50,7 @@ aws_s3_bucket_lifecycle_configuration: {
 		update?: string
 	})
 
-	_#defs: "/$defs/rule/$defs/abort_incomplete_multipart_upload": close({
-		days_after_initiation?: number
-	})
+	_#defs: "/$defs/rule/$defs/abort_incomplete_multipart_upload": close({days_after_initiation?: number})
 
 	_#defs: "/$defs/rule/$defs/expiration": close({
 		date?:                         string

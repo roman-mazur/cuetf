@@ -11,9 +11,9 @@ aws_finspace_kx_scaling_group: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?:               string
-		availability_zone_id!: string
-		clusters?: [...string]
+		region?:                  string
+		availability_zone_id!:    string
+		clusters?:                [...string]
 		created_timestamp?:       string
 		environment_id!:          string
 		host_type!:               string

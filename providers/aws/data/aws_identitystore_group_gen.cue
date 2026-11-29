@@ -7,7 +7,7 @@ aws_identitystore_group: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_identitystore_group")
 	close({
 		alternate_identifier?: matchN(1, [#alternate_identifier, list.MaxItems(1) & [...#alternate_identifier]])
-		description?: string
+		description?:          string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -25,8 +25,14 @@ aws_identitystore_group: {
 	})
 
 	#alternate_identifier: close({
-		external_id?: matchN(1, [_#defs."/$defs/alternate_identifier/$defs/external_id", list.MaxItems(1) & [..._#defs."/$defs/alternate_identifier/$defs/external_id"]])
-		unique_attribute?: matchN(1, [_#defs."/$defs/alternate_identifier/$defs/unique_attribute", list.MaxItems(1) & [..._#defs."/$defs/alternate_identifier/$defs/unique_attribute"]])
+		external_id?: matchN(1, [
+			_#defs."/$defs/alternate_identifier/$defs/external_id",
+			list.MaxItems(1) & [..._#defs."/$defs/alternate_identifier/$defs/external_id"],
+		])
+		unique_attribute?: matchN(1, [
+			_#defs."/$defs/alternate_identifier/$defs/unique_attribute",
+			list.MaxItems(1) & [..._#defs."/$defs/alternate_identifier/$defs/unique_attribute"],
+		])
 	})
 
 	_#defs: "/$defs/alternate_identifier/$defs/external_id": close({

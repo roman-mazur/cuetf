@@ -7,7 +7,7 @@ aws_wafregional_sql_injection_match_set: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_wafregional_sql_injection_match_set")
 	close({
 		sql_injection_match_tuple?: matchN(1, [#sql_injection_match_tuple, [...#sql_injection_match_tuple]])
-		id?: string
+		id?:                        string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -18,7 +18,10 @@ aws_wafregional_sql_injection_match_set: {
 	})
 
 	#sql_injection_match_tuple: close({
-		field_to_match!: matchN(1, [_#defs."/$defs/sql_injection_match_tuple/$defs/field_to_match", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/sql_injection_match_tuple/$defs/field_to_match"]])
+		field_to_match!: matchN(1, [
+			_#defs."/$defs/sql_injection_match_tuple/$defs/field_to_match",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/sql_injection_match_tuple/$defs/field_to_match"],
+		])
 		text_transformation!: string
 	})
 

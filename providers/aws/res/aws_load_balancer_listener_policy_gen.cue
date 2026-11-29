@@ -7,7 +7,7 @@ aws_load_balancer_listener_policy: {
 		id?:                 string
 		load_balancer_name!: string
 		load_balancer_port!: number
-		policy_names?: [...string]
+		policy_names?:       [...string]
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

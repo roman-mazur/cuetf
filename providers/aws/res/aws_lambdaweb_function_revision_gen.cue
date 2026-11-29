@@ -4,10 +4,10 @@ aws_lambdaweb_function_revision: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_lambdaweb_function_revision")
 	close({
-		build_config?: matchN(1, [#build_config, [...#build_config]])
+		build_config?:   matchN(1, [#build_config, [...#build_config]])
 		service_config?: matchN(1, [#service_config, [...#service_config]])
-		timeouts?: #timeouts
-		arn?:      string
+		timeouts?:       #timeouts
+		arn?:            string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -21,12 +21,21 @@ aws_lambdaweb_function_revision: {
 	})
 
 	#build_config: close({
-		code_config?: matchN(1, [_#defs."/$defs/build_config/$defs/code_config", [..._#defs."/$defs/build_config/$defs/code_config"]])
-		runtime_config?: matchN(1, [_#defs."/$defs/build_config/$defs/runtime_config", [..._#defs."/$defs/build_config/$defs/runtime_config"]])
+		code_config?: matchN(1, [
+			_#defs."/$defs/build_config/$defs/code_config",
+			[..._#defs."/$defs/build_config/$defs/code_config"],
+		])
+		runtime_config?: matchN(1, [
+			_#defs."/$defs/build_config/$defs/runtime_config",
+			[..._#defs."/$defs/build_config/$defs/runtime_config"],
+		])
 	})
 
 	#service_config: close({
-		telemetry_config?: matchN(1, [_#defs."/$defs/service_config/$defs/telemetry_config", [..._#defs."/$defs/service_config/$defs/telemetry_config"]])
+		telemetry_config?: matchN(1, [
+			_#defs."/$defs/service_config/$defs/telemetry_config",
+			[..._#defs."/$defs/service_config/$defs/telemetry_config"],
+		])
 		egress_network_connector_arn?: string
 		environment_variables?: [string]: string
 		execution_role_arn!:              string
@@ -50,7 +59,10 @@ aws_lambdaweb_function_revision: {
 	})
 
 	_#defs: "/$defs/build_config/$defs/code_config": close({
-		s3_object?: matchN(1, [_#defs."/$defs/build_config/$defs/code_config/$defs/s3_object", [..._#defs."/$defs/build_config/$defs/code_config/$defs/s3_object"]])
+		s3_object?: matchN(1, [
+			_#defs."/$defs/build_config/$defs/code_config/$defs/s3_object",
+			[..._#defs."/$defs/build_config/$defs/code_config/$defs/s3_object"],
+		])
 	})
 
 	_#defs: "/$defs/build_config/$defs/code_config/$defs/s3_object": close({
@@ -59,12 +71,13 @@ aws_lambdaweb_function_revision: {
 		version_id?: string
 	})
 
-	_#defs: "/$defs/build_config/$defs/runtime_config": close({
-		runtime!: string
-	})
+	_#defs: "/$defs/build_config/$defs/runtime_config": close({runtime!: string})
 
 	_#defs: "/$defs/service_config/$defs/telemetry_config": close({
-		logging_config?: matchN(1, [_#defs."/$defs/service_config/$defs/telemetry_config/$defs/logging_config", [..._#defs."/$defs/service_config/$defs/telemetry_config/$defs/logging_config"]])
+		logging_config?: matchN(1, [
+			_#defs."/$defs/service_config/$defs/telemetry_config/$defs/logging_config",
+			[..._#defs."/$defs/service_config/$defs/telemetry_config/$defs/logging_config"],
+		])
 	})
 
 	_#defs: "/$defs/service_config/$defs/telemetry_config/$defs/logging_config": close({

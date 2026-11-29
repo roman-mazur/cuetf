@@ -6,27 +6,27 @@ aws_iot_topic_rule: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_iot_topic_rule")
 	close({
-		cloudwatch_alarm?: matchN(1, [#cloudwatch_alarm, [...#cloudwatch_alarm]])
-		cloudwatch_logs?: matchN(1, [#cloudwatch_logs, [...#cloudwatch_logs]])
+		cloudwatch_alarm?:  matchN(1, [#cloudwatch_alarm, [...#cloudwatch_alarm]])
+		cloudwatch_logs?:   matchN(1, [#cloudwatch_logs, [...#cloudwatch_logs]])
 		cloudwatch_metric?: matchN(1, [#cloudwatch_metric, [...#cloudwatch_metric]])
-		dynamodb?: matchN(1, [#dynamodb, [...#dynamodb]])
-		dynamodbv2?: matchN(1, [#dynamodbv2, [...#dynamodbv2]])
-		elasticsearch?: matchN(1, [#elasticsearch, [...#elasticsearch]])
-		error_action?: matchN(1, [#error_action, list.MaxItems(1) & [...#error_action]])
-		firehose?: matchN(1, [#firehose, [...#firehose]])
-		http?: matchN(1, [#http, [...#http]])
-		iot_analytics?: matchN(1, [#iot_analytics, [...#iot_analytics]])
-		iot_events?: matchN(1, [#iot_events, [...#iot_events]])
-		kafka?: matchN(1, [#kafka, [...#kafka]])
-		kinesis?: matchN(1, [#kinesis, [...#kinesis]])
-		lambda?: matchN(1, [#lambda, [...#lambda]])
-		republish?: matchN(1, [#republish, [...#republish]])
-		s3?: matchN(1, [#s3, [...#s3]])
-		sns?: matchN(1, [#sns, [...#sns]])
-		sqs?: matchN(1, [#sqs, [...#sqs]])
-		step_functions?: matchN(1, [#step_functions, [...#step_functions]])
-		timestream?: matchN(1, [#timestream, [...#timestream]])
-		arn?: string
+		dynamodb?:          matchN(1, [#dynamodb, [...#dynamodb]])
+		dynamodbv2?:        matchN(1, [#dynamodbv2, [...#dynamodbv2]])
+		elasticsearch?:     matchN(1, [#elasticsearch, [...#elasticsearch]])
+		error_action?:      matchN(1, [#error_action, list.MaxItems(1) & [...#error_action]])
+		firehose?:          matchN(1, [#firehose, [...#firehose]])
+		http?:              matchN(1, [#http, [...#http]])
+		iot_analytics?:     matchN(1, [#iot_analytics, [...#iot_analytics]])
+		iot_events?:        matchN(1, [#iot_events, [...#iot_events]])
+		kafka?:             matchN(1, [#kafka, [...#kafka]])
+		kinesis?:           matchN(1, [#kinesis, [...#kinesis]])
+		lambda?:            matchN(1, [#lambda, [...#lambda]])
+		republish?:         matchN(1, [#republish, [...#republish]])
+		s3?:                matchN(1, [#s3, [...#s3]])
+		sns?:               matchN(1, [#sns, [...#sns]])
+		sqs?:               matchN(1, [#sqs, [...#sqs]])
+		step_functions?:    matchN(1, [#step_functions, [...#step_functions]])
+		timestream?:        matchN(1, [#timestream, [...#timestream]])
+		arn?:               string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -79,7 +79,10 @@ aws_iot_topic_rule: {
 	})
 
 	#dynamodbv2: close({
-		put_item?: matchN(1, [_#defs."/$defs/dynamodbv2/$defs/put_item", list.MaxItems(1) & [..._#defs."/$defs/dynamodbv2/$defs/put_item"]])
+		put_item?: matchN(1, [
+			_#defs."/$defs/dynamodbv2/$defs/put_item",
+			list.MaxItems(1) & [..._#defs."/$defs/dynamodbv2/$defs/put_item"],
+		])
 		role_arn!: string
 	})
 
@@ -92,25 +95,82 @@ aws_iot_topic_rule: {
 	})
 
 	#error_action: close({
-		cloudwatch_alarm?: matchN(1, [_#defs."/$defs/error_action/$defs/cloudwatch_alarm", list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/cloudwatch_alarm"]])
-		cloudwatch_logs?: matchN(1, [_#defs."/$defs/error_action/$defs/cloudwatch_logs", list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/cloudwatch_logs"]])
-		cloudwatch_metric?: matchN(1, [_#defs."/$defs/error_action/$defs/cloudwatch_metric", list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/cloudwatch_metric"]])
-		dynamodb?: matchN(1, [_#defs."/$defs/error_action/$defs/dynamodb", list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/dynamodb"]])
-		dynamodbv2?: matchN(1, [_#defs."/$defs/error_action/$defs/dynamodbv2", list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/dynamodbv2"]])
-		elasticsearch?: matchN(1, [_#defs."/$defs/error_action/$defs/elasticsearch", list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/elasticsearch"]])
-		firehose?: matchN(1, [_#defs."/$defs/error_action/$defs/firehose", list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/firehose"]])
-		http?: matchN(1, [_#defs."/$defs/error_action/$defs/http", list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/http"]])
-		iot_analytics?: matchN(1, [_#defs."/$defs/error_action/$defs/iot_analytics", list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/iot_analytics"]])
-		iot_events?: matchN(1, [_#defs."/$defs/error_action/$defs/iot_events", list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/iot_events"]])
-		kafka?: matchN(1, [_#defs."/$defs/error_action/$defs/kafka", list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/kafka"]])
-		kinesis?: matchN(1, [_#defs."/$defs/error_action/$defs/kinesis", list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/kinesis"]])
-		lambda?: matchN(1, [_#defs."/$defs/error_action/$defs/lambda", list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/lambda"]])
-		republish?: matchN(1, [_#defs."/$defs/error_action/$defs/republish", list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/republish"]])
-		s3?: matchN(1, [_#defs."/$defs/error_action/$defs/s3", list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/s3"]])
-		sns?: matchN(1, [_#defs."/$defs/error_action/$defs/sns", list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/sns"]])
-		sqs?: matchN(1, [_#defs."/$defs/error_action/$defs/sqs", list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/sqs"]])
-		step_functions?: matchN(1, [_#defs."/$defs/error_action/$defs/step_functions", list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/step_functions"]])
-		timestream?: matchN(1, [_#defs."/$defs/error_action/$defs/timestream", list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/timestream"]])
+		cloudwatch_alarm?: matchN(1, [
+			_#defs."/$defs/error_action/$defs/cloudwatch_alarm",
+			list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/cloudwatch_alarm"],
+		])
+		cloudwatch_logs?: matchN(1, [
+			_#defs."/$defs/error_action/$defs/cloudwatch_logs",
+			list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/cloudwatch_logs"],
+		])
+		cloudwatch_metric?: matchN(1, [
+			_#defs."/$defs/error_action/$defs/cloudwatch_metric",
+			list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/cloudwatch_metric"],
+		])
+		dynamodb?: matchN(1, [
+			_#defs."/$defs/error_action/$defs/dynamodb",
+			list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/dynamodb"],
+		])
+		dynamodbv2?: matchN(1, [
+			_#defs."/$defs/error_action/$defs/dynamodbv2",
+			list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/dynamodbv2"],
+		])
+		elasticsearch?: matchN(1, [
+			_#defs."/$defs/error_action/$defs/elasticsearch",
+			list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/elasticsearch"],
+		])
+		firehose?: matchN(1, [
+			_#defs."/$defs/error_action/$defs/firehose",
+			list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/firehose"],
+		])
+		http?: matchN(1, [
+			_#defs."/$defs/error_action/$defs/http",
+			list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/http"],
+		])
+		iot_analytics?: matchN(1, [
+			_#defs."/$defs/error_action/$defs/iot_analytics",
+			list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/iot_analytics"],
+		])
+		iot_events?: matchN(1, [
+			_#defs."/$defs/error_action/$defs/iot_events",
+			list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/iot_events"],
+		])
+		kafka?: matchN(1, [
+			_#defs."/$defs/error_action/$defs/kafka",
+			list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/kafka"],
+		])
+		kinesis?: matchN(1, [
+			_#defs."/$defs/error_action/$defs/kinesis",
+			list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/kinesis"],
+		])
+		lambda?: matchN(1, [
+			_#defs."/$defs/error_action/$defs/lambda",
+			list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/lambda"],
+		])
+		republish?: matchN(1, [
+			_#defs."/$defs/error_action/$defs/republish",
+			list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/republish"],
+		])
+		s3?: matchN(1, [
+			_#defs."/$defs/error_action/$defs/s3",
+			list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/s3"],
+		])
+		sns?: matchN(1, [
+			_#defs."/$defs/error_action/$defs/sns",
+			list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/sns"],
+		])
+		sqs?: matchN(1, [
+			_#defs."/$defs/error_action/$defs/sqs",
+			list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/sqs"],
+		])
+		step_functions?: matchN(1, [
+			_#defs."/$defs/error_action/$defs/step_functions",
+			list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/step_functions"],
+		])
+		timestream?: matchN(1, [
+			_#defs."/$defs/error_action/$defs/timestream",
+			list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/timestream"],
+		])
 	})
 
 	#firehose: close({
@@ -154,9 +214,7 @@ aws_iot_topic_rule: {
 		stream_name!:   string
 	})
 
-	#lambda: close({
-		function_arn!: string
-	})
+	#lambda: close({function_arn!: string})
 
 	#republish: close({
 		qos?:      number
@@ -190,16 +248,20 @@ aws_iot_topic_rule: {
 	})
 
 	#timestream: close({
-		dimension!: matchN(1, [_#defs."/$defs/timestream/$defs/dimension", [_, ...] & [..._#defs."/$defs/timestream/$defs/dimension"]])
-		timestamp?: matchN(1, [_#defs."/$defs/timestream/$defs/timestamp", list.MaxItems(1) & [..._#defs."/$defs/timestream/$defs/timestamp"]])
+		dimension!: matchN(1, [
+			_#defs."/$defs/timestream/$defs/dimension",
+			list.MinItems(1) & [..._#defs."/$defs/timestream/$defs/dimension"],
+		])
+		timestamp?: matchN(1, [
+			_#defs."/$defs/timestream/$defs/timestamp",
+			list.MaxItems(1) & [..._#defs."/$defs/timestream/$defs/timestamp"],
+		])
 		database_name!: string
 		role_arn!:      string
 		table_name!:    string
 	})
 
-	_#defs: "/$defs/dynamodbv2/$defs/put_item": close({
-		table_name!: string
-	})
+	_#defs: "/$defs/dynamodbv2/$defs/put_item": close({table_name!: string})
 
 	_#defs: "/$defs/error_action/$defs/cloudwatch_alarm": close({
 		alarm_name!:   string
@@ -237,13 +299,14 @@ aws_iot_topic_rule: {
 	})
 
 	_#defs: "/$defs/error_action/$defs/dynamodbv2": close({
-		put_item?: matchN(1, [_#defs."/$defs/error_action/$defs/dynamodbv2/$defs/put_item", list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/dynamodbv2/$defs/put_item"]])
+		put_item?: matchN(1, [
+			_#defs."/$defs/error_action/$defs/dynamodbv2/$defs/put_item",
+			list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/dynamodbv2/$defs/put_item"],
+		])
 		role_arn!: string
 	})
 
-	_#defs: "/$defs/error_action/$defs/dynamodbv2/$defs/put_item": close({
-		table_name!: string
-	})
+	_#defs: "/$defs/error_action/$defs/dynamodbv2/$defs/put_item": close({table_name!: string})
 
 	_#defs: "/$defs/error_action/$defs/elasticsearch": close({
 		endpoint!: string
@@ -261,7 +324,10 @@ aws_iot_topic_rule: {
 	})
 
 	_#defs: "/$defs/error_action/$defs/http": close({
-		http_header?: matchN(1, [_#defs."/$defs/error_action/$defs/http/$defs/http_header", [..._#defs."/$defs/error_action/$defs/http/$defs/http_header"]])
+		http_header?: matchN(1, [
+			_#defs."/$defs/error_action/$defs/http/$defs/http_header",
+			[..._#defs."/$defs/error_action/$defs/http/$defs/http_header"],
+		])
 		confirmation_url?: string
 		url!:              string
 	})
@@ -285,7 +351,10 @@ aws_iot_topic_rule: {
 	})
 
 	_#defs: "/$defs/error_action/$defs/kafka": close({
-		header?: matchN(1, [_#defs."/$defs/error_action/$defs/kafka/$defs/header", [..._#defs."/$defs/error_action/$defs/kafka/$defs/header"]])
+		header?: matchN(1, [
+			_#defs."/$defs/error_action/$defs/kafka/$defs/header",
+			[..._#defs."/$defs/error_action/$defs/kafka/$defs/header"],
+		])
 		client_properties!: [string]: string
 		destination_arn!: string
 		key?:             string
@@ -304,9 +373,7 @@ aws_iot_topic_rule: {
 		stream_name!:   string
 	})
 
-	_#defs: "/$defs/error_action/$defs/lambda": close({
-		function_arn!: string
-	})
+	_#defs: "/$defs/error_action/$defs/lambda": close({function_arn!: string})
 
 	_#defs: "/$defs/error_action/$defs/republish": close({
 		qos?:      number
@@ -340,8 +407,14 @@ aws_iot_topic_rule: {
 	})
 
 	_#defs: "/$defs/error_action/$defs/timestream": close({
-		dimension!: matchN(1, [_#defs."/$defs/error_action/$defs/timestream/$defs/dimension", [_, ...] & [..._#defs."/$defs/error_action/$defs/timestream/$defs/dimension"]])
-		timestamp?: matchN(1, [_#defs."/$defs/error_action/$defs/timestream/$defs/timestamp", list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/timestream/$defs/timestamp"]])
+		dimension!: matchN(1, [
+			_#defs."/$defs/error_action/$defs/timestream/$defs/dimension",
+			list.MinItems(1) & [..._#defs."/$defs/error_action/$defs/timestream/$defs/dimension"],
+		])
+		timestamp?: matchN(1, [
+			_#defs."/$defs/error_action/$defs/timestream/$defs/timestamp",
+			list.MaxItems(1) & [..._#defs."/$defs/error_action/$defs/timestream/$defs/timestamp"],
+		])
 		database_name!: string
 		role_arn!:      string
 		table_name!:    string

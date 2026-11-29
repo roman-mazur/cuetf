@@ -39,9 +39,9 @@ aws_elasticache_cluster: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?:               string
-		replication_group_id?: string
-		security_group_ids?: [...string]
+		region?:                   string
+		replication_group_id?:     string
+		security_group_ids?:       [...string]
 		snapshot_retention_limit?: number
 		snapshot_window?:          string
 		subnet_group_name?:        string

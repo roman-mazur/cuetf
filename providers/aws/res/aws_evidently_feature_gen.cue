@@ -6,9 +6,9 @@ aws_evidently_feature: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_evidently_feature")
 	close({
-		timeouts?: #timeouts
-		variations!: matchN(1, [#variations, list.MaxItems(5) & [_, ...] & [...#variations]])
-		arn?: string
+		timeouts?:   #timeouts
+		variations!: matchN(1, [#variations, list.MaxItems(5) & list.MinItems(1) & [...#variations]])
+		arn?:        string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -41,7 +41,10 @@ aws_evidently_feature: {
 	})
 
 	#variations: close({
-		value!: matchN(1, [_#defs."/$defs/variations/$defs/value", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/variations/$defs/value"]])
+		value!: matchN(1, [
+			_#defs."/$defs/variations/$defs/value",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/variations/$defs/value"],
+		])
 		name!: string
 	})
 

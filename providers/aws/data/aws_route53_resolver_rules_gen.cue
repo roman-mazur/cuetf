@@ -14,8 +14,8 @@ aws_route53_resolver_rules: {
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
 		region?:               string
 		resolver_endpoint_id?: string
-		resolver_rule_ids?: [...string]
-		rule_type?:    string
-		share_status?: string
+		resolver_rule_ids?:    [...string]
+		rule_type?:            string
+		share_status?:         string
 	})
 }

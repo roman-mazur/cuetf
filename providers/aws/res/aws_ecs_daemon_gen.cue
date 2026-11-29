@@ -5,15 +5,15 @@ aws_ecs_daemon: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_ecs_daemon")
 	close({
 		deployment_configuration?: matchN(1, [#deployment_configuration, [...#deployment_configuration]])
-		timeouts?: #timeouts
-		arn?:      string
+		timeouts?:                 #timeouts
+		arn?:                      string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?: string
-		capacity_provider_arns!: [...string]
+		region?:                     string
+		capacity_provider_arns!:     [...string]
 		cluster_arn?:                string
 		daemon_task_definition_arn!: string
 		deployment_arn?:             string
@@ -27,7 +27,10 @@ aws_ecs_daemon: {
 	})
 
 	#deployment_configuration: close({
-		alarms?: matchN(1, [_#defs."/$defs/deployment_configuration/$defs/alarms", [..._#defs."/$defs/deployment_configuration/$defs/alarms"]])
+		alarms?: matchN(1, [
+			_#defs."/$defs/deployment_configuration/$defs/alarms",
+			[..._#defs."/$defs/deployment_configuration/$defs/alarms"],
+		])
 		bake_time_in_minutes?: number
 		drain_percent?:        number
 	})
@@ -56,6 +59,6 @@ aws_ecs_daemon: {
 
 	_#defs: "/$defs/deployment_configuration/$defs/alarms": close({
 		alarm_names?: [...string]
-		enable?: bool
+		enable?:      bool
 	})
 }

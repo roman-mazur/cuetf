@@ -5,8 +5,8 @@ aws_timestreaminfluxdb_db_instance: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_timestreaminfluxdb_db_instance")
 	close({
 		log_delivery_configuration?: matchN(1, [#log_delivery_configuration, [...#log_delivery_configuration]])
-		maintenance_schedule?: matchN(1, [#maintenance_schedule, [...#maintenance_schedule]])
-		timeouts?: #timeouts
+		maintenance_schedule?:       matchN(1, [#maintenance_schedule, [...#maintenance_schedule]])
+		timeouts?:                   #timeouts
 
 		// The amount of storage to allocate for your DB storage type in GiB (gibibytes).
 		allocated_storage!: number
@@ -103,7 +103,10 @@ aws_timestreaminfluxdb_db_instance: {
 	})
 
 	#log_delivery_configuration: close({
-		s3_configuration?: matchN(1, [_#defs."/$defs/log_delivery_configuration/$defs/s3_configuration", [..._#defs."/$defs/log_delivery_configuration/$defs/s3_configuration"]])
+		s3_configuration?: matchN(1, [
+			_#defs."/$defs/log_delivery_configuration/$defs/s3_configuration",
+			[..._#defs."/$defs/log_delivery_configuration/$defs/s3_configuration"],
+		])
 	})
 
 	#maintenance_schedule: close({

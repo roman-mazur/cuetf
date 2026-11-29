@@ -24,13 +24,9 @@ aws_lambdaweb_function_endpoint: {
 			revision_id?: string
 			weight?:      number
 		})]
-		scaling_config?: [...close({
-			max_environments?: number
-		})]
-		state?:        string
-		state_reason?: string
-		throttle_config?: [...close({
-			rate_limit?: number
-		})]
+		scaling_config?:  [...close({max_environments?: number})]
+		state?:           string
+		state_reason?:    string
+		throttle_config?: [...close({rate_limit?: number})]
 	})
 }

@@ -10,11 +10,11 @@ aws_apigatewayv2_api: {
 		arn?:                          string
 		cors_configuration?: [...close({
 			allow_credentials?: bool
-			allow_headers?: [...string]
-			allow_methods?: [...string]
-			allow_origins?: [...string]
-			expose_headers?: [...string]
-			max_age?: number
+			allow_headers?:     [...string]
+			allow_methods?:     [...string]
+			allow_origins?:     [...string]
+			expose_headers?:    [...string]
+			max_age?:           number
 		})]
 		description?:                  string
 		disable_execute_api_endpoint?: bool

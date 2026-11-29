@@ -6,8 +6,14 @@ aws_glue_connection: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_glue_connection")
 	close({
-		authentication_configuration?: matchN(1, [#authentication_configuration, list.MaxItems(1) & [...#authentication_configuration]])
-		physical_connection_requirements?: matchN(1, [#physical_connection_requirements, list.MaxItems(1) & [...#physical_connection_requirements]])
+		authentication_configuration?: matchN(1, [
+			#authentication_configuration,
+			list.MaxItems(1) & [...#authentication_configuration],
+		])
+		physical_connection_requirements?: matchN(1, [
+			#physical_connection_requirements,
+			list.MaxItems(1) & [...#physical_connection_requirements],
+		])
 		arn?: string
 
 		// Region where this resource will be
@@ -21,15 +27,21 @@ aws_glue_connection: {
 		connection_type?: string
 		description?:     string
 		id?:              string
-		match_criteria?: [...string]
-		name!: string
+		match_criteria?:  [...string]
+		name!:            string
 		tags?: [string]:     string
 		tags_all?: [string]: string
 	})
 
 	#authentication_configuration: close({
-		basic_authentication_credentials?: matchN(1, [_#defs."/$defs/authentication_configuration/$defs/basic_authentication_credentials", list.MaxItems(1) & [..._#defs."/$defs/authentication_configuration/$defs/basic_authentication_credentials"]])
-		oauth2_properties?: matchN(1, [_#defs."/$defs/authentication_configuration/$defs/oauth2_properties", list.MaxItems(1) & [..._#defs."/$defs/authentication_configuration/$defs/oauth2_properties"]])
+		basic_authentication_credentials?: matchN(1, [
+			_#defs."/$defs/authentication_configuration/$defs/basic_authentication_credentials",
+			list.MaxItems(1) & [..._#defs."/$defs/authentication_configuration/$defs/basic_authentication_credentials"],
+		])
+		oauth2_properties?: matchN(1, [
+			_#defs."/$defs/authentication_configuration/$defs/oauth2_properties",
+			list.MaxItems(1) & [..._#defs."/$defs/authentication_configuration/$defs/oauth2_properties"],
+		])
 		authentication_type!: string
 		custom_authentication_credentials?: [string]: string
 		kms_key_arn?: string
@@ -37,9 +49,9 @@ aws_glue_connection: {
 	})
 
 	#physical_connection_requirements: close({
-		availability_zone?: string
+		availability_zone?:      string
 		security_group_id_list?: [...string]
-		subnet_id?: string
+		subnet_id?:              string
 	})
 
 	_#defs: "/$defs/authentication_configuration/$defs/basic_authentication_credentials": close({
@@ -48,9 +60,24 @@ aws_glue_connection: {
 	})
 
 	_#defs: "/$defs/authentication_configuration/$defs/oauth2_properties": close({
-		authorization_code_properties?: matchN(1, [_#defs."/$defs/authentication_configuration/$defs/oauth2_properties/$defs/authorization_code_properties", list.MaxItems(1) & [..._#defs."/$defs/authentication_configuration/$defs/oauth2_properties/$defs/authorization_code_properties"]])
-		oauth2_client_application?: matchN(1, [_#defs."/$defs/authentication_configuration/$defs/oauth2_properties/$defs/oauth2_client_application", list.MaxItems(1) & [..._#defs."/$defs/authentication_configuration/$defs/oauth2_properties/$defs/oauth2_client_application"]])
-		oauth2_credentials?: matchN(1, [_#defs."/$defs/authentication_configuration/$defs/oauth2_properties/$defs/oauth2_credentials", list.MaxItems(1) & [..._#defs."/$defs/authentication_configuration/$defs/oauth2_properties/$defs/oauth2_credentials"]])
+		authorization_code_properties?: matchN(1, [
+			_#defs."/$defs/authentication_configuration/$defs/oauth2_properties/$defs/authorization_code_properties",
+			list.MaxItems(1) & [
+				..._#defs."/$defs/authentication_configuration/$defs/oauth2_properties/$defs/authorization_code_properties"
+			],
+		])
+		oauth2_client_application?: matchN(1, [
+			_#defs."/$defs/authentication_configuration/$defs/oauth2_properties/$defs/oauth2_client_application",
+			list.MaxItems(1) & [
+				..._#defs."/$defs/authentication_configuration/$defs/oauth2_properties/$defs/oauth2_client_application"
+			],
+		])
+		oauth2_credentials?: matchN(1, [
+			_#defs."/$defs/authentication_configuration/$defs/oauth2_properties/$defs/oauth2_credentials",
+			list.MaxItems(1) & [
+				..._#defs."/$defs/authentication_configuration/$defs/oauth2_properties/$defs/oauth2_credentials"
+			],
+		])
 		oauth2_grant_type?: string
 		token_url?:         string
 		token_url_parameters_map?: [string]: string

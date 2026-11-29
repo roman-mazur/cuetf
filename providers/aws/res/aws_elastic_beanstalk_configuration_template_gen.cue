@@ -4,7 +4,7 @@ aws_elastic_beanstalk_configuration_template: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_elastic_beanstalk_configuration_template")
 	close({
-		setting?: matchN(1, [#setting, [...#setting]])
+		setting?:     matchN(1, [#setting, [...#setting]])
 		application!: string
 
 		// Region where this resource will be

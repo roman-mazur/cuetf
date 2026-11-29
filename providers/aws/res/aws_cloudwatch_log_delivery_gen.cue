@@ -9,7 +9,7 @@ aws_cloudwatch_log_delivery: {
 		delivery_source_name!:     string
 		field_delimiter?:          string
 		id?:                       string
-		record_fields?: [...string]
+		record_fields?:            [...string]
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).

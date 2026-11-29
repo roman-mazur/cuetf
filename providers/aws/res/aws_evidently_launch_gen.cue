@@ -6,7 +6,7 @@ aws_evidently_launch: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_evidently_launch")
 	close({
-		groups!: matchN(1, [#groups, list.MaxItems(5) & [_, ...] & [...#groups]])
+		groups!:          matchN(1, [#groups, list.MaxItems(5) & list.MinItems(1) & [...#groups]])
 		metric_monitors?: matchN(1, [#metric_monitors, list.MaxItems(3) & [...#metric_monitors]])
 		scheduled_splits_config?: matchN(1, [#scheduled_splits_config, list.MaxItems(1) & [...#scheduled_splits_config]])
 		timeouts?: #timeouts
@@ -43,11 +43,17 @@ aws_evidently_launch: {
 	})
 
 	#metric_monitors: close({
-		metric_definition!: matchN(1, [_#defs."/$defs/metric_monitors/$defs/metric_definition", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/metric_monitors/$defs/metric_definition"]])
+		metric_definition!: matchN(1, [
+			_#defs."/$defs/metric_monitors/$defs/metric_definition",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/metric_monitors/$defs/metric_definition"],
+		])
 	})
 
 	#scheduled_splits_config: close({
-		steps!: matchN(1, [_#defs."/$defs/scheduled_splits_config/$defs/steps", list.MaxItems(6) & [_, ...] & [..._#defs."/$defs/scheduled_splits_config/$defs/steps"]])
+		steps!: matchN(1, [
+			_#defs."/$defs/scheduled_splits_config/$defs/steps",
+			list.MaxItems(6) & list.MinItems(1) & [..._#defs."/$defs/scheduled_splits_config/$defs/steps"],
+		])
 	})
 
 	#timeouts: close({
@@ -65,7 +71,10 @@ aws_evidently_launch: {
 	})
 
 	_#defs: "/$defs/scheduled_splits_config/$defs/steps": close({
-		segment_overrides?: matchN(1, [_#defs."/$defs/scheduled_splits_config/$defs/steps/$defs/segment_overrides", list.MaxItems(6) & [..._#defs."/$defs/scheduled_splits_config/$defs/steps/$defs/segment_overrides"]])
+		segment_overrides?: matchN(1, [
+			_#defs."/$defs/scheduled_splits_config/$defs/steps/$defs/segment_overrides",
+			list.MaxItems(6) & [..._#defs."/$defs/scheduled_splits_config/$defs/steps/$defs/segment_overrides"],
+		])
 		group_weights!: [string]: number
 		start_time!: string
 	})

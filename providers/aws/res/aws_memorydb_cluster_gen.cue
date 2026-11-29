@@ -37,7 +37,7 @@ aws_memorydb_cluster: {
 		num_shards?:                number
 		parameter_group_name?:      string
 		port?:                      number
-		security_group_ids?: [...string]
+		security_group_ids?:        [...string]
 		shards?: [...close({
 			name?: string
 			nodes?: [...close({
@@ -52,7 +52,7 @@ aws_memorydb_cluster: {
 			num_nodes?: number
 			slots?:     string
 		})]
-		snapshot_arns?: [...string]
+		snapshot_arns?:            [...string]
 		snapshot_name?:            string
 		snapshot_retention_limit?: number
 		snapshot_window?:          string

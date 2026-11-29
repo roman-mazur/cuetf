@@ -14,17 +14,17 @@ aws_imagebuilder_distribution_configuration: {
 				description?: string
 				kms_key_id?:  string
 				launch_permission?: [...close({
-					organization_arns?: [...string]
+					organization_arns?:        [...string]
 					organizational_unit_arns?: [...string]
-					user_groups?: [...string]
-					user_ids?: [...string]
+					user_groups?:              [...string]
+					user_ids?:                 [...string]
 				})]
-				name?: string
+				name?:               string
 				target_account_ids?: [...string]
 			})]
 			container_distribution_configuration?: [...close({
 				container_tags?: [...string]
-				description?: string
+				description?:    string
 				target_repository?: [...close({
 					repository_name?: string
 					service?:         string
@@ -38,10 +38,8 @@ aws_imagebuilder_distribution_configuration: {
 					launch_template_name?:    string
 					launch_template_version?: string
 				})]
-				max_parallel_launches?: number
-				snapshot_configuration?: [...close({
-					target_resource_count?: number
-				})]
+				max_parallel_launches?:  number
+				snapshot_configuration?: [...close({target_resource_count?: number})]
 			})]
 			launch_template_configuration?: [...close({
 				account_id?:         string
@@ -49,7 +47,7 @@ aws_imagebuilder_distribution_configuration: {
 				launch_template_id?: string
 			})]
 			license_configuration_arns?: [...string]
-			region?: string
+			region?:                     string
 			s3_export_configuration?: [...close({
 				disk_image_format?: string
 				role_name?:         string

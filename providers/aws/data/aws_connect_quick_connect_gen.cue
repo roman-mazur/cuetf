@@ -10,9 +10,7 @@ aws_connect_quick_connect: {
 		instance_id!: string
 		name?:        string
 		quick_connect_config?: [...close({
-			phone_config?: [...close({
-				phone_number?: string
-			})]
+			phone_config?: [...close({phone_number?: string})]
 			queue_config?: [...close({
 				contact_flow_id?: string
 				queue_id?:        string

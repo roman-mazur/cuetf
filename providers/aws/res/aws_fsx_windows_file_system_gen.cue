@@ -8,7 +8,10 @@ aws_fsx_windows_file_system: {
 	close({
 		audit_log_configuration?: matchN(1, [#audit_log_configuration, list.MaxItems(1) & [...#audit_log_configuration]])
 		disk_iops_configuration?: matchN(1, [#disk_iops_configuration, list.MaxItems(1) & [...#disk_iops_configuration]])
-		self_managed_active_directory?: matchN(1, [#self_managed_active_directory, list.MaxItems(1) & [...#self_managed_active_directory]])
+		self_managed_active_directory?: matchN(1, [
+			#self_managed_active_directory,
+			list.MaxItems(1) & [...#self_managed_active_directory],
+		])
 		timeouts?:            #timeouts
 		active_directory_id?: string
 
@@ -16,8 +19,8 @@ aws_fsx_windows_file_system: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?: string
-		aliases?: [...string]
+		region?:                            string
+		aliases?:                           [...string]
 		arn?:                               string
 		automatic_backup_retention_days?:   number
 		backup_id?:                         string
@@ -26,19 +29,19 @@ aws_fsx_windows_file_system: {
 		deployment_type?:                   string
 		dns_name?:                          string
 		final_backup_tags?: [string]: string
-		id?:         string
-		kms_key_id?: string
-		network_interface_ids?: [...string]
+		id?:                             string
+		kms_key_id?:                     string
+		network_interface_ids?:          [...string]
 		network_type?:                   string
 		owner_id?:                       string
 		preferred_file_server_ip?:       string
 		preferred_subnet_id?:            string
 		remote_administration_endpoint?: string
-		security_group_ids?: [...string]
-		skip_final_backup?: bool
-		storage_capacity?:  number
-		storage_type?:      string
-		subnet_ids!: [...string]
+		security_group_ids?:             [...string]
+		skip_final_backup?:              bool
+		storage_capacity?:               number
+		storage_type?:                   string
+		subnet_ids!:                     [...string]
 		tags?: [string]:     string
 		tags_all?: [string]: string
 		throughput_capacity!:           number
@@ -58,7 +61,7 @@ aws_fsx_windows_file_system: {
 	})
 
 	#self_managed_active_directory: close({
-		dns_ips!: [...string]
+		dns_ips!:                                [...string]
 		domain_join_service_account_secret?:     string
 		domain_name!:                            string
 		file_system_administrators_group?:       string

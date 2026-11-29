@@ -6,7 +6,7 @@ aws_kendra_faq: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_kendra_faq")
 	close({
-		s3_path!: matchN(1, [#s3_path, list.MaxItems(1) & [_, ...] & [...#s3_path]])
+		s3_path!:  matchN(1, [#s3_path, list.MaxItems(1) & list.MinItems(1) & [...#s3_path]])
 		timeouts?: #timeouts
 		arn?:      string
 

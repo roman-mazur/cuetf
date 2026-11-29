@@ -4,9 +4,9 @@ aws_route53domains_domain: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_route53domains_domain")
 	close({
-		admin_contact?: matchN(1, [#admin_contact, [...#admin_contact]])
-		registrant_contact?: matchN(1, [#registrant_contact, [...#registrant_contact]])
-		tech_contact?: matchN(1, [#tech_contact, [...#tech_contact]])
+		admin_contact?:       matchN(1, [#admin_contact, [...#admin_contact]])
+		registrant_contact?:  matchN(1, [#registrant_contact, [...#registrant_contact]])
+		tech_contact?:        matchN(1, [#tech_contact, [...#tech_contact]])
 		timeouts?:            #timeouts
 		abuse_contact_email?: string
 		abuse_contact_phone?: string
@@ -39,12 +39,12 @@ aws_route53domains_domain: {
 		hosted_zone_id?:    string
 		name_server?: [...close({
 			glue_ips?: [...string]
-			name?: string
+			name?:     string
 		})]
 		registrant_privacy?: bool
 		registrar_name?:     string
 		registrar_url?:      string
-		status_list?: [...string]
+		status_list?:        [...string]
 		tags?: [string]:     string
 		tags_all?: [string]: string
 		tech_privacy?:  bool
@@ -54,7 +54,10 @@ aws_route53domains_domain: {
 	})
 
 	#admin_contact: close({
-		extra_param?: matchN(1, [_#defs."/$defs/admin_contact/$defs/extra_param", [..._#defs."/$defs/admin_contact/$defs/extra_param"]])
+		extra_param?: matchN(1, [
+			_#defs."/$defs/admin_contact/$defs/extra_param",
+			[..._#defs."/$defs/admin_contact/$defs/extra_param"],
+		])
 		address_line_1?:    string
 		address_line_2?:    string
 		city?:              string
@@ -71,7 +74,10 @@ aws_route53domains_domain: {
 	})
 
 	#registrant_contact: close({
-		extra_param?: matchN(1, [_#defs."/$defs/registrant_contact/$defs/extra_param", [..._#defs."/$defs/registrant_contact/$defs/extra_param"]])
+		extra_param?: matchN(1, [
+			_#defs."/$defs/registrant_contact/$defs/extra_param",
+			[..._#defs."/$defs/registrant_contact/$defs/extra_param"],
+		])
 		address_line_1?:    string
 		address_line_2?:    string
 		city?:              string
@@ -88,7 +94,10 @@ aws_route53domains_domain: {
 	})
 
 	#tech_contact: close({
-		extra_param?: matchN(1, [_#defs."/$defs/tech_contact/$defs/extra_param", [..._#defs."/$defs/tech_contact/$defs/extra_param"]])
+		extra_param?: matchN(1, [
+			_#defs."/$defs/tech_contact/$defs/extra_param",
+			[..._#defs."/$defs/tech_contact/$defs/extra_param"],
+		])
 		address_line_1?:    string
 		address_line_2?:    string
 		city?:              string

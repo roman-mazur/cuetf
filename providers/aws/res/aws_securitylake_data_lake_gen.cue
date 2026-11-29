@@ -5,8 +5,8 @@ aws_securitylake_data_lake: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_securitylake_data_lake")
 	close({
 		configuration?: matchN(1, [#configuration, [...#configuration]])
-		timeouts?: #timeouts
-		arn?:      string
+		timeouts?:      #timeouts
+		arn?:           string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -20,12 +20,16 @@ aws_securitylake_data_lake: {
 	})
 
 	#configuration: close({
-		lifecycle_configuration?: matchN(1, [_#defs."/$defs/configuration/$defs/lifecycle_configuration", [..._#defs."/$defs/configuration/$defs/lifecycle_configuration"]])
-		replication_configuration?: matchN(1, [_#defs."/$defs/configuration/$defs/replication_configuration", [..._#defs."/$defs/configuration/$defs/replication_configuration"]])
-		encryption_configuration?: [...close({
-			kms_key_id?: string
-		})]
-		region!: string
+		lifecycle_configuration?: matchN(1, [
+			_#defs."/$defs/configuration/$defs/lifecycle_configuration",
+			[..._#defs."/$defs/configuration/$defs/lifecycle_configuration"],
+		])
+		replication_configuration?: matchN(1, [
+			_#defs."/$defs/configuration/$defs/replication_configuration",
+			[..._#defs."/$defs/configuration/$defs/replication_configuration"],
+		])
+		encryption_configuration?: [...close({kms_key_id?: string})]
+		region!:                   string
 	})
 
 	#timeouts: close({
@@ -51,13 +55,17 @@ aws_securitylake_data_lake: {
 	})
 
 	_#defs: "/$defs/configuration/$defs/lifecycle_configuration": close({
-		expiration?: matchN(1, [_#defs."/$defs/configuration/$defs/lifecycle_configuration/$defs/expiration", [..._#defs."/$defs/configuration/$defs/lifecycle_configuration/$defs/expiration"]])
-		transition?: matchN(1, [_#defs."/$defs/configuration/$defs/lifecycle_configuration/$defs/transition", [..._#defs."/$defs/configuration/$defs/lifecycle_configuration/$defs/transition"]])
+		expiration?: matchN(1, [
+			_#defs."/$defs/configuration/$defs/lifecycle_configuration/$defs/expiration",
+			[..._#defs."/$defs/configuration/$defs/lifecycle_configuration/$defs/expiration"],
+		])
+		transition?: matchN(1, [
+			_#defs."/$defs/configuration/$defs/lifecycle_configuration/$defs/transition",
+			[..._#defs."/$defs/configuration/$defs/lifecycle_configuration/$defs/transition"],
+		])
 	})
 
-	_#defs: "/$defs/configuration/$defs/lifecycle_configuration/$defs/expiration": close({
-		days?: number
-	})
+	_#defs: "/$defs/configuration/$defs/lifecycle_configuration/$defs/expiration": close({days?: number})
 
 	_#defs: "/$defs/configuration/$defs/lifecycle_configuration/$defs/transition": close({
 		days?:          number
@@ -65,7 +73,7 @@ aws_securitylake_data_lake: {
 	})
 
 	_#defs: "/$defs/configuration/$defs/replication_configuration": close({
-		regions?: [...string]
+		regions?:  [...string]
 		role_arn?: string
 	})
 }

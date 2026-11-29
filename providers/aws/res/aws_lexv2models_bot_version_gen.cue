@@ -15,9 +15,7 @@ aws_lexv2models_bot_version: {
 		bot_version?: string
 		description?: string
 		id?:          string
-		locale_specification!: [string]: close({
-			source_bot_version?: string
-		})
+		locale_specification!: [string]: close({source_bot_version?: string})
 	})
 
 	#timeouts: close({

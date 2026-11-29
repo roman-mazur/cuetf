@@ -5,7 +5,7 @@ aws_route53_resolver_query_log_config: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_route53_resolver_query_log_config")
 	close({
 		filter?: matchN(1, [#filter, [...#filter]])
-		arn?: string
+		arn?:    string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -22,7 +22,7 @@ aws_route53_resolver_query_log_config: {
 	})
 
 	#filter: close({
-		name!: string
+		name!:   string
 		values!: [...string]
 	})
 }

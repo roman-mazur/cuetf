@@ -14,14 +14,14 @@ aws_kms_key: {
 		description?:              string
 		enabled?:                  bool
 		expiration_model?:         string
-		grant_tokens?: [...string]
-		id?:           string
-		key_id!:       string
-		key_manager?:  string
-		key_spec?:     string
-		key_state?:    string
-		key_usage?:    string
-		multi_region?: bool
+		grant_tokens?:             [...string]
+		id?:                       string
+		key_id!:                   string
+		key_manager?:              string
+		key_spec?:                 string
+		key_state?:                string
+		key_usage?:                string
+		multi_region?:             bool
 		multi_region_configuration?: [...close({
 			multi_region_key_type?: string
 			primary_key?: [...close({
@@ -40,10 +40,8 @@ aws_kms_key: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?:   string
-		valid_to?: string
-		xks_key_configuration?: [...close({
-			id?: string
-		})]
+		region?:                string
+		valid_to?:              string
+		xks_key_configuration?: [...close({id?: string})]
 	})
 }

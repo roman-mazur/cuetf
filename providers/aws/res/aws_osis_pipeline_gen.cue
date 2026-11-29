@@ -4,12 +4,12 @@ aws_osis_pipeline: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_osis_pipeline")
 	close({
-		buffer_options?: matchN(1, [#buffer_options, [...#buffer_options]])
+		buffer_options?:             matchN(1, [#buffer_options, [...#buffer_options]])
 		encryption_at_rest_options?: matchN(1, [#encryption_at_rest_options, [...#encryption_at_rest_options]])
-		log_publishing_options?: matchN(1, [#log_publishing_options, [...#log_publishing_options]])
-		timeouts?: #timeouts
-		vpc_options?: matchN(1, [#vpc_options, [...#vpc_options]])
-		ingest_endpoint_urls?: [...string]
+		log_publishing_options?:     matchN(1, [#log_publishing_options, [...#log_publishing_options]])
+		timeouts?:                   #timeouts
+		vpc_options?:                matchN(1, [#vpc_options, [...#vpc_options]])
+		ingest_endpoint_urls?:       [...string]
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -26,16 +26,15 @@ aws_osis_pipeline: {
 		tags_all?: [string]: string
 	})
 
-	#buffer_options: close({
-		persistent_buffer_enabled!: bool
-	})
+	#buffer_options: close({persistent_buffer_enabled!: bool})
 
-	#encryption_at_rest_options: close({
-		kms_key_arn!: string
-	})
+	#encryption_at_rest_options: close({kms_key_arn!: string})
 
 	#log_publishing_options: close({
-		cloudwatch_log_destination?: matchN(1, [_#defs."/$defs/log_publishing_options/$defs/cloudwatch_log_destination", [..._#defs."/$defs/log_publishing_options/$defs/cloudwatch_log_destination"]])
+		cloudwatch_log_destination?: matchN(1, [
+			_#defs."/$defs/log_publishing_options/$defs/cloudwatch_log_destination",
+			[..._#defs."/$defs/log_publishing_options/$defs/cloudwatch_log_destination"],
+		])
 		is_logging_enabled?: bool
 	})
 
@@ -62,12 +61,10 @@ aws_osis_pipeline: {
 	})
 
 	#vpc_options: close({
-		security_group_ids?: [...string]
-		subnet_ids!: [...string]
+		security_group_ids?:      [...string]
+		subnet_ids!:              [...string]
 		vpc_endpoint_management?: string
 	})
 
-	_#defs: "/$defs/log_publishing_options/$defs/cloudwatch_log_destination": close({
-		log_group!: string
-	})
+	_#defs: "/$defs/log_publishing_options/$defs/cloudwatch_log_destination": close({log_group!: string})
 }

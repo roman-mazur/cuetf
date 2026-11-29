@@ -5,8 +5,8 @@ aws_medialive_multiplex_program: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_medialive_multiplex_program")
 	close({
 		multiplex_program_settings?: matchN(1, [#multiplex_program_settings, [...#multiplex_program_settings]])
-		timeouts?: #timeouts
-		id?:       string
+		timeouts?:                   #timeouts
+		id?:                         string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -18,8 +18,14 @@ aws_medialive_multiplex_program: {
 	})
 
 	#multiplex_program_settings: close({
-		service_descriptor?: matchN(1, [_#defs."/$defs/multiplex_program_settings/$defs/service_descriptor", [..._#defs."/$defs/multiplex_program_settings/$defs/service_descriptor"]])
-		video_settings?: matchN(1, [_#defs."/$defs/multiplex_program_settings/$defs/video_settings", [..._#defs."/$defs/multiplex_program_settings/$defs/video_settings"]])
+		service_descriptor?: matchN(1, [
+			_#defs."/$defs/multiplex_program_settings/$defs/service_descriptor",
+			[..._#defs."/$defs/multiplex_program_settings/$defs/service_descriptor"],
+		])
+		video_settings?: matchN(1, [
+			_#defs."/$defs/multiplex_program_settings/$defs/video_settings",
+			[..._#defs."/$defs/multiplex_program_settings/$defs/video_settings"],
+		])
 		preferred_channel_pipeline!: string
 		program_number!:             number
 	})
@@ -38,7 +44,10 @@ aws_medialive_multiplex_program: {
 	})
 
 	_#defs: "/$defs/multiplex_program_settings/$defs/video_settings": close({
-		statmux_settings?: matchN(1, [_#defs."/$defs/multiplex_program_settings/$defs/video_settings/$defs/statmux_settings", [..._#defs."/$defs/multiplex_program_settings/$defs/video_settings/$defs/statmux_settings"]])
+		statmux_settings?: matchN(1, [
+			_#defs."/$defs/multiplex_program_settings/$defs/video_settings/$defs/statmux_settings",
+			[..._#defs."/$defs/multiplex_program_settings/$defs/video_settings/$defs/statmux_settings"],
+		])
 		constant_bitrate?: number
 	})
 

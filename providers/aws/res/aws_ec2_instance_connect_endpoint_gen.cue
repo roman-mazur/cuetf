@@ -11,17 +11,17 @@ aws_ec2_instance_connect_endpoint: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?:            string
-		availability_zone?: string
-		dns_name?:          string
-		fips_dns_name?:     string
-		id?:                string
-		ip_address_type?:   string
+		region?:                string
+		availability_zone?:     string
+		dns_name?:              string
+		fips_dns_name?:         string
+		id?:                    string
+		ip_address_type?:       string
 		network_interface_ids?: [...string]
-		owner_id?:           string
-		preserve_client_ip?: bool
-		security_group_ids?: [...string]
-		subnet_id!: string
+		owner_id?:              string
+		preserve_client_ip?:    bool
+		security_group_ids?:    [...string]
+		subnet_id!:             string
 		tags?: [string]:     string
 		tags_all?: [string]: string
 		vpc_id?: string

@@ -4,7 +4,7 @@ aws_accountaccess_entitlements: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_accountaccess_entitlements")
 	close({
-		filter?: matchN(1, [#filter, [...#filter]])
+		filter?:          matchN(1, [#filter, [...#filter]])
 		application_arn!: string
 
 		// Region where this resource will be
@@ -32,17 +32,26 @@ aws_accountaccess_entitlements: {
 	})
 
 	#filter: close({
-		principal_role?: matchN(1, [_#defs."/$defs/filter/$defs/principal_role", [..._#defs."/$defs/filter/$defs/principal_role"]])
+		principal_role?: matchN(1, [
+			_#defs."/$defs/filter/$defs/principal_role",
+			[..._#defs."/$defs/filter/$defs/principal_role"],
+		])
 	})
 
 	_#defs: "/$defs/filter/$defs/principal_role": close({
-		principal?: matchN(1, [_#defs."/$defs/filter/$defs/principal_role/$defs/principal", [..._#defs."/$defs/filter/$defs/principal_role/$defs/principal"]])
+		principal?: matchN(1, [
+			_#defs."/$defs/filter/$defs/principal_role/$defs/principal",
+			[..._#defs."/$defs/filter/$defs/principal_role/$defs/principal"],
+		])
 		account_id?: string
 		role_arn?:   string
 	})
 
 	_#defs: "/$defs/filter/$defs/principal_role/$defs/principal": close({
-		identity_center?: matchN(1, [_#defs."/$defs/filter/$defs/principal_role/$defs/principal/$defs/identity_center", [..._#defs."/$defs/filter/$defs/principal_role/$defs/principal/$defs/identity_center"]])
+		identity_center?: matchN(1, [
+			_#defs."/$defs/filter/$defs/principal_role/$defs/principal/$defs/identity_center",
+			[..._#defs."/$defs/filter/$defs/principal_role/$defs/principal/$defs/identity_center"],
+		])
 	})
 
 	_#defs: "/$defs/filter/$defs/principal_role/$defs/principal/$defs/identity_center": close({

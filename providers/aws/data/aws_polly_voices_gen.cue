@@ -19,11 +19,11 @@ aws_polly_voices: {
 
 	#voices: close({
 		additional_language_codes?: [...string]
-		gender?:        string
-		id?:            string
-		language_code?: string
-		language_name?: string
-		name?:          string
-		supported_engines?: [...string]
+		gender?:                    string
+		id?:                        string
+		language_code?:             string
+		language_name?:             string
+		name?:                      string
+		supported_engines?:         [...string]
 	})
 }

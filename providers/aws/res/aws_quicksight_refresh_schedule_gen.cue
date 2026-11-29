@@ -5,7 +5,7 @@ aws_quicksight_refresh_schedule: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_quicksight_refresh_schedule")
 	close({
 		schedule?: matchN(1, [#schedule, [...#schedule]])
-		arn?: string
+		arn?:      string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -19,13 +19,19 @@ aws_quicksight_refresh_schedule: {
 	})
 
 	#schedule: close({
-		schedule_frequency?: matchN(1, [_#defs."/$defs/schedule/$defs/schedule_frequency", [..._#defs."/$defs/schedule/$defs/schedule_frequency"]])
+		schedule_frequency?: matchN(1, [
+			_#defs."/$defs/schedule/$defs/schedule_frequency",
+			[..._#defs."/$defs/schedule/$defs/schedule_frequency"],
+		])
 		refresh_type!:          string
 		start_after_date_time?: string
 	})
 
 	_#defs: "/$defs/schedule/$defs/schedule_frequency": close({
-		refresh_on_day?: matchN(1, [_#defs."/$defs/schedule/$defs/schedule_frequency/$defs/refresh_on_day", [..._#defs."/$defs/schedule/$defs/schedule_frequency/$defs/refresh_on_day"]])
+		refresh_on_day?: matchN(1, [
+			_#defs."/$defs/schedule/$defs/schedule_frequency/$defs/refresh_on_day",
+			[..._#defs."/$defs/schedule/$defs/schedule_frequency/$defs/refresh_on_day"],
+		])
 		interval!:        string
 		time_of_the_day?: string
 		timezone?:        string

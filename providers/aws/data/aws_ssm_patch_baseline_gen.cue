@@ -10,18 +10,18 @@ aws_ssm_patch_baseline: {
 			compliance_level?:    string
 			enable_non_security?: bool
 			patch_filter?: [...close({
-				key?: string
+				key?:    string
 				values?: [...string]
 			})]
 		})]
-		approved_patches?: [...string]
+		approved_patches?:                             [...string]
 		approved_patches_compliance_level?:            string
 		approved_patches_enable_non_security?:         bool
 		available_security_updates_compliance_status?: string
 		default_baseline?:                             bool
 		description?:                                  string
 		global_filter?: [...close({
-			key?: string
+			key?:    string
 			values?: [...string]
 		})]
 		id?:               string
@@ -35,13 +35,13 @@ aws_ssm_patch_baseline: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?: string
-		rejected_patches?: [...string]
+		region?:                  string
+		rejected_patches?:        [...string]
 		rejected_patches_action?: string
 		source?: [...close({
 			configuration?: string
 			name?:          string
-			products?: [...string]
+			products?:      [...string]
 		})]
 	})
 }

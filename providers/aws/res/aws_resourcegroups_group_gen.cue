@@ -6,10 +6,10 @@ aws_resourcegroups_group: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_resourcegroups_group")
 	close({
-		configuration?: matchN(1, [#configuration, [...#configuration]])
+		configuration?:  matchN(1, [#configuration, [...#configuration]])
 		resource_query?: matchN(1, [#resource_query, list.MaxItems(1) & [...#resource_query]])
-		timeouts?: #timeouts
-		arn?:      string
+		timeouts?:       #timeouts
+		arn?:            string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -24,7 +24,10 @@ aws_resourcegroups_group: {
 	})
 
 	#configuration: close({
-		parameters?: matchN(1, [_#defs."/$defs/configuration/$defs/parameters", [..._#defs."/$defs/configuration/$defs/parameters"]])
+		parameters?: matchN(1, [
+			_#defs."/$defs/configuration/$defs/parameters",
+			[..._#defs."/$defs/configuration/$defs/parameters"],
+		])
 		type!: string
 	})
 
@@ -39,7 +42,7 @@ aws_resourcegroups_group: {
 	})
 
 	_#defs: "/$defs/configuration/$defs/parameters": close({
-		name!: string
+		name!:   string
 		values!: [...string]
 	})
 }

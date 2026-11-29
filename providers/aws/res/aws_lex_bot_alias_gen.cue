@@ -7,8 +7,8 @@ aws_lex_bot_alias: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_lex_bot_alias")
 	close({
 		conversation_logs?: matchN(1, [#conversation_logs, list.MaxItems(1) & [...#conversation_logs]])
-		timeouts?: #timeouts
-		arn?:      string
+		timeouts?:          #timeouts
+		arn?:               string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -26,7 +26,10 @@ aws_lex_bot_alias: {
 	})
 
 	#conversation_logs: close({
-		log_settings?: matchN(1, [_#defs."/$defs/conversation_logs/$defs/log_settings", [..._#defs."/$defs/conversation_logs/$defs/log_settings"]])
+		log_settings?: matchN(1, [
+			_#defs."/$defs/conversation_logs/$defs/log_settings",
+			[..._#defs."/$defs/conversation_logs/$defs/log_settings"],
+		])
 		iam_role_arn!: string
 	})
 

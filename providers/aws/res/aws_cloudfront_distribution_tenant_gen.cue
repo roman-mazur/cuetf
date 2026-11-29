@@ -4,28 +4,37 @@ aws_cloudfront_distribution_tenant: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_cloudfront_distribution_tenant")
 	close({
-		customizations?: matchN(1, [#customizations, [...#customizations]])
-		domain?: matchN(1, [#domain, [...#domain]])
+		customizations?:              matchN(1, [#customizations, [...#customizations]])
+		domain?:                      matchN(1, [#domain, [...#domain]])
 		managed_certificate_request?: matchN(1, [#managed_certificate_request, [...#managed_certificate_request]])
-		parameter?: matchN(1, [#parameter, [...#parameter]])
-		timeouts?:            #timeouts
-		arn?:                 string
-		connection_group_id?: string
-		distribution_id!:     string
-		enabled?:             bool
-		etag?:                string
-		id?:                  string
-		name!:                string
-		status?:              string
+		parameter?:                   matchN(1, [#parameter, [...#parameter]])
+		timeouts?:                    #timeouts
+		arn?:                         string
+		connection_group_id?:         string
+		distribution_id!:             string
+		enabled?:                     bool
+		etag?:                        string
+		id?:                          string
+		name!:                        string
+		status?:                      string
 		tags?: [string]:     string
 		tags_all?: [string]: string
 		wait_for_deployment?: bool
 	})
 
 	#customizations: close({
-		certificate?: matchN(1, [_#defs."/$defs/customizations/$defs/certificate", [..._#defs."/$defs/customizations/$defs/certificate"]])
-		geo_restriction?: matchN(1, [_#defs."/$defs/customizations/$defs/geo_restriction", [..._#defs."/$defs/customizations/$defs/geo_restriction"]])
-		web_acl?: matchN(1, [_#defs."/$defs/customizations/$defs/web_acl", [..._#defs."/$defs/customizations/$defs/web_acl"]])
+		certificate?: matchN(1, [
+			_#defs."/$defs/customizations/$defs/certificate",
+			[..._#defs."/$defs/customizations/$defs/certificate"],
+		])
+		geo_restriction?: matchN(1, [
+			_#defs."/$defs/customizations/$defs/geo_restriction",
+			[..._#defs."/$defs/customizations/$defs/geo_restriction"],
+		])
+		web_acl?: matchN(1, [
+			_#defs."/$defs/customizations/$defs/web_acl",
+			[..._#defs."/$defs/customizations/$defs/web_acl"],
+		])
 	})
 
 	#domain: close({
@@ -66,12 +75,10 @@ aws_cloudfront_distribution_tenant: {
 		update?: string
 	})
 
-	_#defs: "/$defs/customizations/$defs/certificate": close({
-		arn?: string
-	})
+	_#defs: "/$defs/customizations/$defs/certificate": close({arn?: string})
 
 	_#defs: "/$defs/customizations/$defs/geo_restriction": close({
-		locations?: [...string]
+		locations?:        [...string]
 		restriction_type?: string
 	})
 

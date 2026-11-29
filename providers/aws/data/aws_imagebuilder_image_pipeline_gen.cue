@@ -17,7 +17,7 @@ aws_imagebuilder_image_pipeline: {
 		image_recipe_arn?:                string
 		image_scanning_configuration?: [...close({
 			ecr_configuration?: [...close({
-				container_tags?: [...string]
+				container_tags?:  [...string]
 				repository_name?: string
 			})]
 			image_scanning_enabled?: bool

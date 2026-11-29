@@ -5,7 +5,7 @@ aws_backup_restore_testing_plan: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_backup_restore_testing_plan")
 	close({
 		recovery_point_selection?: matchN(1, [#recovery_point_selection, [...#recovery_point_selection]])
-		arn?: string
+		arn?:                      string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -21,10 +21,10 @@ aws_backup_restore_testing_plan: {
 	})
 
 	#recovery_point_selection: close({
-		algorithm!: string
-		exclude_vaults?: [...string]
-		include_vaults!: [...string]
-		recovery_point_types!: [...string]
+		algorithm!:             string
+		exclude_vaults?:        [...string]
+		include_vaults!:        [...string]
+		recovery_point_types!:  [...string]
 		selection_window_days?: number
 	})
 }

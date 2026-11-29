@@ -7,11 +7,11 @@ aws_ecs_task_set: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_ecs_task_set")
 	close({
 		capacity_provider_strategy?: matchN(1, [#capacity_provider_strategy, [...#capacity_provider_strategy]])
-		load_balancer?: matchN(1, [#load_balancer, [...#load_balancer]])
-		network_configuration?: matchN(1, [#network_configuration, list.MaxItems(1) & [...#network_configuration]])
-		scale?: matchN(1, [#scale, list.MaxItems(1) & [...#scale]])
-		service_registries?: matchN(1, [#service_registries, list.MaxItems(1) & [...#service_registries]])
-		arn?: string
+		load_balancer?:              matchN(1, [#load_balancer, [...#load_balancer]])
+		network_configuration?:      matchN(1, [#network_configuration, list.MaxItems(1) & [...#network_configuration]])
+		scale?:                      matchN(1, [#scale, list.MaxItems(1) & [...#scale]])
+		service_registries?:         matchN(1, [#service_registries, list.MaxItems(1) & [...#service_registries]])
+		arn?:                        string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -50,8 +50,8 @@ aws_ecs_task_set: {
 
 	#network_configuration: close({
 		assign_public_ip?: bool
-		security_groups?: [...string]
-		subnets!: [...string]
+		security_groups?:  [...string]
+		subnets!:          [...string]
 	})
 
 	#scale: close({

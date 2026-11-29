@@ -6,8 +6,8 @@ aws_globalaccelerator_endpoint_group: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_globalaccelerator_endpoint_group")
 	close({
-		endpoint_configuration?: matchN(1, [#endpoint_configuration, [...#endpoint_configuration]])
-		port_override?: matchN(1, [#port_override, list.MaxItems(10) & [...#port_override]])
+		endpoint_configuration?:        matchN(1, [#endpoint_configuration, [...#endpoint_configuration]])
+		port_override?:                 matchN(1, [#port_override, list.MaxItems(10) & [...#port_override]])
 		timeouts?:                      #timeouts
 		arn?:                           string
 		endpoint_group_region?:         string

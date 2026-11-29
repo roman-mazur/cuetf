@@ -32,9 +32,7 @@ aws_kendra_index: {
 		error_message?: string
 		id!:            string
 		index_statistics?: [...close({
-			faq_statistics?: [...close({
-				indexed_question_answers_count?: number
-			})]
+			faq_statistics?: [...close({indexed_question_answers_count?: number})]
 			text_document_statistics?: [...close({
 				indexed_text_bytes?:           number
 				indexed_text_documents_count?: number
@@ -46,18 +44,14 @@ aws_kendra_index: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?:   string
-		role_arn?: string
-		server_side_encryption_configuration?: [...close({
-			kms_key_id?: string
-		})]
-		status?: string
+		region?:                               string
+		role_arn?:                             string
+		server_side_encryption_configuration?: [...close({kms_key_id?: string})]
+		status?:                               string
 		tags?: [string]: string
-		updated_at?:          string
-		user_context_policy?: string
-		user_group_resolution_configuration?: [...close({
-			user_group_resolution_mode?: string
-		})]
+		updated_at?:                          string
+		user_context_policy?:                 string
+		user_group_resolution_configuration?: [...close({user_group_resolution_mode?: string})]
 		user_token_configurations?: [...close({
 			json_token_type_configuration?: [...close({
 				group_attribute_field?:     string

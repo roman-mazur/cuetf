@@ -6,8 +6,8 @@ aws_route53_traffic_policy_document: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/aws_route53_traffic_policy_document")
 	close({
-		endpoint?: matchN(1, [#endpoint, [...#endpoint]])
-		rule?: matchN(1, [#rule, [...#rule]])
+		endpoint?:       matchN(1, [#endpoint, [...#endpoint]])
+		rule?:           matchN(1, [#rule, [...#rule]])
 		id?:             string
 		json?:           string
 		record_type?:    string
@@ -24,12 +24,21 @@ aws_route53_traffic_policy_document: {
 	})
 
 	#rule: close({
-		geo_proximity_location?: matchN(1, [_#defs."/$defs/rule/$defs/geo_proximity_location", [..._#defs."/$defs/rule/$defs/geo_proximity_location"]])
-		items?: matchN(1, [_#defs."/$defs/rule/$defs/items", [..._#defs."/$defs/rule/$defs/items"]])
+		geo_proximity_location?: matchN(1, [
+			_#defs."/$defs/rule/$defs/geo_proximity_location",
+			[..._#defs."/$defs/rule/$defs/geo_proximity_location"],
+		])
+		items?:    matchN(1, [_#defs."/$defs/rule/$defs/items", [..._#defs."/$defs/rule/$defs/items"]])
 		location?: matchN(1, [_#defs."/$defs/rule/$defs/location", [..._#defs."/$defs/rule/$defs/location"]])
-		primary?: matchN(1, [_#defs."/$defs/rule/$defs/primary", list.MaxItems(1) & [..._#defs."/$defs/rule/$defs/primary"]])
+		primary?: matchN(1, [
+			_#defs."/$defs/rule/$defs/primary",
+			list.MaxItems(1) & [..._#defs."/$defs/rule/$defs/primary"],
+		])
 		region?: matchN(1, [_#defs."/$defs/rule/$defs/region", [..._#defs."/$defs/rule/$defs/region"]])
-		secondary?: matchN(1, [_#defs."/$defs/rule/$defs/secondary", list.MaxItems(1) & [..._#defs."/$defs/rule/$defs/secondary"]])
+		secondary?: matchN(1, [
+			_#defs."/$defs/rule/$defs/secondary",
+			list.MaxItems(1) & [..._#defs."/$defs/rule/$defs/secondary"],
+		])
 		id!:   string
 		type?: string
 	})

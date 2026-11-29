@@ -11,16 +11,16 @@ aws_neptune_event_subscription: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?:          string
-		customer_aws_id?: string
-		enabled?:         bool
+		region?:           string
+		customer_aws_id?:  string
+		enabled?:          bool
 		event_categories?: [...string]
-		id?:            string
-		name?:          string
-		name_prefix?:   string
-		sns_topic_arn!: string
-		source_ids?: [...string]
-		source_type?: string
+		id?:               string
+		name?:             string
+		name_prefix?:      string
+		sns_topic_arn!:    string
+		source_ids?:       [...string]
+		source_type?:      string
 		tags?: [string]:     string
 		tags_all?: [string]: string
 	})

@@ -7,11 +7,9 @@ aws_auditmanager_framework: {
 		arn?:             string
 		compliance_type?: string
 		control_sets?: [...close({
-			controls?: [...close({
-				id?: string
-			})]
-			id?:   string
-			name?: string
+			controls?: [...close({id?: string})]
+			id?:       string
+			name?:     string
 		})]
 		description?:    string
 		framework_type!: string

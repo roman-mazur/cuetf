@@ -11,12 +11,12 @@ aws_macie2_custom_data_identifier: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?:      string
-		created_at?:  string
-		description?: string
-		id?:          string
-		ignore_words?: [...string]
-		keywords?: [...string]
+		region?:                 string
+		created_at?:             string
+		description?:            string
+		id?:                     string
+		ignore_words?:           [...string]
+		keywords?:               [...string]
 		maximum_match_distance?: number
 		name?:                   string
 		name_prefix?:            string
@@ -25,7 +25,5 @@ aws_macie2_custom_data_identifier: {
 		tags_all?: [string]: string
 	})
 
-	#timeouts: close({
-		create?: string
-	})
+	#timeouts: close({create?: string})
 }

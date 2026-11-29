@@ -14,11 +14,11 @@ aws_pinpointsmsvoicev2_sender_id: {
 		region?:                      string
 		deletion_protection_enabled?: bool
 		iso_country_code!:            string
-		message_types?: [...string]
-		monthly_leasing_price?: string
-		registered?:            bool
-		registration_id?:       string
-		sender_id!:             string
+		message_types?:               [...string]
+		monthly_leasing_price?:       string
+		registered?:                  bool
+		registration_id?:             string
+		sender_id!:                   string
 		tags?: [string]:     string
 		tags_all?: [string]: string
 	})

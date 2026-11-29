@@ -14,12 +14,10 @@ aws_msk_cluster: {
 		bootstrap_brokers_tls?:               string
 		broker_node_group_info?: [...close({
 			az_distribution?: string
-			client_subnets?: [...string]
+			client_subnets?:  [...string]
 			connectivity_info?: [...close({
-				network_type?: string
-				public_access?: [...close({
-					type?: string
-				})]
+				network_type?:  string
+				public_access?: [...close({type?: string})]
 				vpc_connectivity?: [...close({
 					client_authentication?: [...close({
 						sasl?: [...close({
@@ -30,7 +28,7 @@ aws_msk_cluster: {
 					})]
 				})]
 			})]
-			instance_type?: string
+			instance_type?:   string
 			security_groups?: [...string]
 			storage_info?: [...close({
 				ebs_storage_info?: [...close({

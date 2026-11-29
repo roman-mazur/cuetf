@@ -24,11 +24,11 @@ aws_mq_broker: {
 		id?:                 string
 		instances?: [...close({
 			console_url?: string
-			endpoints?: [...string]
-			ip_address?: string
+			endpoints?:   [...string]
+			ip_address?:  string
 		})]
 		ldap_server_metadata?: [...close({
-			hosts?: [...string]
+			hosts?:                    [...string]
 			role_base?:                string
 			role_name?:                string
 			role_search_matching?:     string
@@ -55,21 +55,21 @@ aws_mq_broker: {
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
 		// Defaults to the Region set in the [provider
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
-		region?: string
+		region?:              string
 		resource_share_arns?: [...string]
-		security_groups?: [...string]
+		security_groups?:     [...string]
 		shared_resources?: [...close({
-			dns_names?: [...string]
+			dns_names?:    [...string]
 			resource_arn?: string
 			status?:       string
 			type?:         string
 		})]
 		storage_type?: string
-		subnet_ids?: [...string]
+		subnet_ids?:   [...string]
 		tags?: [string]: string
 		user?: [...close({
-			console_access?: bool
-			groups?: [...string]
+			console_access?:   bool
+			groups?:           [...string]
 			replication_user?: bool
 			username?:         string
 		})]

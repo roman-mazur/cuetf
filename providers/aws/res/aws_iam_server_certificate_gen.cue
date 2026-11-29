@@ -19,7 +19,5 @@ aws_iam_server_certificate: {
 		upload_date?: string
 	})
 
-	#timeouts: close({
-		delete?: string
-	})
+	#timeouts: close({delete?: string})
 }

@@ -6,7 +6,7 @@ aws_datasync_location_s3: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_datasync_location_s3")
 	close({
-		s3_config!: matchN(1, [#s3_config, list.MaxItems(1) & [_, ...] & [...#s3_config]])
+		s3_config!:  matchN(1, [#s3_config, list.MaxItems(1) & list.MinItems(1) & [...#s3_config]])
 		agent_arns?: [...string]
 
 		// Region where this resource will be
@@ -24,7 +24,5 @@ aws_datasync_location_s3: {
 		uri?: string
 	})
 
-	#s3_config: close({
-		bucket_access_role_arn!: string
-	})
+	#s3_config: close({bucket_access_role_arn!: string})
 }

@@ -4,15 +4,15 @@ provider: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/aws/provider")
 	close({
-		assume_role?: matchN(1, [#assume_role, [...#assume_role]])
+		assume_role?:                   matchN(1, [#assume_role, [...#assume_role]])
 		assume_role_with_web_identity?: matchN(1, [#assume_role_with_web_identity, [...#assume_role_with_web_identity]])
-		default_tags?: matchN(1, [#default_tags, [...#default_tags]])
-		endpoints?: matchN(1, [#endpoints, [...#endpoints]])
-		ignore_tags?: matchN(1, [#ignore_tags, [...#ignore_tags]])
+		default_tags?:                  matchN(1, [#default_tags, [...#default_tags]])
+		endpoints?:                     matchN(1, [#endpoints, [...#endpoints]])
+		ignore_tags?:                   matchN(1, [#ignore_tags, [...#ignore_tags]])
 
 		// The access key for API operations. You can retrieve this
 		// from the 'Security & Credentials' section of the AWS console.
-		access_key?: string
+		access_key?:          string
 		allowed_account_ids?: [...string]
 
 		// File containing custom root and intermediate certificates. Can also be
@@ -31,7 +31,7 @@ provider: {
 
 		// URL of a proxy to use for HTTP requests when accessing the AWS API. Can also
 		// be set using the `HTTP_PROXY` or `http_proxy` environment variables.
-		http_proxy?: string
+		http_proxy?:            string
 		forbidden_account_ids?: [...string]
 
 		// URL of a proxy to use for HTTPS requests when accessing the AWS API. Can also

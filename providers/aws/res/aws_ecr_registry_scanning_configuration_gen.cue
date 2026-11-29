@@ -7,7 +7,7 @@ aws_ecr_registry_scanning_configuration: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_ecr_registry_scanning_configuration")
 	close({
 		rule?: matchN(1, [#rule, list.MaxItems(100) & [...#rule]])
-		id?: string
+		id?:   string
 
 		// Region where this resource will be
 		// [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints).
@@ -19,7 +19,10 @@ aws_ecr_registry_scanning_configuration: {
 	})
 
 	#rule: close({
-		repository_filter!: matchN(1, [_#defs."/$defs/rule/$defs/repository_filter", [_, ...] & [..._#defs."/$defs/rule/$defs/repository_filter"]])
+		repository_filter!: matchN(1, [
+			_#defs."/$defs/rule/$defs/repository_filter",
+			list.MinItems(1) & [..._#defs."/$defs/rule/$defs/repository_filter"],
+		])
 		scan_frequency!: string
 	})
 

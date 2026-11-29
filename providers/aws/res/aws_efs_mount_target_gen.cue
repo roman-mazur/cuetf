@@ -23,8 +23,8 @@ aws_efs_mount_target: {
 		mount_target_dns_name?:  string
 		network_interface_id?:   string
 		owner_id?:               string
-		security_groups?: [...string]
-		subnet_id!: string
+		security_groups?:        [...string]
+		subnet_id!:              string
 	})
 
 	#timeouts: close({

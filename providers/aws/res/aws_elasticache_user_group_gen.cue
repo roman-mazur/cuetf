@@ -16,6 +16,6 @@ aws_elasticache_user_group: {
 		tags?: [string]:     string
 		tags_all?: [string]: string
 		user_group_id!: string
-		user_ids?: [...string]
+		user_ids?:      [...string]
 	})
 }

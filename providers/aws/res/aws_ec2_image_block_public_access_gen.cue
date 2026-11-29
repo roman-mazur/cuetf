@@ -15,7 +15,5 @@ aws_ec2_image_block_public_access: {
 		state!:  string
 	})
 
-	#timeouts: close({
-		update?: string
-	})
+	#timeouts: close({update?: string})
 }

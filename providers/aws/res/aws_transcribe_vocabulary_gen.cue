@@ -15,7 +15,7 @@ aws_transcribe_vocabulary: {
 		download_uri?:  string
 		id?:            string
 		language_code!: string
-		phrases?: [...string]
+		phrases?:       [...string]
 		tags?: [string]:     string
 		tags_all?: [string]: string
 		vocabulary_file_uri?: string
