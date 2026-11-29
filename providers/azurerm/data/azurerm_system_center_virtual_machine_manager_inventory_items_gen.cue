@@ -15,7 +15,5 @@ azurerm_system_center_virtual_machine_manager_inventory_items: {
 		system_center_virtual_machine_manager_server_id!: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

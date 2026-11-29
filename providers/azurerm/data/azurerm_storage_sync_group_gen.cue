@@ -10,7 +10,5 @@ azurerm_storage_sync_group: {
 		storage_sync_id!: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

@@ -6,9 +6,9 @@ azurerm_logic_app_standard: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_logic_app_standard")
 	close({
-		connection_string?: matchN(1, [#connection_string, [...#connection_string]])
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
-		site_config?: matchN(1, [#site_config, list.MaxItems(1) & [...#site_config]])
+		connection_string?:   matchN(1, [#connection_string, [...#connection_string]])
+		identity?:            matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		site_config?:         matchN(1, [#site_config, list.MaxItems(1) & [...#site_config]])
 		timeouts?:            #timeouts
 		app_service_plan_id!: string
 		app_settings?: [string]: string
@@ -59,9 +59,18 @@ azurerm_logic_app_standard: {
 	})
 
 	#site_config: close({
-		cors?: matchN(1, [_#defs."/$defs/site_config/$defs/cors", list.MaxItems(1) & [..._#defs."/$defs/site_config/$defs/cors"]])
-		ip_restriction?: matchN(1, [_#defs."/$defs/site_config/$defs/ip_restriction", [..._#defs."/$defs/site_config/$defs/ip_restriction"]])
-		scm_ip_restriction?: matchN(1, [_#defs."/$defs/site_config/$defs/scm_ip_restriction", [..._#defs."/$defs/site_config/$defs/scm_ip_restriction"]])
+		cors?: matchN(1, [
+			_#defs."/$defs/site_config/$defs/cors",
+			list.MaxItems(1) & [..._#defs."/$defs/site_config/$defs/cors"],
+		])
+		ip_restriction?: matchN(1, [
+			_#defs."/$defs/site_config/$defs/ip_restriction",
+			[..._#defs."/$defs/site_config/$defs/ip_restriction"],
+		])
+		scm_ip_restriction?: matchN(1, [
+			_#defs."/$defs/site_config/$defs/scm_ip_restriction",
+			[..._#defs."/$defs/site_config/$defs/scm_ip_restriction"],
+		])
 		always_on?:                         bool
 		app_scale_limit?:                   number
 		auto_swap_slot_name?:               string
@@ -92,28 +101,28 @@ azurerm_logic_app_standard: {
 	})
 
 	_#defs: "/$defs/site_config/$defs/cors": close({
-		// Specifies a list of origins that should be allowed to make cross-origin calls.
+		// A list of origins that should be allowed to make cross-origin calls.
 		allowed_origins?: [...string]
 
-		// Are credentials allowed in CORS requests? Defaults to `false`.
+		// Are credentials allowed in CORS requests?
 		support_credentials?: bool
 	})
 
 	_#defs: "/$defs/site_config/$defs/ip_restriction": close({
-		// The action to take. Possible values are `Allow` or `Deny`.
+		// The action to take.
 		action?: string
 
 		// The description of the IP restriction rule.
 		description?: string
 		headers?: [...close({
-			x_azure_fdid?: [...string]
+			x_azure_fdid?:      [...string]
 			x_fd_health_probe?: [...string]
-			x_forwarded_for?: [...string]
-			x_forwarded_host?: [...string]
+			x_forwarded_for?:   [...string]
+			x_forwarded_host?:  [...string]
 		})]
 
 		// The CIDR notation of the IP or IP Range to match. For example: `10.0.0.0/24`
-		// or `192.168.10.1/32` or `fe80::/64` or `13.107.6.152/31,13.107.128.0/22`
+		// or `192.168.10.1/32` or `fe80::/64` or `13.107.6.152/31,13.107.128.0/22`.
 		ip_address?: string
 
 		// The name which should be used for this `ip_restriction`.
@@ -130,20 +139,20 @@ azurerm_logic_app_standard: {
 	})
 
 	_#defs: "/$defs/site_config/$defs/scm_ip_restriction": close({
-		// The action to take. Possible values are `Allow` or `Deny`.
+		// The action to take.
 		action?: string
 
 		// The description of the IP restriction rule.
 		description?: string
 		headers?: [...close({
-			x_azure_fdid?: [...string]
+			x_azure_fdid?:      [...string]
 			x_fd_health_probe?: [...string]
-			x_forwarded_for?: [...string]
-			x_forwarded_host?: [...string]
+			x_forwarded_for?:   [...string]
+			x_forwarded_host?:  [...string]
 		})]
 
 		// The CIDR notation of the IP or IP Range to match. For example: `10.0.0.0/24`
-		// or `192.168.10.1/32` or `fe80::/64` or `13.107.6.152/31,13.107.128.0/22`
+		// or `192.168.10.1/32` or `fe80::/64` or `13.107.6.152/31,13.107.128.0/22`.
 		ip_address?: string
 
 		// The name which should be used for this `ip_restriction`.

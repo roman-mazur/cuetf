@@ -11,7 +11,5 @@ azurerm_dev_center_environment_type: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

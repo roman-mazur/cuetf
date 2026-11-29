@@ -4,13 +4,13 @@ azurerm_monitor_scheduled_query_rules_log: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/azurerm_monitor_scheduled_query_rules_log")
 	close({
-		timeouts?: #timeouts
+		timeouts?:                #timeouts
 		authorized_resource_ids?: [...string]
 		criteria?: [...close({
 			dimension?: [...close({
 				name?:     string
 				operator?: string
-				values?: [...string]
+				values?:   [...string]
 			})]
 			metric_name?: string
 		})]
@@ -24,7 +24,5 @@ azurerm_monitor_scheduled_query_rules_log: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

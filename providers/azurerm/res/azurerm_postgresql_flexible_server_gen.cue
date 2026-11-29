@@ -6,16 +6,16 @@ azurerm_postgresql_flexible_server: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_postgresql_flexible_server")
 	close({
-		authentication?: matchN(1, [#authentication, list.MaxItems(1) & [...#authentication]])
-		cluster?: matchN(1, [#cluster, list.MaxItems(1) & [...#cluster]])
-		customer_managed_key?: matchN(1, [#customer_managed_key, list.MaxItems(1) & [...#customer_managed_key]])
-		high_availability?: matchN(1, [#high_availability, list.MaxItems(1) & [...#high_availability]])
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
-		maintenance_window?: matchN(1, [#maintenance_window, list.MaxItems(1) & [...#maintenance_window]])
-		timeouts?:                          #timeouts
-		administrator_login?:               string
-		administrator_password?:            string
-		administrator_password_wo?:         string
+		authentication?:            matchN(1, [#authentication, list.MaxItems(1) & [...#authentication]])
+		cluster?:                   matchN(1, [#cluster, list.MaxItems(1) & [...#cluster]])
+		customer_managed_key?:      matchN(1, [#customer_managed_key, list.MaxItems(1) & [...#customer_managed_key]])
+		high_availability?:         matchN(1, [#high_availability, list.MaxItems(1) & [...#high_availability]])
+		identity?:                  matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		maintenance_window?:        matchN(1, [#maintenance_window, list.MaxItems(1) & [...#maintenance_window]])
+		timeouts?:                  #timeouts
+		administrator_login?:       string
+		administrator_password?:    string
+		administrator_password_wo?: string
 		administrator_password_wo_version?: number
 		auto_grow_enabled?:                 bool
 		backup_retention_days?:             number

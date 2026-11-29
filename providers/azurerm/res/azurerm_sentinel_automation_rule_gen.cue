@@ -4,9 +4,9 @@ azurerm_sentinel_automation_rule: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_sentinel_automation_rule")
 	close({
-		action_incident?: matchN(1, [#action_incident, [...#action_incident]])
-		action_incident_task?: matchN(1, [#action_incident_task, [...#action_incident_task]])
-		action_playbook?: matchN(1, [#action_playbook, [...#action_playbook]])
+		action_incident?:            matchN(1, [#action_incident, [...#action_incident]])
+		action_incident_task?:       matchN(1, [#action_incident_task, [...#action_incident_task]])
+		action_playbook?:            matchN(1, [#action_playbook, [...#action_playbook]])
 		timeouts?:                   #timeouts
 		condition_json?:             string
 		display_name!:               string
@@ -23,11 +23,11 @@ azurerm_sentinel_automation_rule: {
 	#action_incident: close({
 		classification?:         string
 		classification_comment?: string
-		labels?: [...string]
-		order!:    number
-		owner_id?: string
-		severity?: string
-		status?:   string
+		labels?:                 [...string]
+		order!:                  number
+		owner_id?:               string
+		severity?:               string
+		status?:                 string
 	})
 
 	#action_incident_task: close({

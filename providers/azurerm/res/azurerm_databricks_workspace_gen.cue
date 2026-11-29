@@ -7,7 +7,10 @@ azurerm_databricks_workspace: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_databricks_workspace")
 	close({
 		custom_parameters?: matchN(1, [#custom_parameters, list.MaxItems(1) & [...#custom_parameters]])
-		enhanced_security_compliance?: matchN(1, [#enhanced_security_compliance, list.MaxItems(1) & [...#enhanced_security_compliance]])
+		enhanced_security_compliance?: matchN(1, [
+			#enhanced_security_compliance,
+			list.MaxItems(1) & [...#enhanced_security_compliance],
+		])
 		timeouts?:                                            #timeouts
 		access_connector_id?:                                 string
 		customer_managed_key_enabled?:                        bool
@@ -58,10 +61,10 @@ azurerm_databricks_workspace: {
 	})
 
 	#enhanced_security_compliance: close({
-		automatic_cluster_update_enabled?:    bool
-		compliance_security_profile_enabled?: bool
+		automatic_cluster_update_enabled?:      bool
+		compliance_security_profile_enabled?:   bool
 		compliance_security_profile_standards?: [...string]
-		enhanced_security_monitoring_enabled?: bool
+		enhanced_security_monitoring_enabled?:  bool
 	})
 
 	#timeouts: close({

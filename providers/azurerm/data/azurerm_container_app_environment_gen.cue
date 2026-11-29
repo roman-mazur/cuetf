@@ -9,7 +9,7 @@ azurerm_container_app_environment: {
 		// The ID of the Custom Domain Verification for this Container App Environment.
 		custom_domain_verification_id?: string
 
-		// The default publicly resolvable name of this Container App Environment
+		// The default publicly resolvable name of this Container App Environment.
 		default_domain?: string
 
 		// The network addressing in which the Container Apps in this Container App
@@ -46,7 +46,5 @@ azurerm_container_app_environment: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

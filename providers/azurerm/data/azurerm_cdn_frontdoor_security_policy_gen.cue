@@ -24,7 +24,5 @@ azurerm_cdn_frontdoor_security_policy: {
 		})]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

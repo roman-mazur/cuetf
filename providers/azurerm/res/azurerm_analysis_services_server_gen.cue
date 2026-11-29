@@ -5,23 +5,45 @@ azurerm_analysis_services_server: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_analysis_services_server")
 	close({
 		ipv4_firewall_rule?: matchN(1, [#ipv4_firewall_rule, [...#ipv4_firewall_rule]])
-		timeouts?: #timeouts
+		timeouts?:           #timeouts
+
+		// List of email addresses of admin users.
 		admin_users?: [...string]
+
+		// URI and SAS token for a blob container to store backups.
 		backup_blob_container_uri?: string
 		id?:                        string
-		location!:                  string
-		name!:                      string
-		power_bi_service_enabled?:  bool
+
+		// The name of the Analysis Services Server. Only lowercase Alphanumeric
+		// characters allowed, starting with a letter.
+		name!:     string
+		location!: string
+
+		// Whether the Power BI service is allowed to access or not.
+		power_bi_service_enabled?: bool
+
+		// Controls how the read-write server is used in the query pool. If this value
+		// is set to `All` then read-write servers are also used for queries. Otherwise
+		// with `ReadOnly` these servers do not participate in query operations.
 		querypool_connection_mode?: string
-		resource_group_name!:       string
-		server_full_name?:          string
-		sku!:                       string
+
+		// The full name of the Analysis Services Server.
+		server_full_name?: string
+
+		// SKU for the Analysis Services Server.
+		sku!:                 string
+		resource_group_name!: string
 		tags?: [string]: string
 	})
 
 	#ipv4_firewall_rule: close({
-		name!:        string
-		range_end!:   string
+		// The name of the firewall rule.
+		name!: string
+
+		// End of the firewall rule range as IPv4 address.
+		range_end!: string
+
+		// Start of the firewall rule range as IPv4 address.
 		range_start!: string
 	})
 

@@ -5,9 +5,12 @@ azurerm_sentinel_alert_rule_anomaly_duplicate: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_sentinel_alert_rule_anomaly_duplicate")
 	close({
 		multi_select_observation?: matchN(1, [#multi_select_observation, [...#multi_select_observation]])
-		prioritized_exclude_observation?: matchN(1, [#prioritized_exclude_observation, [...#prioritized_exclude_observation]])
-		single_select_observation?: matchN(1, [#single_select_observation, [...#single_select_observation]])
-		threshold_observation?: matchN(1, [#threshold_observation, [...#threshold_observation]])
+		prioritized_exclude_observation?: matchN(1, [
+			#prioritized_exclude_observation,
+			[...#prioritized_exclude_observation],
+		])
+		single_select_observation?:  matchN(1, [#single_select_observation, [...#single_select_observation]])
+		threshold_observation?:      matchN(1, [#threshold_observation, [...#threshold_observation]])
 		timeouts?:                   #timeouts
 		anomaly_settings_version?:   number
 		anomaly_version?:            string
@@ -23,18 +26,18 @@ azurerm_sentinel_alert_rule_anomaly_duplicate: {
 		name?:                       string
 		required_data_connector?: [...close({
 			connector_id?: string
-			data_types?: [...string]
+			data_types?:   [...string]
 		})]
 		settings_definition_id?: string
-		tactics?: [...string]
-		techniques?: [...string]
+		tactics?:                [...string]
+		techniques?:             [...string]
 	})
 
 	#multi_select_observation: close({
-		description?: string
-		name!:        string
+		description?:      string
+		name!:             string
 		supported_values?: [...string]
-		values!: [...string]
+		values!:           [...string]
 	})
 
 	#prioritized_exclude_observation: close({
@@ -45,10 +48,10 @@ azurerm_sentinel_alert_rule_anomaly_duplicate: {
 	})
 
 	#single_select_observation: close({
-		description?: string
-		name!:        string
+		description?:      string
+		name!:             string
 		supported_values?: [...string]
-		value!: string
+		value!:            string
 	})
 
 	#threshold_observation: close({

@@ -26,7 +26,5 @@ azurerm_spring_cloud_app: {
 		url?:                 string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

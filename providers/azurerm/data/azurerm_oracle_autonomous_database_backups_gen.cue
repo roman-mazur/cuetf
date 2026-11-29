@@ -28,7 +28,5 @@ azurerm_oracle_autonomous_database_backups: {
 		id?:                     string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

@@ -7,9 +7,7 @@ azurerm_static_web_app: {
 		timeouts?: #timeouts
 		api_key?:  string
 		app_settings?: [string]: string
-		basic_auth?: [...close({
-			environments?: string
-		})]
+		basic_auth?:                         [...close({environments?: string})]
 		configuration_file_changes_enabled?: bool
 		default_host_name?:                  string
 		id?:                                 string
@@ -31,7 +29,5 @@ azurerm_static_web_app: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

@@ -18,7 +18,5 @@ azurerm_dns_mx_record: {
 		zone_name!: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

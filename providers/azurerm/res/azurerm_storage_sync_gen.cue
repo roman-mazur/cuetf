@@ -9,8 +9,8 @@ azurerm_storage_sync: {
 		incoming_traffic_policy?: string
 		location!:                string
 		name!:                    string
-		registered_servers?: [...string]
-		resource_group_name!: string
+		registered_servers?:      [...string]
+		resource_group_name!:     string
 		tags?: [string]: string
 	})
 

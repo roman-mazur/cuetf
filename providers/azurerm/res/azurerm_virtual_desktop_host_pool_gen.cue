@@ -10,7 +10,7 @@ azurerm_virtual_desktop_host_pool: {
 		timeouts?:              #timeouts
 		custom_rdp_properties?: string
 
-		// Preferred App Group type to display
+		// Preferred App Group type to display.
 		preferred_app_group_type?:         string
 		description?:                      string
 		friendly_name?:                    string
@@ -30,7 +30,10 @@ azurerm_virtual_desktop_host_pool: {
 	})
 
 	#scheduled_agent_updates: close({
-		schedule?: matchN(1, [_#defs."/$defs/scheduled_agent_updates/$defs/schedule", list.MaxItems(2) & [..._#defs."/$defs/scheduled_agent_updates/$defs/schedule"]])
+		schedule?: matchN(1, [
+			_#defs."/$defs/scheduled_agent_updates/$defs/schedule",
+			list.MaxItems(2) & [..._#defs."/$defs/scheduled_agent_updates/$defs/schedule"],
+		])
 		enabled?:                   bool
 		timezone?:                  string
 		use_session_host_timezone?: bool

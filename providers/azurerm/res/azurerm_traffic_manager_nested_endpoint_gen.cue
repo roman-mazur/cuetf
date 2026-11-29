@@ -4,12 +4,12 @@ azurerm_traffic_manager_nested_endpoint: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_traffic_manager_nested_endpoint")
 	close({
-		custom_header?: matchN(1, [#custom_header, [...#custom_header]])
-		subnet?: matchN(1, [#subnet, [...#subnet]])
-		timeouts?:          #timeouts
-		enabled?:           bool
-		endpoint_location?: string
-		geo_mappings?: [...string]
+		custom_header?:                         matchN(1, [#custom_header, [...#custom_header]])
+		subnet?:                                matchN(1, [#subnet, [...#subnet]])
+		timeouts?:                              #timeouts
+		enabled?:                               bool
+		endpoint_location?:                     string
+		geo_mappings?:                          [...string]
 		id?:                                    string
 		minimum_child_endpoints!:               number
 		minimum_required_child_endpoints_ipv4?: number

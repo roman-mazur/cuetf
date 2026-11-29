@@ -15,16 +15,14 @@ azurerm_mssql_server: {
 			tenant_id?:    string
 			type?:         string
 		})]
-		location?:            string
-		name!:                string
-		resource_group_name!: string
+		location?:                        string
+		name!:                            string
+		resource_group_name!:             string
 		restorable_dropped_database_ids?: [...string]
 		tags?: [string]: string
 		transparent_data_encryption_key_vault_key_id?: string
 		version?:                                      string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

@@ -10,7 +10,5 @@ azurerm_billing_enrollment_account_scope: {
 		id?:                      string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

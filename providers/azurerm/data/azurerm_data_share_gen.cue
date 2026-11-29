@@ -18,7 +18,5 @@ azurerm_data_share: {
 		terms?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

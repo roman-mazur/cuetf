@@ -11,7 +11,5 @@ azurerm_backup_policy_file_share: {
 		resource_group_name!: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

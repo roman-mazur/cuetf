@@ -11,7 +11,5 @@ azurerm_resource_group_template_deployment: {
 		resource_group_name!: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

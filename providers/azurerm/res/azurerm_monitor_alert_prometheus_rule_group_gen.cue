@@ -6,7 +6,7 @@ azurerm_monitor_alert_prometheus_rule_group: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_monitor_alert_prometheus_rule_group")
 	close({
-		rule!: matchN(1, [#rule, [_, ...] & [...#rule]])
+		rule!:                matchN(1, [#rule, list.MinItems(1) & [...#rule]])
 		timeouts?:            #timeouts
 		cluster_name?:        string
 		description?:         string
@@ -16,13 +16,19 @@ azurerm_monitor_alert_prometheus_rule_group: {
 		name!:                string
 		resource_group_name!: string
 		rule_group_enabled?:  bool
-		scopes!: [...string]
+		scopes!:              [...string]
 		tags?: [string]: string
 	})
 
 	#rule: close({
-		action?: matchN(1, [_#defs."/$defs/rule/$defs/action", list.MaxItems(5) & [..._#defs."/$defs/rule/$defs/action"]])
-		alert_resolution?: matchN(1, [_#defs."/$defs/rule/$defs/alert_resolution", list.MaxItems(1) & [..._#defs."/$defs/rule/$defs/alert_resolution"]])
+		action?: matchN(1, [
+			_#defs."/$defs/rule/$defs/action",
+			list.MaxItems(5) & [..._#defs."/$defs/rule/$defs/action"],
+		])
+		alert_resolution?: matchN(1, [
+			_#defs."/$defs/rule/$defs/alert_resolution",
+			list.MaxItems(1) & [..._#defs."/$defs/rule/$defs/alert_resolution"],
+		])
 		alert?: string
 		annotations?: [string]: string
 		enabled?:    bool

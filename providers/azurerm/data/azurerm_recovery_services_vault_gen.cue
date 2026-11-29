@@ -19,7 +19,5 @@ azurerm_recovery_services_vault: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

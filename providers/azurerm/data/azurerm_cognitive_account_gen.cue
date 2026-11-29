@@ -13,8 +13,8 @@ azurerm_cognitive_account: {
 		})]
 		dynamic_throttling_enabled?: bool
 		endpoint?:                   string
-		fqdns?: [...string]
-		id?: string
+		fqdns?:                      [...string]
+		id?:                         string
 		identity?: [...close({
 			identity_ids?: [...string]
 			principal_id?: string
@@ -32,7 +32,7 @@ azurerm_cognitive_account: {
 		network_acls?: [...close({
 			bypass?:         string
 			default_action?: string
-			ip_rules?: [...string]
+			ip_rules?:       [...string]
 			virtual_network_rules?: [...close({
 				ignore_missing_vnet_service_endpoint?: bool
 				subnet_id?:                            string
@@ -57,7 +57,5 @@ azurerm_cognitive_account: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

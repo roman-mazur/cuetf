@@ -17,7 +17,5 @@ azurerm_databricks_workspace_private_endpoint_connection: {
 		workspace_id!:        string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

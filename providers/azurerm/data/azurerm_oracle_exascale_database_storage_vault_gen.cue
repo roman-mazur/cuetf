@@ -22,10 +22,8 @@ azurerm_oracle_exascale_database_storage_vault: {
 		resource_group_name!:           string
 		time_zone?:                     string
 		virtual_machine_cluster_count?: number
-		zones?: [...string]
+		zones?:                         [...string]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

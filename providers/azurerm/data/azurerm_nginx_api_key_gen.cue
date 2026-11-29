@@ -12,7 +12,5 @@ azurerm_nginx_api_key: {
 		nginx_deployment_id!: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

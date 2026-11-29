@@ -1,11 +1,13 @@
 package res
 
+import "list"
+
 azurerm_security_center_automation: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_security_center_automation")
 	close({
-		action!: matchN(1, [#action, [_, ...] & [...#action]])
-		source!: matchN(1, [#source, [_, ...] & [...#source]])
+		action!:              matchN(1, [#action, list.MinItems(1) & [...#action]])
+		source!:              matchN(1, [#source, list.MinItems(1) & [...#source]])
 		timeouts?:            #timeouts
 		description?:         string
 		enabled?:             bool
@@ -13,7 +15,7 @@ azurerm_security_center_automation: {
 		location!:            string
 		name!:                string
 		resource_group_name!: string
-		scopes!: [...string]
+		scopes!:              [...string]
 		tags?: [string]: string
 	})
 
@@ -25,7 +27,7 @@ azurerm_security_center_automation: {
 	})
 
 	#source: close({
-		rule_set?: matchN(1, [_#defs."/$defs/source/$defs/rule_set", [..._#defs."/$defs/source/$defs/rule_set"]])
+		rule_set?:     matchN(1, [_#defs."/$defs/source/$defs/rule_set", [..._#defs."/$defs/source/$defs/rule_set"]])
 		event_source!: string
 	})
 
@@ -37,7 +39,10 @@ azurerm_security_center_automation: {
 	})
 
 	_#defs: "/$defs/source/$defs/rule_set": close({
-		rule!: matchN(1, [_#defs."/$defs/source/$defs/rule_set/$defs/rule", [_, ...] & [..._#defs."/$defs/source/$defs/rule_set/$defs/rule"]])
+		rule!: matchN(1, [
+			_#defs."/$defs/source/$defs/rule_set/$defs/rule",
+			list.MinItems(1) & [..._#defs."/$defs/source/$defs/rule_set/$defs/rule"],
+		])
 	})
 
 	_#defs: "/$defs/source/$defs/rule_set/$defs/rule": close({

@@ -6,13 +6,13 @@ azurerm_key_vault: {
 	close({
 		timeouts?: #timeouts
 		access_policy?: [...close({
-			application_id?: string
+			application_id?:          string
 			certificate_permissions?: [...string]
-			key_permissions?: [...string]
-			object_id?: string
-			secret_permissions?: [...string]
-			storage_permissions?: [...string]
-			tenant_id?: string
+			key_permissions?:         [...string]
+			object_id?:               string
+			secret_permissions?:      [...string]
+			storage_permissions?:     [...string]
+			tenant_id?:               string
 		})]
 		enabled_for_deployment?:          bool
 		enabled_for_disk_encryption?:     bool
@@ -21,9 +21,9 @@ azurerm_key_vault: {
 		location?:                        string
 		name!:                            string
 		network_acls?: [...close({
-			bypass?:         string
-			default_action?: string
-			ip_rules?: [...string]
+			bypass?:                     string
+			default_action?:             string
+			ip_rules?:                   [...string]
 			virtual_network_subnet_ids?: [...string]
 		})]
 		public_network_access_enabled?: bool
@@ -36,7 +36,5 @@ azurerm_key_vault: {
 		vault_uri?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

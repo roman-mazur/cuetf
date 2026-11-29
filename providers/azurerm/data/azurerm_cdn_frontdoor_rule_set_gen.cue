@@ -12,7 +12,5 @@ azurerm_cdn_frontdoor_rule_set: {
 		resource_group_name!:      string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

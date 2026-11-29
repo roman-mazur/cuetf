@@ -18,7 +18,5 @@ azurerm_app_configuration_key: {
 		vault_key_reference?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

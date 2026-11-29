@@ -10,9 +10,7 @@ azurerm_netapp_volume: {
 		accept_grow_capacity_pool_for_short_term_clone_split?: string
 		account_name!:                                         string
 		breakthrough_mode_enabled?:                            bool
-		data_protection_advanced_ransomware?: [...close({
-			protection_enabled?: bool
-		})]
+		data_protection_advanced_ransomware?:                  [...close({protection_enabled?: bool})]
 		data_protection_backup_policy?: [...close({
 			backup_policy_id?: string
 			backup_vault_id?:  string
@@ -33,10 +31,10 @@ azurerm_netapp_volume: {
 			ip_address?:      string
 			smb_server_fqdn?: string
 		})]
-		name!:             string
-		network_features?: string
-		pool_name!:        string
-		protocols?: [...string]
+		name!:                                 string
+		network_features?:                     string
+		pool_name!:                            string
+		protocols?:                            [...string]
 		resource_group_name!:                  string
 		security_style?:                       string
 		service_level?:                        string
@@ -48,7 +46,5 @@ azurerm_netapp_volume: {
 		zone?:                                 string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

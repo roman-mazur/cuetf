@@ -6,20 +6,29 @@ azurerm_api_management_standalone_gateway: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_api_management_standalone_gateway")
 	close({
-		sku!: matchN(1, [#sku, list.MaxItems(1) & [_, ...] & [...#sku]])
-		timeouts?:            #timeouts
-		backend_subnet_id?:   string
-		id?:                  string
-		location!:            string
-		name!:                string
-		resource_group_name!: string
-		tags?: [string]: string
+		sku!:      matchN(1, [#sku, list.MaxItems(1) & list.MinItems(1) & [...#sku]])
+		timeouts?: #timeouts
+
+		// The subnet ID in which the backend systems are hosted.
+		backend_subnet_id?: string
+		id?:                string
+
+		// The name which should be used for this API Management Standalone Gateway.
+		name!:     string
+		location!: string
+
+		// The type of VPN in which API Management gateway needs to be configured.
 		virtual_network_type?: string
+		resource_group_name!:  string
+		tags?: [string]: string
 	})
 
 	#sku: close({
+		// The number of deployed units of the SKU.
 		capacity?: number
-		name!:     string
+
+		// The name of the SKU.
+		name!: string
 	})
 
 	#timeouts: close({

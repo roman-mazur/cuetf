@@ -22,9 +22,7 @@ azurerm_storage_account: {
 			default_share_level_permission?: string
 			directory_type?:                 string
 		})]
-		custom_domain?: [...close({
-			name?: string
-		})]
+		custom_domain?:              [...close({name?: string})]
 		dns_endpoint_type?:          string
 		https_traffic_only_enabled?: bool
 		id?:                         string
@@ -120,7 +118,5 @@ azurerm_storage_account: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

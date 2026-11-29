@@ -12,13 +12,9 @@ azurerm_notification_hub_namespace: {
 		namespace_type?:      string
 		resource_group_name!: string
 		servicebus_endpoint?: string
-		sku?: [...close({
-			name?: string
-		})]
+		sku?:                 [...close({name?: string})]
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

@@ -21,7 +21,5 @@ azurerm_public_maintenance_configurations: {
 		scope?:       string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

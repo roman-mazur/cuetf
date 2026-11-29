@@ -9,8 +9,7 @@ azurerm_container_app_environment_managed_certificate: {
 		// The Container App Managed Environment ID to configure this Managed Certificate on.
 		container_app_environment_id!: string
 
-		// The domain control validation type for the managed certificate. Possible
-		// values are `CNAME` and `HTTP`. Defaults to `HTTP`.
+		// The domain control validation type for the managed certificate.
 		domain_control_validation?: string
 		id?:                        string
 

@@ -6,7 +6,7 @@ azurerm_ai_foundry_project: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_ai_foundry_project")
 	close({
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		identity?:                       matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
 		timeouts?:                       #timeouts
 		ai_services_hub_id!:             string
 		description?:                    string

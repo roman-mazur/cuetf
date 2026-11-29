@@ -6,10 +6,10 @@ azurerm_kubernetes_flux_configuration: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_kubernetes_flux_configuration")
 	close({
-		blob_storage?: matchN(1, [#blob_storage, list.MaxItems(1) & [...#blob_storage]])
-		bucket?: matchN(1, [#bucket, list.MaxItems(1) & [...#bucket]])
-		git_repository?: matchN(1, [#git_repository, list.MaxItems(1) & [...#git_repository]])
-		kustomizations!: matchN(1, [#kustomizations, [_, ...] & [...#kustomizations]])
+		blob_storage?:                      matchN(1, [#blob_storage, list.MaxItems(1) & [...#blob_storage]])
+		bucket?:                            matchN(1, [#bucket, list.MaxItems(1) & [...#bucket]])
+		git_repository?:                    matchN(1, [#git_repository, list.MaxItems(1) & [...#git_repository]])
+		kustomizations!:                    matchN(1, [#kustomizations, list.MinItems(1) & [...#kustomizations]])
 		timeouts?:                          #timeouts
 		cluster_id!:                        string
 		continuous_reconciliation_enabled?: bool
@@ -20,8 +20,14 @@ azurerm_kubernetes_flux_configuration: {
 	})
 
 	#blob_storage: close({
-		managed_identity?: matchN(1, [_#defs."/$defs/blob_storage/$defs/managed_identity", list.MaxItems(1) & [..._#defs."/$defs/blob_storage/$defs/managed_identity"]])
-		service_principal?: matchN(1, [_#defs."/$defs/blob_storage/$defs/service_principal", list.MaxItems(1) & [..._#defs."/$defs/blob_storage/$defs/service_principal"]])
+		managed_identity?: matchN(1, [
+			_#defs."/$defs/blob_storage/$defs/managed_identity",
+			list.MaxItems(1) & [..._#defs."/$defs/blob_storage/$defs/managed_identity"],
+		])
+		service_principal?: matchN(1, [
+			_#defs."/$defs/blob_storage/$defs/service_principal",
+			list.MaxItems(1) & [..._#defs."/$defs/blob_storage/$defs/service_principal"],
+		])
 		account_key?:              string
 		container_id!:             string
 		local_auth_reference?:     string
@@ -57,8 +63,11 @@ azurerm_kubernetes_flux_configuration: {
 	})
 
 	#kustomizations: close({
-		post_build?: matchN(1, [_#defs."/$defs/kustomizations/$defs/post_build", list.MaxItems(1) & [..._#defs."/$defs/kustomizations/$defs/post_build"]])
-		depends_on?: [...string]
+		post_build?: matchN(1, [
+			_#defs."/$defs/kustomizations/$defs/post_build",
+			list.MaxItems(1) & [..._#defs."/$defs/kustomizations/$defs/post_build"],
+		])
+		depends_on?:                 [...string]
 		garbage_collection_enabled?: bool
 		name!:                       string
 		path?:                       string
@@ -76,9 +85,7 @@ azurerm_kubernetes_flux_configuration: {
 		update?: string
 	})
 
-	_#defs: "/$defs/blob_storage/$defs/managed_identity": close({
-		client_id!: string
-	})
+	_#defs: "/$defs/blob_storage/$defs/managed_identity": close({client_id!: string})
 
 	_#defs: "/$defs/blob_storage/$defs/service_principal": close({
 		client_certificate_base64?:     string
@@ -90,7 +97,10 @@ azurerm_kubernetes_flux_configuration: {
 	})
 
 	_#defs: "/$defs/kustomizations/$defs/post_build": close({
-		substitute_from?: matchN(1, [_#defs."/$defs/kustomizations/$defs/post_build/$defs/substitute_from", [..._#defs."/$defs/kustomizations/$defs/post_build/$defs/substitute_from"]])
+		substitute_from?: matchN(1, [
+			_#defs."/$defs/kustomizations/$defs/post_build/$defs/substitute_from",
+			[..._#defs."/$defs/kustomizations/$defs/post_build/$defs/substitute_from"],
+		])
 		substitute?: [string]: string
 	})
 

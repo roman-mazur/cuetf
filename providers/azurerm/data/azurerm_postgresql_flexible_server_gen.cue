@@ -26,7 +26,5 @@ azurerm_postgresql_flexible_server: {
 		zone?:    string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

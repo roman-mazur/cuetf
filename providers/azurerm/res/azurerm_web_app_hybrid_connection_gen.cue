@@ -13,7 +13,7 @@ azurerm_web_app_hybrid_connection: {
 		// The name of the Relay Namespace.
 		namespace_name?: string
 
-		// The port to use for the endpoint
+		// The port to use for the endpoint.
 		port!: number
 
 		// The ID of the Relay Hybrid Connection to use.
@@ -22,10 +22,10 @@ azurerm_web_app_hybrid_connection: {
 		// The name of the Relay in use.
 		relay_name?: string
 
-		// The name of the Relay key with `Send` permission to use. Defaults to `RootManageSharedAccessKey`
+		// The name of the Relay key with `Send` permission to use.
 		send_key_name?: string
 
-		// The Primary Access Key for the `send_key_name`
+		// The Primary Access Key for the `send_key_name`.
 		send_key_value?: string
 
 		// The Service Bus Namespace.

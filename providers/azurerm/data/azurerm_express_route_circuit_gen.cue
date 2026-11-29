@@ -31,7 +31,5 @@ azurerm_express_route_circuit: {
 		})]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

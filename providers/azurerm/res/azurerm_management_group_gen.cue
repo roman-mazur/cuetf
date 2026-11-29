@@ -9,8 +9,8 @@ azurerm_management_group: {
 		id?:                         string
 		name?:                       string
 		parent_management_group_id?: string
-		subscription_ids?: [...string]
-		tenant_scoped_id?: string
+		subscription_ids?:           [...string]
+		tenant_scoped_id?:           string
 	})
 
 	#timeouts: close({

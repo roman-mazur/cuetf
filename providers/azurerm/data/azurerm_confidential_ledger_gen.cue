@@ -24,7 +24,5 @@ azurerm_confidential_ledger: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

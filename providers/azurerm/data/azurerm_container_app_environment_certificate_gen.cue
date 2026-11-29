@@ -30,7 +30,5 @@ azurerm_container_app_environment_certificate: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

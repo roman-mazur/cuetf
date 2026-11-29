@@ -7,10 +7,8 @@ azurerm_data_factory_trigger_schedules: {
 		timeouts?:        #timeouts
 		data_factory_id!: string
 		id?:              string
-		items?: [...string]
+		items?:           [...string]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

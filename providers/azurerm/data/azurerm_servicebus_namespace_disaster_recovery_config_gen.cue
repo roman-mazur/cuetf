@@ -16,7 +16,5 @@ azurerm_servicebus_namespace_disaster_recovery_config: {
 		secondary_connection_string_alias?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

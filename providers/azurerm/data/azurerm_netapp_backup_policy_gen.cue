@@ -17,7 +17,5 @@ azurerm_netapp_backup_policy: {
 		weekly_backups_to_keep?: number
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

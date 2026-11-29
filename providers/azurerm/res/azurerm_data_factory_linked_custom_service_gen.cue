@@ -7,9 +7,9 @@ azurerm_data_factory_linked_custom_service: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_data_factory_linked_custom_service")
 	close({
 		integration_runtime?: matchN(1, [#integration_runtime, list.MaxItems(1) & [...#integration_runtime]])
-		timeouts?: #timeouts
+		timeouts?:            #timeouts
 		additional_properties?: [string]: string
-		annotations?: [...string]
+		annotations?:     [...string]
 		data_factory_id!: string
 		description?:     string
 		id?:              string

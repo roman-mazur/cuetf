@@ -4,8 +4,8 @@ azurerm_site_recovery_vmware_replicated_vm: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_site_recovery_vmware_replicated_vm")
 	close({
-		managed_disk?: matchN(1, [#managed_disk, [...#managed_disk]])
-		network_interface?: matchN(1, [#network_interface, [...#network_interface]])
+		managed_disk?:                               matchN(1, [#managed_disk, [...#managed_disk]])
+		network_interface?:                          matchN(1, [#network_interface, [...#network_interface]])
 		timeouts?:                                   #timeouts
 		appliance_name!:                             string
 		default_log_storage_account_id?:             string

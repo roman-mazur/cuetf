@@ -8,13 +8,11 @@ azurerm_dns_zone: {
 		id?:                        string
 		max_number_of_record_sets?: number
 		name!:                      string
-		name_servers?: [...string]
-		number_of_record_sets?: number
-		resource_group_name?:   string
+		name_servers?:              [...string]
+		number_of_record_sets?:     number
+		resource_group_name?:       string
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

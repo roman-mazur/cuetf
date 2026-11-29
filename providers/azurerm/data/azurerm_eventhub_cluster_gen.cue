@@ -12,7 +12,5 @@ azurerm_eventhub_cluster: {
 		sku_name?:            string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

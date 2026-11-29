@@ -7,15 +7,15 @@ azurerm_key_vault: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_key_vault")
 	close({
 		network_acls?: matchN(1, [#network_acls, list.MaxItems(1) & [...#network_acls]])
-		timeouts?: #timeouts
+		timeouts?:     #timeouts
 		access_policy?: [...close({
-			application_id?: string
+			application_id?:          string
 			certificate_permissions?: [...string]
-			key_permissions?: [...string]
-			object_id?: string
-			secret_permissions?: [...string]
-			storage_permissions?: [...string]
-			tenant_id?: string
+			key_permissions?:         [...string]
+			object_id?:               string
+			secret_permissions?:      [...string]
+			storage_permissions?:     [...string]
+			tenant_id?:               string
 		})]
 		enabled_for_deployment?:          bool
 		enabled_for_disk_encryption?:     bool
@@ -35,9 +35,9 @@ azurerm_key_vault: {
 	})
 
 	#network_acls: close({
-		bypass!:         string
-		default_action!: string
-		ip_rules?: [...string]
+		bypass!:                     string
+		default_action!:             string
+		ip_rules?:                   [...string]
 		virtual_network_subnet_ids?: [...string]
 	})
 

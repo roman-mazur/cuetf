@@ -6,7 +6,7 @@ azurerm_bastion_host: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_bastion_host")
 	close({
-		ip_configuration?: matchN(1, [#ip_configuration, list.MaxItems(1) & [...#ip_configuration]])
+		ip_configuration?:          matchN(1, [#ip_configuration, list.MaxItems(1) & [...#ip_configuration]])
 		timeouts?:                  #timeouts
 		copy_paste_enabled?:        bool
 		dns_name?:                  string
@@ -25,7 +25,7 @@ azurerm_bastion_host: {
 		tags?: [string]: string
 		tunneling_enabled?:  bool
 		virtual_network_id?: string
-		zones?: [...string]
+		zones?:              [...string]
 	})
 
 	#ip_configuration: close({

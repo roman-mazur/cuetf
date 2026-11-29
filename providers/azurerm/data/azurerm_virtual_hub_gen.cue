@@ -14,10 +14,8 @@ azurerm_virtual_hub: {
 		tags?: [string]: string
 		virtual_router_asn?: number
 		virtual_router_ips?: [...string]
-		virtual_wan_id?: string
+		virtual_wan_id?:     string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

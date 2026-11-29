@@ -6,9 +6,9 @@ azurerm_monitor_autoscale_setting: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_monitor_autoscale_setting")
 	close({
-		notification?: matchN(1, [#notification, list.MaxItems(1) & [...#notification]])
-		predictive?: matchN(1, [#predictive, list.MaxItems(1) & [...#predictive]])
-		profile!: matchN(1, [#profile, list.MaxItems(20) & [_, ...] & [...#profile]])
+		notification?:        matchN(1, [#notification, list.MaxItems(1) & [...#notification]])
+		predictive?:          matchN(1, [#predictive, list.MaxItems(1) & [...#predictive]])
+		profile!:             matchN(1, [#profile, list.MaxItems(20) & list.MinItems(1) & [...#profile]])
 		timeouts?:            #timeouts
 		enabled?:             bool
 		id?:                  string
@@ -20,8 +20,14 @@ azurerm_monitor_autoscale_setting: {
 	})
 
 	#notification: close({
-		email?: matchN(1, [_#defs."/$defs/notification/$defs/email", list.MaxItems(1) & [..._#defs."/$defs/notification/$defs/email"]])
-		webhook?: matchN(1, [_#defs."/$defs/notification/$defs/webhook", [..._#defs."/$defs/notification/$defs/webhook"]])
+		email?: matchN(1, [
+			_#defs."/$defs/notification/$defs/email",
+			list.MaxItems(1) & [..._#defs."/$defs/notification/$defs/email"],
+		])
+		webhook?: matchN(1, [
+			_#defs."/$defs/notification/$defs/webhook",
+			[..._#defs."/$defs/notification/$defs/webhook"],
+		])
 	})
 
 	#predictive: close({
@@ -30,10 +36,22 @@ azurerm_monitor_autoscale_setting: {
 	})
 
 	#profile: close({
-		capacity!: matchN(1, [_#defs."/$defs/profile/$defs/capacity", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/profile/$defs/capacity"]])
-		fixed_date?: matchN(1, [_#defs."/$defs/profile/$defs/fixed_date", list.MaxItems(1) & [..._#defs."/$defs/profile/$defs/fixed_date"]])
-		recurrence?: matchN(1, [_#defs."/$defs/profile/$defs/recurrence", list.MaxItems(1) & [..._#defs."/$defs/profile/$defs/recurrence"]])
-		rule?: matchN(1, [_#defs."/$defs/profile/$defs/rule", list.MaxItems(10) & [..._#defs."/$defs/profile/$defs/rule"]])
+		capacity!: matchN(1, [
+			_#defs."/$defs/profile/$defs/capacity",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/profile/$defs/capacity"],
+		])
+		fixed_date?: matchN(1, [
+			_#defs."/$defs/profile/$defs/fixed_date",
+			list.MaxItems(1) & [..._#defs."/$defs/profile/$defs/fixed_date"],
+		])
+		recurrence?: matchN(1, [
+			_#defs."/$defs/profile/$defs/recurrence",
+			list.MaxItems(1) & [..._#defs."/$defs/profile/$defs/recurrence"],
+		])
+		rule?: matchN(1, [
+			_#defs."/$defs/profile/$defs/rule",
+			list.MaxItems(10) & [..._#defs."/$defs/profile/$defs/rule"],
+		])
 		name!: string
 	})
 
@@ -45,7 +63,7 @@ azurerm_monitor_autoscale_setting: {
 	})
 
 	_#defs: "/$defs/notification/$defs/email": close({
-		custom_emails?: [...string]
+		custom_emails?:                         [...string]
 		send_to_subscription_administrator?:    bool
 		send_to_subscription_co_administrator?: bool
 	})
@@ -68,19 +86,28 @@ azurerm_monitor_autoscale_setting: {
 	})
 
 	_#defs: "/$defs/profile/$defs/recurrence": close({
-		days!: [...string]
-		hours!: [...number]
-		minutes!: [...number]
+		days!:     [...string]
+		hours!:    [...number]
+		minutes!:  [...number]
 		timezone?: string
 	})
 
 	_#defs: "/$defs/profile/$defs/rule": close({
-		metric_trigger!: matchN(1, [_#defs."/$defs/profile/$defs/rule/$defs/metric_trigger", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/profile/$defs/rule/$defs/metric_trigger"]])
-		scale_action!: matchN(1, [_#defs."/$defs/profile/$defs/rule/$defs/scale_action", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/profile/$defs/rule/$defs/scale_action"]])
+		metric_trigger!: matchN(1, [
+			_#defs."/$defs/profile/$defs/rule/$defs/metric_trigger",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/profile/$defs/rule/$defs/metric_trigger"],
+		])
+		scale_action!: matchN(1, [
+			_#defs."/$defs/profile/$defs/rule/$defs/scale_action",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/profile/$defs/rule/$defs/scale_action"],
+		])
 	})
 
 	_#defs: "/$defs/profile/$defs/rule/$defs/metric_trigger": close({
-		dimensions?: matchN(1, [_#defs."/$defs/profile/$defs/rule/$defs/metric_trigger/$defs/dimensions", [..._#defs."/$defs/profile/$defs/rule/$defs/metric_trigger/$defs/dimensions"]])
+		dimensions?: matchN(1, [
+			_#defs."/$defs/profile/$defs/rule/$defs/metric_trigger/$defs/dimensions",
+			[..._#defs."/$defs/profile/$defs/rule/$defs/metric_trigger/$defs/dimensions"],
+		])
 		divide_by_instance_count?: bool
 		metric_name!:              string
 		metric_namespace?:         string
@@ -96,7 +123,7 @@ azurerm_monitor_autoscale_setting: {
 	_#defs: "/$defs/profile/$defs/rule/$defs/metric_trigger/$defs/dimensions": close({
 		name!:     string
 		operator!: string
-		values!: [...string]
+		values!:   [...string]
 	})
 
 	_#defs: "/$defs/profile/$defs/rule/$defs/scale_action": close({

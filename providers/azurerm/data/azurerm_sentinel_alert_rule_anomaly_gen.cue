@@ -15,10 +15,10 @@ azurerm_sentinel_alert_rule_anomaly: {
 		log_analytics_workspace_id!: string
 		mode?:                       string
 		multi_select_observation?: [...close({
-			description?: string
-			name?:        string
+			description?:      string
+			name?:             string
 			supported_values?: [...string]
-			values?: [...string]
+			values?:           [...string]
 		})]
 		name?: string
 		prioritized_exclude_observation?: [...close({
@@ -29,16 +29,16 @@ azurerm_sentinel_alert_rule_anomaly: {
 		})]
 		required_data_connector?: [...close({
 			connector_id?: string
-			data_types?: [...string]
+			data_types?:   [...string]
 		})]
 		settings_definition_id?: string
 		single_select_observation?: [...close({
-			description?: string
-			name?:        string
+			description?:      string
+			name?:             string
 			supported_values?: [...string]
-			value?: string
+			value?:            string
 		})]
-		tactics?: [...string]
+		tactics?:    [...string]
 		techniques?: [...string]
 		threshold_observation?: [...close({
 			description?: string
@@ -49,7 +49,5 @@ azurerm_sentinel_alert_rule_anomaly: {
 		})]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

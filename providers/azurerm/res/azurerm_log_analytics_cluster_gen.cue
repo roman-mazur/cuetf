@@ -6,7 +6,7 @@ azurerm_log_analytics_cluster: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_log_analytics_cluster")
 	close({
-		identity!: matchN(1, [#identity, list.MaxItems(1) & [_, ...] & [...#identity]])
+		identity!:            matchN(1, [#identity, list.MaxItems(1) & list.MinItems(1) & [...#identity]])
 		timeouts?:            #timeouts
 		cluster_id?:          string
 		id?:                  string

@@ -12,7 +12,7 @@ azurerm_data_protection_backup_instance_data_lake_storage: {
 		name!:                               string
 		protection_state?:                   string
 		storage_account_id!:                 string
-		storage_container_names!: [...string]
+		storage_container_names!:            [...string]
 	})
 
 	#timeouts: close({

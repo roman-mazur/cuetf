@@ -11,7 +11,7 @@ azurerm_mssql_database: {
 		id?:              string
 		identity?: [...close({
 			identity_ids?: [...string]
-			type?: string
+			type?:         string
 		})]
 		license_type?:         string
 		max_size_gb?:          number
@@ -28,7 +28,5 @@ azurerm_mssql_database: {
 		zone_redundant?:                                             bool
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

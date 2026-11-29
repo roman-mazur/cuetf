@@ -5,9 +5,13 @@ azurerm_api_management_api_tag: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_api_management_api_tag")
 	close({
 		timeouts?: #timeouts
-		api_id!:   string
-		id?:       string
-		name!:     string
+
+		// The ID of the API Management API.
+		api_id!: string
+		id?:     string
+
+		// The name of the tag.
+		name!: string
 	})
 
 	#timeouts: close({

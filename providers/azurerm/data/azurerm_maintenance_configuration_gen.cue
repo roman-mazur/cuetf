@@ -9,15 +9,15 @@ azurerm_maintenance_configuration: {
 		in_guest_user_patch_mode?: string
 		install_patches?: [...close({
 			linux?: [...close({
-				classifications_to_include?: [...string]
+				classifications_to_include?:    [...string]
 				package_names_mask_to_exclude?: [...string]
 				package_names_mask_to_include?: [...string]
 			})]
 			reboot?: string
 			windows?: [...close({
 				classifications_to_include?: [...string]
-				kb_numbers_to_exclude?: [...string]
-				kb_numbers_to_include?: [...string]
+				kb_numbers_to_exclude?:      [...string]
+				kb_numbers_to_include?:      [...string]
 			})]
 		})]
 		location?: string
@@ -36,7 +36,5 @@ azurerm_maintenance_configuration: {
 		})]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

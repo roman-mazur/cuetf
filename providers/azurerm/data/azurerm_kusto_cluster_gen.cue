@@ -20,7 +20,5 @@ azurerm_kusto_cluster: {
 		uri?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

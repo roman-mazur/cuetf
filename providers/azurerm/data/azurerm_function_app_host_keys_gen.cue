@@ -18,7 +18,5 @@ azurerm_function_app_host_keys: {
 		webpubsub_extension_key?:         string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

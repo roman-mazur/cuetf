@@ -17,7 +17,5 @@ azurerm_storage_container: {
 		url?:                string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

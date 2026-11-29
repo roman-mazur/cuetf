@@ -9,8 +9,8 @@ azurerm_palo_alto_local_rulestack_prefix_list: {
 		description?:   string
 		id?:            string
 		name!:          string
-		prefix_list!: [...string]
-		rulestack_id!: string
+		prefix_list!:   [...string]
+		rulestack_id!:  string
 	})
 
 	#timeouts: close({

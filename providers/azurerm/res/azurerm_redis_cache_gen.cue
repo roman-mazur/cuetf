@@ -6,10 +6,10 @@ azurerm_redis_cache: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_redis_cache")
 	close({
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
-		patch_schedule?: matchN(1, [#patch_schedule, [...#patch_schedule]])
+		identity?:            matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		patch_schedule?:      matchN(1, [#patch_schedule, [...#patch_schedule]])
 		redis_configuration?: matchN(1, [#redis_configuration, list.MaxItems(1) & [...#redis_configuration]])
-		timeouts?:                           #timeouts
+		timeouts?:            #timeouts
 		access_keys_authentication_enabled?: bool
 		capacity!:                           number
 		family!:                             string

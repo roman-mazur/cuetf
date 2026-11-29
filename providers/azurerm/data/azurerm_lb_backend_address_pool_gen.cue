@@ -15,18 +15,14 @@ azurerm_lb_backend_address_pool: {
 			name?:               string
 			virtual_network_id?: string
 		})]
-		backend_ip_configurations?: [...close({
-			id?: string
-		})]
-		id?: string
-		inbound_nat_rules?: [...string]
-		load_balancing_rules?: [...string]
-		loadbalancer_id!: string
-		name!:            string
-		outbound_rules?: [...string]
+		backend_ip_configurations?: [...close({id?: string})]
+		id?:                        string
+		inbound_nat_rules?:         [...string]
+		load_balancing_rules?:      [...string]
+		loadbalancer_id!:           string
+		name!:                      string
+		outbound_rules?:            [...string]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

@@ -17,8 +17,8 @@ azurerm_vmware_private_cloud: {
 		location?:                    string
 		management_cluster?: [...close({
 			hosts?: [...string]
-			id?:   number
-			size?: number
+			id?:    number
+			size?:  number
 		})]
 		management_subnet_cidr?:      string
 		name!:                        string
@@ -34,7 +34,5 @@ azurerm_vmware_private_cloud: {
 		vmotion_subnet_cidr?:            string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

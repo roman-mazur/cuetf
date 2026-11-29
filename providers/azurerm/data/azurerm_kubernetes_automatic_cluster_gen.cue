@@ -7,7 +7,7 @@ azurerm_kubernetes_automatic_cluster: {
 		timeouts?: #timeouts
 		api_server_access?: [...close({
 			authorized_ip_ranges?: [...string]
-			subnet_id?: string
+			subnet_id?:            string
 		})]
 		current_kubernetes_version?:  string
 		dns_prefix?:                  string
@@ -60,13 +60,13 @@ azurerm_kubernetes_automatic_cluster: {
 			external_ingress_gateway_enabled?: bool
 			internal_ingress_gateway_enabled?: bool
 			proxy_redirect_mechanism?:         string
-			revisions?: [...string]
+			revisions?:                        [...string]
 		})]
 		tags?: [string]: string
 		web_app_routing_ingress?: [...close({
 			default_nginx_controller?: string
-			dns_zone_ids?: [...string]
-			istio_enabled?: bool
+			dns_zone_ids?:             [...string]
+			istio_enabled?:            bool
 			web_app_routing_identity?: [...close({
 				client_id?:                 string
 				object_id?:                 string
@@ -75,7 +75,5 @@ azurerm_kubernetes_automatic_cluster: {
 		})]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

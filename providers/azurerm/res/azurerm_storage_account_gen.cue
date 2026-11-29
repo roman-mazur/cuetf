@@ -6,20 +6,23 @@ azurerm_storage_account: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_storage_account")
 	close({
-		azure_files_authentication?: matchN(1, [#azure_files_authentication, list.MaxItems(1) & [...#azure_files_authentication]])
-		blob_properties?: matchN(1, [#blob_properties, list.MaxItems(1) & [...#blob_properties]])
-		custom_domain?: matchN(1, [#custom_domain, list.MaxItems(1) & [...#custom_domain]])
-		customer_managed_key?: matchN(1, [#customer_managed_key, list.MaxItems(1) & [...#customer_managed_key]])
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
-		immutability_policy?: matchN(1, [#immutability_policy, list.MaxItems(1) & [...#immutability_policy]])
-		network_rules?: matchN(1, [#network_rules, list.MaxItems(1) & [...#network_rules]])
-		routing?: matchN(1, [#routing, list.MaxItems(1) & [...#routing]])
-		sas_policy?: matchN(1, [#sas_policy, list.MaxItems(1) & [...#sas_policy]])
-		share_properties?: matchN(1, [#share_properties, list.MaxItems(1) & [...#share_properties]])
-		timeouts?:                                       #timeouts
-		access_tier?:                                    string
-		account_kind?:                                   string
-		account_replication_type!:                       string
+		azure_files_authentication?: matchN(1, [
+			#azure_files_authentication,
+			list.MaxItems(1) & [...#azure_files_authentication],
+		])
+		blob_properties?:          matchN(1, [#blob_properties, list.MaxItems(1) & [...#blob_properties]])
+		custom_domain?:            matchN(1, [#custom_domain, list.MaxItems(1) & [...#custom_domain]])
+		customer_managed_key?:     matchN(1, [#customer_managed_key, list.MaxItems(1) & [...#customer_managed_key]])
+		identity?:                 matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		immutability_policy?:      matchN(1, [#immutability_policy, list.MaxItems(1) & [...#immutability_policy]])
+		network_rules?:            matchN(1, [#network_rules, list.MaxItems(1) & [...#network_rules]])
+		routing?:                  matchN(1, [#routing, list.MaxItems(1) & [...#routing]])
+		sas_policy?:               matchN(1, [#sas_policy, list.MaxItems(1) & [...#sas_policy]])
+		share_properties?:         matchN(1, [#share_properties, list.MaxItems(1) & [...#share_properties]])
+		timeouts?:                 #timeouts
+		access_tier?:              string
+		account_kind?:             string
+		account_replication_type!: string
 		account_replication_type_migrating_to?:          string
 		account_replication_type_migration_in_progress?: bool
 		account_tier!:                                   string
@@ -123,16 +126,31 @@ azurerm_storage_account: {
 	})
 
 	#azure_files_authentication: close({
-		active_directory?: matchN(1, [_#defs."/$defs/azure_files_authentication/$defs/active_directory", list.MaxItems(1) & [..._#defs."/$defs/azure_files_authentication/$defs/active_directory"]])
+		active_directory?: matchN(1, [
+			_#defs."/$defs/azure_files_authentication/$defs/active_directory",
+			list.MaxItems(1) & [..._#defs."/$defs/azure_files_authentication/$defs/active_directory"],
+		])
 		default_share_level_permission?: string
 		directory_type!:                 string
 	})
 
 	#blob_properties: close({
-		container_delete_retention_policy?: matchN(1, [_#defs."/$defs/blob_properties/$defs/container_delete_retention_policy", list.MaxItems(1) & [..._#defs."/$defs/blob_properties/$defs/container_delete_retention_policy"]])
-		cors_rule?: matchN(1, [_#defs."/$defs/blob_properties/$defs/cors_rule", list.MaxItems(5) & [..._#defs."/$defs/blob_properties/$defs/cors_rule"]])
-		delete_retention_policy?: matchN(1, [_#defs."/$defs/blob_properties/$defs/delete_retention_policy", list.MaxItems(1) & [..._#defs."/$defs/blob_properties/$defs/delete_retention_policy"]])
-		restore_policy?: matchN(1, [_#defs."/$defs/blob_properties/$defs/restore_policy", list.MaxItems(1) & [..._#defs."/$defs/blob_properties/$defs/restore_policy"]])
+		container_delete_retention_policy?: matchN(1, [
+			_#defs."/$defs/blob_properties/$defs/container_delete_retention_policy",
+			list.MaxItems(1) & [..._#defs."/$defs/blob_properties/$defs/container_delete_retention_policy"],
+		])
+		cors_rule?: matchN(1, [
+			_#defs."/$defs/blob_properties/$defs/cors_rule",
+			list.MaxItems(5) & [..._#defs."/$defs/blob_properties/$defs/cors_rule"],
+		])
+		delete_retention_policy?: matchN(1, [
+			_#defs."/$defs/blob_properties/$defs/delete_retention_policy",
+			list.MaxItems(1) & [..._#defs."/$defs/blob_properties/$defs/delete_retention_policy"],
+		])
+		restore_policy?: matchN(1, [
+			_#defs."/$defs/blob_properties/$defs/restore_policy",
+			list.MaxItems(1) & [..._#defs."/$defs/blob_properties/$defs/restore_policy"],
+		])
 		change_feed_enabled?:           bool
 		change_feed_retention_in_days?: number
 		default_service_version?:       string
@@ -164,10 +182,13 @@ azurerm_storage_account: {
 	})
 
 	#network_rules: close({
-		private_link_access?: matchN(1, [_#defs."/$defs/network_rules/$defs/private_link_access", [..._#defs."/$defs/network_rules/$defs/private_link_access"]])
-		bypass?: [...string]
-		default_action!: string
-		ip_rules?: [...string]
+		private_link_access?: matchN(1, [
+			_#defs."/$defs/network_rules/$defs/private_link_access",
+			[..._#defs."/$defs/network_rules/$defs/private_link_access"],
+		])
+		bypass?:                     [...string]
+		default_action!:             string
+		ip_rules?:                   [...string]
 		virtual_network_subnet_ids?: [...string]
 	})
 
@@ -183,9 +204,18 @@ azurerm_storage_account: {
 	})
 
 	#share_properties: close({
-		cors_rule?: matchN(1, [_#defs."/$defs/share_properties/$defs/cors_rule", list.MaxItems(5) & [..._#defs."/$defs/share_properties/$defs/cors_rule"]])
-		retention_policy?: matchN(1, [_#defs."/$defs/share_properties/$defs/retention_policy", list.MaxItems(1) & [..._#defs."/$defs/share_properties/$defs/retention_policy"]])
-		smb?: matchN(1, [_#defs."/$defs/share_properties/$defs/smb", list.MaxItems(1) & [..._#defs."/$defs/share_properties/$defs/smb"]])
+		cors_rule?: matchN(1, [
+			_#defs."/$defs/share_properties/$defs/cors_rule",
+			list.MaxItems(5) & [..._#defs."/$defs/share_properties/$defs/cors_rule"],
+		])
+		retention_policy?: matchN(1, [
+			_#defs."/$defs/share_properties/$defs/retention_policy",
+			list.MaxItems(1) & [..._#defs."/$defs/share_properties/$defs/retention_policy"],
+		])
+		smb?: matchN(1, [
+			_#defs."/$defs/share_properties/$defs/smb",
+			list.MaxItems(1) & [..._#defs."/$defs/share_properties/$defs/smb"],
+		])
 	})
 
 	#timeouts: close({
@@ -204,15 +234,13 @@ azurerm_storage_account: {
 		storage_sid?:         string
 	})
 
-	_#defs: "/$defs/blob_properties/$defs/container_delete_retention_policy": close({
-		days?: number
-	})
+	_#defs: "/$defs/blob_properties/$defs/container_delete_retention_policy": close({days?: number})
 
 	_#defs: "/$defs/blob_properties/$defs/cors_rule": close({
-		allowed_headers!: [...string]
-		allowed_methods!: [...string]
-		allowed_origins!: [...string]
-		exposed_headers!: [...string]
+		allowed_headers!:    [...string]
+		allowed_methods!:    [...string]
+		allowed_origins!:    [...string]
+		exposed_headers!:    [...string]
 		max_age_in_seconds!: number
 	})
 
@@ -221,9 +249,7 @@ azurerm_storage_account: {
 		permanent_delete_enabled?: bool
 	})
 
-	_#defs: "/$defs/blob_properties/$defs/restore_policy": close({
-		days!: number
-	})
+	_#defs: "/$defs/blob_properties/$defs/restore_policy": close({days!: number})
 
 	_#defs: "/$defs/network_rules/$defs/private_link_access": close({
 		endpoint_resource_id!: string
@@ -231,22 +257,20 @@ azurerm_storage_account: {
 	})
 
 	_#defs: "/$defs/share_properties/$defs/cors_rule": close({
-		allowed_headers!: [...string]
-		allowed_methods!: [...string]
-		allowed_origins!: [...string]
-		exposed_headers!: [...string]
+		allowed_headers!:    [...string]
+		allowed_methods!:    [...string]
+		allowed_origins!:    [...string]
+		exposed_headers!:    [...string]
 		max_age_in_seconds!: number
 	})
 
-	_#defs: "/$defs/share_properties/$defs/retention_policy": close({
-		days?: number
-	})
+	_#defs: "/$defs/share_properties/$defs/retention_policy": close({days?: number})
 
 	_#defs: "/$defs/share_properties/$defs/smb": close({
-		authentication_types?: [...string]
-		channel_encryption_type?: [...string]
+		authentication_types?:            [...string]
+		channel_encryption_type?:         [...string]
 		kerberos_ticket_encryption_type?: [...string]
-		multichannel_enabled?: bool
-		versions?: [...string]
+		multichannel_enabled?:            bool
+		versions?:                        [...string]
 	})
 }

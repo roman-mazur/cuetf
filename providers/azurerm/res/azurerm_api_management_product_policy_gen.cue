@@ -6,11 +6,17 @@ azurerm_api_management_product_policy: {
 	close({
 		timeouts?:            #timeouts
 		api_management_name!: string
-		id?:                  string
-		product_id!:          string
-		resource_group_name!: string
-		xml_content?:         string
+
+		// The ID of the API Management Product within the API Management Service.
+		product_id!: string
+		id?:         string
+
+		// The XML Content for this Policy.
+		xml_content?: string
+
+		// A link to a Policy XML Document, which must be publicly available.
 		xml_link?:            string
+		resource_group_name!: string
 	})
 
 	#timeouts: close({

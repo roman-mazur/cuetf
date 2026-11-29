@@ -6,22 +6,22 @@ azurerm_monitor_scheduled_query_rules_alert: {
 	close({
 		timeouts?: #timeouts
 		action?: [...close({
-			action_group?: [...string]
+			action_group?:           [...string]
 			custom_webhook_payload?: string
 			email_subject?:          string
 		})]
 		authorized_resource_ids?: [...string]
-		data_source_id?:      string
-		description?:         string
-		enabled?:             bool
-		frequency?:           number
-		id?:                  string
-		location?:            string
-		name!:                string
-		query?:               string
-		query_type?:          string
-		resource_group_name!: string
-		severity?:            number
+		data_source_id?:          string
+		description?:             string
+		enabled?:                 bool
+		frequency?:               number
+		id?:                      string
+		location?:                string
+		name!:                    string
+		query?:                   string
+		query_type?:              string
+		resource_group_name!:     string
+		severity?:                number
 		tags?: [string]: string
 		throttling?:  number
 		time_window?: number
@@ -37,7 +37,5 @@ azurerm_monitor_scheduled_query_rules_alert: {
 		})]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

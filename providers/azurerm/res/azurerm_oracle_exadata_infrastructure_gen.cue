@@ -4,10 +4,10 @@ azurerm_oracle_exadata_infrastructure: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_oracle_exadata_infrastructure")
 	close({
-		maintenance_window?: matchN(1, [#maintenance_window, [...#maintenance_window]])
-		timeouts?:      #timeouts
-		compute_count!: number
-		customer_contacts?: [...string]
+		maintenance_window?:   matchN(1, [#maintenance_window, [...#maintenance_window]])
+		timeouts?:             #timeouts
+		compute_count!:        number
+		customer_contacts?:    [...string]
 		database_server_type?: string
 		display_name!:         string
 		id?:                   string
@@ -22,13 +22,13 @@ azurerm_oracle_exadata_infrastructure: {
 	})
 
 	#maintenance_window: close({
-		days_of_week?: [...string]
-		hours_of_day?: [...number]
+		days_of_week?:       [...string]
+		hours_of_day?:       [...number]
 		lead_time_in_weeks?: number
-		months?: [...string]
-		patching_mode?: string
-		preference?:    string
-		weeks_of_month?: [...number]
+		months?:             [...string]
+		patching_mode?:      string
+		preference?:         string
+		weeks_of_month?:     [...number]
 	})
 
 	#timeouts: close({

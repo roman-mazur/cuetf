@@ -7,11 +7,11 @@ azurerm_vmware_cluster: {
 		timeouts?:           #timeouts
 		cluster_node_count!: number
 		cluster_number?:     number
-		hosts?: [...string]
-		id?:              string
-		name!:            string
-		sku_name!:        string
-		vmware_cloud_id!: string
+		hosts?:              [...string]
+		id?:                 string
+		name!:               string
+		sku_name!:           string
+		vmware_cloud_id!:    string
 	})
 
 	#timeouts: close({

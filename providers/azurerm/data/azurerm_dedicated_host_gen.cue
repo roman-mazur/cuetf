@@ -13,7 +13,5 @@ azurerm_dedicated_host: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

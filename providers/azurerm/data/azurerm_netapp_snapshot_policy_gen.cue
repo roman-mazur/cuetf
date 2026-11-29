@@ -19,7 +19,7 @@ azurerm_netapp_snapshot_policy: {
 		id?:       string
 		location?: string
 		monthly_schedule?: [...close({
-			days_of_month?: [...number]
+			days_of_month?:     [...number]
 			hour?:              number
 			minute?:            number
 			snapshots_to_keep?: number
@@ -28,14 +28,12 @@ azurerm_netapp_snapshot_policy: {
 		resource_group_name!: string
 		tags?: [string]: string
 		weekly_schedule?: [...close({
-			days_of_week?: [...string]
+			days_of_week?:      [...string]
 			hour?:              number
 			minute?:            number
 			snapshots_to_keep?: number
 		})]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

@@ -13,7 +13,5 @@ azurerm_graph_services_account: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

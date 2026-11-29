@@ -9,8 +9,8 @@ azurerm_application_insights_api_key: {
 		application_insights_id!: string
 		id?:                      string
 		name!:                    string
-		read_permissions?: [...string]
-		write_permissions?: [...string]
+		read_permissions?:        [...string]
+		write_permissions?:       [...string]
 	})
 
 	#timeouts: close({

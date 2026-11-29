@@ -4,20 +4,41 @@ azurerm_api_management_identity_provider_aadb2c: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_api_management_identity_provider_aadb2c")
 	close({
-		timeouts?:               #timeouts
-		allowed_tenant!:         string
-		api_management_name!:    string
-		authority!:              string
-		client_id!:              string
-		client_library?:         string
-		client_secret!:          string
-		id?:                     string
-		password_reset_policy?:  string
+		timeouts?: #timeouts
+
+		// The allowed AAD tenant, usually your B2C tenant domain.
+		allowed_tenant!:      string
+		api_management_name!: string
+
+		// OpenID Connect discovery endpoint hostname, usually your b2clogin.com domain.
+		authority!: string
+
+		// Client ID of the Application in your B2C tenant.
+		client_id!: string
+
+		// The client library to be used in the Azure AD B2C Identity Provider.
+		client_library?: string
+
+		// Client secret of the Application in your B2C tenant.
+		client_secret!: string
+
+		// Password reset Policy Name.
+		password_reset_policy?: string
+		id?:                    string
+
+		// Profile editing Policy Name.
 		profile_editing_policy?: string
-		resource_group_name!:    string
-		signin_policy!:          string
-		signin_tenant!:          string
-		signup_policy!:          string
+
+		// Signin Policy Name.
+		signin_policy!: string
+
+		// The tenant to use instead of Common when logging into Active Directory,
+		// usually your B2C tenant domain.
+		signin_tenant!:       string
+		resource_group_name!: string
+
+		// Signup Policy Name.
+		signup_policy!: string
 	})
 
 	#timeouts: close({

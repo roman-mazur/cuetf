@@ -22,10 +22,10 @@ azurerm_application_gateway: {
 			trusted_root_certificate_names?: [...string]
 		})]
 		backend_address_pool?: [...close({
-			fqdns?: [...string]
-			id?: string
+			fqdns?:        [...string]
+			id?:           string
 			ip_addresses?: [...string]
-			name?: string
+			name?:         string
 		})]
 		backend_http_settings?: [...close({
 			affinity_cookie_name?:                 string
@@ -48,7 +48,7 @@ azurerm_application_gateway: {
 			request_timeout?:                      number
 			sni_name?:                             string
 			sni_validation_enabled?:               bool
-			trusted_root_certificate_names?: [...string]
+			trusted_root_certificate_names?:       [...string]
 		})]
 		custom_error_configuration?: [...close({
 			custom_error_page_url?: string
@@ -95,15 +95,15 @@ azurerm_application_gateway: {
 			frontend_port_id?:               string
 			frontend_port_name?:             string
 			host_name?:                      string
-			host_names?: [...string]
-			id?:                   string
-			name?:                 string
-			protocol?:             string
-			require_sni?:          bool
-			ssl_certificate_id?:   string
-			ssl_certificate_name?: string
-			ssl_profile_id?:       string
-			ssl_profile_name?:     string
+			host_names?:                     [...string]
+			id?:                             string
+			name?:                           string
+			protocol?:                       string
+			require_sni?:                    bool
+			ssl_certificate_id?:             string
+			ssl_certificate_name?:           string
+			ssl_profile_id?:                 string
+			ssl_profile_name?:               string
 		})]
 		id?: string
 		identity?: [...close({
@@ -117,14 +117,14 @@ azurerm_application_gateway: {
 			frontend_ip_configuration_name?: string
 			frontend_port_id?:               string
 			frontend_port_name?:             string
-			host_names?: [...string]
-			id?:                   string
-			name?:                 string
-			protocol?:             string
-			ssl_certificate_id?:   string
-			ssl_certificate_name?: string
-			ssl_profile_id?:       string
-			ssl_profile_name?:     string
+			host_names?:                     [...string]
+			id?:                             string
+			name?:                           string
+			protocol?:                       string
+			ssl_certificate_id?:             string
+			ssl_certificate_name?:           string
+			ssl_profile_id?:                 string
+			ssl_profile_name?:               string
 		})]
 		location?: string
 		name!:     string
@@ -148,7 +148,7 @@ azurerm_application_gateway: {
 			id?:       string
 			interval?: number
 			match?: [...close({
-				body?: string
+				body?:        string
 				status_code?: [...string]
 			})]
 			minimum_servers?:                           number
@@ -241,8 +241,8 @@ azurerm_application_gateway: {
 			public_cert_data?:    string
 		})]
 		ssl_policy?: [...close({
-			cipher_suites?: [...string]
-			disabled_protocols?: [...string]
+			cipher_suites?:        [...string]
+			disabled_protocols?:   [...string]
 			min_protocol_version?: string
 			policy_name?:          string
 			policy_type?:          string
@@ -252,13 +252,13 @@ azurerm_application_gateway: {
 			id?:                         string
 			name?:                       string
 			ssl_policy?: [...close({
-				cipher_suites?: [...string]
-				disabled_protocols?: [...string]
+				cipher_suites?:        [...string]
+				disabled_protocols?:   [...string]
 				min_protocol_version?: string
 				policy_name?:          string
 				policy_type?:          string
 			})]
-			trusted_client_certificate_names?: [...string]
+			trusted_client_certificate_names?:     [...string]
 			verify_client_certificate_issuer_dn?:  bool
 			verify_client_certificate_revocation?: string
 		})]
@@ -285,14 +285,14 @@ azurerm_application_gateway: {
 			id?:                                  string
 			name?:                                string
 			path_rule?: [...close({
-				backend_address_pool_id?:    string
-				backend_address_pool_name?:  string
-				backend_http_settings_id?:   string
-				backend_http_settings_name?: string
-				firewall_policy_id?:         string
-				id?:                         string
-				name?:                       string
-				paths?: [...string]
+				backend_address_pool_id?:     string
+				backend_address_pool_name?:   string
+				backend_http_settings_id?:    string
+				backend_http_settings_name?:  string
+				firewall_policy_id?:          string
+				id?:                          string
+				name?:                        string
+				paths?:                       [...string]
 				redirect_configuration_id?:   string
 				redirect_configuration_name?: string
 				rewrite_rule_set_id?:         string
@@ -302,7 +302,7 @@ azurerm_application_gateway: {
 		waf_configuration?: [...close({
 			disabled_rule_group?: [...close({
 				rule_group_name?: string
-				rules?: [...number]
+				rules?:           [...number]
 			})]
 			enabled?: bool
 			exclusion?: [...close({
@@ -320,7 +320,5 @@ azurerm_application_gateway: {
 		zones?: [...string]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

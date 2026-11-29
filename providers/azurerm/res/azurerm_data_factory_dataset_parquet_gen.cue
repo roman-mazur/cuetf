@@ -7,12 +7,15 @@ azurerm_data_factory_dataset_parquet: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_data_factory_dataset_parquet")
 	close({
 		azure_blob_fs_location?: matchN(1, [#azure_blob_fs_location, list.MaxItems(1) & [...#azure_blob_fs_location]])
-		azure_blob_storage_location?: matchN(1, [#azure_blob_storage_location, list.MaxItems(1) & [...#azure_blob_storage_location]])
+		azure_blob_storage_location?: matchN(1, [
+			#azure_blob_storage_location,
+			list.MaxItems(1) & [...#azure_blob_storage_location],
+		])
 		http_server_location?: matchN(1, [#http_server_location, list.MaxItems(1) & [...#http_server_location]])
-		schema_column?: matchN(1, [#schema_column, [...#schema_column]])
-		timeouts?: #timeouts
+		schema_column?:        matchN(1, [#schema_column, [...#schema_column]])
+		timeouts?:             #timeouts
 		additional_properties?: [string]: string
-		annotations?: [...string]
+		annotations?:         [...string]
 		compression_codec?:   string
 		compression_level?:   string
 		data_factory_id!:     string

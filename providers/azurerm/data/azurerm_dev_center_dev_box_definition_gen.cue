@@ -15,7 +15,5 @@ azurerm_dev_center_dev_box_definition: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

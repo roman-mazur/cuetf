@@ -21,7 +21,5 @@ azurerm_private_link_service_endpoint_connections: {
 		service_name?:        string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

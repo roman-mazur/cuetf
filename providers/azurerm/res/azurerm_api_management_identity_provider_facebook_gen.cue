@@ -6,7 +6,11 @@ azurerm_api_management_identity_provider_facebook: {
 	close({
 		timeouts?:            #timeouts
 		api_management_name!: string
-		app_id!:              string
+
+		// App ID for Facebook.
+		app_id!: string
+
+		// App Secret for Facebook.
 		app_secret!:          string
 		id?:                  string
 		resource_group_name!: string

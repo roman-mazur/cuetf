@@ -13,7 +13,5 @@ azurerm_template_spec_version: {
 		version!:       string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

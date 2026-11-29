@@ -15,11 +15,9 @@ azurerm_policy_definition_built_in: {
 		parameters?:            string
 		policy_rule?:           string
 		policy_type?:           string
-		role_definition_ids?: [...string]
-		type?: string
+		role_definition_ids?:   [...string]
+		type?:                  string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

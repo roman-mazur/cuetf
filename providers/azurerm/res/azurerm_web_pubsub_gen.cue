@@ -6,8 +6,8 @@ azurerm_web_pubsub: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_web_pubsub")
 	close({
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
-		live_trace?: matchN(1, [#live_trace, list.MaxItems(1) & [...#live_trace]])
+		identity?:                      matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		live_trace?:                    matchN(1, [#live_trace, list.MaxItems(1) & [...#live_trace]])
 		timeouts?:                      #timeouts
 		aad_auth_enabled?:              bool
 		capacity?:                      number

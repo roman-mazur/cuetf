@@ -19,7 +19,5 @@ azurerm_key_vault_certificate_issuer: {
 		provider_name?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

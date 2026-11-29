@@ -17,15 +17,13 @@ azurerm_arc_machine: {
 			})]
 			extensions_enabled?:          bool
 			guest_configuration_enabled?: bool
-			incoming_connections_ports?: [...string]
-			proxy_bypass?: [...string]
-			proxy_url?: string
+			incoming_connections_ports?:  [...string]
+			proxy_bypass?:                [...string]
+			proxy_url?:                   string
 		})]
 		agent_version?:     string
 		client_public_key?: string
-		cloud_metadata?: [...close({
-			provider?: string
-		})]
+		cloud_metadata?:    [...close({provider?: string})]
 		detected_properties?: [string]: string
 		display_name?: string
 		dns_fqdn?:     string
@@ -85,7 +83,5 @@ azurerm_arc_machine: {
 		vm_uuid?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

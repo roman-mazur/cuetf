@@ -6,7 +6,10 @@ azurerm_frontdoor_custom_https_configuration: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_frontdoor_custom_https_configuration")
 	close({
-		custom_https_configuration?: matchN(1, [#custom_https_configuration, list.MaxItems(1) & [...#custom_https_configuration]])
+		custom_https_configuration?: matchN(1, [
+			#custom_https_configuration,
+			list.MaxItems(1) & [...#custom_https_configuration],
+		])
 		timeouts?:                          #timeouts
 		custom_https_provisioning_enabled!: bool
 		frontend_endpoint_id!:              string

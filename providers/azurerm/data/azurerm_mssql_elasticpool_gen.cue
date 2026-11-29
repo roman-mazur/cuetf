@@ -27,7 +27,5 @@ azurerm_mssql_elasticpool: {
 		zone_redundant?: bool
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

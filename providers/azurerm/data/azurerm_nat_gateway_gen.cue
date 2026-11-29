@@ -9,16 +9,14 @@ azurerm_nat_gateway: {
 		idle_timeout_in_minutes?: number
 		location?:                string
 		name!:                    string
-		public_ip_address_ids?: [...string]
-		public_ip_prefix_ids?: [...string]
-		resource_group_name!: string
-		resource_guid?:       string
-		sku_name?:            string
+		public_ip_address_ids?:   [...string]
+		public_ip_prefix_ids?:    [...string]
+		resource_group_name!:     string
+		resource_guid?:           string
+		sku_name?:                string
 		tags?: [string]: string
 		zones?: [...string]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

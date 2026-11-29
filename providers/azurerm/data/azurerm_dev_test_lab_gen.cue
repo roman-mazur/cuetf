@@ -19,7 +19,5 @@ azurerm_dev_test_lab: {
 		unique_identifier?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

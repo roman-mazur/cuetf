@@ -6,27 +6,27 @@ azurerm_iot_security_solution: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_iot_security_solution")
 	close({
-		additional_workspace?: matchN(1, [#additional_workspace, [...#additional_workspace]])
-		recommendations?: matchN(1, [#recommendations, list.MaxItems(1) & [...#recommendations]])
-		timeouts?: #timeouts
-		disabled_data_sources?: [...string]
-		display_name!: string
-		enabled?:      bool
-		events_to_export?: [...string]
-		id?: string
-		iothub_ids!: [...string]
+		additional_workspace?:       matchN(1, [#additional_workspace, [...#additional_workspace]])
+		recommendations?:            matchN(1, [#recommendations, list.MaxItems(1) & [...#recommendations]])
+		timeouts?:                   #timeouts
+		disabled_data_sources?:      [...string]
+		display_name!:               string
+		enabled?:                    bool
+		events_to_export?:           [...string]
+		id?:                         string
+		iothub_ids!:                 [...string]
 		location!:                   string
 		log_analytics_workspace_id?: string
 		log_unmasked_ips_enabled?:   bool
 		name!:                       string
 		query_for_resources?:        string
-		query_subscription_ids?: [...string]
-		resource_group_name!: string
+		query_subscription_ids?:     [...string]
+		resource_group_name!:        string
 		tags?: [string]: string
 	})
 
 	#additional_workspace: close({
-		data_types!: [...string]
+		data_types!:   [...string]
 		workspace_id!: string
 	})
 

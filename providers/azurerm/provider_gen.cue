@@ -8,14 +8,14 @@ provider: {
 
 		// The Azure DevOps Pipeline Service Connection ID.
 		ado_pipeline_service_connection_id?: string
-		auxiliary_tenant_ids?: [...string]
+		auxiliary_tenant_ids?:               [...string]
 
 		// Base64 encoded PKCS#12 certificate bundle to use when authenticating as a
-		// Service Principal using a Client Certificate
+		// Service Principal using a Client Certificate.
 		client_certificate?: string
 
 		// The password associated with the Client Certificate. For use when
-		// authenticating as a Service Principal using a Client Certificate
+		// authenticating as a Service Principal using a Client Certificate.
 		client_certificate_password?: string
 
 		// The path to the Client Certificate associated with the Service Principal for
@@ -105,39 +105,92 @@ provider: {
 		// Allow Managed Service Identity to be used for Authentication.
 		use_msi?: bool
 
-		// Allow OpenID Connect to be used for authentication
+		// Allow OpenID Connect to be used for authentication.
 		use_oidc?: bool
 	})
 
 	#features: close({
-		api_management?: matchN(1, [_#defs."/$defs/features/$defs/api_management", [..._#defs."/$defs/features/$defs/api_management"]])
-		app_configuration?: matchN(1, [_#defs."/$defs/features/$defs/app_configuration", [..._#defs."/$defs/features/$defs/app_configuration"]])
-		application_insights?: matchN(1, [_#defs."/$defs/features/$defs/application_insights", [..._#defs."/$defs/features/$defs/application_insights"]])
-		cognitive_account?: matchN(1, [_#defs."/$defs/features/$defs/cognitive_account", [..._#defs."/$defs/features/$defs/cognitive_account"]])
-		databricks_workspace?: matchN(1, [_#defs."/$defs/features/$defs/databricks_workspace", [..._#defs."/$defs/features/$defs/databricks_workspace"]])
-		enhanced_validation?: matchN(1, [_#defs."/$defs/features/$defs/enhanced_validation", [..._#defs."/$defs/features/$defs/enhanced_validation"]])
+		api_management?: matchN(1, [
+			_#defs."/$defs/features/$defs/api_management",
+			[..._#defs."/$defs/features/$defs/api_management"],
+		])
+		app_configuration?: matchN(1, [
+			_#defs."/$defs/features/$defs/app_configuration",
+			[..._#defs."/$defs/features/$defs/app_configuration"],
+		])
+		application_insights?: matchN(1, [
+			_#defs."/$defs/features/$defs/application_insights",
+			[..._#defs."/$defs/features/$defs/application_insights"],
+		])
+		cognitive_account?: matchN(1, [
+			_#defs."/$defs/features/$defs/cognitive_account",
+			[..._#defs."/$defs/features/$defs/cognitive_account"],
+		])
+		databricks_workspace?: matchN(1, [
+			_#defs."/$defs/features/$defs/databricks_workspace",
+			[..._#defs."/$defs/features/$defs/databricks_workspace"],
+		])
+		enhanced_validation?: matchN(1, [
+			_#defs."/$defs/features/$defs/enhanced_validation",
+			[..._#defs."/$defs/features/$defs/enhanced_validation"],
+		])
 		key_vault?: matchN(1, [_#defs."/$defs/features/$defs/key_vault", [..._#defs."/$defs/features/$defs/key_vault"]])
-		log_analytics_workspace?: matchN(1, [_#defs."/$defs/features/$defs/log_analytics_workspace", [..._#defs."/$defs/features/$defs/log_analytics_workspace"]])
-		machine_learning?: matchN(1, [_#defs."/$defs/features/$defs/machine_learning", [..._#defs."/$defs/features/$defs/machine_learning"]])
-		managed_disk?: matchN(1, [_#defs."/$defs/features/$defs/managed_disk", [..._#defs."/$defs/features/$defs/managed_disk"]])
+		log_analytics_workspace?: matchN(1, [
+			_#defs."/$defs/features/$defs/log_analytics_workspace",
+			[..._#defs."/$defs/features/$defs/log_analytics_workspace"],
+		])
+		machine_learning?: matchN(1, [
+			_#defs."/$defs/features/$defs/machine_learning",
+			[..._#defs."/$defs/features/$defs/machine_learning"],
+		])
+		managed_disk?: matchN(1, [
+			_#defs."/$defs/features/$defs/managed_disk",
+			[..._#defs."/$defs/features/$defs/managed_disk"],
+		])
 		netapp?: matchN(1, [_#defs."/$defs/features/$defs/netapp", [..._#defs."/$defs/features/$defs/netapp"]])
-		postgresql_flexible_server?: matchN(1, [_#defs."/$defs/features/$defs/postgresql_flexible_server", [..._#defs."/$defs/features/$defs/postgresql_flexible_server"]])
-		recovery_service?: matchN(1, [_#defs."/$defs/features/$defs/recovery_service", [..._#defs."/$defs/features/$defs/recovery_service"]])
-		recovery_services_vaults?: matchN(1, [_#defs."/$defs/features/$defs/recovery_services_vaults", [..._#defs."/$defs/features/$defs/recovery_services_vaults"]])
-		resource_group?: matchN(1, [_#defs."/$defs/features/$defs/resource_group", [..._#defs."/$defs/features/$defs/resource_group"]])
-		servicebus?: matchN(1, [_#defs."/$defs/features/$defs/servicebus", [..._#defs."/$defs/features/$defs/servicebus"]])
+		postgresql_flexible_server?: matchN(1, [
+			_#defs."/$defs/features/$defs/postgresql_flexible_server",
+			[..._#defs."/$defs/features/$defs/postgresql_flexible_server"],
+		])
+		recovery_service?: matchN(1, [
+			_#defs."/$defs/features/$defs/recovery_service",
+			[..._#defs."/$defs/features/$defs/recovery_service"],
+		])
+		recovery_services_vaults?: matchN(1, [
+			_#defs."/$defs/features/$defs/recovery_services_vaults",
+			[..._#defs."/$defs/features/$defs/recovery_services_vaults"],
+		])
+		resource_group?: matchN(1, [
+			_#defs."/$defs/features/$defs/resource_group",
+			[..._#defs."/$defs/features/$defs/resource_group"],
+		])
+		servicebus?: matchN(1, [
+			_#defs."/$defs/features/$defs/servicebus",
+			[..._#defs."/$defs/features/$defs/servicebus"],
+		])
 		storage?: matchN(1, [_#defs."/$defs/features/$defs/storage", [..._#defs."/$defs/features/$defs/storage"]])
-		subscription?: matchN(1, [_#defs."/$defs/features/$defs/subscription", [..._#defs."/$defs/features/$defs/subscription"]])
-		template_deployment?: matchN(1, [_#defs."/$defs/features/$defs/template_deployment", [..._#defs."/$defs/features/$defs/template_deployment"]])
-		virtual_machine?: matchN(1, [_#defs."/$defs/features/$defs/virtual_machine", [..._#defs."/$defs/features/$defs/virtual_machine"]])
-		virtual_machine_scale_set?: matchN(1, [_#defs."/$defs/features/$defs/virtual_machine_scale_set", [..._#defs."/$defs/features/$defs/virtual_machine_scale_set"]])
+		subscription?: matchN(1, [
+			_#defs."/$defs/features/$defs/subscription",
+			[..._#defs."/$defs/features/$defs/subscription"],
+		])
+		template_deployment?: matchN(1, [
+			_#defs."/$defs/features/$defs/template_deployment",
+			[..._#defs."/$defs/features/$defs/template_deployment"],
+		])
+		virtual_machine?: matchN(1, [
+			_#defs."/$defs/features/$defs/virtual_machine",
+			[..._#defs."/$defs/features/$defs/virtual_machine"],
+		])
+		virtual_machine_scale_set?: matchN(1, [
+			_#defs."/$defs/features/$defs/virtual_machine_scale_set",
+			[..._#defs."/$defs/features/$defs/virtual_machine_scale_set"],
+		])
 
-		// Whether to set the resource ID into state before polling asynchronous
-		// operations for completion. Defaults to `false`.
+		// Whether to set the resource ID into state before polling asynchronous operations for completion.
 		persist_id_on_create_before_polling_for_completion?: bool
 
 		// Whether to skip the import check and allow the provider to overwrite existing
-		// remote resources if present. Defaults to `false`.
+		// remote resources if present.
 		skip_import_check_on_create_and_allow_overwriting_existing_resources?: bool
 	})
 
@@ -151,16 +204,12 @@ provider: {
 		recover_soft_deleted?:         bool
 	})
 
-	_#defs: "/$defs/features/$defs/application_insights": close({
-		disable_generated_rule?: bool
-	})
+	_#defs: "/$defs/features/$defs/application_insights": close({disable_generated_rule?: bool})
 
-	_#defs: "/$defs/features/$defs/cognitive_account": close({
-		purge_soft_delete_on_destroy?: bool
-	})
+	_#defs: "/$defs/features/$defs/cognitive_account": close({purge_soft_delete_on_destroy?: bool})
 
 	_#defs: "/$defs/features/$defs/databricks_workspace": close({
-		// When enabled, the managed resource group that contains the Unity Catalog data
+		// When enabled, the managed Resource Group that contains the Unity Catalog data
 		// will be forcibly deleted when the workspace is destroyed, regardless of
 		// contents.
 		force_delete?: bool
@@ -174,7 +223,7 @@ provider: {
 
 		// Should the AzureRM Provider call the Azure Preflight Validation API at plan
 		// time to check the request payload for each Preflight-supported resource is
-		// valid. Note: requires valid credentials and external Azure API access at
+		// valid? Note: requires valid credentials and external Azure API access at
 		// plan-time.
 		preflight_enabled?: bool
 
@@ -185,85 +234,79 @@ provider: {
 		preflight_location_fallback?: string
 
 		// Should the AzureRM Provider validate Resource Provider arguments against the
-		// list of supported Resource Providers? When enabled, invalid resource
-		// providers are caught at plan time; when disabled, they are caught at apply
+		// list of supported Resource Providers? When enabled, invalid Resource
+		// Providers are caught at plan time; when disabled, they are caught at apply
 		// time.
 		resource_providers?: bool
 	})
 
 	_#defs: "/$defs/features/$defs/key_vault": close({
 		// When enabled soft-deleted `azurerm_key_vault` resources will be permanently
-		// deleted (e.g purged), when destroyed
+		// deleted (e.g. purged), when destroyed.
 		purge_soft_delete_on_destroy?: bool
 
 		// When enabled soft-deleted `azurerm_key_vault_certificate` resources will be
-		// permanently deleted (e.g purged), when destroyed
+		// permanently deleted (e.g. purged), when destroyed.
 		purge_soft_deleted_certificates_on_destroy?: bool
 
 		// When enabled soft-deleted
 		// `azurerm_key_vault_managed_hardware_security_module_key` resources will be
-		// permanently deleted (e.g purged), when destroyed
+		// permanently deleted (e.g. purged), when destroyed.
 		purge_soft_deleted_hardware_security_module_keys_on_destroy?: bool
 
 		// When enabled soft-deleted
 		// `azurerm_key_vault_managed_hardware_security_module` resources will be
-		// permanently deleted (e.g purged), when destroyed
+		// permanently deleted (e.g. purged), when destroyed.
 		purge_soft_deleted_hardware_security_modules_on_destroy?: bool
 
 		// When enabled soft-deleted `azurerm_key_vault_key` resources will be
-		// permanently deleted (e.g purged), when destroyed
+		// permanently deleted (e.g. purged), when destroyed.
 		purge_soft_deleted_keys_on_destroy?: bool
 
 		// When enabled soft-deleted `azurerm_key_vault_secret` resources will be
-		// permanently deleted (e.g purged), when destroyed
+		// permanently deleted (e.g. purged), when destroyed.
 		purge_soft_deleted_secrets_on_destroy?: bool
 
 		// When enabled soft-deleted `azurerm_key_vault_certificate` resources will be
-		// restored, instead of creating new ones
+		// restored, instead of creating new ones.
 		recover_soft_deleted_certificates?: bool
 
 		// When enabled soft-deleted
 		// `azurerm_key_vault_managed_hardware_security_module_key` resources will be
-		// restored, instead of creating new ones
+		// restored, instead of creating new ones.
 		recover_soft_deleted_hardware_security_module_keys?: bool
 
 		// When enabled soft-deleted `azurerm_key_vault` resources will be restored,
-		// instead of creating new ones
+		// instead of creating new ones.
 		recover_soft_deleted_key_vaults?: bool
 
 		// When enabled soft-deleted `azurerm_key_vault_key` resources will be restored,
-		// instead of creating new ones
+		// instead of creating new ones.
 		recover_soft_deleted_keys?: bool
 
 		// When enabled soft-deleted `azurerm_key_vault_secret` resources will be
-		// restored, instead of creating new ones
+		// restored, instead of creating new ones.
 		recover_soft_deleted_secrets?: bool
 	})
 
-	_#defs: "/$defs/features/$defs/log_analytics_workspace": close({
-		permanently_delete_on_destroy?: bool
-	})
+	_#defs: "/$defs/features/$defs/log_analytics_workspace": close({permanently_delete_on_destroy?: bool})
 
-	_#defs: "/$defs/features/$defs/machine_learning": close({
-		purge_soft_deleted_workspace_on_destroy?: bool
-	})
+	_#defs: "/$defs/features/$defs/machine_learning": close({purge_soft_deleted_workspace_on_destroy?: bool})
 
-	_#defs: "/$defs/features/$defs/managed_disk": close({
-		expand_without_downtime?: bool
-	})
+	_#defs: "/$defs/features/$defs/managed_disk": close({expand_without_downtime?: bool})
 
 	_#defs: "/$defs/features/$defs/netapp": close({
 		// When enabled, backups will be deleted when the `azurerm_netapp_backup_vault`
-		// resource is destroyed
+		// resource is destroyed.
 		delete_backups_on_backup_vault_destroy?: bool
 
-		// When enabled, the volume will not be destroyed, safeguarding from severe data loss
+		// When enabled, the volume will not be destroyed, safeguarding from severe data loss.
 		prevent_volume_destruction?: bool
 	})
 
-	_#defs: "/$defs/features/$defs/postgresql_flexible_server": close({
-		restart_server_on_configuration_value_change?: bool
-	})
+	_#defs: "/$defs/features/$defs/postgresql_flexible_server": close(
+		{restart_server_on_configuration_value_change?: bool},
+	)
 
 	_#defs: "/$defs/features/$defs/recovery_service": close({
 		purge_protected_items_from_vault_on_destroy?:             bool
@@ -271,13 +314,9 @@ provider: {
 		vm_backup_suspend_protection_and_retain_data_on_destroy?: bool
 	})
 
-	_#defs: "/$defs/features/$defs/recovery_services_vaults": close({
-		recover_soft_deleted_backup_protected_vm?: bool
-	})
+	_#defs: "/$defs/features/$defs/recovery_services_vaults": close({recover_soft_deleted_backup_protected_vm?: bool})
 
-	_#defs: "/$defs/features/$defs/resource_group": close({
-		prevent_deletion_if_contains_resources?: bool
-	})
+	_#defs: "/$defs/features/$defs/resource_group": close({prevent_deletion_if_contains_resources?: bool})
 
 	_#defs: "/$defs/features/$defs/servicebus": close({
 		// When enabled, the $Default rule is automatically deleted after creating a
@@ -285,17 +324,11 @@ provider: {
 		auto_delete_subscription_default_rule?: bool
 	})
 
-	_#defs: "/$defs/features/$defs/storage": close({
-		data_plane_available?: bool
-	})
+	_#defs: "/$defs/features/$defs/storage": close({data_plane_available?: bool})
 
-	_#defs: "/$defs/features/$defs/subscription": close({
-		prevent_cancellation_on_destroy?: bool
-	})
+	_#defs: "/$defs/features/$defs/subscription": close({prevent_cancellation_on_destroy?: bool})
 
-	_#defs: "/$defs/features/$defs/template_deployment": close({
-		delete_nested_items_during_deletion!: bool
-	})
+	_#defs: "/$defs/features/$defs/template_deployment": close({delete_nested_items_during_deletion!: bool})
 
 	_#defs: "/$defs/features/$defs/virtual_machine": close({
 		delete_os_disk_on_deletion?:            bool

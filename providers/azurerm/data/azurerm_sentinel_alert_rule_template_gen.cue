@@ -13,15 +13,15 @@ azurerm_sentinel_alert_rule_template: {
 			description?: string
 			query?:       string
 			severity?:    string
-			tactics?: [...string]
+			tactics?:     [...string]
 		})]
 		scheduled_template?: [...close({
-			description?:     string
-			query?:           string
-			query_frequency?: string
-			query_period?:    string
-			severity?:        string
-			tactics?: [...string]
+			description?:       string
+			query?:             string
+			query_frequency?:   string
+			query_period?:      string
+			severity?:          string
+			tactics?:           [...string]
 			trigger_operator?:  string
 			trigger_threshold?: number
 		})]
@@ -31,7 +31,5 @@ azurerm_sentinel_alert_rule_template: {
 		})]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

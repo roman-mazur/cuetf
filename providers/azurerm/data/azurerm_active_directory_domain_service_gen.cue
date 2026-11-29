@@ -14,16 +14,16 @@ azurerm_active_directory_domain_service: {
 		name!:                      string
 		notifications?: [...close({
 			additional_recipients?: [...string]
-			notify_dc_admins?:     bool
-			notify_global_admins?: bool
+			notify_dc_admins?:      bool
+			notify_global_admins?:  bool
 		})]
 		replica_sets?: [...close({
 			domain_controller_ip_addresses?: [...string]
-			external_access_ip_address?: string
-			id?:                         string
-			location?:                   string
-			service_status?:             string
-			subnet_id?:                  string
+			external_access_ip_address?:     string
+			id?:                             string
+			location?:                       string
+			service_status?:                 string
+			subnet_id?:                      string
 		})]
 		resource_group_name!: string
 		resource_id?:         string
@@ -50,7 +50,5 @@ azurerm_active_directory_domain_service: {
 		version?:   number
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

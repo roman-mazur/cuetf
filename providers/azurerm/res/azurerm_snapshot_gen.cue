@@ -6,7 +6,7 @@ azurerm_snapshot: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_snapshot")
 	close({
-		encryption_settings?: matchN(1, [#encryption_settings, list.MaxItems(1) & [...#encryption_settings]])
+		encryption_settings?:           matchN(1, [#encryption_settings, list.MaxItems(1) & [...#encryption_settings]])
 		timeouts?:                      #timeouts
 		create_option!:                 string
 		disk_access_id?:                string
@@ -26,8 +26,14 @@ azurerm_snapshot: {
 	})
 
 	#encryption_settings: close({
-		disk_encryption_key!: matchN(1, [_#defs."/$defs/encryption_settings/$defs/disk_encryption_key", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/encryption_settings/$defs/disk_encryption_key"]])
-		key_encryption_key?: matchN(1, [_#defs."/$defs/encryption_settings/$defs/key_encryption_key", list.MaxItems(1) & [..._#defs."/$defs/encryption_settings/$defs/key_encryption_key"]])
+		disk_encryption_key!: matchN(1, [
+			_#defs."/$defs/encryption_settings/$defs/disk_encryption_key",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/encryption_settings/$defs/disk_encryption_key"],
+		])
+		key_encryption_key?: matchN(1, [
+			_#defs."/$defs/encryption_settings/$defs/key_encryption_key",
+			list.MaxItems(1) & [..._#defs."/$defs/encryption_settings/$defs/key_encryption_key"],
+		])
 	})
 
 	#timeouts: close({

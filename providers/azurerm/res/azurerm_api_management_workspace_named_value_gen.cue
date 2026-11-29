@@ -6,14 +6,24 @@ azurerm_api_management_workspace_named_value: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_api_management_workspace_named_value")
 	close({
-		timeouts?: #timeouts
-		value_from_key_vault?: matchN(1, [#value_from_key_vault, list.MaxItems(1) & [...#value_from_key_vault]])
+		timeouts?:                    #timeouts
+		value_from_key_vault?:        matchN(1, [#value_from_key_vault, list.MaxItems(1) & [...#value_from_key_vault]])
 		api_management_workspace_id!: string
-		display_name!:                string
-		id?:                          string
-		name!:                        string
-		secret?:                      bool
+
+		// The display name of this API Management Workspace Named Value.
+		display_name!: string
+
+		// The name of the API Management Workspace Named Value.
+		name!: string
+		id?:   string
+
+		// Whether the API Management Workspace Named Value is secret.
+		secret?: bool
+
+		// A list of tags to be applied to the API Management Workspace Named Value.
 		tags?: [...string]
+
+		// The value of this API Management Workspace Named Value.
 		value?: string
 	})
 
@@ -25,7 +35,12 @@ azurerm_api_management_workspace_named_value: {
 	})
 
 	#value_from_key_vault: close({
+		// The client ID of the User Assigned Identity, for the API Management Service,
+		// which will be used to access the Key Vault Secret. The System Assigned
+		// Identity will be used if not specified.
 		identity_client_id?: string
-		secret_id!:          string
+
+		// The resource ID of the Key Vault Secret.
+		secret_id!: string
 	})
 }

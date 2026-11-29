@@ -15,7 +15,5 @@ azurerm_database_migration_project: {
 		target_platform?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

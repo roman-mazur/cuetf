@@ -12,7 +12,5 @@ azurerm_proximity_placement_group: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

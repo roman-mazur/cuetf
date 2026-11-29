@@ -53,7 +53,5 @@ azurerm_redis_cache: {
 		zones?: [...string]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

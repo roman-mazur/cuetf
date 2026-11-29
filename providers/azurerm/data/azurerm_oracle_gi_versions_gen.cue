@@ -7,17 +7,14 @@ azurerm_oracle_gi_versions: {
 		timeouts?: #timeouts
 		id?:       string
 
-		// Filter the versions by system shape. Possible values are 'ExaDbXS',
-		// 'Exadata.X9M', and 'Exadata.X11M'.
+		// Filter the versions by system shape.
 		shape?:    string
 		location!: string
 
-		// Filter the versions by zone
-		zone?: string
+		// Filter the versions by zone.
+		zone?:     string
 		versions?: [...string]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

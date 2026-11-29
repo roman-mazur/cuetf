@@ -20,7 +20,5 @@ azurerm_log_analytics_workspace: {
 		workspace_id?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

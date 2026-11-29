@@ -23,7 +23,5 @@ azurerm_stack_hci_cluster: {
 		tenant_id?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

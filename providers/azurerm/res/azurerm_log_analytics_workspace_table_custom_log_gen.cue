@@ -1,10 +1,12 @@
 package res
 
+import "list"
+
 azurerm_log_analytics_workspace_table_custom_log: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_log_analytics_workspace_table_custom_log")
 	close({
-		column!: matchN(1, [#column, [_, ...] & [...#column]])
+		column!:            matchN(1, [#column, list.MinItems(1) & [...#column]])
 		timeouts?:          #timeouts
 		description?:       string
 		display_name?:      string
@@ -12,7 +14,7 @@ azurerm_log_analytics_workspace_table_custom_log: {
 		name!:              string
 		plan?:              string
 		retention_in_days?: number
-		solutions?: [...string]
+		solutions?:         [...string]
 		standard_column?: [...close({
 			description?:  string
 			display_name?: string

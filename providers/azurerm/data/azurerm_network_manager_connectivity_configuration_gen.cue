@@ -27,7 +27,5 @@ azurerm_network_manager_connectivity_configuration: {
 		peering_enforcement_enabled?: bool
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

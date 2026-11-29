@@ -4,11 +4,11 @@ azurerm_key_vault_key: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/azurerm_key_vault_key")
 	close({
-		timeouts?: #timeouts
-		curve?:    string
-		e?:        string
-		id?:       string
-		key_opts?: [...string]
+		timeouts?:                #timeouts
+		curve?:                   string
+		e?:                       string
+		id?:                      string
+		key_opts?:                [...string]
 		key_size?:                number
 		key_type?:                string
 		key_vault_id!:            string
@@ -25,7 +25,5 @@ azurerm_key_vault_key: {
 		y?:              string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

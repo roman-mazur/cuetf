@@ -6,16 +6,24 @@ azurerm_api_management_group: {
 	close({
 		timeouts?:            #timeouts
 		api_management_name!: string
-		description?:         string
-		display_name?:        string
-		external_id?:         string
-		id?:                  string
-		name!:                string
-		resource_group_name!: string
+
+		// The description of this API Management Group.
+		description?: string
+
+		// The display name of this API Management Group.
+		display_name?: string
+
+		// The identifier of the external Group.
+		external_id?: string
+
+		// The Name of the API Management Group.
+		name!: string
+		id?:   string
+
+		// The type of this API Management Group, such as `custom` or `external`.
 		type?:                string
+		resource_group_name!: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

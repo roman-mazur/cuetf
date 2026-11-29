@@ -20,7 +20,5 @@ azurerm_healthcare_medtech_service: {
 		workspace_id!: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

@@ -6,11 +6,11 @@ azurerm_netapp_snapshot_policy: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_netapp_snapshot_policy")
 	close({
-		daily_schedule?: matchN(1, [#daily_schedule, list.MaxItems(1) & [...#daily_schedule]])
-		hourly_schedule?: matchN(1, [#hourly_schedule, list.MaxItems(1) & [...#hourly_schedule]])
-		monthly_schedule?: matchN(1, [#monthly_schedule, list.MaxItems(1) & [...#monthly_schedule]])
-		timeouts?: #timeouts
-		weekly_schedule?: matchN(1, [#weekly_schedule, list.MaxItems(1) & [...#weekly_schedule]])
+		daily_schedule?:      matchN(1, [#daily_schedule, list.MaxItems(1) & [...#daily_schedule]])
+		hourly_schedule?:     matchN(1, [#hourly_schedule, list.MaxItems(1) & [...#hourly_schedule]])
+		monthly_schedule?:    matchN(1, [#monthly_schedule, list.MaxItems(1) & [...#monthly_schedule]])
+		timeouts?:            #timeouts
+		weekly_schedule?:     matchN(1, [#weekly_schedule, list.MaxItems(1) & [...#weekly_schedule]])
 		account_name!:        string
 		enabled!:             bool
 		id?:                  string
@@ -32,7 +32,7 @@ azurerm_netapp_snapshot_policy: {
 	})
 
 	#monthly_schedule: close({
-		days_of_month!: [...number]
+		days_of_month!:     [...number]
 		hour!:              number
 		minute!:            number
 		snapshots_to_keep!: number
@@ -46,7 +46,7 @@ azurerm_netapp_snapshot_policy: {
 	})
 
 	#weekly_schedule: close({
-		days_of_week!: [...string]
+		days_of_week!:      [...string]
 		hour!:              number
 		minute!:            number
 		snapshots_to_keep!: number

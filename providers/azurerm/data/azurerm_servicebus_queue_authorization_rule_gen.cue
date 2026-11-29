@@ -22,7 +22,5 @@ azurerm_servicebus_queue_authorization_rule: {
 		send?:                              bool
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

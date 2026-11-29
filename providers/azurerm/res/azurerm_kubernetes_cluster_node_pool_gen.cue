@@ -6,14 +6,14 @@ azurerm_kubernetes_cluster_node_pool: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_kubernetes_cluster_node_pool")
 	close({
-		kubelet_config?: matchN(1, [#kubelet_config, list.MaxItems(1) & [...#kubelet_config]])
-		linux_os_config?: matchN(1, [#linux_os_config, list.MaxItems(1) & [...#linux_os_config]])
+		kubelet_config?:       matchN(1, [#kubelet_config, list.MaxItems(1) & [...#kubelet_config]])
+		linux_os_config?:      matchN(1, [#linux_os_config, list.MaxItems(1) & [...#linux_os_config]])
 		node_network_profile?: matchN(1, [#node_network_profile, list.MaxItems(1) & [...#node_network_profile]])
-		security?: matchN(1, [#security, list.MaxItems(1) & [...#security]])
-		timeouts?: #timeouts
-		upgrade_settings?: matchN(1, [#upgrade_settings, list.MaxItems(1) & [...#upgrade_settings]])
-		windows_profile?: matchN(1, [#windows_profile, list.MaxItems(1) & [...#windows_profile]])
-		auto_scaling_enabled?:          bool
+		security?:             matchN(1, [#security, list.MaxItems(1) & [...#security]])
+		timeouts?:             #timeouts
+		upgrade_settings?:     matchN(1, [#upgrade_settings, list.MaxItems(1) & [...#upgrade_settings]])
+		windows_profile?:      matchN(1, [#windows_profile, list.MaxItems(1) & [...#windows_profile]])
+		auto_scaling_enabled?: bool
 		capacity_reservation_group_id?: string
 		eviction_policy?:               string
 		fips_enabled?:                  bool
@@ -32,9 +32,9 @@ azurerm_kubernetes_cluster_node_pool: {
 		node_count?:                    number
 		node_image_version?:            string
 		node_labels?: [string]: string
-		node_public_ip_enabled?:   bool
-		node_public_ip_prefix_id?: string
-		node_taints?: [...string]
+		node_public_ip_enabled?:       bool
+		node_public_ip_prefix_id?:     string
+		node_taints?:                  [...string]
 		orchestrator_version?:         string
 		os_disk_size_gb?:              number
 		os_disk_type?:                 string
@@ -52,11 +52,11 @@ azurerm_kubernetes_cluster_node_pool: {
 		vm_size?:                     string
 		vnet_subnet_id?:              string
 		workload_runtime?:            string
-		zones?: [...string]
+		zones?:                       [...string]
 	})
 
 	#kubelet_config: close({
-		allowed_unsafe_sysctls?: [...string]
+		allowed_unsafe_sysctls?:    [...string]
 		container_log_max_files?:   number
 		container_log_max_size_mb?: number
 		cpu_cfs_quota_enabled?:     bool
@@ -69,14 +69,20 @@ azurerm_kubernetes_cluster_node_pool: {
 	})
 
 	#linux_os_config: close({
-		sysctl_config?: matchN(1, [_#defs."/$defs/linux_os_config/$defs/sysctl_config", list.MaxItems(1) & [..._#defs."/$defs/linux_os_config/$defs/sysctl_config"]])
+		sysctl_config?: matchN(1, [
+			_#defs."/$defs/linux_os_config/$defs/sysctl_config",
+			list.MaxItems(1) & [..._#defs."/$defs/linux_os_config/$defs/sysctl_config"],
+		])
 		swap_file_size_mb?:            number
 		transparent_huge_page?:        string
 		transparent_huge_page_defrag?: string
 	})
 
 	#node_network_profile: close({
-		allowed_host_ports?: matchN(1, [_#defs."/$defs/node_network_profile/$defs/allowed_host_ports", [..._#defs."/$defs/node_network_profile/$defs/allowed_host_ports"]])
+		allowed_host_ports?: matchN(1, [
+			_#defs."/$defs/node_network_profile/$defs/allowed_host_ports",
+			[..._#defs."/$defs/node_network_profile/$defs/allowed_host_ports"],
+		])
 		application_security_group_ids?: [...string]
 		node_public_ip_tags?: [string]: string
 	})
@@ -101,9 +107,7 @@ azurerm_kubernetes_cluster_node_pool: {
 		undrainable_node_behavior?:     string
 	})
 
-	#windows_profile: close({
-		outbound_nat_enabled?: bool
-	})
+	#windows_profile: close({outbound_nat_enabled?: bool})
 
 	_#defs: "/$defs/linux_os_config/$defs/sysctl_config": close({
 		fs_aio_max_nr?:                      number

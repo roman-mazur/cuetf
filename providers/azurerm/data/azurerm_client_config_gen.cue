@@ -12,7 +12,5 @@ azurerm_client_config: {
 		tenant_id?:       string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

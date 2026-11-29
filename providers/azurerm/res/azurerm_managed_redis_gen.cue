@@ -6,9 +6,9 @@ azurerm_managed_redis: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_managed_redis")
 	close({
-		customer_managed_key?: matchN(1, [#customer_managed_key, list.MaxItems(1) & [...#customer_managed_key]])
-		default_database?: matchN(1, [#default_database, list.MaxItems(1) & [...#default_database]])
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		customer_managed_key?:      matchN(1, [#customer_managed_key, list.MaxItems(1) & [...#customer_managed_key]])
+		default_database?:          matchN(1, [#default_database, list.MaxItems(1) & [...#default_database]])
+		identity?:                  matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
 		timeouts?:                  #timeouts
 		high_availability_enabled?: bool
 		hostname?:                  string
@@ -27,7 +27,10 @@ azurerm_managed_redis: {
 	})
 
 	#default_database: close({
-		module?: matchN(1, [_#defs."/$defs/default_database/$defs/module", list.MaxItems(4) & [..._#defs."/$defs/default_database/$defs/module"]])
+		module?: matchN(1, [
+			_#defs."/$defs/default_database/$defs/module",
+			list.MaxItems(4) & [..._#defs."/$defs/default_database/$defs/module"],
+		])
 		access_keys_authentication_enabled?:            bool
 		client_protocol?:                               string
 		clustering_policy?:                             string

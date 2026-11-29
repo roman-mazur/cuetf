@@ -12,7 +12,5 @@ azurerm_kubernetes_node_pool_snapshot: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

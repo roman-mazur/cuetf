@@ -18,7 +18,5 @@ azurerm_attestation_provider: {
 		trust_model?:       string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

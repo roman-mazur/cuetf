@@ -4,15 +4,15 @@ azurerm_private_link_service: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/azurerm_private_link_service")
 	close({
-		timeouts?: #timeouts
-		alias?:    string
-		auto_approval_subscription_ids?: [...string]
-		destination_ip_address?: string
-		fqdns?: [...string]
-		id?: string
+		timeouts?:                                    #timeouts
+		alias?:                                       string
+		auto_approval_subscription_ids?:              [...string]
+		destination_ip_address?:                      string
+		fqdns?:                                       [...string]
+		id?:                                          string
 		load_balancer_frontend_ip_configuration_ids?: [...string]
-		location?: string
-		name!:     string
+		location?:                                    string
+		name!:                                        string
 		nat_ip_configuration?: [...close({
 			name?:                       string
 			primary?:                    bool
@@ -26,7 +26,5 @@ azurerm_private_link_service: {
 		visibility_subscription_ids?: [...string]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

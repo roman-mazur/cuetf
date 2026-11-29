@@ -11,7 +11,5 @@ azurerm_source_control_token: {
 		type!:         string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

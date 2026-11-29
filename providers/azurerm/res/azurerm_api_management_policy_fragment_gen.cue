@@ -6,11 +6,19 @@ azurerm_api_management_policy_fragment: {
 	close({
 		timeouts?:          #timeouts
 		api_management_id!: string
-		description?:       string
-		format?:            string
-		id?:                string
-		name!:              string
-		value!:             string
+
+		// The description for the Policy Fragment.
+		description?: string
+
+		// The format of the Policy Fragment.
+		format?: string
+
+		// The name which should be used for this Api Management Policy Fragment.
+		name!: string
+		id?:   string
+
+		// The value of the Policy Fragment.
+		value!: string
 	})
 
 	#timeouts: close({

@@ -21,7 +21,5 @@ azurerm_lb_rule: {
 		tcp_reset_enabled?:              bool
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

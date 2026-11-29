@@ -6,8 +6,8 @@ azurerm_load_test: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_load_test")
 	close({
-		encryption?: matchN(1, [#encryption, list.MaxItems(1) & [...#encryption]])
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		encryption?:          matchN(1, [#encryption, list.MaxItems(1) & [...#encryption]])
+		identity?:            matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
 		timeouts?:            #timeouts
 		data_plane_uri?:      string
 		description?:         string
@@ -19,7 +19,10 @@ azurerm_load_test: {
 	})
 
 	#encryption: close({
-		identity!: matchN(1, [_#defs."/$defs/encryption/$defs/identity", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/encryption/$defs/identity"]])
+		identity!: matchN(1, [
+			_#defs."/$defs/encryption/$defs/identity",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/encryption/$defs/identity"],
+		])
 		key_url!: string
 	})
 

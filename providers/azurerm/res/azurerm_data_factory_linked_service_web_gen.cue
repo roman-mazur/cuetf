@@ -6,7 +6,7 @@ azurerm_data_factory_linked_service_web: {
 	close({
 		timeouts?: #timeouts
 		additional_properties?: [string]: string
-		annotations?: [...string]
+		annotations?:              [...string]
 		authentication_type!:      string
 		data_factory_id!:          string
 		description?:              string

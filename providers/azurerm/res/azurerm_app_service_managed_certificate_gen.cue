@@ -9,11 +9,11 @@ azurerm_app_service_managed_certificate: {
 		custom_hostname_binding_id!: string
 		expiration_date?:            string
 		friendly_name?:              string
-		host_names?: [...string]
-		id?:           string
-		issue_date?:   string
-		issuer?:       string
-		subject_name?: string
+		host_names?:                 [...string]
+		id?:                         string
+		issue_date?:                 string
+		issuer?:                     string
+		subject_name?:               string
 		tags?: [string]: string
 		thumbprint?: string
 	})

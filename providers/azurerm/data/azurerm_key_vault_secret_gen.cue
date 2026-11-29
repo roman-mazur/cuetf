@@ -19,7 +19,5 @@ azurerm_key_vault_secret: {
 		versionless_id?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

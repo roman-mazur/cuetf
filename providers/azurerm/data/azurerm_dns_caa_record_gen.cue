@@ -19,7 +19,5 @@ azurerm_dns_caa_record: {
 		zone_name!: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

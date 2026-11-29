@@ -7,10 +7,13 @@ azurerm_managed_lustre_file_system: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_managed_lustre_file_system")
 	close({
 		encryption_key?: matchN(1, [#encryption_key, list.MaxItems(1) & [...#encryption_key]])
-		hsm_setting?: matchN(1, [#hsm_setting, list.MaxItems(1) & [...#hsm_setting]])
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
-		maintenance_window!: matchN(1, [#maintenance_window, list.MaxItems(1) & [_, ...] & [...#maintenance_window]])
-		root_squash?: matchN(1, [#root_squash, list.MaxItems(1) & [...#root_squash]])
+		hsm_setting?:    matchN(1, [#hsm_setting, list.MaxItems(1) & [...#hsm_setting]])
+		identity?:       matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		maintenance_window!: matchN(1, [
+			#maintenance_window,
+			list.MaxItems(1) & list.MinItems(1) & [...#maintenance_window],
+		])
+		root_squash?:            matchN(1, [#root_squash, list.MaxItems(1) & [...#root_squash]])
 		timeouts?:               #timeouts
 		id?:                     string
 		location!:               string
@@ -37,7 +40,7 @@ azurerm_managed_lustre_file_system: {
 
 	#identity: close({
 		identity_ids!: [...string]
-		type!: string
+		type!:         string
 	})
 
 	#maintenance_window: close({

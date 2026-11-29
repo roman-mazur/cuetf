@@ -22,7 +22,5 @@ azurerm_oracle_database_system_versions: {
 		upgrade_supported?:     bool
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

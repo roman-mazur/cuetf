@@ -20,7 +20,5 @@ azurerm_dns_srv_record: {
 		zone_name!: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

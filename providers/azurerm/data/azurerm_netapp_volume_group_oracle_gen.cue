@@ -20,10 +20,8 @@ azurerm_netapp_volume_group_oracle: {
 				remote_volume_resource_id?: string
 				replication_frequency?:     string
 			})]
-			data_protection_snapshot_policy?: [...close({
-				snapshot_policy_id?: string
-			})]
-			encryption_key_source?: string
+			data_protection_snapshot_policy?: [...close({snapshot_policy_id?: string})]
+			encryption_key_source?:           string
 			export_policy_rule?: [...close({
 				allowed_clients?:     string
 				nfsv3_enabled?:       bool
@@ -35,16 +33,16 @@ azurerm_netapp_volume_group_oracle: {
 			})]
 			id?:                            string
 			key_vault_private_endpoint_id?: string
-			mount_ip_addresses?: [...string]
-			name?:             string
-			network_features?: string
-			protocols?: [...string]
-			proximity_placement_group_id?: string
-			security_style?:               string
-			service_level?:                string
-			snapshot_directory_visible?:   bool
-			storage_quota_in_gb?:          number
-			subnet_id?:                    string
+			mount_ip_addresses?:            [...string]
+			name?:                          string
+			network_features?:              string
+			protocols?:                     [...string]
+			proximity_placement_group_id?:  string
+			security_style?:                string
+			service_level?:                 string
+			snapshot_directory_visible?:    bool
+			storage_quota_in_gb?:           number
+			subnet_id?:                     string
 			tags?: [string]: string
 			throughput_in_mibps?: number
 			volume_path?:         string
@@ -53,7 +51,5 @@ azurerm_netapp_volume_group_oracle: {
 		})]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

@@ -30,7 +30,5 @@ azurerm_stream_analytics_job: {
 		transformation_query?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

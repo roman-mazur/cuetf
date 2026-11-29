@@ -6,17 +6,27 @@ azurerm_api_management_user: {
 	close({
 		timeouts?:            #timeouts
 		api_management_name!: string
-		email?:               string
-		first_name?:          string
-		id?:                  string
-		last_name?:           string
-		note?:                string
-		resource_group_name!: string
-		state?:               string
+
+		// The Email Address used for this User.
+		email?: string
+
+		// The First Name for the User.
+		first_name?: string
+
+		// The Last Name for the User.
+		last_name?: string
+		id?:        string
+
+		// Any notes about this User.
+		note?: string
+
+		// The current state of this User, for example `active`, `blocked` or `pending`.
+		state?: string
+
+		// The Identifier for the User.
 		user_id!:             string
+		resource_group_name!: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

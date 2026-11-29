@@ -12,9 +12,7 @@ azurerm_notification_hub: {
 			team_id?:          string
 			token?:            string
 		})]
-		gcm_credential?: [...close({
-			api_key?: string
-		})]
+		gcm_credential?:      [...close({api_key?: string})]
 		id?:                  string
 		location?:            string
 		name!:                string
@@ -23,7 +21,5 @@ azurerm_notification_hub: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

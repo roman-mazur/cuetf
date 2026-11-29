@@ -16,7 +16,5 @@ azurerm_monitor_workspace: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

@@ -4,9 +4,9 @@ azurerm_data_factory_trigger_schedule: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/azurerm_data_factory_trigger_schedule")
 	close({
-		timeouts?:  #timeouts
-		activated?: bool
-		annotations?: [...string]
+		timeouts?:        #timeouts
+		activated?:       bool
+		annotations?:     [...string]
 		data_factory_id!: string
 		description?:     string
 		end_time?:        string
@@ -17,9 +17,9 @@ azurerm_data_factory_trigger_schedule: {
 		pipeline_name?:   string
 		schedule?: [...close({
 			days_of_month?: [...number]
-			days_of_week?: [...string]
-			hours?: [...number]
-			minutes?: [...number]
+			days_of_week?:  [...string]
+			hours?:         [...number]
+			minutes?:       [...number]
 			monthly?: [...close({
 				week?:    number
 				weekday?: string
@@ -29,7 +29,5 @@ azurerm_data_factory_trigger_schedule: {
 		time_zone?:  string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

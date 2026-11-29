@@ -24,7 +24,5 @@ azurerm_role_assignments: {
 		tenant_id?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

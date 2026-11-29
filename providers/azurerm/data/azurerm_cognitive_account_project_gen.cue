@@ -23,7 +23,5 @@ azurerm_cognitive_account_project: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

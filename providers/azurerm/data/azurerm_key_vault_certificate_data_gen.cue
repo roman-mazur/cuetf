@@ -18,7 +18,5 @@ azurerm_key_vault_certificate_data: {
 		version?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

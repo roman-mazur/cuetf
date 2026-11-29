@@ -6,8 +6,8 @@ azurerm_cdn_frontdoor_custom_domain_association: {
 	close({
 		timeouts?:                       #timeouts
 		cdn_frontdoor_custom_domain_id!: string
-		cdn_frontdoor_route_ids!: [...string]
-		id?: string
+		cdn_frontdoor_route_ids!:        [...string]
+		id?:                             string
 	})
 
 	#timeouts: close({

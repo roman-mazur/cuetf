@@ -6,29 +6,32 @@ azurerm_container_app_job: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_container_app_job")
 	close({
-		event_trigger_config?: matchN(1, [#event_trigger_config, list.MaxItems(1) & [...#event_trigger_config]])
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		event_trigger_config?:  matchN(1, [#event_trigger_config, list.MaxItems(1) & [...#event_trigger_config]])
+		identity?:              matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
 		manual_trigger_config?: matchN(1, [#manual_trigger_config, list.MaxItems(1) & [...#manual_trigger_config]])
-		registry?: matchN(1, [#registry, [...#registry]])
+		registry?:              matchN(1, [#registry, [...#registry]])
 		schedule_trigger_config?: matchN(1, [#schedule_trigger_config, list.MaxItems(1) & [...#schedule_trigger_config]])
-		secret?: matchN(1, [#secret, [...#secret]])
-		template!: matchN(1, [#template, list.MaxItems(1) & [_, ...] & [...#template]])
+		secret?:                       matchN(1, [#secret, [...#secret]])
+		template!:                     matchN(1, [#template, list.MaxItems(1) & list.MinItems(1) & [...#template]])
 		timeouts?:                     #timeouts
 		container_app_environment_id!: string
 		event_stream_endpoint?:        string
 		id?:                           string
 		location!:                     string
 		name!:                         string
-		outbound_ip_addresses?: [...string]
-		replica_retry_limit?:        number
-		replica_timeout_in_seconds!: number
-		resource_group_name!:        string
+		outbound_ip_addresses?:        [...string]
+		replica_retry_limit?:          number
+		replica_timeout_in_seconds!:   number
+		resource_group_name!:          string
 		tags?: [string]: string
 		workload_profile_name?: string
 	})
 
 	#event_trigger_config: close({
-		scale?: matchN(1, [_#defs."/$defs/event_trigger_config/$defs/scale", [..._#defs."/$defs/event_trigger_config/$defs/scale"]])
+		scale?: matchN(1, [
+			_#defs."/$defs/event_trigger_config/$defs/scale",
+			[..._#defs."/$defs/event_trigger_config/$defs/scale"],
+		])
 		parallelism?:              number
 		replica_completion_count?: number
 	})
@@ -46,7 +49,7 @@ azurerm_container_app_job: {
 	})
 
 	#registry: close({
-		// ID of the System or User Managed Identity used to pull images from the Container Registry
+		// ID of the System or User Managed Identity used to pull images from the Container Registry.
 		identity?: string
 
 		// The name of the Secret Reference containing the password value for this user
@@ -67,7 +70,7 @@ azurerm_container_app_job: {
 	})
 
 	#secret: close({
-		// The identity to use for accessing key vault reference.
+		// The identity to use for accessing Key Vault reference.
 		identity?: string
 
 		// The Key Vault Secret ID. Could be either one of `id` or `versionless_id`.
@@ -81,8 +84,14 @@ azurerm_container_app_job: {
 	})
 
 	#template: close({
-		container!: matchN(1, [_#defs."/$defs/template/$defs/container", [_, ...] & [..._#defs."/$defs/template/$defs/container"]])
-		init_container?: matchN(1, [_#defs."/$defs/template/$defs/init_container", [..._#defs."/$defs/template/$defs/init_container"]])
+		container!: matchN(1, [
+			_#defs."/$defs/template/$defs/container",
+			list.MinItems(1) & [..._#defs."/$defs/template/$defs/container"],
+		])
+		init_container?: matchN(1, [
+			_#defs."/$defs/template/$defs/init_container",
+			[..._#defs."/$defs/template/$defs/init_container"],
+		])
 		volume?: matchN(1, [_#defs."/$defs/template/$defs/volume", [..._#defs."/$defs/template/$defs/volume"]])
 	})
 
@@ -94,14 +103,20 @@ azurerm_container_app_job: {
 	})
 
 	_#defs: "/$defs/event_trigger_config/$defs/scale": close({
-		rules?: matchN(1, [_#defs."/$defs/event_trigger_config/$defs/scale/$defs/rules", [..._#defs."/$defs/event_trigger_config/$defs/scale/$defs/rules"]])
+		rules?: matchN(1, [
+			_#defs."/$defs/event_trigger_config/$defs/scale/$defs/rules",
+			[..._#defs."/$defs/event_trigger_config/$defs/scale/$defs/rules"],
+		])
 		max_executions?:              number
 		min_executions?:              number
 		polling_interval_in_seconds?: number
 	})
 
 	_#defs: "/$defs/event_trigger_config/$defs/scale/$defs/rules": close({
-		authentication?: matchN(1, [_#defs."/$defs/event_trigger_config/$defs/scale/$defs/rules/$defs/authentication", [..._#defs."/$defs/event_trigger_config/$defs/scale/$defs/rules/$defs/authentication"]])
+		authentication?: matchN(1, [
+			_#defs."/$defs/event_trigger_config/$defs/scale/$defs/rules/$defs/authentication",
+			[..._#defs."/$defs/event_trigger_config/$defs/scale/$defs/rules/$defs/authentication"],
+		])
 		custom_rule_type!: string
 
 		// ID of the System or User Managed Identity used to execute scale rule.
@@ -116,11 +131,26 @@ azurerm_container_app_job: {
 	})
 
 	_#defs: "/$defs/template/$defs/container": close({
-		env?: matchN(1, [_#defs."/$defs/template/$defs/container/$defs/env", [..._#defs."/$defs/template/$defs/container/$defs/env"]])
-		liveness_probe?: matchN(1, [_#defs."/$defs/template/$defs/container/$defs/liveness_probe", [..._#defs."/$defs/template/$defs/container/$defs/liveness_probe"]])
-		readiness_probe?: matchN(1, [_#defs."/$defs/template/$defs/container/$defs/readiness_probe", [..._#defs."/$defs/template/$defs/container/$defs/readiness_probe"]])
-		startup_probe?: matchN(1, [_#defs."/$defs/template/$defs/container/$defs/startup_probe", [..._#defs."/$defs/template/$defs/container/$defs/startup_probe"]])
-		volume_mounts?: matchN(1, [_#defs."/$defs/template/$defs/container/$defs/volume_mounts", [..._#defs."/$defs/template/$defs/container/$defs/volume_mounts"]])
+		env?: matchN(1, [
+			_#defs."/$defs/template/$defs/container/$defs/env",
+			[..._#defs."/$defs/template/$defs/container/$defs/env"],
+		])
+		liveness_probe?: matchN(1, [
+			_#defs."/$defs/template/$defs/container/$defs/liveness_probe",
+			[..._#defs."/$defs/template/$defs/container/$defs/liveness_probe"],
+		])
+		readiness_probe?: matchN(1, [
+			_#defs."/$defs/template/$defs/container/$defs/readiness_probe",
+			[..._#defs."/$defs/template/$defs/container/$defs/readiness_probe"],
+		])
+		startup_probe?: matchN(1, [
+			_#defs."/$defs/template/$defs/container/$defs/startup_probe",
+			[..._#defs."/$defs/template/$defs/container/$defs/startup_probe"],
+		])
+		volume_mounts?: matchN(1, [
+			_#defs."/$defs/template/$defs/container/$defs/volume_mounts",
+			[..._#defs."/$defs/template/$defs/container/$defs/volume_mounts"],
+		])
 
 		// A list of args to pass to the container.
 		args?: [...string]
@@ -152,15 +182,18 @@ azurerm_container_app_job: {
 		// The name of the secret that contains the value for this environment variable.
 		secret_name?: string
 
-		// The value for this environment variable. **NOTE:** This value is ignored if `secret_name` is used
+		// The value for this environment variable. **NOTE:** This value is ignored if
+		// `secret_name` is used.
 		value?: string
 	})
 
 	_#defs: "/$defs/template/$defs/container/$defs/liveness_probe": close({
-		header?: matchN(1, [_#defs."/$defs/template/$defs/container/$defs/liveness_probe/$defs/header", [..._#defs."/$defs/template/$defs/container/$defs/liveness_probe/$defs/header"]])
+		header?: matchN(1, [
+			_#defs."/$defs/template/$defs/container/$defs/liveness_probe/$defs/header",
+			[..._#defs."/$defs/template/$defs/container/$defs/liveness_probe/$defs/header"],
+		])
 
 		// The number of consecutive failures required to consider this probe as failed.
-		// Possible values are between `1` and `30`. Defaults to `3`.
 		failure_count_threshold?: number
 
 		// The probe hostname. Defaults to the pod IP address. Setting a value for
@@ -168,27 +201,22 @@ azurerm_container_app_job: {
 		// probes.
 		host?: string
 
-		// The number of seconds elapsed after the container has started before the
-		// probe is initiated. Possible values are between `0` and `60`. Defaults to
-		// `1` seconds.
+		// The number of seconds elapsed after the container has started before the probe is initiated.
 		initial_delay?: number
 
-		// How often, in seconds, the probe should run. Possible values are between `1`
-		// and `240`. Defaults to `10`
+		// How often, in seconds, the probe should run.
 		interval_seconds?: number
 
-		// The URI to use with the `host` for http type probes. Not valid for `TCP` type
-		// probes. Defaults to `/`.
+		// The URI to use with the `host` for HTTP type probes. Not valid for `TCP` type probes.
 		path?: string
 
-		// The port number on which to connect. Possible values are between `1` and `65535`.
+		// The port number on which to connect.
 		port!: number
 
-		// Time in seconds after which the probe times out. Possible values are between
-		// `1` an `240`. Defaults to `1`.
+		// Time in seconds after which the probe times out.
 		timeout?: number
 
-		// Type of probe. Possible values are `TCP`, `HTTP`, and `HTTPS`.
+		// Type of probe.
 		transport!: string
 	})
 
@@ -201,10 +229,12 @@ azurerm_container_app_job: {
 	})
 
 	_#defs: "/$defs/template/$defs/container/$defs/readiness_probe": close({
-		header?: matchN(1, [_#defs."/$defs/template/$defs/container/$defs/readiness_probe/$defs/header", [..._#defs."/$defs/template/$defs/container/$defs/readiness_probe/$defs/header"]])
+		header?: matchN(1, [
+			_#defs."/$defs/template/$defs/container/$defs/readiness_probe/$defs/header",
+			[..._#defs."/$defs/template/$defs/container/$defs/readiness_probe/$defs/header"],
+		])
 
 		// The number of consecutive failures required to consider this probe as failed.
-		// Possible values are between `1` and `48`. Defaults to `3`.
 		failure_count_threshold?: number
 
 		// The probe hostname. Defaults to the pod IP address. Setting a value for
@@ -212,31 +242,25 @@ azurerm_container_app_job: {
 		// probes.
 		host?: string
 
-		// The number of seconds elapsed after the container has started before the
-		// probe is initiated. Possible values are between `0` and `60`. Defaults to
-		// `0` seconds.
+		// The number of seconds elapsed after the container has started before the probe is initiated.
 		initial_delay?: number
 
-		// How often, in seconds, the probe should run. Possible values are between `1`
-		// and `240`. Defaults to `10`
+		// How often, in seconds, the probe should run.
 		interval_seconds?: number
 
-		// The URI to use for http type probes. Not valid for `TCP` type probes. Defaults to `/`.
+		// The URI to use for HTTP type probes. Not valid for `TCP` type probes.
 		path?: string
 
-		// The port number on which to connect. Possible values are between `1` and `65535`.
+		// The port number on which to connect.
 		port!: number
 
-		// The number of consecutive successful responses required to consider this
-		// probe as successful. Possible values are between `1` and `10`. Defaults to
-		// `3`.
+		// The number of consecutive successful responses required to consider this probe as successful.
 		success_count_threshold?: number
 
-		// Time in seconds after which the probe times out. Possible values are between
-		// `1` an `240`. Defaults to `1`.
+		// Time in seconds after which the probe times out.
 		timeout?: number
 
-		// Type of probe. Possible values are `TCP`, `HTTP`, and `HTTPS`.
+		// Type of probe.
 		transport!: string
 	})
 
@@ -249,10 +273,12 @@ azurerm_container_app_job: {
 	})
 
 	_#defs: "/$defs/template/$defs/container/$defs/startup_probe": close({
-		header?: matchN(1, [_#defs."/$defs/template/$defs/container/$defs/startup_probe/$defs/header", [..._#defs."/$defs/template/$defs/container/$defs/startup_probe/$defs/header"]])
+		header?: matchN(1, [
+			_#defs."/$defs/template/$defs/container/$defs/startup_probe/$defs/header",
+			[..._#defs."/$defs/template/$defs/container/$defs/startup_probe/$defs/header"],
+		])
 
 		// The number of consecutive failures required to consider this probe as failed.
-		// Possible values are between `1` and `240`. Defaults to `3`.
 		failure_count_threshold?: number
 
 		// The probe hostname. Defaults to the pod IP address. Setting a value for
@@ -260,27 +286,22 @@ azurerm_container_app_job: {
 		// probes.
 		host?: string
 
-		// The number of seconds elapsed after the container has started before the
-		// probe is initiated. Possible values are between `0` and `60`. Defaults to
-		// `0` seconds.
+		// The number of seconds elapsed after the container has started before the probe is initiated.
 		initial_delay?: number
 
-		// How often, in seconds, the probe should run. Possible values are between `1`
-		// and `240`. Defaults to `10`
+		// How often, in seconds, the probe should run.
 		interval_seconds?: number
 
-		// The URI to use with the `host` for http type probes. Not valid for `TCP` type
-		// probes. Defaults to `/`.
+		// The URI to use with the `host` for HTTP type probes. Not valid for `TCP` type probes.
 		path?: string
 
-		// The port number on which to connect. Possible values are between `1` and `65535`.
+		// The port number on which to connect.
 		port!: number
 
-		// Time in seconds after which the probe times out. Possible values are between
-		// `1` an `240`. Defaults to `1`.
+		// Time in seconds after which the probe times out.
 		timeout?: number
 
-		// Type of probe. Possible values are `TCP`, `HTTP`, and `HTTPS`.
+		// Type of probe.
 		transport!: string
 	})
 
@@ -304,8 +325,14 @@ azurerm_container_app_job: {
 	})
 
 	_#defs: "/$defs/template/$defs/init_container": close({
-		env?: matchN(1, [_#defs."/$defs/template/$defs/init_container/$defs/env", [..._#defs."/$defs/template/$defs/init_container/$defs/env"]])
-		volume_mounts?: matchN(1, [_#defs."/$defs/template/$defs/init_container/$defs/volume_mounts", [..._#defs."/$defs/template/$defs/init_container/$defs/volume_mounts"]])
+		env?: matchN(1, [
+			_#defs."/$defs/template/$defs/init_container/$defs/env",
+			[..._#defs."/$defs/template/$defs/init_container/$defs/env"],
+		])
+		volume_mounts?: matchN(1, [
+			_#defs."/$defs/template/$defs/init_container/$defs/volume_mounts",
+			[..._#defs."/$defs/template/$defs/init_container/$defs/volume_mounts"],
+		])
 
 		// A list of args to pass to the container.
 		args?: [...string]
@@ -337,7 +364,8 @@ azurerm_container_app_job: {
 		// The name of the secret that contains the value for this environment variable.
 		secret_name?: string
 
-		// The value for this environment variable. **NOTE:** This value is ignored if `secret_name` is used
+		// The value for this environment variable. **NOTE:** This value is ignored if
+		// `secret_name` is used.
 		value?: string
 	})
 
@@ -359,11 +387,10 @@ azurerm_container_app_job: {
 		// The name of the volume.
 		name!: string
 
-		// The name of the `AzureFile` storage. Required when `storage_type` is `AzureFile`
+		// The name of the `AzureFile` storage. Required when `storage_type` is `AzureFile`.
 		storage_name?: string
 
-		// The type of storage volume. Possible values include `AzureFile` and
-		// `EmptyDir`. Defaults to `EmptyDir`.
+		// The type of storage volume.
 		storage_type?: string
 	})
 }

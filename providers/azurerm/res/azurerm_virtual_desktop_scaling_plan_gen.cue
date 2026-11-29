@@ -1,11 +1,13 @@
 package res
 
+import "list"
+
 azurerm_virtual_desktop_scaling_plan: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_virtual_desktop_scaling_plan")
 	close({
-		host_pool?: matchN(1, [#host_pool, [...#host_pool]])
-		schedule!: matchN(1, [#schedule, [_, ...] & [...#schedule]])
+		host_pool?:           matchN(1, [#host_pool, [...#host_pool]])
+		schedule!:            matchN(1, [#schedule, list.MinItems(1) & [...#schedule]])
 		timeouts?:            #timeouts
 		description?:         string
 		exclusion_tag?:       string
@@ -24,7 +26,7 @@ azurerm_virtual_desktop_scaling_plan: {
 	})
 
 	#schedule: close({
-		days_of_week!: [...string]
+		days_of_week!:                         [...string]
 		name!:                                 string
 		off_peak_load_balancing_algorithm!:    string
 		off_peak_start_time!:                  string

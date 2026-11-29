@@ -14,7 +14,5 @@ azurerm_netapp_volume_quota_rule: {
 		volume_id!:         string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

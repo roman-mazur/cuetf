@@ -10,7 +10,5 @@ azurerm_sentinel_alert_rule: {
 		name!:                       string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

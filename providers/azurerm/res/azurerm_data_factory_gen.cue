@@ -6,12 +6,12 @@ azurerm_data_factory: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_data_factory")
 	close({
-		github_configuration?: matchN(1, [#github_configuration, list.MaxItems(1) & [...#github_configuration]])
-		global_parameter?: matchN(1, [#global_parameter, [...#global_parameter]])
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
-		timeouts?: #timeouts
-		vsts_configuration?: matchN(1, [#vsts_configuration, list.MaxItems(1) & [...#vsts_configuration]])
-		customer_managed_key_id?:          string
+		github_configuration?:    matchN(1, [#github_configuration, list.MaxItems(1) & [...#github_configuration]])
+		global_parameter?:        matchN(1, [#global_parameter, [...#global_parameter]])
+		identity?:                matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		timeouts?:                #timeouts
+		vsts_configuration?:      matchN(1, [#vsts_configuration, list.MaxItems(1) & [...#vsts_configuration]])
+		customer_managed_key_id?: string
 		customer_managed_key_identity_id?: string
 		id?:                               string
 		location!:                         string

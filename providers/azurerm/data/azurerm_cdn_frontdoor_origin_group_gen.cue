@@ -25,7 +25,5 @@ azurerm_cdn_frontdoor_origin_group: {
 		session_affinity_enabled?:                                  bool
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

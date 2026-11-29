@@ -14,7 +14,5 @@ azurerm_stack_hci_storage_path: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

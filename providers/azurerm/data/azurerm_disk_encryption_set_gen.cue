@@ -20,7 +20,5 @@ azurerm_disk_encryption_set: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

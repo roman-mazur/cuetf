@@ -6,17 +6,17 @@ azurerm_databox_edge_device: {
 	close({
 		timeouts?: #timeouts
 		device_properties?: [...close({
-			capacity?: number
+			capacity?:              number
 			configured_role_types?: [...string]
-			culture?:          string
-			hcs_version?:      string
-			model?:            string
-			node_count?:       number
-			serial_number?:    string
-			software_version?: string
-			status?:           string
-			time_zone?:        string
-			type?:             string
+			culture?:               string
+			hcs_version?:           string
+			model?:                 string
+			node_count?:            number
+			serial_number?:         string
+			software_version?:      string
+			status?:                string
+			time_zone?:             string
+			type?:                  string
 		})]
 		id?:                  string
 		location?:            string
@@ -26,7 +26,5 @@ azurerm_databox_edge_device: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

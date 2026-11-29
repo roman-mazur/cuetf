@@ -17,12 +17,10 @@ azurerm_container_group: {
 		location?:            string
 		name!:                string
 		resource_group_name!: string
-		subnet_ids?: [...string]
+		subnet_ids?:          [...string]
 		tags?: [string]: string
 		zones?: [...string]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

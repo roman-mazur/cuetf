@@ -6,7 +6,7 @@ azurerm_elastic_cloud_elasticsearch: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_elastic_cloud_elasticsearch")
 	close({
-		logs?: matchN(1, [#logs, list.MaxItems(1) & [...#logs]])
+		logs?:                          matchN(1, [#logs, list.MaxItems(1) & [...#logs]])
 		timeouts?:                      #timeouts
 		elastic_cloud_deployment_id?:   string
 		elastic_cloud_email_address!:   string
@@ -25,7 +25,10 @@ azurerm_elastic_cloud_elasticsearch: {
 	})
 
 	#logs: close({
-		filtering_tag?: matchN(1, [_#defs."/$defs/logs/$defs/filtering_tag", [..._#defs."/$defs/logs/$defs/filtering_tag"]])
+		filtering_tag?: matchN(1, [
+			_#defs."/$defs/logs/$defs/filtering_tag",
+			[..._#defs."/$defs/logs/$defs/filtering_tag"],
+		])
 		send_activity_logs?:     bool
 		send_azuread_logs?:      bool
 		send_subscription_logs?: bool

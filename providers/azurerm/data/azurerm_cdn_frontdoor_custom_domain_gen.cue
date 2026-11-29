@@ -28,7 +28,5 @@ azurerm_cdn_frontdoor_custom_domain: {
 		validation_token?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

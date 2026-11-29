@@ -6,9 +6,9 @@ azurerm_iothub_dps: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_iothub_dps")
 	close({
-		ip_filter_rule?: matchN(1, [#ip_filter_rule, [...#ip_filter_rule]])
-		linked_hub?: matchN(1, [#linked_hub, [...#linked_hub]])
-		sku!: matchN(1, [#sku, list.MaxItems(1) & [_, ...] & [...#sku]])
+		ip_filter_rule?:                matchN(1, [#ip_filter_rule, [...#ip_filter_rule]])
+		linked_hub?:                    matchN(1, [#linked_hub, [...#linked_hub]])
+		sku!:                           matchN(1, [#sku, list.MaxItems(1) & list.MinItems(1) & [...#sku]])
 		timeouts?:                      #timeouts
 		allocation_policy?:             string
 		data_residency_enabled?:        bool

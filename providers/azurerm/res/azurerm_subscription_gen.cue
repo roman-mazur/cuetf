@@ -17,10 +17,10 @@ azurerm_subscription: {
 		// The Display Name for the Subscription.
 		subscription_name!: string
 
-		// The Tenant ID to which the subscription belongs
+		// The Tenant ID to which the subscription belongs.
 		tenant_id?: string
 
-		// The workload type for the Subscription. Possible values are `Production` (default) and `DevTest`.
+		// The workload type for the Subscription.
 		workload?: string
 		tags?: [string]: string
 	})

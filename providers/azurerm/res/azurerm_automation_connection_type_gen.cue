@@ -1,10 +1,12 @@
 package res
 
+import "list"
+
 azurerm_automation_connection_type: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_automation_connection_type")
 	close({
-		field!: matchN(1, [#field, [_, ...] & [...#field]])
+		field!:                   matchN(1, [#field, list.MinItems(1) & [...#field]])
 		timeouts?:                #timeouts
 		automation_account_name!: string
 		id?:                      string

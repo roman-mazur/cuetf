@@ -18,7 +18,5 @@ azurerm_nginx_certificate: {
 		sha1_thumbprint?:                string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

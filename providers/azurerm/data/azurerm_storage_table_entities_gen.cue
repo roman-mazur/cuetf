@@ -12,11 +12,9 @@ azurerm_storage_table_entities: {
 			properties?: [string]: string
 			row_key?: string
 		})]
-		select?: [...string]
+		select?:           [...string]
 		storage_table_id!: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

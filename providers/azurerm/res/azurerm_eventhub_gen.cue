@@ -6,20 +6,23 @@ azurerm_eventhub: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_eventhub")
 	close({
-		capture_description?: matchN(1, [#capture_description, list.MaxItems(1) & [...#capture_description]])
+		capture_description?:   matchN(1, [#capture_description, list.MaxItems(1) & [...#capture_description]])
 		retention_description?: matchN(1, [#retention_description, list.MaxItems(1) & [...#retention_description]])
-		timeouts?:          #timeouts
-		id?:                string
-		message_retention?: number
-		name!:              string
-		namespace_id!:      string
-		partition_count!:   number
-		partition_ids?: [...string]
-		status?: string
+		timeouts?:              #timeouts
+		id?:                    string
+		message_retention?:     number
+		name!:                  string
+		namespace_id!:          string
+		partition_count!:       number
+		partition_ids?:         [...string]
+		status?:                string
 	})
 
 	#capture_description: close({
-		destination!: matchN(1, [_#defs."/$defs/capture_description/$defs/destination", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/capture_description/$defs/destination"]])
+		destination!: matchN(1, [
+			_#defs."/$defs/capture_description/$defs/destination",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/capture_description/$defs/destination"],
+		])
 		enabled!:             bool
 		encoding!:            string
 		interval_in_seconds?: number

@@ -32,7 +32,5 @@ azurerm_netapp_volume_bucket_with_server: {
 		status?:                         string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

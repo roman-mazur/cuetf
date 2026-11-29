@@ -17,7 +17,5 @@ azurerm_dev_center_network_connection: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

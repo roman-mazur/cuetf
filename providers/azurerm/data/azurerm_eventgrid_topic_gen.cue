@@ -15,7 +15,5 @@ azurerm_eventgrid_topic: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

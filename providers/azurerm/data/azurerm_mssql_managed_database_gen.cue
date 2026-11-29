@@ -23,7 +23,5 @@ azurerm_mssql_managed_database: {
 		short_term_retention_days?: number
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

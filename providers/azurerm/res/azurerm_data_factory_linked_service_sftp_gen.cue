@@ -7,11 +7,17 @@ azurerm_data_factory_linked_service_sftp: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_data_factory_linked_service_sftp")
 	close({
 		key_vault_password?: matchN(1, [#key_vault_password, [...#key_vault_password]])
-		key_vault_private_key_content_base64?: matchN(1, [#key_vault_private_key_content_base64, list.MaxItems(1) & [...#key_vault_private_key_content_base64]])
-		key_vault_private_key_passphrase?: matchN(1, [#key_vault_private_key_passphrase, list.MaxItems(1) & [...#key_vault_private_key_passphrase]])
+		key_vault_private_key_content_base64?: matchN(1, [
+			#key_vault_private_key_content_base64,
+			list.MaxItems(1) & [...#key_vault_private_key_content_base64],
+		])
+		key_vault_private_key_passphrase?: matchN(1, [
+			#key_vault_private_key_passphrase,
+			list.MaxItems(1) & [...#key_vault_private_key_passphrase],
+		])
 		timeouts?: #timeouts
 		additional_properties?: [string]: string
-		annotations?: [...string]
+		annotations?:              [...string]
 		authentication_type!:      string
 		data_factory_id!:          string
 		description?:              string

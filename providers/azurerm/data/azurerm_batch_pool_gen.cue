@@ -26,19 +26,17 @@ azurerm_batch_pool: {
 			lun?:                  number
 			storage_account_type?: string
 		})]
-		disk_encryption?: [...close({
-			disk_encryption_target?: string
-		})]
-		display_name?: string
+		disk_encryption?: [...close({disk_encryption_target?: string})]
+		display_name?:    string
 		extensions?: [...close({
 			auto_upgrade_minor_version?: bool
 			name?:                       string
 			protected_settings?:         string
 			provision_after_extensions?: [...string]
-			publisher?:            string
-			settings_json?:        string
-			type?:                 string
-			type_handler_version?: string
+			publisher?:                  string
+			settings_json?:              string
+			type?:                       string
+			type_handler_version?:       string
 		})]
 		fixed_scale?: [...close({
 			resize_timeout?:            string
@@ -92,18 +90,16 @@ azurerm_batch_pool: {
 					access?:                string
 					priority?:              number
 					source_address_prefix?: string
-					source_port_ranges?: [...string]
+					source_port_ranges?:    [...string]
 				})]
 				protocol?: string
 			})]
 			public_address_provisioning_type?: string
-			public_ips?: [...string]
-			subnet_id?: string
+			public_ips?:                       [...string]
+			subnet_id?:                        string
 		})]
-		node_agent_sku_id?: string
-		node_placement?: [...close({
-			policy?: string
-		})]
+		node_agent_sku_id?:   string
+		node_placement?:      [...close({policy?: string})]
 		os_disk_placement?:   string
 		resource_group_name!: string
 		start_task?: [...close({
@@ -146,9 +142,7 @@ azurerm_batch_pool: {
 			sku?:       string
 			version?:   string
 		})]
-		task_scheduling_policy?: [...close({
-			node_fill_type?: string
-		})]
+		task_scheduling_policy?: [...close({node_fill_type?: string})]
 		user_accounts?: [...close({
 			elevation_level?: string
 			linux_user_configuration?: [...close({
@@ -156,19 +150,13 @@ azurerm_batch_pool: {
 				ssh_private_key?: string
 				uid?:             number
 			})]
-			name?:     string
-			password?: string
-			windows_user_configuration?: [...close({
-				login_mode?: string
-			})]
+			name?:                       string
+			password?:                   string
+			windows_user_configuration?: [...close({login_mode?: string})]
 		})]
 		vm_size?: string
-		windows?: [...close({
-			enable_automatic_updates?: bool
-		})]
+		windows?: [...close({enable_automatic_updates?: bool})]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

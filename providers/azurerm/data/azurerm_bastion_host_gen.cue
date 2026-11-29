@@ -25,10 +25,8 @@ azurerm_bastion_host: {
 		sku?:                       string
 		tags?: [string]: string
 		tunneling_enabled?: bool
-		zones?: [...string]
+		zones?:             [...string]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

@@ -4,9 +4,9 @@ azurerm_app_service_certificate_order: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_app_service_certificate_order")
 	close({
-		timeouts?: #timeouts
+		timeouts?:                                      #timeouts
 		app_service_certificate_not_renewable_reasons?: [...string]
-		auto_renew?: bool
+		auto_renew?:                                    bool
 		certificates?: [...close({
 			certificate_name?:      string
 			key_vault_id?:          string

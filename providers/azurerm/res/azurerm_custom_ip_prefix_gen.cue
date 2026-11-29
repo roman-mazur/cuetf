@@ -16,7 +16,7 @@ azurerm_custom_ip_prefix: {
 		roa_validity_end_date?:         string
 		tags?: [string]: string
 		wan_validation_signed_message?: string
-		zones?: [...string]
+		zones?:                         [...string]
 	})
 
 	#timeouts: close({

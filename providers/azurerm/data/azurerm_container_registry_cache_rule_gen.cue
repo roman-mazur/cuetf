@@ -13,7 +13,5 @@ azurerm_container_registry_cache_rule: {
 		target_repo?:           string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

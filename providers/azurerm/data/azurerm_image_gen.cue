@@ -30,7 +30,5 @@ azurerm_image: {
 		zone_resilient?: bool
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

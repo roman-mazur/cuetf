@@ -13,7 +13,5 @@ azurerm_container_registry_token: {
 		scope_map_id?:            string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

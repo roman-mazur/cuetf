@@ -17,7 +17,5 @@ azurerm_blueprint_published_version: {
 		version!:        string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

@@ -6,9 +6,9 @@ azurerm_monitor_scheduled_query_rules_alert_v2: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_monitor_scheduled_query_rules_alert_v2")
 	close({
-		action?: matchN(1, [#action, list.MaxItems(1) & [...#action]])
-		criteria!: matchN(1, [#criteria, [_, ...] & [...#criteria]])
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		action?:                                 matchN(1, [#action, list.MaxItems(1) & [...#action]])
+		criteria!:                               matchN(1, [#criteria, list.MinItems(1) & [...#criteria]])
+		identity?:                               matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
 		timeouts?:                               #timeouts
 		auto_mitigation_enabled?:                bool
 		created_with_api_version?:               string
@@ -24,11 +24,11 @@ azurerm_monitor_scheduled_query_rules_alert_v2: {
 		name!:                                   string
 		query_time_range_override?:              string
 		resource_group_name!:                    string
-		scopes!: [...string]
-		severity!:              number
-		skip_query_validation?: bool
+		scopes!:                                 [...string]
+		severity!:                               number
+		skip_query_validation?:                  bool
 		tags?: [string]: string
-		target_resource_types?: [...string]
+		target_resource_types?:            [...string]
 		window_duration!:                  string
 		workspace_alerts_storage_enabled?: bool
 	})
@@ -41,7 +41,10 @@ azurerm_monitor_scheduled_query_rules_alert_v2: {
 
 	#criteria: close({
 		dimension?: matchN(1, [_#defs."/$defs/criteria/$defs/dimension", [..._#defs."/$defs/criteria/$defs/dimension"]])
-		failing_periods?: matchN(1, [_#defs."/$defs/criteria/$defs/failing_periods", list.MaxItems(1) & [..._#defs."/$defs/criteria/$defs/failing_periods"]])
+		failing_periods?: matchN(1, [
+			_#defs."/$defs/criteria/$defs/failing_periods",
+			list.MaxItems(1) & [..._#defs."/$defs/criteria/$defs/failing_periods"],
+		])
 		metric_measure_column?:   string
 		operator!:                string
 		query!:                   string
@@ -67,7 +70,7 @@ azurerm_monitor_scheduled_query_rules_alert_v2: {
 	_#defs: "/$defs/criteria/$defs/dimension": close({
 		name!:     string
 		operator!: string
-		values!: [...string]
+		values!:   [...string]
 	})
 
 	_#defs: "/$defs/criteria/$defs/failing_periods": close({

@@ -7,12 +7,24 @@ azurerm_netapp_volume: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_netapp_volume")
 	close({
 		cool_access?: matchN(1, [#cool_access, list.MaxItems(1) & [...#cool_access]])
-		data_protection_advanced_ransomware?: matchN(1, [#data_protection_advanced_ransomware, list.MaxItems(1) & [...#data_protection_advanced_ransomware]])
-		data_protection_backup_policy?: matchN(1, [#data_protection_backup_policy, list.MaxItems(1) & [...#data_protection_backup_policy]])
-		data_protection_replication?: matchN(1, [#data_protection_replication, list.MaxItems(1) & [...#data_protection_replication]])
-		data_protection_snapshot_policy?: matchN(1, [#data_protection_snapshot_policy, list.MaxItems(1) & [...#data_protection_snapshot_policy]])
+		data_protection_advanced_ransomware?: matchN(1, [
+			#data_protection_advanced_ransomware,
+			list.MaxItems(1) & [...#data_protection_advanced_ransomware],
+		])
+		data_protection_backup_policy?: matchN(1, [
+			#data_protection_backup_policy,
+			list.MaxItems(1) & [...#data_protection_backup_policy],
+		])
+		data_protection_replication?: matchN(1, [
+			#data_protection_replication,
+			list.MaxItems(1) & [...#data_protection_replication],
+		])
+		data_protection_snapshot_policy?: matchN(1, [
+			#data_protection_snapshot_policy,
+			list.MaxItems(1) & [...#data_protection_snapshot_policy],
+		])
 		export_policy_rule?: matchN(1, [#export_policy_rule, list.MaxItems(5) & [...#export_policy_rule]])
-		timeouts?: #timeouts
+		timeouts?:           #timeouts
 
 		// While auto splitting the short term clone volume, if the parent pool does not
 		// have enough space to accommodate the volume after split, it will be
@@ -23,8 +35,8 @@ azurerm_netapp_volume: {
 		accept_grow_capacity_pool_for_short_term_clone_split?: string
 		account_name!:                                         string
 
-		// Indicates whether the large volume runs in Breakthrough Mode, placing it on
-		// dedicated capacity that delivers higher throughput and larger capacity.
+		// Whether the large volume runs in Breakthrough Mode, placing it on dedicated
+		// capacity that delivers higher throughput and larger capacity.
 		breakthrough_mode_enabled?:       bool
 		azure_vmware_data_store_enabled?: bool
 
@@ -33,7 +45,7 @@ azurerm_netapp_volume: {
 		// connection.
 		kerberos_enabled?: bool
 
-		// Indicates whether the volume is a large volume.
+		// Whether the volume is a large volume.
 		large_volume_enabled?:             bool
 		create_from_snapshot_resource_id?: string
 
@@ -54,7 +66,7 @@ azurerm_netapp_volume: {
 		smb_continuous_availability_enabled?: bool
 
 		// Enable non browsable share setting for SMB/Dual Protocol volume. When
-		// enabled, it restricts windows clients to browse the share
+		// enabled, it restricts windows clients to browse the share.
 		smb_non_browsable_enabled?:     bool
 		key_vault_private_endpoint_id?: string
 		location!:                      string
@@ -62,10 +74,10 @@ azurerm_netapp_volume: {
 			ip_address?:      string
 			smb_server_fqdn?: string
 		})]
-		name!:             string
-		network_features?: string
-		pool_name!:        string
-		protocols?: [...string]
+		name!:                       string
+		network_features?:           string
+		pool_name!:                  string
+		protocols?:                  [...string]
 		resource_group_name!:        string
 		security_style?:             string
 		service_level!:              string
@@ -94,7 +106,7 @@ azurerm_netapp_volume: {
 		// The ID of the backup policy to associate with this volume.
 		backup_policy_id!: string
 
-		// The ID of the backup vault to associate with this volume.
+		// The ID of the Backup Vault to associate with this volume.
 		backup_vault_id!: string
 
 		// If set to false, the backup policy will not be enabled on this volume, thus
@@ -109,23 +121,21 @@ azurerm_netapp_volume: {
 		replication_frequency!:     string
 	})
 
-	#data_protection_snapshot_policy: close({
-		snapshot_policy_id!: string
-	})
+	#data_protection_snapshot_policy: close({snapshot_policy_id!: string})
 
 	#export_policy_rule: close({
-		allowed_clients!: [...string]
+		allowed_clients!:                [...string]
 		kerberos_5_read_only_enabled?:   bool
 		kerberos_5_read_write_enabled?:  bool
 		kerberos_5i_read_only_enabled?:  bool
 		kerberos_5i_read_write_enabled?: bool
 		kerberos_5p_read_only_enabled?:  bool
 		kerberos_5p_read_write_enabled?: bool
-		protocol?: [...string]
-		root_access_enabled?: bool
-		rule_index!:          number
-		unix_read_only?:      bool
-		unix_read_write?:     bool
+		protocol?:                       [...string]
+		root_access_enabled?:            bool
+		rule_index!:                     number
+		unix_read_only?:                 bool
+		unix_read_write?:                bool
 	})
 
 	#timeouts: close({

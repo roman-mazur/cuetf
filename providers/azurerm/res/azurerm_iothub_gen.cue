@@ -6,13 +6,13 @@ azurerm_iothub: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_iothub")
 	close({
-		cloud_to_device?: matchN(1, [#cloud_to_device, list.MaxItems(1) & [...#cloud_to_device]])
-		fallback_route?: matchN(1, [#fallback_route, list.MaxItems(1) & [...#fallback_route]])
-		file_upload?: matchN(1, [#file_upload, list.MaxItems(1) & [...#file_upload]])
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		cloud_to_device?:  matchN(1, [#cloud_to_device, list.MaxItems(1) & [...#cloud_to_device]])
+		fallback_route?:   matchN(1, [#fallback_route, list.MaxItems(1) & [...#fallback_route]])
+		file_upload?:      matchN(1, [#file_upload, list.MaxItems(1) & [...#file_upload]])
+		identity?:         matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
 		network_rule_set?: matchN(1, [#network_rule_set, [...#network_rule_set]])
-		sku!: matchN(1, [#sku, list.MaxItems(1) & [_, ...] & [...#sku]])
-		timeouts?: #timeouts
+		sku!:              matchN(1, [#sku, list.MaxItems(1) & list.MinItems(1) & [...#sku]])
+		timeouts?:         #timeouts
 		endpoint?: [...close({
 			authentication_type?:        string
 			batch_frequency_in_seconds?: number
@@ -31,8 +31,8 @@ azurerm_iothub: {
 		})]
 		enrichment?: [...close({
 			endpoint_names?: [...string]
-			key?:   string
-			value?: string
+			key?:            string
+			value?:          string
 		})]
 		event_hub_events_endpoint?:     string
 		event_hub_events_namespace?:    string
@@ -50,11 +50,11 @@ azurerm_iothub: {
 		public_network_access_enabled?: bool
 		resource_group_name!:           string
 		route?: [...close({
-			condition?: string
-			enabled?:   bool
+			condition?:      string
+			enabled?:        bool
 			endpoint_names?: [...string]
-			name?:   string
-			source?: string
+			name?:           string
+			source?:         string
 		})]
 		shared_access_policy?: [...close({
 			key_name?:      string
@@ -67,16 +67,19 @@ azurerm_iothub: {
 	})
 
 	#cloud_to_device: close({
-		feedback?: matchN(1, [_#defs."/$defs/cloud_to_device/$defs/feedback", [..._#defs."/$defs/cloud_to_device/$defs/feedback"]])
+		feedback?: matchN(1, [
+			_#defs."/$defs/cloud_to_device/$defs/feedback",
+			[..._#defs."/$defs/cloud_to_device/$defs/feedback"],
+		])
 		default_ttl?:        string
 		max_delivery_count?: number
 	})
 
 	#fallback_route: close({
-		condition?: string
-		enabled?:   bool
+		condition?:      string
+		enabled?:        bool
 		endpoint_names?: [...string]
-		source?: string
+		source?:         string
 	})
 
 	#file_upload: close({
@@ -99,7 +102,10 @@ azurerm_iothub: {
 	})
 
 	#network_rule_set: close({
-		ip_rule?: matchN(1, [_#defs."/$defs/network_rule_set/$defs/ip_rule", [..._#defs."/$defs/network_rule_set/$defs/ip_rule"]])
+		ip_rule?: matchN(1, [
+			_#defs."/$defs/network_rule_set/$defs/ip_rule",
+			[..._#defs."/$defs/network_rule_set/$defs/ip_rule"],
+		])
 		apply_to_builtin_eventhub_endpoint?: bool
 		default_action?:                     string
 	})

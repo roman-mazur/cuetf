@@ -21,7 +21,5 @@ azurerm_servicebus_topic: {
 		support_ordering?:                        bool
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

@@ -6,7 +6,7 @@ azurerm_mssql_job_agent: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_mssql_job_agent")
 	close({
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		identity?:    matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
 		timeouts?:    #timeouts
 		database_id!: string
 		id?:          string
@@ -18,7 +18,7 @@ azurerm_mssql_job_agent: {
 
 	#identity: close({
 		identity_ids!: [...string]
-		type!: string
+		type!:         string
 	})
 
 	#timeouts: close({

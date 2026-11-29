@@ -23,7 +23,5 @@ azurerm_servicebus_topic_authorization_rule: {
 		topic_name?:                        string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

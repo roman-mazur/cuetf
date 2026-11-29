@@ -8,7 +8,7 @@ azurerm_data_factory_linked_service_cosmosdb: {
 		account_endpoint?: string
 		account_key?:      string
 		additional_properties?: [string]: string
-		annotations?: [...string]
+		annotations?:              [...string]
 		connection_string?:        string
 		data_factory_id!:          string
 		database?:                 string

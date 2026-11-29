@@ -4,14 +4,14 @@ azurerm_oracle_autonomous_database: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/azurerm_oracle_autonomous_database")
 	close({
-		timeouts?:                             #timeouts
-		actual_used_data_storage_size_in_tbs?: number
-		allocated_storage_size_in_tbs?:        number
-		allowed_ips?: [...number]
-		auto_scaling_enabled?:             bool
-		auto_scaling_for_storage_enabled?: bool
-		autonomous_database_id?:           string
-		available_upgrade_versions?: [...string]
+		timeouts?:                                    #timeouts
+		actual_used_data_storage_size_in_tbs?:        number
+		allocated_storage_size_in_tbs?:               number
+		allowed_ips?:                                 [...number]
+		auto_scaling_enabled?:                        bool
+		auto_scaling_for_storage_enabled?:            bool
+		autonomous_database_id?:                      string
+		available_upgrade_versions?:                  [...string]
 		backup_retention_period_in_days?:             number
 		character_set?:                               string
 		compute_count?:                               number
@@ -34,27 +34,27 @@ azurerm_oracle_autonomous_database: {
 			retention_period_in_days?: number
 			time_of_backup?:           string
 		})]
-		memory_per_oracle_compute_unit_in_gbs?: number
-		mtls_connection_required?:              bool
-		name!:                                  string
-		national_character_set?:                string
-		next_long_term_backup_time_stamp?:      string
-		oci_url?:                               string
-		ocid?:                                  string
-		peer_db_id?:                            string
-		peer_db_ids?: [...string]
+		memory_per_oracle_compute_unit_in_gbs?:       number
+		mtls_connection_required?:                    bool
+		name!:                                        string
+		national_character_set?:                      string
+		next_long_term_backup_time_stamp?:            string
+		oci_url?:                                     string
+		ocid?:                                        string
+		peer_db_id?:                                  string
+		peer_db_ids?:                                 [...string]
 		preview?:                                     bool
 		preview_version_with_service_terms_accepted?: bool
 		private_endpoint?:                            string
 		private_endpoint_ip?:                         string
 		private_endpoint_label?:                      string
-		provisionable_cpus?: [...number]
-		remote_data_guard_enabled?: bool
-		resource_group_name!:       string
-		service_console_url?:       string
-		sql_web_developer_url?:     string
-		subnet_id?:                 string
-		supported_regions_to_clone_to?: [...string]
+		provisionable_cpus?:                          [...number]
+		remote_data_guard_enabled?:                   bool
+		resource_group_name!:                         string
+		service_console_url?:                         string
+		sql_web_developer_url?:                       string
+		subnet_id?:                                   string
+		supported_regions_to_clone_to?:               [...string]
 		tags?: [string]: string
 		time_created?:                                 string
 		time_data_guard_role_changed?:                 string
@@ -72,7 +72,5 @@ azurerm_oracle_autonomous_database: {
 		virtual_network_id?:                           string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

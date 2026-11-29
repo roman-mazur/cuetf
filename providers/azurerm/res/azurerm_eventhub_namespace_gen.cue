@@ -6,7 +6,7 @@ azurerm_eventhub_namespace: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_eventhub_namespace")
 	close({
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		identity?:                                  matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
 		timeouts?:                                  #timeouts
 		auto_inflate_enabled?:                      bool
 		capacity?:                                  number

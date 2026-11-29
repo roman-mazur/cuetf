@@ -19,7 +19,5 @@ azurerm_monitor_data_collection_endpoint: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

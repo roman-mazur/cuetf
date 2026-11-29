@@ -6,9 +6,9 @@ azurerm_local_network_gateway: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_local_network_gateway")
 	close({
-		bgp_settings?: matchN(1, [#bgp_settings, list.MaxItems(1) & [...#bgp_settings]])
-		timeouts?: #timeouts
-		address_space?: [...string]
+		bgp_settings?:        matchN(1, [#bgp_settings, list.MaxItems(1) & [...#bgp_settings]])
+		timeouts?:            #timeouts
+		address_space?:       [...string]
 		gateway_address?:     string
 		gateway_fqdn?:        string
 		id?:                  string

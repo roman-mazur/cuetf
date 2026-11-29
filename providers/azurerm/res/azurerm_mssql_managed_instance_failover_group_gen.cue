@@ -6,7 +6,10 @@ azurerm_mssql_managed_instance_failover_group: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_mssql_managed_instance_failover_group")
 	close({
-		read_write_endpoint_failover_policy!: matchN(1, [#read_write_endpoint_failover_policy, list.MaxItems(1) & [_, ...] & [...#read_write_endpoint_failover_policy]])
+		read_write_endpoint_failover_policy!: matchN(1, [
+			#read_write_endpoint_failover_policy,
+			list.MaxItems(1) & list.MinItems(1) & [...#read_write_endpoint_failover_policy],
+		])
 		timeouts?:                    #timeouts
 		id?:                          string
 		location!:                    string

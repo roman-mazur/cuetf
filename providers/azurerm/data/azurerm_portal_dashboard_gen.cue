@@ -14,7 +14,5 @@ azurerm_portal_dashboard: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

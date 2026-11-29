@@ -13,7 +13,5 @@ azurerm_storage_sync: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

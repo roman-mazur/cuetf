@@ -13,7 +13,5 @@ azurerm_logic_app_integration_account: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

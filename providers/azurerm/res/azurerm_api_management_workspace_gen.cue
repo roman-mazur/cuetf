@@ -6,10 +6,16 @@ azurerm_api_management_workspace: {
 	close({
 		timeouts?:          #timeouts
 		api_management_id!: string
-		description?:       string
-		display_name!:      string
-		id?:                string
-		name!:              string
+
+		// The description of the API Management Workspace.
+		description?: string
+
+		// The display name of the API Management Workspace.
+		display_name!: string
+
+		// The name which should be used for this API Management Workspace.
+		name!: string
+		id?:   string
 	})
 
 	#timeouts: close({

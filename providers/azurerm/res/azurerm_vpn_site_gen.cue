@@ -6,10 +6,10 @@ azurerm_vpn_site: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_vpn_site")
 	close({
-		link?: matchN(1, [#link, [...#link]])
-		o365_policy?: matchN(1, [#o365_policy, list.MaxItems(1) & [...#o365_policy]])
-		timeouts?: #timeouts
-		address_cidrs?: [...string]
+		link?:                matchN(1, [#link, [...#link]])
+		o365_policy?:         matchN(1, [#o365_policy, list.MaxItems(1) & [...#o365_policy]])
+		timeouts?:            #timeouts
+		address_cidrs?:       [...string]
 		device_model?:        string
 		device_vendor?:       string
 		id?:                  string
@@ -21,17 +21,20 @@ azurerm_vpn_site: {
 	})
 
 	#link: close({
-		bgp?: matchN(1, [_#defs."/$defs/link/$defs/bgp", list.MaxItems(1) & [..._#defs."/$defs/link/$defs/bgp"]])
-		fqdn?:          string
-		id?:            string
-		ip_address?:    string
-		name!:          string
+		bgp?:        matchN(1, [_#defs."/$defs/link/$defs/bgp", list.MaxItems(1) & [..._#defs."/$defs/link/$defs/bgp"]])
+		fqdn?:       string
+		id?:         string
+		ip_address?: string
+		name!:       string
 		provider_name?: string
 		speed_in_mbps?: number
 	})
 
 	#o365_policy: close({
-		traffic_category?: matchN(1, [_#defs."/$defs/o365_policy/$defs/traffic_category", list.MaxItems(1) & [..._#defs."/$defs/o365_policy/$defs/traffic_category"]])
+		traffic_category?: matchN(1, [
+			_#defs."/$defs/o365_policy/$defs/traffic_category",
+			list.MaxItems(1) & [..._#defs."/$defs/o365_policy/$defs/traffic_category"],
+		])
 	})
 
 	#timeouts: close({

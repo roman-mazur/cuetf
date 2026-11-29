@@ -13,7 +13,5 @@ azurerm_data_share_dataset_kusto_database: {
 		share_id!:               string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

@@ -6,8 +6,8 @@ azurerm_managed_application: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_managed_application")
 	close({
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
-		plan?: matchN(1, [#plan, list.MaxItems(1) & [...#plan]])
+		identity?:                    matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		plan?:                        matchN(1, [#plan, list.MaxItems(1) & [...#plan]])
 		timeouts?:                    #timeouts
 		application_definition_id?:   string
 		id?:                          string

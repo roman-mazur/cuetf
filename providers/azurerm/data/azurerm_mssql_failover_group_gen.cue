@@ -4,10 +4,10 @@ azurerm_mssql_failover_group: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/azurerm_mssql_failover_group")
 	close({
-		timeouts?: #timeouts
+		timeouts?:  #timeouts
 		databases?: [...string]
-		id?:   string
-		name!: string
+		id?:        string
+		name!:      string
 		partner_server?: [...close({
 			id?:       string
 			location?: string
@@ -22,7 +22,5 @@ azurerm_mssql_failover_group: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

@@ -32,7 +32,5 @@ azurerm_images: {
 		tags_filter?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

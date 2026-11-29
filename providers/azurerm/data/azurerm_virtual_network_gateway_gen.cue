@@ -12,9 +12,7 @@ azurerm_virtual_network_gateway: {
 			peer_weight?:     number
 			peering_address?: string
 		})]
-		custom_route?: [...close({
-			address_prefixes?: [...string]
-		})]
+		custom_route?:                     [...close({address_prefixes?: [...string]})]
 		default_local_network_gateway_id?: string
 		generation?:                       string
 		id?:                               string
@@ -34,10 +32,10 @@ azurerm_virtual_network_gateway: {
 		tags?: [string]: string
 		type?: string
 		vpn_client_configuration?: [...close({
-			aad_audience?: string
-			aad_issuer?:   string
-			aad_tenant?:   string
-			address_space?: [...string]
+			aad_audience?:          string
+			aad_issuer?:            string
+			aad_tenant?:            string
+			address_space?:         [...string]
 			radius_server_address?: string
 			radius_server_secret?:  string
 			revoked_certificate?: [...close({
@@ -53,7 +51,5 @@ azurerm_virtual_network_gateway: {
 		vpn_type?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

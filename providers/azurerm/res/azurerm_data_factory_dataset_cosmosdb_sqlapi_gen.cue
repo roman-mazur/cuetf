@@ -5,9 +5,9 @@ azurerm_data_factory_dataset_cosmosdb_sqlapi: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_data_factory_dataset_cosmosdb_sqlapi")
 	close({
 		schema_column?: matchN(1, [#schema_column, [...#schema_column]])
-		timeouts?: #timeouts
+		timeouts?:      #timeouts
 		additional_properties?: [string]: string
-		annotations?: [...string]
+		annotations?:         [...string]
 		collection_name?:     string
 		data_factory_id!:     string
 		description?:         string

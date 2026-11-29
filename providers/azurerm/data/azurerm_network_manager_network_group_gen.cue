@@ -12,7 +12,5 @@ azurerm_network_manager_network_group: {
 		network_manager_id!: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

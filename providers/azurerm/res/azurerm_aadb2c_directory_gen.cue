@@ -6,20 +6,24 @@ azurerm_aadb2c_directory: {
 	close({
 		timeouts?: #timeouts
 
-		// The type of billing for the B2C tenant. Possible values include: `MAU` or `Auths`.
+		// The type of billing for the AAD B2C tenant.
 		billing_type?: string
 
-		// Country code of the B2C tenant. See https://aka.ms/B2CDataResidency for valid country codes.
+		// Country code of the B2C tenant. The `country_code` should be valid for the
+		// specified `data_residency_location`. See [official
+		// docs](https://aka.ms/B2CDataResidency) for valid country codes. Required
+		// when creating a new resource.
 		country_code?: string
 
-		// Location in which the B2C tenant is hosted and data resides. See
-		// https://aka.ms/B2CDataResidency for more information.
+		// Location in which the B2C tenant is hosted and data resides. The
+		// `data_residency_location` should be valid for the specified `country_code`.
+		// See [official docs](https://aka.ms/B2CDataResidency) for more information.
 		data_residency_location!: string
 
 		// The initial display name of the B2C tenant.
 		display_name?: string
 
-		// Domain name of the B2C tenant, including onmicrosoft.com suffix.
+		// Domain name of the B2C tenant, including the `.onmicrosoft.com` suffix.
 		domain_name!: string
 
 		// The date from which the billing type took effect. May not be populated until
@@ -27,11 +31,12 @@ azurerm_aadb2c_directory: {
 		effective_start_date?: string
 		id?:                   string
 
-		// Billing SKU for the B2C tenant. See https://aka.ms/b2cBilling for more information.
+		// Billing SKU for the B2C tenant. See [official
+		// docs](https://aka.ms/b2cBilling) for more information.
 		sku_name!:            string
 		resource_group_name!: string
 
-		// The Tenant ID for the B2C tenant.
+		// The Tenant ID for the AAD B2C tenant.
 		tenant_id?: string
 		tags?: [string]: string
 	})

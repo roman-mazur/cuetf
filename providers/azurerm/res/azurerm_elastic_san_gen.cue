@@ -6,7 +6,7 @@ azurerm_elastic_san: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_elastic_san")
 	close({
-		sku!: matchN(1, [#sku, list.MaxItems(1) & [_, ...] & [...#sku]])
+		sku!:                  matchN(1, [#sku, list.MaxItems(1) & list.MinItems(1) & [...#sku]])
 		timeouts?:             #timeouts
 		base_size_in_tib!:     number
 		extended_size_in_tib?: number
@@ -20,7 +20,7 @@ azurerm_elastic_san: {
 		total_size_in_tib?:        number
 		total_volume_size_in_gib?: number
 		volume_group_count?:       number
-		zones?: [...string]
+		zones?:                    [...string]
 	})
 
 	#sku: close({

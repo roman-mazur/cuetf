@@ -21,7 +21,5 @@ azurerm_eventgrid_system_topic: {
 		topic_type?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

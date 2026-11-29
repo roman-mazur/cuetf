@@ -6,46 +6,95 @@ azurerm_api_management_diagnostic: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_api_management_diagnostic")
 	close({
-		backend_request?: matchN(1, [#backend_request, list.MaxItems(1) & [...#backend_request]])
-		backend_response?: matchN(1, [#backend_response, list.MaxItems(1) & [...#backend_response]])
-		frontend_request?: matchN(1, [#frontend_request, list.MaxItems(1) & [...#frontend_request]])
+		backend_request?:   matchN(1, [#backend_request, list.MaxItems(1) & [...#backend_request]])
+		backend_response?:  matchN(1, [#backend_response, list.MaxItems(1) & [...#backend_response]])
+		frontend_request?:  matchN(1, [#frontend_request, list.MaxItems(1) & [...#frontend_request]])
 		frontend_response?: matchN(1, [#frontend_response, list.MaxItems(1) & [...#frontend_response]])
-		timeouts?:                  #timeouts
-		always_log_errors?:         bool
-		api_management_logger_id!:  string
-		api_management_name!:       string
+		timeouts?:          #timeouts
+
+		// Always log errors. Send telemetry if there is an erroneous condition,
+		// regardless of sampling settings.
+		always_log_errors?: bool
+
+		// The ID of the target API Management Logger where the API Management Diagnostic should be saved.
+		api_management_logger_id!: string
+		api_management_name!:      string
+
+		// The HTTP Correlation Protocol to use.
 		http_correlation_protocol?: string
-		id?:                        string
-		identifier!:                string
-		log_client_ip?:             bool
-		metrics_enabled?:           bool
-		operation_name_format?:     string
-		resource_group_name!:       string
-		sampling_percentage?:       number
-		verbosity?:                 string
+
+		// The diagnostic identifier for the API Management Service. At this time the.
+		identifier!: string
+		id?:         string
+
+		// Log client IP address.
+		log_client_ip?: bool
+
+		// Whether custom metrics emitted via the `emit-metric` policy are sent to Application Insights.
+		metrics_enabled?: bool
+
+		// The format of the Operation Name for Application Insights telemetries.
+		operation_name_format?: string
+
+		// Sampling (%). For high traffic APIs, please read this
+		// [documentation](https://learn.microsoft.com/azure/api-management/api-management-howto-app-insights#performance-implications-and-log-sampling)
+		// to understand performance implications and log sampling.
+		sampling_percentage?: number
+
+		// Logging verbosity.
+		verbosity?:           string
+		resource_group_name!: string
 	})
 
 	#backend_request: close({
-		data_masking?: matchN(1, [_#defs."/$defs/backend_request/$defs/data_masking", list.MaxItems(1) & [..._#defs."/$defs/backend_request/$defs/data_masking"]])
+		data_masking?: matchN(1, [
+			_#defs."/$defs/backend_request/$defs/data_masking",
+			list.MaxItems(1) & [..._#defs."/$defs/backend_request/$defs/data_masking"],
+		])
+
+		// Number of payload bytes to log (up to 8192).
 		body_bytes?: number
+
+		// A list of headers to log.
 		headers_to_log?: [...string]
 	})
 
 	#backend_response: close({
-		data_masking?: matchN(1, [_#defs."/$defs/backend_response/$defs/data_masking", list.MaxItems(1) & [..._#defs."/$defs/backend_response/$defs/data_masking"]])
+		data_masking?: matchN(1, [
+			_#defs."/$defs/backend_response/$defs/data_masking",
+			list.MaxItems(1) & [..._#defs."/$defs/backend_response/$defs/data_masking"],
+		])
+
+		// Number of payload bytes to log (up to 8192).
 		body_bytes?: number
+
+		// A list of headers to log.
 		headers_to_log?: [...string]
 	})
 
 	#frontend_request: close({
-		data_masking?: matchN(1, [_#defs."/$defs/frontend_request/$defs/data_masking", list.MaxItems(1) & [..._#defs."/$defs/frontend_request/$defs/data_masking"]])
+		data_masking?: matchN(1, [
+			_#defs."/$defs/frontend_request/$defs/data_masking",
+			list.MaxItems(1) & [..._#defs."/$defs/frontend_request/$defs/data_masking"],
+		])
+
+		// Number of payload bytes to log (up to 8192).
 		body_bytes?: number
+
+		// A list of headers to log.
 		headers_to_log?: [...string]
 	})
 
 	#frontend_response: close({
-		data_masking?: matchN(1, [_#defs."/$defs/frontend_response/$defs/data_masking", list.MaxItems(1) & [..._#defs."/$defs/frontend_response/$defs/data_masking"]])
+		data_masking?: matchN(1, [
+			_#defs."/$defs/frontend_response/$defs/data_masking",
+			list.MaxItems(1) & [..._#defs."/$defs/frontend_response/$defs/data_masking"],
+		])
+
+		// Number of payload bytes to log (up to 8192).
 		body_bytes?: number
+
+		// A list of headers to log.
 		headers_to_log?: [...string]
 	})
 
@@ -57,62 +106,110 @@ azurerm_api_management_diagnostic: {
 	})
 
 	_#defs: "/$defs/backend_request/$defs/data_masking": close({
-		headers?: matchN(1, [_#defs."/$defs/backend_request/$defs/data_masking/$defs/headers", [..._#defs."/$defs/backend_request/$defs/data_masking/$defs/headers"]])
-		query_params?: matchN(1, [_#defs."/$defs/backend_request/$defs/data_masking/$defs/query_params", [..._#defs."/$defs/backend_request/$defs/data_masking/$defs/query_params"]])
+		headers?: matchN(1, [
+			_#defs."/$defs/backend_request/$defs/data_masking/$defs/headers",
+			[..._#defs."/$defs/backend_request/$defs/data_masking/$defs/headers"],
+		])
+		query_params?: matchN(1, [
+			_#defs."/$defs/backend_request/$defs/data_masking/$defs/query_params",
+			[..._#defs."/$defs/backend_request/$defs/data_masking/$defs/query_params"],
+		])
 	})
 
 	_#defs: "/$defs/backend_request/$defs/data_masking/$defs/headers": close({
-		mode!:  string
+		// The data masking mode.
+		mode!: string
+
+		// The name of the header or the query parameter to mask.
 		value!: string
 	})
 
 	_#defs: "/$defs/backend_request/$defs/data_masking/$defs/query_params": close({
-		mode!:  string
+		// The data masking mode.
+		mode!: string
+
+		// The name of the header or the query parameter to mask.
 		value!: string
 	})
 
 	_#defs: "/$defs/backend_response/$defs/data_masking": close({
-		headers?: matchN(1, [_#defs."/$defs/backend_response/$defs/data_masking/$defs/headers", [..._#defs."/$defs/backend_response/$defs/data_masking/$defs/headers"]])
-		query_params?: matchN(1, [_#defs."/$defs/backend_response/$defs/data_masking/$defs/query_params", [..._#defs."/$defs/backend_response/$defs/data_masking/$defs/query_params"]])
+		headers?: matchN(1, [
+			_#defs."/$defs/backend_response/$defs/data_masking/$defs/headers",
+			[..._#defs."/$defs/backend_response/$defs/data_masking/$defs/headers"],
+		])
+		query_params?: matchN(1, [
+			_#defs."/$defs/backend_response/$defs/data_masking/$defs/query_params",
+			[..._#defs."/$defs/backend_response/$defs/data_masking/$defs/query_params"],
+		])
 	})
 
 	_#defs: "/$defs/backend_response/$defs/data_masking/$defs/headers": close({
-		mode!:  string
+		// The data masking mode.
+		mode!: string
+
+		// The name of the header or the query parameter to mask.
 		value!: string
 	})
 
 	_#defs: "/$defs/backend_response/$defs/data_masking/$defs/query_params": close({
-		mode!:  string
+		// The data masking mode.
+		mode!: string
+
+		// The name of the header or the query parameter to mask.
 		value!: string
 	})
 
 	_#defs: "/$defs/frontend_request/$defs/data_masking": close({
-		headers?: matchN(1, [_#defs."/$defs/frontend_request/$defs/data_masking/$defs/headers", [..._#defs."/$defs/frontend_request/$defs/data_masking/$defs/headers"]])
-		query_params?: matchN(1, [_#defs."/$defs/frontend_request/$defs/data_masking/$defs/query_params", [..._#defs."/$defs/frontend_request/$defs/data_masking/$defs/query_params"]])
+		headers?: matchN(1, [
+			_#defs."/$defs/frontend_request/$defs/data_masking/$defs/headers",
+			[..._#defs."/$defs/frontend_request/$defs/data_masking/$defs/headers"],
+		])
+		query_params?: matchN(1, [
+			_#defs."/$defs/frontend_request/$defs/data_masking/$defs/query_params",
+			[..._#defs."/$defs/frontend_request/$defs/data_masking/$defs/query_params"],
+		])
 	})
 
 	_#defs: "/$defs/frontend_request/$defs/data_masking/$defs/headers": close({
-		mode!:  string
+		// The data masking mode.
+		mode!: string
+
+		// The name of the header or the query parameter to mask.
 		value!: string
 	})
 
 	_#defs: "/$defs/frontend_request/$defs/data_masking/$defs/query_params": close({
-		mode!:  string
+		// The data masking mode.
+		mode!: string
+
+		// The name of the header or the query parameter to mask.
 		value!: string
 	})
 
 	_#defs: "/$defs/frontend_response/$defs/data_masking": close({
-		headers?: matchN(1, [_#defs."/$defs/frontend_response/$defs/data_masking/$defs/headers", [..._#defs."/$defs/frontend_response/$defs/data_masking/$defs/headers"]])
-		query_params?: matchN(1, [_#defs."/$defs/frontend_response/$defs/data_masking/$defs/query_params", [..._#defs."/$defs/frontend_response/$defs/data_masking/$defs/query_params"]])
+		headers?: matchN(1, [
+			_#defs."/$defs/frontend_response/$defs/data_masking/$defs/headers",
+			[..._#defs."/$defs/frontend_response/$defs/data_masking/$defs/headers"],
+		])
+		query_params?: matchN(1, [
+			_#defs."/$defs/frontend_response/$defs/data_masking/$defs/query_params",
+			[..._#defs."/$defs/frontend_response/$defs/data_masking/$defs/query_params"],
+		])
 	})
 
 	_#defs: "/$defs/frontend_response/$defs/data_masking/$defs/headers": close({
-		mode!:  string
+		// The data masking mode.
+		mode!: string
+
+		// The name of the header or the query parameter to mask.
 		value!: string
 	})
 
 	_#defs: "/$defs/frontend_response/$defs/data_masking/$defs/query_params": close({
-		mode!:  string
+		// The data masking mode.
+		mode!: string
+
+		// The name of the header or the query parameter to mask.
 		value!: string
 	})
 }

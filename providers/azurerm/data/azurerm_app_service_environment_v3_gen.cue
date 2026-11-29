@@ -10,31 +10,29 @@ azurerm_app_service_environment_v3: {
 			name?:  string
 			value?: string
 		})]
-		dedicated_host_count?: number
-		dns_suffix?:           string
+		dedicated_host_count?:          number
+		dns_suffix?:                    string
 		external_inbound_ip_addresses?: [...string]
-		id?: string
+		id?:                            string
 		inbound_network_dependencies?: [...close({
-			description?: string
+			description?:  string
 			ip_addresses?: [...string]
-			ports?: [...string]
+			ports?:        [...string]
 		})]
 		internal_inbound_ip_addresses?: [...string]
-		internal_load_balancing_mode?: string
-		ip_ssl_address_count?:         number
-		linux_outbound_ip_addresses?: [...string]
-		location?:                 string
-		name!:                     string
-		pricing_tier?:             string
-		remote_debugging_enabled?: bool
-		resource_group_name!:      string
-		subnet_id?:                string
+		internal_load_balancing_mode?:  string
+		ip_ssl_address_count?:          number
+		linux_outbound_ip_addresses?:   [...string]
+		location?:                      string
+		name!:                          string
+		pricing_tier?:                  string
+		remote_debugging_enabled?:      bool
+		resource_group_name!:           string
+		subnet_id?:                     string
 		tags?: [string]: string
 		windows_outbound_ip_addresses?: [...string]
-		zone_redundant?: bool
+		zone_redundant?:                bool
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

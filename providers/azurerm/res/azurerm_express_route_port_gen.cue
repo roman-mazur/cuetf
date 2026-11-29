@@ -6,9 +6,9 @@ azurerm_express_route_port: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_express_route_port")
 	close({
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
-		link1?: matchN(1, [#link1, list.MaxItems(1) & [...#link1]])
-		link2?: matchN(1, [#link2, list.MaxItems(1) & [...#link2]])
+		identity?:            matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		link1?:               matchN(1, [#link1, list.MaxItems(1) & [...#link1]])
+		link2?:               matchN(1, [#link2, list.MaxItems(1) & [...#link2]])
 		timeouts?:            #timeouts
 		bandwidth_in_gbps!:   number
 		billing_type?:        string

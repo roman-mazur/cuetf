@@ -7,7 +7,10 @@ azurerm_express_route_circuit_peering: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_express_route_circuit_peering")
 	close({
 		ipv6?: matchN(1, [#ipv6, list.MaxItems(1) & [...#ipv6]])
-		microsoft_peering_config?: matchN(1, [#microsoft_peering_config, list.MaxItems(1) & [...#microsoft_peering_config]])
+		microsoft_peering_config?: matchN(1, [
+			#microsoft_peering_config,
+			list.MaxItems(1) & [...#microsoft_peering_config],
+		])
 		timeouts?:                      #timeouts
 		azure_asn?:                     number
 		express_route_circuit_name!:    string
@@ -27,7 +30,10 @@ azurerm_express_route_circuit_peering: {
 	})
 
 	#ipv6: close({
-		microsoft_peering?: matchN(1, [_#defs."/$defs/ipv6/$defs/microsoft_peering", list.MaxItems(1) & [..._#defs."/$defs/ipv6/$defs/microsoft_peering"]])
+		microsoft_peering?: matchN(1, [
+			_#defs."/$defs/ipv6/$defs/microsoft_peering",
+			list.MaxItems(1) & [..._#defs."/$defs/ipv6/$defs/microsoft_peering"],
+		])
 		enabled?:                       bool
 		primary_peer_address_prefix!:   string
 		route_filter_id?:               string
@@ -35,10 +41,10 @@ azurerm_express_route_circuit_peering: {
 	})
 
 	#microsoft_peering_config: close({
-		advertised_communities?: [...string]
+		advertised_communities?:     [...string]
 		advertised_public_prefixes!: [...string]
-		customer_asn?:          number
-		routing_registry_name?: string
+		customer_asn?:               number
+		routing_registry_name?:      string
 	})
 
 	#timeouts: close({
@@ -49,9 +55,9 @@ azurerm_express_route_circuit_peering: {
 	})
 
 	_#defs: "/$defs/ipv6/$defs/microsoft_peering": close({
-		advertised_communities?: [...string]
+		advertised_communities?:     [...string]
 		advertised_public_prefixes?: [...string]
-		customer_asn?:          number
-		routing_registry_name?: string
+		customer_asn?:               number
+		routing_registry_name?:      string
 	})
 }

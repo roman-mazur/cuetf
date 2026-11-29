@@ -24,7 +24,5 @@ azurerm_dev_test_virtual_network: {
 		unique_identifier?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

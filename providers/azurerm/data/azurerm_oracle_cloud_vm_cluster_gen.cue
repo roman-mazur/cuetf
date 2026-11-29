@@ -10,8 +10,8 @@ azurerm_oracle_cloud_vm_cluster: {
 		cluster_name?:                    string
 		compartment_id?:                  string
 		compute_model?:                   string
-		compute_nodes?: [...string]
-		cpu_core_count?: number
+		compute_nodes?:                   [...string]
+		cpu_core_count?:                  number
 		data_collection_options?: [...close({
 			diagnostics_events_enabled?: bool
 			health_monitoring_enabled?:  bool
@@ -20,10 +20,10 @@ azurerm_oracle_cloud_vm_cluster: {
 		data_storage_percentage?:     number
 		data_storage_size_in_tbs?:    number
 		db_node_storage_size_in_gbs?: number
-		db_servers?: [...string]
-		disk_redundancy?: string
-		display_name?:    string
-		domain?:          string
+		db_servers?:                  [...string]
+		disk_redundancy?:             string
+		display_name?:                string
+		domain?:                      string
 		file_system_configuration?: [...close({
 			mount_point?: string
 			size_in_gb?:  number
@@ -59,25 +59,23 @@ azurerm_oracle_cloud_vm_cluster: {
 		resource_group_name!:          string
 		scan_dns_name?:                string
 		scan_dns_record_id?:           string
-		scan_ip_ids?: [...string]
-		scan_listener_port_tcp?:     number
-		scan_listener_port_tcp_ssl?: number
-		shape?:                      string
-		sparse_diskgroup_enabled?:   bool
-		ssh_public_keys?: [...string]
-		storage_size_in_gbs?: number
-		subnet_id?:           string
-		subnet_ocid?:         string
-		system_version?:      string
+		scan_ip_ids?:                  [...string]
+		scan_listener_port_tcp?:       number
+		scan_listener_port_tcp_ssl?:   number
+		shape?:                        string
+		sparse_diskgroup_enabled?:     bool
+		ssh_public_keys?:              [...string]
+		storage_size_in_gbs?:          number
+		subnet_id?:                    string
+		subnet_ocid?:                  string
+		system_version?:               string
 		tags?: [string]: string
-		time_created?: string
-		time_zone?:    string
-		vip_ods?: [...string]
+		time_created?:       string
+		time_zone?:          string
+		vip_ods?:            [...string]
 		virtual_network_id?: string
 		zone_id?:            string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

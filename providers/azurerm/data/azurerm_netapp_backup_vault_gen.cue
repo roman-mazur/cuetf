@@ -13,7 +13,5 @@ azurerm_netapp_backup_vault: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

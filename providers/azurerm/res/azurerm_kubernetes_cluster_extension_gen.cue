@@ -6,7 +6,7 @@ azurerm_kubernetes_cluster_extension: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_kubernetes_cluster_extension")
 	close({
-		plan?: matchN(1, [#plan, list.MaxItems(1) & [...#plan]])
+		plan?:     matchN(1, [#plan, list.MaxItems(1) & [...#plan]])
 		timeouts?: #timeouts
 		aks_assigned_identity?: [...close({
 			principal_id?: string

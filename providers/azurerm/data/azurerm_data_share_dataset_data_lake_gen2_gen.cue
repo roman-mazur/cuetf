@@ -15,7 +15,5 @@ azurerm_data_share_dataset_data_lake_gen2: {
 		storage_account_id?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

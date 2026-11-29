@@ -6,14 +6,14 @@ azurerm_machine_learning_compute_cluster: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_machine_learning_compute_cluster")
 	close({
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
-		scale_settings!: matchN(1, [#scale_settings, list.MaxItems(1) & [_, ...] & [...#scale_settings]])
-		ssh?: matchN(1, [#ssh, list.MaxItems(1) & [...#ssh]])
-		timeouts?:                      #timeouts
-		description?:                   string
-		id?:                            string
-		local_auth_enabled?:            bool
-		location!:                      string
+		identity?:           matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		scale_settings!:     matchN(1, [#scale_settings, list.MaxItems(1) & list.MinItems(1) & [...#scale_settings]])
+		ssh?:                matchN(1, [#ssh, list.MaxItems(1) & [...#ssh]])
+		timeouts?:           #timeouts
+		description?:        string
+		id?:                 string
+		local_auth_enabled?: bool
+		location!:           string
 		machine_learning_workspace_id!: string
 		name!:                          string
 		node_public_ip_enabled?:        bool

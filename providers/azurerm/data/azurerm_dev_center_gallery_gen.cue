@@ -11,7 +11,5 @@ azurerm_dev_center_gallery: {
 		shared_gallery_id?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

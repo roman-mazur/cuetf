@@ -1,10 +1,12 @@
 package res
 
+import "list"
+
 azurerm_bot_channel_directline: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_bot_channel_directline")
 	close({
-		site!: matchN(1, [#site, [_, ...] & [...#site]])
+		site!:                matchN(1, [#site, list.MinItems(1) & [...#site]])
 		timeouts?:            #timeouts
 		bot_name!:            string
 		extension_key_1?:     string
@@ -23,10 +25,10 @@ azurerm_bot_channel_directline: {
 		key2?:                            string
 		name!:                            string
 		storage_enabled?:                 bool
-		trusted_origins?: [...string]
-		user_upload_enabled?: bool
-		v1_allowed?:          bool
-		v3_allowed?:          bool
+		trusted_origins?:                 [...string]
+		user_upload_enabled?:             bool
+		v1_allowed?:                      bool
+		v3_allowed?:                      bool
 	})
 
 	#timeouts: close({

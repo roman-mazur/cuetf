@@ -7,32 +7,38 @@ azurerm_application_gateway: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_application_gateway")
 	close({
 		autoscale_configuration?: matchN(1, [#autoscale_configuration, list.MaxItems(1) & [...#autoscale_configuration]])
-		backend?: matchN(1, [#backend, [...#backend]])
-		backend_address_pool!: matchN(1, [#backend_address_pool, [_, ...] & [...#backend_address_pool]])
-		backend_http_settings?: matchN(1, [#backend_http_settings, [...#backend_http_settings]])
+		backend?:                    matchN(1, [#backend, [...#backend]])
+		backend_address_pool!:       matchN(1, [#backend_address_pool, list.MinItems(1) & [...#backend_address_pool]])
+		backend_http_settings?:      matchN(1, [#backend_http_settings, [...#backend_http_settings]])
 		custom_error_configuration?: matchN(1, [#custom_error_configuration, [...#custom_error_configuration]])
-		frontend_ip_configuration!: matchN(1, [#frontend_ip_configuration, [_, ...] & [...#frontend_ip_configuration]])
-		frontend_port!: matchN(1, [#frontend_port, [_, ...] & [...#frontend_port]])
-		gateway_ip_configuration!: matchN(1, [#gateway_ip_configuration, list.MaxItems(2) & [_, ...] & [...#gateway_ip_configuration]])
-		global?: matchN(1, [#global, list.MaxItems(1) & [...#global]])
-		http_listener?: matchN(1, [#http_listener, [...#http_listener]])
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
-		listener?: matchN(1, [#listener, [...#listener]])
-		private_link_configuration?: matchN(1, [#private_link_configuration, [...#private_link_configuration]])
-		probe?: matchN(1, [#probe, [...#probe]])
-		redirect_configuration?: matchN(1, [#redirect_configuration, [...#redirect_configuration]])
-		request_routing_rule?: matchN(1, [#request_routing_rule, [...#request_routing_rule]])
-		rewrite_rule_set?: matchN(1, [#rewrite_rule_set, [...#rewrite_rule_set]])
-		routing_rule?: matchN(1, [#routing_rule, [...#routing_rule]])
-		sku!: matchN(1, [#sku, list.MaxItems(1) & [_, ...] & [...#sku]])
-		ssl_certificate?: matchN(1, [#ssl_certificate, [...#ssl_certificate]])
-		ssl_policy?: matchN(1, [#ssl_policy, list.MaxItems(1) & [...#ssl_policy]])
-		ssl_profile?: matchN(1, [#ssl_profile, [...#ssl_profile]])
-		timeouts?: #timeouts
-		trusted_client_certificate?: matchN(1, [#trusted_client_certificate, [...#trusted_client_certificate]])
-		trusted_root_certificate?: matchN(1, [#trusted_root_certificate, [...#trusted_root_certificate]])
-		url_path_map?: matchN(1, [#url_path_map, [...#url_path_map]])
-		waf_configuration?: matchN(1, [#waf_configuration, list.MaxItems(1) & [...#waf_configuration]])
+		frontend_ip_configuration!: matchN(1, [
+			#frontend_ip_configuration,
+			list.MinItems(1) & [...#frontend_ip_configuration],
+		])
+		frontend_port!: matchN(1, [#frontend_port, list.MinItems(1) & [...#frontend_port]])
+		gateway_ip_configuration!: matchN(1, [
+			#gateway_ip_configuration,
+			list.MaxItems(2) & list.MinItems(1) & [...#gateway_ip_configuration],
+		])
+		global?:                            matchN(1, [#global, list.MaxItems(1) & [...#global]])
+		http_listener?:                     matchN(1, [#http_listener, [...#http_listener]])
+		identity?:                          matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		listener?:                          matchN(1, [#listener, [...#listener]])
+		private_link_configuration?:        matchN(1, [#private_link_configuration, [...#private_link_configuration]])
+		probe?:                             matchN(1, [#probe, [...#probe]])
+		redirect_configuration?:            matchN(1, [#redirect_configuration, [...#redirect_configuration]])
+		request_routing_rule?:              matchN(1, [#request_routing_rule, [...#request_routing_rule]])
+		rewrite_rule_set?:                  matchN(1, [#rewrite_rule_set, [...#rewrite_rule_set]])
+		routing_rule?:                      matchN(1, [#routing_rule, [...#routing_rule]])
+		sku!:                               matchN(1, [#sku, list.MaxItems(1) & list.MinItems(1) & [...#sku]])
+		ssl_certificate?:                   matchN(1, [#ssl_certificate, [...#ssl_certificate]])
+		ssl_policy?:                        matchN(1, [#ssl_policy, list.MaxItems(1) & [...#ssl_policy]])
+		ssl_profile?:                       matchN(1, [#ssl_profile, [...#ssl_profile]])
+		timeouts?:                          #timeouts
+		trusted_client_certificate?:        matchN(1, [#trusted_client_certificate, [...#trusted_client_certificate]])
+		trusted_root_certificate?:          matchN(1, [#trusted_root_certificate, [...#trusted_root_certificate]])
+		url_path_map?:                      matchN(1, [#url_path_map, [...#url_path_map]])
+		waf_configuration?:                 matchN(1, [#waf_configuration, list.MaxItems(1) & [...#waf_configuration]])
 		fips_enabled?:                      bool
 		firewall_policy_id?:                string
 		force_firewall_policy_association?: bool
@@ -68,14 +74,17 @@ azurerm_application_gateway: {
 	})
 
 	#backend_address_pool: close({
-		fqdns?: [...string]
-		id?: string
+		fqdns?:        [...string]
+		id?:           string
 		ip_addresses?: [...string]
-		name!: string
+		name!:         string
 	})
 
 	#backend_http_settings: close({
-		connection_draining?: matchN(1, [_#defs."/$defs/backend_http_settings/$defs/connection_draining", list.MaxItems(1) & [..._#defs."/$defs/backend_http_settings/$defs/connection_draining"]])
+		connection_draining?: matchN(1, [
+			_#defs."/$defs/backend_http_settings/$defs/connection_draining",
+			list.MaxItems(1) & [..._#defs."/$defs/backend_http_settings/$defs/connection_draining"],
+		])
 		affinity_cookie_name?:                 string
 		certificate_chain_validation_enabled?: bool
 		cookie_based_affinity!:                string
@@ -92,7 +101,7 @@ azurerm_application_gateway: {
 		request_timeout?:                      number
 		sni_name?:                             string
 		sni_validation_enabled?:               bool
-		trusted_root_certificate_names?: [...string]
+		trusted_root_certificate_names?:       [...string]
 	})
 
 	#custom_error_configuration: close({
@@ -130,22 +139,25 @@ azurerm_application_gateway: {
 	})
 
 	#http_listener: close({
-		custom_error_configuration?: matchN(1, [_#defs."/$defs/http_listener/$defs/custom_error_configuration", [..._#defs."/$defs/http_listener/$defs/custom_error_configuration"]])
+		custom_error_configuration?: matchN(1, [
+			_#defs."/$defs/http_listener/$defs/custom_error_configuration",
+			[..._#defs."/$defs/http_listener/$defs/custom_error_configuration"],
+		])
 		firewall_policy_id?:             string
 		frontend_ip_configuration_id?:   string
 		frontend_ip_configuration_name!: string
 		frontend_port_id?:               string
 		frontend_port_name!:             string
 		host_name?:                      string
-		host_names?: [...string]
-		id?:                   string
-		name!:                 string
-		protocol!:             string
-		require_sni?:          bool
-		ssl_certificate_id?:   string
-		ssl_certificate_name?: string
-		ssl_profile_id?:       string
-		ssl_profile_name?:     string
+		host_names?:                     [...string]
+		id?:                             string
+		name!:                           string
+		protocol!:                       string
+		require_sni?:                    bool
+		ssl_certificate_id?:             string
+		ssl_certificate_name?:           string
+		ssl_profile_id?:                 string
+		ssl_profile_name?:               string
 	})
 
 	#identity: close({
@@ -160,18 +172,21 @@ azurerm_application_gateway: {
 		frontend_ip_configuration_name!: string
 		frontend_port_id?:               string
 		frontend_port_name!:             string
-		host_names?: [...string]
-		id?:                   string
-		name!:                 string
-		protocol!:             string
-		ssl_certificate_id?:   string
-		ssl_certificate_name?: string
-		ssl_profile_id?:       string
-		ssl_profile_name?:     string
+		host_names?:                     [...string]
+		id?:                             string
+		name!:                           string
+		protocol!:                       string
+		ssl_certificate_id?:             string
+		ssl_certificate_name?:           string
+		ssl_profile_id?:                 string
+		ssl_profile_name?:               string
 	})
 
 	#private_link_configuration: close({
-		ip_configuration!: matchN(1, [_#defs."/$defs/private_link_configuration/$defs/ip_configuration", [_, ...] & [..._#defs."/$defs/private_link_configuration/$defs/ip_configuration"]])
+		ip_configuration!: matchN(1, [
+			_#defs."/$defs/private_link_configuration/$defs/ip_configuration",
+			list.MinItems(1) & [..._#defs."/$defs/private_link_configuration/$defs/ip_configuration"],
+		])
 		id?:   string
 		name!: string
 	})
@@ -223,7 +238,10 @@ azurerm_application_gateway: {
 	})
 
 	#rewrite_rule_set: close({
-		rewrite_rule?: matchN(1, [_#defs."/$defs/rewrite_rule_set/$defs/rewrite_rule", [..._#defs."/$defs/rewrite_rule_set/$defs/rewrite_rule"]])
+		rewrite_rule?: matchN(1, [
+			_#defs."/$defs/rewrite_rule_set/$defs/rewrite_rule",
+			[..._#defs."/$defs/rewrite_rule_set/$defs/rewrite_rule"],
+		])
 		id?:   string
 		name!: string
 	})
@@ -256,19 +274,22 @@ azurerm_application_gateway: {
 	})
 
 	#ssl_policy: close({
-		cipher_suites?: [...string]
-		disabled_protocols?: [...string]
+		cipher_suites?:        [...string]
+		disabled_protocols?:   [...string]
 		min_protocol_version?: string
 		policy_name?:          string
 		policy_type?:          string
 	})
 
 	#ssl_profile: close({
-		ssl_policy?: matchN(1, [_#defs."/$defs/ssl_profile/$defs/ssl_policy", list.MaxItems(1) & [..._#defs."/$defs/ssl_profile/$defs/ssl_policy"]])
-		client_authentication_mode?: string
-		id?:                         string
-		name!:                       string
-		trusted_client_certificate_names?: [...string]
+		ssl_policy?: matchN(1, [
+			_#defs."/$defs/ssl_profile/$defs/ssl_policy",
+			list.MaxItems(1) & [..._#defs."/$defs/ssl_profile/$defs/ssl_policy"],
+		])
+		client_authentication_mode?:           string
+		id?:                                   string
+		name!:                                 string
+		trusted_client_certificate_names?:     [...string]
 		verify_client_certificate_issuer_dn?:  bool
 		verify_client_certificate_revocation?: string
 	})
@@ -294,7 +315,10 @@ azurerm_application_gateway: {
 	})
 
 	#url_path_map: close({
-		path_rule!: matchN(1, [_#defs."/$defs/url_path_map/$defs/path_rule", [_, ...] & [..._#defs."/$defs/url_path_map/$defs/path_rule"]])
+		path_rule!: matchN(1, [
+			_#defs."/$defs/url_path_map/$defs/path_rule",
+			list.MinItems(1) & [..._#defs."/$defs/url_path_map/$defs/path_rule"],
+		])
 		default_backend_address_pool_id?:     string
 		default_backend_address_pool_name?:   string
 		default_backend_http_settings_id?:    string
@@ -308,8 +332,14 @@ azurerm_application_gateway: {
 	})
 
 	#waf_configuration: close({
-		disabled_rule_group?: matchN(1, [_#defs."/$defs/waf_configuration/$defs/disabled_rule_group", [..._#defs."/$defs/waf_configuration/$defs/disabled_rule_group"]])
-		exclusion?: matchN(1, [_#defs."/$defs/waf_configuration/$defs/exclusion", [..._#defs."/$defs/waf_configuration/$defs/exclusion"]])
+		disabled_rule_group?: matchN(1, [
+			_#defs."/$defs/waf_configuration/$defs/disabled_rule_group",
+			[..._#defs."/$defs/waf_configuration/$defs/disabled_rule_group"],
+		])
+		exclusion?: matchN(1, [
+			_#defs."/$defs/waf_configuration/$defs/exclusion",
+			[..._#defs."/$defs/waf_configuration/$defs/exclusion"],
+		])
 		enabled!:                  bool
 		file_upload_limit_mb?:     number
 		firewall_mode!:            string
@@ -339,15 +369,27 @@ azurerm_application_gateway: {
 	})
 
 	_#defs: "/$defs/probe/$defs/match": close({
-		body?: string
+		body?:        string
 		status_code!: [...string]
 	})
 
 	_#defs: "/$defs/rewrite_rule_set/$defs/rewrite_rule": close({
-		condition?: matchN(1, [_#defs."/$defs/rewrite_rule_set/$defs/rewrite_rule/$defs/condition", [..._#defs."/$defs/rewrite_rule_set/$defs/rewrite_rule/$defs/condition"]])
-		request_header_configuration?: matchN(1, [_#defs."/$defs/rewrite_rule_set/$defs/rewrite_rule/$defs/request_header_configuration", [..._#defs."/$defs/rewrite_rule_set/$defs/rewrite_rule/$defs/request_header_configuration"]])
-		response_header_configuration?: matchN(1, [_#defs."/$defs/rewrite_rule_set/$defs/rewrite_rule/$defs/response_header_configuration", [..._#defs."/$defs/rewrite_rule_set/$defs/rewrite_rule/$defs/response_header_configuration"]])
-		url?: matchN(1, [_#defs."/$defs/rewrite_rule_set/$defs/rewrite_rule/$defs/url", list.MaxItems(1) & [..._#defs."/$defs/rewrite_rule_set/$defs/rewrite_rule/$defs/url"]])
+		condition?: matchN(1, [
+			_#defs."/$defs/rewrite_rule_set/$defs/rewrite_rule/$defs/condition",
+			[..._#defs."/$defs/rewrite_rule_set/$defs/rewrite_rule/$defs/condition"],
+		])
+		request_header_configuration?: matchN(1, [
+			_#defs."/$defs/rewrite_rule_set/$defs/rewrite_rule/$defs/request_header_configuration",
+			[..._#defs."/$defs/rewrite_rule_set/$defs/rewrite_rule/$defs/request_header_configuration"],
+		])
+		response_header_configuration?: matchN(1, [
+			_#defs."/$defs/rewrite_rule_set/$defs/rewrite_rule/$defs/response_header_configuration",
+			[..._#defs."/$defs/rewrite_rule_set/$defs/rewrite_rule/$defs/response_header_configuration"],
+		])
+		url?: matchN(1, [
+			_#defs."/$defs/rewrite_rule_set/$defs/rewrite_rule/$defs/url",
+			list.MaxItems(1) & [..._#defs."/$defs/rewrite_rule_set/$defs/rewrite_rule/$defs/url"],
+		])
 		name!:          string
 		rule_sequence!: number
 	})
@@ -377,22 +419,22 @@ azurerm_application_gateway: {
 	})
 
 	_#defs: "/$defs/ssl_profile/$defs/ssl_policy": close({
-		cipher_suites?: [...string]
-		disabled_protocols?: [...string]
+		cipher_suites?:        [...string]
+		disabled_protocols?:   [...string]
 		min_protocol_version?: string
 		policy_name?:          string
 		policy_type?:          string
 	})
 
 	_#defs: "/$defs/url_path_map/$defs/path_rule": close({
-		backend_address_pool_id?:    string
-		backend_address_pool_name?:  string
-		backend_http_settings_id?:   string
-		backend_http_settings_name?: string
-		firewall_policy_id?:         string
-		id?:                         string
-		name!:                       string
-		paths!: [...string]
+		backend_address_pool_id?:     string
+		backend_address_pool_name?:   string
+		backend_http_settings_id?:    string
+		backend_http_settings_name?:  string
+		firewall_policy_id?:          string
+		id?:                          string
+		name!:                        string
+		paths!:                       [...string]
 		redirect_configuration_id?:   string
 		redirect_configuration_name?: string
 		rewrite_rule_set_id?:         string
@@ -401,7 +443,7 @@ azurerm_application_gateway: {
 
 	_#defs: "/$defs/waf_configuration/$defs/disabled_rule_group": close({
 		rule_group_name!: string
-		rules?: [...number]
+		rules?:           [...number]
 	})
 
 	_#defs: "/$defs/waf_configuration/$defs/exclusion": close({

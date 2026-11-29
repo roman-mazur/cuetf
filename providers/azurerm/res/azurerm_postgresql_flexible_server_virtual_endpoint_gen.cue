@@ -7,16 +7,16 @@ azurerm_postgresql_flexible_server_virtual_endpoint: {
 		timeouts?: #timeouts
 		id?:       string
 
-		// The name of the Virtual Endpoint
+		// The name of the Virtual Endpoint.
 		name!: string
 
-		// The Resource ID of the *Replica* Postgres Flexible Server this should be associated with
+		// The Resource ID of the *Replica* Postgres Flexible Server this should be associated with.
 		replica_server_id!: string
 
-		// The Resource ID of the *Source* Postgres Flexible Server this should be associated with
+		// The Resource ID of the *Source* Postgres Flexible Server this should be associated with.
 		source_server_id!: string
 
-		// The type of Virtual Endpoint
+		// The type of Virtual Endpoint.
 		type!: string
 	})
 

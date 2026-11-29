@@ -6,8 +6,8 @@ azurerm_video_indexer_account: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_video_indexer_account")
 	close({
-		identity!: matchN(1, [#identity, list.MaxItems(1) & [_, ...] & [...#identity]])
-		storage!: matchN(1, [#storage, list.MaxItems(1) & [_, ...] & [...#storage]])
+		identity!:              matchN(1, [#identity, list.MaxItems(1) & list.MinItems(1) & [...#identity]])
+		storage!:               matchN(1, [#storage, list.MaxItems(1) & list.MinItems(1) & [...#storage]])
 		timeouts?:              #timeouts
 		id?:                    string
 		location!:              string

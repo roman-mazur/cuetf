@@ -4,7 +4,7 @@ azurerm_key_vault_managed_hardware_security_module_role_definition: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_key_vault_managed_hardware_security_module_role_definition")
 	close({
-		permission?: matchN(1, [#permission, [...#permission]])
+		permission?:          matchN(1, [#permission, [...#permission]])
 		timeouts?:            #timeouts
 		description?:         string
 		id?:                  string
@@ -16,9 +16,9 @@ azurerm_key_vault_managed_hardware_security_module_role_definition: {
 	})
 
 	#permission: close({
-		actions?: [...string]
-		data_actions?: [...string]
-		not_actions?: [...string]
+		actions?:          [...string]
+		data_actions?:     [...string]
+		not_actions?:      [...string]
 		not_data_actions?: [...string]
 	})
 

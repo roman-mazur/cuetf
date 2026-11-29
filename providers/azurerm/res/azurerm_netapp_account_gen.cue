@@ -6,8 +6,8 @@ azurerm_netapp_account: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_netapp_account")
 	close({
-		active_directory?: matchN(1, [#active_directory, list.MaxItems(1) & [...#active_directory]])
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		active_directory?:    matchN(1, [#active_directory, list.MaxItems(1) & [...#active_directory]])
+		identity?:            matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
 		timeouts?:            #timeouts
 		id?:                  string
 		location!:            string
@@ -17,23 +17,26 @@ azurerm_netapp_account: {
 	})
 
 	#active_directory: close({
-		ldap_search_scope?: matchN(1, [_#defs."/$defs/active_directory/$defs/ldap_search_scope", list.MaxItems(1) & [..._#defs."/$defs/active_directory/$defs/ldap_search_scope"]])
+		ldap_search_scope?: matchN(1, [
+			_#defs."/$defs/active_directory/$defs/ldap_search_scope",
+			list.MaxItems(1) & [..._#defs."/$defs/active_directory/$defs/ldap_search_scope"],
+		])
 
-		// Domain users to be added to the built-in Administrators active directory group.
+		// Domain users to be added to the built-in Administrators Active Directory group.
 		administrator_users?: [...string]
 
 		// If enabled, AES encryption will be enabled for SMB communication.
 		aes_encryption_enabled?: bool
 
-		// Domain users to be added to the built-in Backup Operators active directory group.
+		// Domain users to be added to the built-in Backup Operators Active Directory group.
 		backup_users?: [...string]
-		dns_servers!: [...string]
+		dns_servers!:  [...string]
 
-		// Specifies if traffic between the Domain Controller and SMB server is encrypted.
+		// Whether traffic between the Domain Controller and SMB server is encrypted.
 		domain_controller_connection_encryption_enabled?: bool
 		domain!:                                          string
 
-		// Name of the active directory machine. This optional parameter is used only
+		// Name of the Active Directory machine. This optional parameter is used only
 		// while creating kerberos volume.
 		kerberos_ad_name?: string
 
@@ -41,20 +44,19 @@ azurerm_netapp_account: {
 		// is used only while creating kerberos volume.
 		kerberos_kdc_ip?: string
 
-		// Specifies the preferred LDAP server IPs for the LDAP client.
+		// The preferred LDAP server IPs for the LDAP client.
 		ldap_client_preferred_servers?: [...string]
 
-		// Specifies whether or not the LDAP traffic needs to be secured via TLS.
+		// Whether or not the LDAP traffic needs to be secured via TLS.
 		ldap_over_tls_enabled?: bool
 
-		// Specifies whether or not the LDAP traffic needs to be signed.
+		// Whether or not the LDAP traffic needs to be signed.
 		ldap_signing_enabled?: bool
 
 		// If enabled, NFS client local users can also (in addition to LDAP users) access the NFS volumes.
 		local_nfs_users_with_ldap_allowed?: bool
 
-		// The Organizational Unit (OU) within the Windows Active Directory where
-		// machines will be created. If blank, defaults to 'CN=Computers'
+		// The Organizational Unit (OU) within the Windows Active Directory where machines will be created.
 		organizational_unit?: string
 
 		// Domain users to be given SeSecurityPrivilege privilege.
@@ -67,8 +69,7 @@ azurerm_netapp_account: {
 		server_root_ca_certificate?: string
 		password!:                   string
 
-		// The Active Directory site the service will limit Domain Controller discovery
-		// to. If blank, defaults to 'Default-First-Site-Name'
+		// The Active Directory site the service will limit Domain Controller discovery to.
 		site_name?:       string
 		smb_server_name!: string
 		username!:        string
@@ -89,14 +90,13 @@ azurerm_netapp_account: {
 	})
 
 	_#defs: "/$defs/active_directory/$defs/ldap_search_scope": close({
-		// Specifies the group DN, which overrides the base DN for group lookups.
+		// The group DN, which overrides the base DN for group lookups.
 		group_dn?: string
 
-		// Specifies the custom LDAP search filter to be used when looking up group
-		// membership from LDAP server.
+		// The custom LDAP search filter to be used when looking up group membership from LDAP server.
 		group_membership_filter?: string
 
-		// Specifies the user DN, which overrides the base DN for user lookups.
+		// The user DN, which overrides the base DN for user lookups.
 		user_dn?: string
 	})
 }

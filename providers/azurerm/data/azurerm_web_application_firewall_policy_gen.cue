@@ -12,7 +12,5 @@ azurerm_web_application_firewall_policy: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

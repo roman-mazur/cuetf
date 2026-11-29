@@ -14,7 +14,5 @@ azurerm_marketplace_agreement: {
 		publisher!:           string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

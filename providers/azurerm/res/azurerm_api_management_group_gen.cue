@@ -6,13 +6,24 @@ azurerm_api_management_group: {
 	close({
 		timeouts?:            #timeouts
 		api_management_name!: string
-		description?:         string
-		display_name!:        string
-		external_id?:         string
-		id?:                  string
-		name!:                string
-		resource_group_name!: string
+
+		// The description of this API Management Group.
+		description?: string
+
+		// The display name of this API Management Group.
+		display_name!: string
+
+		// The identifier of the external Group. For example, an Azure Active Directory
+		// group `aad://<tenant id>/groups/<group object id>`.
+		external_id?: string
+
+		// The name of the API Management Group.
+		name!: string
+		id?:   string
+
+		// The type of this API Management Group.
 		type?:                string
+		resource_group_name!: string
 	})
 
 	#timeouts: close({

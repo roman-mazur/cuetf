@@ -11,7 +11,5 @@ azurerm_eventgrid_domain_topic: {
 		resource_group_name!: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

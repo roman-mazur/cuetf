@@ -31,7 +31,5 @@ azurerm_virtual_desktop_host_pool: {
 		validate_environment?: bool
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }
