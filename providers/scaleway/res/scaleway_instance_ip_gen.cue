@@ -35,7 +35,5 @@ scaleway_instance_ip: {
 		zone?: string
 	})
 
-	#timeouts: close({
-		default?: string
-	})
+	#timeouts: close({default?: string})
 }

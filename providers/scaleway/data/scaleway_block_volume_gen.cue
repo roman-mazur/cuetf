@@ -13,6 +13,9 @@ scaleway_block_volume: {
 		// The maximum IO/s expected, must match available options
 		iops?: number
 
+		// UUID of the KMS key used to protect the volume's encryption
+		kms_key_id?: string
+
 		// The volume name
 		name?: string
 

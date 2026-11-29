@@ -48,10 +48,10 @@ scaleway_mongodb_instance: {
 		// Private network to expose your mongodb instance
 		private_network?: [...close({
 			dns_records?: [...string]
-			id?: string
-			ips?: [...string]
-			pn_id?: string
-			port?:  number
+			id?:          string
+			ips?:         [...string]
+			pn_id?:       string
+			port?:        number
 		})]
 
 		// The project_id you want to attach the resource to

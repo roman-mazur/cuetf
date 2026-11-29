@@ -7,7 +7,7 @@ scaleway_lb: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_lb")
 	close({
 		private_network?: matchN(1, [#private_network, list.MaxItems(8) & [...#private_network]])
-		timeouts?: #timeouts
+		timeouts?:        #timeouts
 
 		// Defines whether to automatically assign a flexible public IP to the load balancer
 		assign_flexible_ip?: bool

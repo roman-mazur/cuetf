@@ -7,9 +7,12 @@ scaleway_container_trigger: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_container_trigger")
 	close({
 		cron?: matchN(1, [#cron, list.MaxItems(1) & [...#cron]])
-		destination_config!: matchN(1, [#destination_config, list.MaxItems(1) & [_, ...] & [...#destination_config]])
-		nats?: matchN(1, [#nats, list.MaxItems(1) & [...#nats]])
-		sqs?: matchN(1, [#sqs, list.MaxItems(1) & [...#sqs]])
+		destination_config!: matchN(1, [
+			#destination_config,
+			list.MaxItems(1) & list.MinItems(1) & [...#destination_config],
+		])
+		nats?:     matchN(1, [#nats, list.MaxItems(1) & [...#nats]])
+		sqs?:      matchN(1, [#sqs, list.MaxItems(1) & [...#sqs]])
 		timeouts?: #timeouts
 
 		// The ID of the container to create a trigger for

@@ -12,7 +12,7 @@ scaleway_instance_server_type: {
 
 		// The specific capabilities of the server type
 		capabilities?: [...close({
-			boot_types?: [...string]
+			boot_types?:       [...string]
 			max_file_systems?: number
 		})]
 

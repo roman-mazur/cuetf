@@ -1,11 +1,13 @@
 package res
 
+import "list"
+
 scaleway_ipam_ip: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_ipam_ip")
 	close({
 		custom_resource?: matchN(1, [#custom_resource, [...#custom_resource]])
-		source!: matchN(1, [#source, [_, ...] & [...#source]])
+		source!:          matchN(1, [#source, list.MinItems(1) & [...#source]])
 
 		// Request a specific IP in the requested source pool
 		address?: string

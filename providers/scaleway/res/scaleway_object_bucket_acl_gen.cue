@@ -26,12 +26,21 @@ scaleway_object_bucket_acl: {
 	})
 
 	#access_control_policy: close({
-		grant?: matchN(1, [_#defs."/$defs/access_control_policy/$defs/grant", [..._#defs."/$defs/access_control_policy/$defs/grant"]])
-		owner!: matchN(1, [_#defs."/$defs/access_control_policy/$defs/owner", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/access_control_policy/$defs/owner"]])
+		grant?: matchN(1, [
+			_#defs."/$defs/access_control_policy/$defs/grant",
+			[..._#defs."/$defs/access_control_policy/$defs/grant"],
+		])
+		owner!: matchN(1, [
+			_#defs."/$defs/access_control_policy/$defs/owner",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/access_control_policy/$defs/owner"],
+		])
 	})
 
 	_#defs: "/$defs/access_control_policy/$defs/grant": close({
-		grantee?: matchN(1, [_#defs."/$defs/access_control_policy/$defs/grant/$defs/grantee", list.MaxItems(1) & [..._#defs."/$defs/access_control_policy/$defs/grant/$defs/grantee"]])
+		grantee?: matchN(1, [
+			_#defs."/$defs/access_control_policy/$defs/grant/$defs/grantee",
+			list.MaxItems(1) & [..._#defs."/$defs/access_control_policy/$defs/grant/$defs/grantee"],
+		])
 
 		// Logging permissions assigned to the grantee for the bucket.
 		permission!: string

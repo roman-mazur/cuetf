@@ -5,8 +5,8 @@ scaleway_instance_private_nic: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_instance_private_nic")
 	close({
 		private_ips?: matchN(1, [#private_ips, [...#private_ips]])
-		timeouts?: #timeouts
-		id?:       string
+		timeouts?:    #timeouts
+		id?:          string
 
 		// IPAM IDs of a pre-reserved IP addresses to assign to the Instance in the
 		// requested private network

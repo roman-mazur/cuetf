@@ -14,7 +14,5 @@ scaleway_availability_zones: {
 		zones?: [...string]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

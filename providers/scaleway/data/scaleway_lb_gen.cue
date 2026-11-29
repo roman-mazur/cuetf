@@ -48,12 +48,12 @@ scaleway_lb: {
 
 		// List of private network to connect with your load balancer
 		private_network?: [...close({
-			dhcp_config?: bool
-			ipam_ids?: [...string]
+			dhcp_config?:        bool
+			ipam_ids?:           [...string]
 			private_network_id?: string
-			static_config?: [...string]
-			status?: string
-			zone?:   string
+			static_config?:      [...string]
+			status?:             string
+			zone?:               string
 		})]
 
 		// The project_id you want to attach the resource to

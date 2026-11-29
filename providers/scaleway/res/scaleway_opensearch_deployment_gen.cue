@@ -7,8 +7,8 @@ scaleway_opensearch_deployment: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_opensearch_deployment")
 	close({
 		private_network?: matchN(1, [#private_network, list.MaxItems(1) & [...#private_network]])
-		timeouts?: #timeouts
-		volume?: matchN(1, [#volume, list.MaxItems(1) & [...#volume]])
+		timeouts?:        #timeouts
+		volume?:          matchN(1, [#volume, list.MaxItems(1) & [...#volume]])
 
 		// Date and time of deployment creation (RFC 3339 format)
 		created_at?: string

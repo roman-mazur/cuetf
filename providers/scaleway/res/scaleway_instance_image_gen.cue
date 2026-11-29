@@ -14,8 +14,8 @@ scaleway_instance_image: {
 			id?:   string
 			name?: string
 			server?: [string]: string
-			size?: number
-			tags?: [...string]
+			size?:        number
+			tags?:        [...string]
 			volume_type?: string
 		})]
 

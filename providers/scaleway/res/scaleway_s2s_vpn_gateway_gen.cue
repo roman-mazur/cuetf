@@ -5,7 +5,7 @@ scaleway_s2s_vpn_gateway: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_s2s_vpn_gateway")
 	close({
 		public_config?: matchN(1, [#public_config, [...#public_config]])
-		timeouts?: #timeouts
+		timeouts?:      #timeouts
 
 		// The AS Number of the vpn gateway
 		asn?: number

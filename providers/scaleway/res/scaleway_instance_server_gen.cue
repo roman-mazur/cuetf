@@ -6,12 +6,12 @@ scaleway_instance_server: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_instance_server")
 	close({
-		filesystems?: matchN(1, [#filesystems, [...#filesystems]])
-		private_ips?: matchN(1, [#private_ips, [...#private_ips]])
+		filesystems?:     matchN(1, [#filesystems, [...#filesystems]])
+		private_ips?:     matchN(1, [#private_ips, [...#private_ips]])
 		private_network?: matchN(1, [#private_network, list.MaxItems(8) & [...#private_network]])
-		public_ips?: matchN(1, [#public_ips, [...#public_ips]])
-		root_volume?: matchN(1, [#root_volume, list.MaxItems(1) & [...#root_volume]])
-		timeouts?: #timeouts
+		public_ips?:      matchN(1, [#public_ips, [...#public_ips]])
+		root_volume?:     matchN(1, [#root_volume, list.MaxItems(1) & [...#root_volume]])
+		timeouts?:        #timeouts
 
 		// The additional volumes attached to the server
 		additional_volume_ids?: [...string]
@@ -61,6 +61,9 @@ scaleway_instance_server: {
 
 		// The security group the server is attached to
 		security_group_id?: string
+
+		// The Scaleway Resource Name (SRN) of the server
+		srn?: string
 
 		// The state of the server should be: started, stopped, standby
 		state?: string

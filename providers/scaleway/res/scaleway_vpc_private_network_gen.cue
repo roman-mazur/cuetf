@@ -6,7 +6,7 @@ scaleway_vpc_private_network: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_vpc_private_network")
 	close({
-		ipv4_subnet?: matchN(1, [#ipv4_subnet, list.MaxItems(1) & [...#ipv4_subnet]])
+		ipv4_subnet?:  matchN(1, [#ipv4_subnet, list.MaxItems(1) & [...#ipv4_subnet]])
 		ipv6_subnets?: matchN(1, [#ipv6_subnets, [...#ipv6_subnets]])
 
 		// The date and time of the creation of the private network

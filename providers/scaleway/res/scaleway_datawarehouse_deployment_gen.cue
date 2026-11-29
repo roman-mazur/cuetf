@@ -7,8 +7,8 @@ scaleway_datawarehouse_deployment: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_datawarehouse_deployment")
 	close({
 		private_network?: matchN(1, [#private_network, list.MaxItems(1) & [...#private_network]])
-		public_network?: matchN(1, [#public_network, list.MaxItems(1) & [...#public_network]])
-		timeouts?: #timeouts
+		public_network?:  matchN(1, [#public_network, list.MaxItems(1) & [...#public_network]])
+		timeouts?:        #timeouts
 
 		// Maximum CPU count
 		cpu_max!: number

@@ -6,7 +6,7 @@ scaleway_cockpit_token: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_cockpit_token")
 	close({
-		scopes?: matchN(1, [#scopes, list.MaxItems(1) & [...#scopes]])
+		scopes?:   matchN(1, [#scopes, list.MaxItems(1) & [...#scopes]])
 		timeouts?: #timeouts
 
 		// The date and time of the creation of the Cockpit Token (Format ISO 8601)

@@ -25,7 +25,7 @@ scaleway_autoscaling_instance_group: {
 
 		// The specification of the Load Balancer to link to the Instance group
 		load_balancer?: [...close({
-			backend_ids?: [...string]
+			backend_ids?:        [...string]
 			id?:                 string
 			private_network_id?: string
 		})]

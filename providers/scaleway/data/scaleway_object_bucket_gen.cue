@@ -15,7 +15,7 @@ scaleway_object_bucket: {
 			allowed_headers?: [...string]
 			allowed_methods?: [...string]
 			allowed_origins?: [...string]
-			expose_headers?: [...string]
+			expose_headers?:  [...string]
 			max_age_seconds?: number
 		})]
 
@@ -73,8 +73,6 @@ scaleway_object_bucket: {
 		tags?: [string]: string
 
 		// Allow multiple versions of an object in the same bucket
-		versioning?: [...close({
-			enabled?: bool
-		})]
+		versioning?: [...close({enabled?: bool})]
 	})
 }

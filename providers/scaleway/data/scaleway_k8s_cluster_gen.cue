@@ -50,7 +50,7 @@ scaleway_k8s_cluster: {
 
 		// The list of feature gates to enable on the cluster
 		feature_gates?: [...string]
-		id?: string
+		id?:            string
 
 		// The kubeconfig configuration file of the Kubernetes cluster
 		kubeconfig?: [...close({
@@ -65,11 +65,11 @@ scaleway_k8s_cluster: {
 
 		// The OpenID Connect configuration of the cluster
 		open_id_connect_config?: [...close({
-			client_id?: string
-			groups_claim?: [...string]
-			groups_prefix?: string
-			issuer_url?:    string
-			required_claim?: [...string]
+			client_id?:       string
+			groups_claim?:    [...string]
+			groups_prefix?:   string
+			issuer_url?:      string
+			required_claim?:  [...string]
 			username_claim?:  string
 			username_prefix?: string
 		})]

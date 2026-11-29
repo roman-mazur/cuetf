@@ -6,11 +6,11 @@ scaleway_rdb_instance: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_rdb_instance")
 	close({
-		load_balancer?: matchN(1, [#load_balancer, list.MaxItems(1) & [...#load_balancer]])
-		logs_policy?: matchN(1, [#logs_policy, list.MaxItems(1) & [...#logs_policy]])
-		private_ip?: matchN(1, [#private_ip, [...#private_ip]])
+		load_balancer?:   matchN(1, [#load_balancer, list.MaxItems(1) & [...#load_balancer]])
+		logs_policy?:     matchN(1, [#logs_policy, list.MaxItems(1) & [...#logs_policy]])
+		private_ip?:      matchN(1, [#private_ip, [...#private_ip]])
 		private_network?: matchN(1, [#private_network, list.MaxItems(1) & [...#private_network]])
-		timeouts?: #timeouts
+		timeouts?:        #timeouts
 
 		// Boolean to store logical backups in the same region as the database instance
 		backup_same_region?: bool

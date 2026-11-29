@@ -6,10 +6,10 @@ scaleway_object_bucket: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_object_bucket")
 	close({
-		cors_rule?: matchN(1, [#cors_rule, [...#cors_rule]])
+		cors_rule?:      matchN(1, [#cors_rule, [...#cors_rule]])
 		lifecycle_rule?: matchN(1, [#lifecycle_rule, [...#lifecycle_rule]])
-		timeouts?: #timeouts
-		versioning?: matchN(1, [#versioning, list.MaxItems(1) & [...#versioning]])
+		timeouts?:       #timeouts
+		versioning?:     matchN(1, [#versioning, list.MaxItems(1) & [...#versioning]])
 
 		// API URL of the bucket
 		api_endpoint?: string
@@ -55,10 +55,22 @@ scaleway_object_bucket: {
 	})
 
 	#lifecycle_rule: close({
-		expiration?: matchN(1, [_#defs."/$defs/lifecycle_rule/$defs/expiration", list.MaxItems(1) & [..._#defs."/$defs/lifecycle_rule/$defs/expiration"]])
-		noncurrent_version_expiration?: matchN(1, [_#defs."/$defs/lifecycle_rule/$defs/noncurrent_version_expiration", list.MaxItems(1) & [..._#defs."/$defs/lifecycle_rule/$defs/noncurrent_version_expiration"]])
-		noncurrent_version_transition?: matchN(1, [_#defs."/$defs/lifecycle_rule/$defs/noncurrent_version_transition", [..._#defs."/$defs/lifecycle_rule/$defs/noncurrent_version_transition"]])
-		transition?: matchN(1, [_#defs."/$defs/lifecycle_rule/$defs/transition", [..._#defs."/$defs/lifecycle_rule/$defs/transition"]])
+		expiration?: matchN(1, [
+			_#defs."/$defs/lifecycle_rule/$defs/expiration",
+			list.MaxItems(1) & [..._#defs."/$defs/lifecycle_rule/$defs/expiration"],
+		])
+		noncurrent_version_expiration?: matchN(1, [
+			_#defs."/$defs/lifecycle_rule/$defs/noncurrent_version_expiration",
+			list.MaxItems(1) & [..._#defs."/$defs/lifecycle_rule/$defs/noncurrent_version_expiration"],
+		])
+		noncurrent_version_transition?: matchN(1, [
+			_#defs."/$defs/lifecycle_rule/$defs/noncurrent_version_transition",
+			[..._#defs."/$defs/lifecycle_rule/$defs/noncurrent_version_transition"],
+		])
+		transition?: matchN(1, [
+			_#defs."/$defs/lifecycle_rule/$defs/transition",
+			[..._#defs."/$defs/lifecycle_rule/$defs/transition"],
+		])
 
 		// Specifies the number of days after initiating a multipart upload when the
 		// multipart upload must be completed
@@ -83,9 +95,7 @@ scaleway_object_bucket: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		default?: string
-	})
+	#timeouts: close({default?: string})
 
 	#versioning: close({
 		// Enable versioning. Once you version-enable a bucket, it can never return to an unversioned state

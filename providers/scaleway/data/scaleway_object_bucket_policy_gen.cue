@@ -6,12 +6,14 @@ scaleway_object_bucket_policy: {
 	close({
 		// The bucket's name or regional ID.
 		bucket!: string
-		id?:     string
+
+		// The regional ID of the bucket policy, in the `{region}/{bucket}` format.
+		id?: string
 
 		// The text of the policy.
 		policy?: string
 
-		// The project_id you want to attach the resource to
+		// The project ID the bucket belongs to.
 		project_id?: string
 
 		// The region you want to attach the resource to

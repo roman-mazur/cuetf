@@ -6,10 +6,10 @@ scaleway_rdb_read_replica: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_rdb_read_replica")
 	close({
-		direct_access?: matchN(1, [#direct_access, list.MaxItems(1) & [...#direct_access]])
+		direct_access?:   matchN(1, [#direct_access, list.MaxItems(1) & [...#direct_access]])
 		private_network?: matchN(1, [#private_network, list.MaxItems(1) & [...#private_network]])
-		timeouts?: #timeouts
-		id?:       string
+		timeouts?:        #timeouts
+		id?:              string
 
 		// Id of the rdb instance to replicate
 		instance_id!: string

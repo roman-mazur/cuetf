@@ -7,8 +7,8 @@ scaleway_lb_certificate: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_lb_certificate")
 	close({
 		custom_certificate?: matchN(1, [#custom_certificate, list.MaxItems(1) & [...#custom_certificate]])
-		letsencrypt?: matchN(1, [#letsencrypt, list.MaxItems(1) & [...#letsencrypt]])
-		timeouts?: #timeouts
+		letsencrypt?:        matchN(1, [#letsencrypt, list.MaxItems(1) & [...#letsencrypt]])
+		timeouts?:           #timeouts
 
 		// The main domain name of the certificate
 		common_name?: string

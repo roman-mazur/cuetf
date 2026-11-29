@@ -6,7 +6,7 @@ scaleway_iot_device: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_iot_device")
 	close({
-		certificate?: matchN(1, [#certificate, list.MaxItems(1) & [...#certificate]])
+		certificate?:     matchN(1, [#certificate, list.MaxItems(1) & [...#certificate]])
 		message_filters?: matchN(1, [#message_filters, list.MaxItems(1) & [...#message_filters]])
 
 		// Allow plain and server-authenticated SSL connections in addition to mutually-authenticated ones
@@ -53,8 +53,14 @@ scaleway_iot_device: {
 	})
 
 	#message_filters: close({
-		publish?: matchN(1, [_#defs."/$defs/message_filters/$defs/publish", list.MaxItems(1) & [..._#defs."/$defs/message_filters/$defs/publish"]])
-		subscribe?: matchN(1, [_#defs."/$defs/message_filters/$defs/subscribe", list.MaxItems(1) & [..._#defs."/$defs/message_filters/$defs/subscribe"]])
+		publish?: matchN(1, [
+			_#defs."/$defs/message_filters/$defs/publish",
+			list.MaxItems(1) & [..._#defs."/$defs/message_filters/$defs/publish"],
+		])
+		subscribe?: matchN(1, [
+			_#defs."/$defs/message_filters/$defs/subscribe",
+			list.MaxItems(1) & [..._#defs."/$defs/message_filters/$defs/subscribe"],
+		])
 	})
 
 	_#defs: "/$defs/message_filters/$defs/publish": close({

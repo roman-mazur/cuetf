@@ -1,12 +1,14 @@
 package res
 
+import "list"
+
 scaleway_rdb_acl: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_rdb_acl")
 	close({
-		acl_rules!: matchN(1, [#acl_rules, [_, ...] & [...#acl_rules]])
-		timeouts?: #timeouts
-		id?:       string
+		acl_rules!: matchN(1, [#acl_rules, list.MinItems(1) & [...#acl_rules]])
+		timeouts?:  #timeouts
+		id?:        string
 
 		// Instance on which the ACL is applied
 		instance_id!: string

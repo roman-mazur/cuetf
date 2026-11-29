@@ -6,7 +6,7 @@ scaleway_instance_snapshot: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_instance_snapshot")
 	close({
-		import?: matchN(1, [#import, list.MaxItems(1) & [...#import]])
+		import?:   matchN(1, [#import, list.MaxItems(1) & [...#import]])
 		timeouts?: #timeouts
 
 		// The date and time of the creation of the snapshot
@@ -24,6 +24,9 @@ scaleway_instance_snapshot: {
 
 		// The size of the snapshot in gigabyte
 		size_in_gb?: number
+
+		// The Scaleway Resource Name (SRN) of the snapshot
+		srn?: string
 
 		// The tags associated with the snapshot
 		tags?: [...string]

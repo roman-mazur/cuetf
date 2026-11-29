@@ -20,8 +20,8 @@ scaleway_lb_ips: {
 			organization_id?: string
 			project_id?:      string
 			reverse?:         string
-			tags?: [...string]
-			zone?: string
+			tags?:            [...string]
+			zone?:            string
 		})]
 
 		// The organization_id you want to attach the resource to

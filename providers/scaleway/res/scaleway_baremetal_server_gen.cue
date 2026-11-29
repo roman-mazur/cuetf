@@ -4,10 +4,10 @@ scaleway_baremetal_server: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_baremetal_server")
 	close({
-		options?: matchN(1, [#options, [...#options]])
-		private_ips?: matchN(1, [#private_ips, [...#private_ips]])
+		options?:         matchN(1, [#options, [...#options]])
+		private_ips?:     matchN(1, [#private_ips, [...#private_ips]])
 		private_network?: matchN(1, [#private_network, [...#private_network]])
-		timeouts?: #timeouts
+		timeouts?:        #timeouts
 
 		// Configuration data to pass to cloud-init such as a YAML cloud config data or a user-data script
 		cloud_init?: string

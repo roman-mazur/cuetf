@@ -6,7 +6,7 @@ scaleway_object_bucket_lock_configuration: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_object_bucket_lock_configuration")
 	close({
-		rule!: matchN(1, [#rule, list.MaxItems(1) & [_, ...] & [...#rule]])
+		rule!: matchN(1, [#rule, list.MaxItems(1) & list.MinItems(1) & [...#rule]])
 
 		// The bucket's name or regional ID.
 		bucket!: string
@@ -20,7 +20,10 @@ scaleway_object_bucket_lock_configuration: {
 	})
 
 	#rule: close({
-		default_retention!: matchN(1, [_#defs."/$defs/rule/$defs/default_retention", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/rule/$defs/default_retention"]])
+		default_retention!: matchN(1, [
+			_#defs."/$defs/rule/$defs/default_retention",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/rule/$defs/default_retention"],
+		])
 	})
 
 	_#defs: "/$defs/rule/$defs/default_retention": close({

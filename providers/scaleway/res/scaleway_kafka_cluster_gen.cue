@@ -7,7 +7,7 @@ scaleway_kafka_cluster: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_kafka_cluster")
 	close({
 		private_network?: matchN(1, [#private_network, list.MaxItems(1) & [...#private_network]])
-		timeouts?: #timeouts
+		timeouts?:        #timeouts
 
 		// Date and time of cluster creation (RFC 3339 format)
 		created_at?: string
@@ -38,8 +38,8 @@ scaleway_kafka_cluster: {
 		// Public endpoint configuration
 		public_network?: [...close({
 			dns_records?: [...string]
-			id?:   string
-			port?: number
+			id?:          string
+			port?:        number
 		})]
 
 		// The region you want to attach the resource to

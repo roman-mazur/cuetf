@@ -29,7 +29,10 @@ scaleway_edge_services_route_stage: {
 	})
 
 	#rule: close({
-		rule_http_match?: matchN(1, [_#defs."/$defs/rule/$defs/rule_http_match", list.MaxItems(1) & [..._#defs."/$defs/rule/$defs/rule_http_match"]])
+		rule_http_match?: matchN(1, [
+			_#defs."/$defs/rule/$defs/rule_http_match",
+			list.MaxItems(1) & [..._#defs."/$defs/rule/$defs/rule_http_match"],
+		])
 
 		// ID of the backend stage that requests matching the rule should be forwarded to
 		backend_stage_id?: string
@@ -39,8 +42,14 @@ scaleway_edge_services_route_stage: {
 	})
 
 	_#defs: "/$defs/rule/$defs/rule_http_match": close({
-		host_filter?: matchN(1, [_#defs."/$defs/rule/$defs/rule_http_match/$defs/host_filter", list.MaxItems(1) & [..._#defs."/$defs/rule/$defs/rule_http_match/$defs/host_filter"]])
-		path_filter?: matchN(1, [_#defs."/$defs/rule/$defs/rule_http_match/$defs/path_filter", list.MaxItems(1) & [..._#defs."/$defs/rule/$defs/rule_http_match/$defs/path_filter"]])
+		host_filter?: matchN(1, [
+			_#defs."/$defs/rule/$defs/rule_http_match/$defs/host_filter",
+			list.MaxItems(1) & [..._#defs."/$defs/rule/$defs/rule_http_match/$defs/host_filter"],
+		])
+		path_filter?: matchN(1, [
+			_#defs."/$defs/rule/$defs/rule_http_match/$defs/path_filter",
+			list.MaxItems(1) & [..._#defs."/$defs/rule/$defs/rule_http_match/$defs/path_filter"],
+		])
 
 		// HTTP methods to filter for. A request using any of these methods will be
 		// considered to match the rule. Possible values are `get`, `post`, `put`,

@@ -34,10 +34,10 @@ scaleway_iam_policy: {
 
 		// Rules of the policy to create
 		rule?: [...close({
-			condition?:       string
-			organization_id?: string
+			condition?:            string
+			organization_id?:      string
 			permission_set_names?: [...string]
-			project_ids?: [...string]
+			project_ids?:          [...string]
 		})]
 
 		// The Scaleway Resource Name (SRN) of the policy

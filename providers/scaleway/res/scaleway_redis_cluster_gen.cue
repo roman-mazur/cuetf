@@ -6,11 +6,11 @@ scaleway_redis_cluster: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_redis_cluster")
 	close({
-		acl?: matchN(1, [#acl, [...#acl]])
-		private_ips?: matchN(1, [#private_ips, [...#private_ips]])
+		acl?:             matchN(1, [#acl, [...#acl]])
+		private_ips?:     matchN(1, [#private_ips, [...#private_ips]])
 		private_network?: matchN(1, [#private_network, [...#private_network]])
-		public_network?: matchN(1, [#public_network, list.MaxItems(1) & [...#public_network]])
-		timeouts?: #timeouts
+		public_network?:  matchN(1, [#public_network, list.MaxItems(1) & [...#public_network]])
+		timeouts?:        #timeouts
 
 		// public TLS certificate used by redis cluster, empty if tls is disabled
 		certificate?: string

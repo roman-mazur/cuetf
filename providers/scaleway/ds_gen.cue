@@ -46,6 +46,8 @@ import (
 	_#ds: "\(#scalewayPrefix)_container_namespace": close({data.scaleway_container_namespace & cuetf.MetaArgs})
 	_#ds: "\(#scalewayPrefix)_datalab": close({data.scaleway_datalab & cuetf.MetaArgs})
 	_#ds: "\(#scalewayPrefix)_datalabs": close({data.scaleway_datalabs & cuetf.MetaArgs})
+	_#ds: "\(#scalewayPrefix)_dataorchestrator_workflow": close({data.scaleway_dataorchestrator_workflow & cuetf.MetaArgs})
+	_#ds: "\(#scalewayPrefix)_dataorchestrator_workflow_run": close({data.scaleway_dataorchestrator_workflow_run & cuetf.MetaArgs})
 	_#ds: "\(#scalewayPrefix)_domain_record": close({data.scaleway_domain_record & cuetf.MetaArgs})
 	_#ds: "\(#scalewayPrefix)_domain_registration": close({data.scaleway_domain_registration & cuetf.MetaArgs})
 	_#ds: "\(#scalewayPrefix)_domain_zone": close({data.scaleway_domain_zone & cuetf.MetaArgs})

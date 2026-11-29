@@ -33,9 +33,9 @@ scaleway_kafka_cluster: {
 		// Private network to expose your Kafka cluster
 		private_network?: [...close({
 			dns_records?: [...string]
-			id?:    string
-			pn_id?: string
-			port?:  number
+			id?:          string
+			pn_id?:       string
+			port?:        number
 		})]
 
 		// The project_id you want to attach the resource to
@@ -44,8 +44,8 @@ scaleway_kafka_cluster: {
 		// Public endpoint configuration
 		public_network?: [...close({
 			dns_records?: [...string]
-			id?:   string
-			port?: number
+			id?:          string
+			port?:        number
 		})]
 
 		// The region you want to attach the resource to

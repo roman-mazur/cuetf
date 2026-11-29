@@ -6,10 +6,10 @@ scaleway_k8s_cluster: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_k8s_cluster")
 	close({
-		auto_upgrade?: matchN(1, [#auto_upgrade, list.MaxItems(1) & [...#auto_upgrade]])
-		autoscaler_config?: matchN(1, [#autoscaler_config, list.MaxItems(1) & [...#autoscaler_config]])
+		auto_upgrade?:           matchN(1, [#auto_upgrade, list.MaxItems(1) & [...#auto_upgrade]])
+		autoscaler_config?:      matchN(1, [#autoscaler_config, list.MaxItems(1) & [...#autoscaler_config]])
 		open_id_connect_config?: matchN(1, [#open_id_connect_config, list.MaxItems(1) & [...#open_id_connect_config]])
-		timeouts?: #timeouts
+		timeouts?:               #timeouts
 
 		// The list of admission plugins to enable on the cluster
 		admission_plugins?: [...string]
@@ -35,7 +35,7 @@ scaleway_k8s_cluster: {
 
 		// The list of feature gates to enable on the cluster
 		feature_gates?: [...string]
-		id?: string
+		id?:            string
 
 		// The kubeconfig configuration file of the Kubernetes cluster
 		kubeconfig?: [...close({

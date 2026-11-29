@@ -6,7 +6,7 @@ scaleway_lb_frontend: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_lb_frontend")
 	close({
-		acl?: matchN(1, [#acl, [...#acl]])
+		acl?:      matchN(1, [#acl, [...#acl]])
 		timeouts?: #timeouts
 
 		// The load-balancer backend ID
@@ -51,8 +51,14 @@ scaleway_lb_frontend: {
 	})
 
 	#acl: close({
-		action!: matchN(1, [_#defs."/$defs/acl/$defs/action", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/acl/$defs/action"]])
-		match!: matchN(1, [_#defs."/$defs/acl/$defs/match", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/acl/$defs/match"]])
+		action!: matchN(1, [
+			_#defs."/$defs/acl/$defs/action",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/acl/$defs/action"],
+		])
+		match!: matchN(1, [
+			_#defs."/$defs/acl/$defs/match",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/acl/$defs/match"],
+		])
 
 		// IsDate and time of ACL's creation (RFC 3339 format)
 		created_at?: string
@@ -75,7 +81,10 @@ scaleway_lb_frontend: {
 	})
 
 	_#defs: "/$defs/acl/$defs/action": close({
-		redirect?: matchN(1, [_#defs."/$defs/acl/$defs/action/$defs/redirect", [..._#defs."/$defs/acl/$defs/action/$defs/redirect"]])
+		redirect?: matchN(1, [
+			_#defs."/$defs/acl/$defs/action/$defs/redirect",
+			[..._#defs."/$defs/acl/$defs/action/$defs/redirect"],
+		])
 
 		// The action type
 		type!: string

@@ -42,9 +42,9 @@ scaleway_instance_servers: {
 			})]
 			security_group_id?: string
 			state?:             string
-			tags?: [...string]
-			type?: string
-			zone?: string
+			tags?:              [...string]
+			type?:              string
+			zone?:              string
 		})]
 
 		// Servers with these exact tags are listed.

@@ -7,9 +7,9 @@ scaleway_inference_deployment: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_inference_deployment")
 	close({
 		private_endpoint?: matchN(1, [#private_endpoint, list.MaxItems(1) & [...#private_endpoint]])
-		private_ip?: matchN(1, [#private_ip, [...#private_ip]])
-		public_endpoint?: matchN(1, [#public_endpoint, list.MaxItems(1) & [...#public_endpoint]])
-		timeouts?: #timeouts
+		private_ip?:       matchN(1, [#private_ip, [...#private_ip]])
+		public_endpoint?:  matchN(1, [#public_endpoint, list.MaxItems(1) & [...#public_endpoint]])
+		timeouts?:         #timeouts
 
 		// Whether or not the deployment is accepting eula
 		accept_eula?: bool

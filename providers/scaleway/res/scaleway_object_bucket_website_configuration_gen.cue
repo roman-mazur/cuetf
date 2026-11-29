@@ -7,7 +7,7 @@ scaleway_object_bucket_website_configuration: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_object_bucket_website_configuration")
 	close({
 		error_document?: matchN(1, [#error_document, list.MaxItems(1) & [...#error_document]])
-		index_document!: matchN(1, [#index_document, list.MaxItems(1) & [_, ...] & [...#index_document]])
+		index_document!: matchN(1, [#index_document, list.MaxItems(1) & list.MinItems(1) & [...#index_document]])
 
 		// The bucket's name or regional ID.
 		bucket!: string

@@ -19,7 +19,7 @@ scaleway_flexible_ip_mac_address: {
 		//
 		// **NOTE** : The flexible IPs need to be attached to the same server for the operation to work.
 		flexible_ip_ids_to_duplicate?: [...string]
-		id?: string
+		id?:                           string
 
 		// Virtual MAC status
 		status?: string

@@ -65,7 +65,5 @@ scaleway_iot_hub: {
 		updated_at?: string
 	})
 
-	#timeouts: close({
-		default?: string
-	})
+	#timeouts: close({default?: string})
 }

@@ -39,9 +39,7 @@ scaleway_opensearch_deployment: {
 		password?: string
 
 		// Private network configuration
-		private_network?: [...close({
-			private_network_id?: string
-		})]
+		private_network?: [...close({private_network_id?: string})]
 
 		// The project_id you want to attach the resource to
 		project_id?: string
