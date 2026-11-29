@@ -28,6 +28,9 @@ scaleway_instance_volume: {
 		// The size of the volume in gigabyte
 		size_in_gb?: number
 
+		// The Scaleway Resource Name (SRN) of the volume
+		srn?: string
+
 		// The tags associated with the volume
 		tags?: [...string]
 

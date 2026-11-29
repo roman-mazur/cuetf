@@ -7,8 +7,8 @@ scaleway_cockpit_exporter: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_cockpit_exporter")
 	close({
 		datadog_destination?: matchN(1, [#datadog_destination, list.MaxItems(1) & [...#datadog_destination]])
-		otlp_destination?: matchN(1, [#otlp_destination, list.MaxItems(1) & [...#otlp_destination]])
-		timeouts?: #timeouts
+		otlp_destination?:    matchN(1, [#otlp_destination, list.MaxItems(1) & [...#otlp_destination]])
+		timeouts?:            #timeouts
 
 		// Date and time of the creation of the data export (RFC 3339 format)
 		created_at?: string
@@ -22,7 +22,7 @@ scaleway_cockpit_exporter: {
 		// List of Scaleway products to export. Use ["all"] to export all products. Use
 		// scaleway_cockpit_products data source for valid product names.
 		exported_products?: [...string]
-		id?: string
+		id?:                string
 
 		// Name of the data export
 		name!: string

@@ -7,7 +7,7 @@ scaleway_mnq_sqs_queue: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_mnq_sqs_queue")
 	close({
 		dead_letter_queue?: matchN(1, [#dead_letter_queue, list.MaxItems(1) & [...#dead_letter_queue]])
-		timeouts?: #timeouts
+		timeouts?:          #timeouts
 
 		// SQS access key
 		access_key!: string

@@ -6,10 +6,10 @@ scaleway_mongodb_instance: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_mongodb_instance")
 	close({
-		private_ip?: matchN(1, [#private_ip, [...#private_ip]])
+		private_ip?:      matchN(1, [#private_ip, [...#private_ip]])
 		private_network?: matchN(1, [#private_network, list.MaxItems(1) & [...#private_network]])
-		public_network?: matchN(1, [#public_network, list.MaxItems(1) & [...#public_network]])
-		timeouts?: #timeouts
+		public_network?:  matchN(1, [#public_network, list.MaxItems(1) & [...#public_network]])
+		timeouts?:        #timeouts
 
 		// The date and time of the creation of the MongoDB instance
 		created_at?: string

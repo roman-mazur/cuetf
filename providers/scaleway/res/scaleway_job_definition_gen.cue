@@ -6,8 +6,8 @@ scaleway_job_definition: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_job_definition")
 	close({
-		cron?: matchN(1, [#cron, list.MaxItems(1) & [...#cron]])
-		retry_policy?: matchN(1, [#retry_policy, list.MaxItems(1) & [...#retry_policy]])
+		cron?:             matchN(1, [#cron, list.MaxItems(1) & [...#cron]])
+		retry_policy?:     matchN(1, [#retry_policy, list.MaxItems(1) & [...#retry_policy]])
 		secret_reference?: matchN(1, [#secret_reference, [...#secret_reference]])
 
 		// Job arguments in list format. Overrides the default arguments defined in the job image.

@@ -4,10 +4,10 @@ scaleway_instance_security_group_rules: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_instance_security_group_rules")
 	close({
-		inbound_rule?: matchN(1, [#inbound_rule, [...#inbound_rule]])
+		inbound_rule?:  matchN(1, [#inbound_rule, [...#inbound_rule]])
 		outbound_rule?: matchN(1, [#outbound_rule, [...#outbound_rule]])
-		timeouts?: #timeouts
-		id?:       string
+		timeouts?:      #timeouts
+		id?:            string
 
 		// The security group associated with this volume
 		security_group_id!: string
@@ -47,7 +47,5 @@ scaleway_instance_security_group_rules: {
 		protocol?: string
 	})
 
-	#timeouts: close({
-		default?: string
-	})
+	#timeouts: close({default?: string})
 }

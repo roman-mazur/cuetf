@@ -9,7 +9,7 @@ scaleway_k8s_version: {
 
 		// The list of supported feature gates for this version
 		available_feature_gates?: [...string]
-		id?: string
+		id?:                      string
 
 		// The name of the version in the form x.y (ignoring patch version)
 		major_minor_only?: string

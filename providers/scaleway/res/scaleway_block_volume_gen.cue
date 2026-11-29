@@ -13,6 +13,11 @@ scaleway_block_volume: {
 		// The maximum IO/s expected, must match available options
 		iops!: number
 
+		// UUID of the KMS key used to protect the volume's encryption. Using this field
+		// will encrypt the new volume. Only available to the Private Beta's users. The
+		// KMS key must use symmetric encryption with the "AES-256-GCM" algorithm
+		kms_key_id?: string
+
 		// The volume name
 		name?: string
 

@@ -25,18 +25,18 @@ scaleway_lb_backends: {
 				sni?:         string
 				uri?:         string
 			})]
-			health_check_max_retries?: number
-			health_check_port?:        number
-			health_check_tcp?: [...close({})]
-			health_check_timeout?:     string
-			host?:                     string
-			id?:                       string
-			ignore_ssl_server_verify?: bool
-			lb_id?:                    string
-			name?:                     string
-			on_marked_down_action?:    string
-			proxy_protocol?:           string
-			server_ips?: [...string]
+			health_check_max_retries?:    number
+			health_check_port?:           number
+			health_check_tcp?:            [...close({})]
+			health_check_timeout?:        string
+			host?:                        string
+			id?:                          string
+			ignore_ssl_server_verify?:    bool
+			lb_id?:                       string
+			name?:                        string
+			on_marked_down_action?:       string
+			proxy_protocol?:              string
+			server_ips?:                  [...string]
 			ssl_bridging?:                bool
 			sticky_sessions?:             string
 			sticky_sessions_cookie_name?: string

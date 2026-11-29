@@ -5,10 +5,8 @@ scaleway_mongodb_databases: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/scaleway_mongodb_databases")
 	close({
 		// List of databases on the MongoDB instance.
-		databases?: [...close({
-			name?: string
-		})]
-		id?: string
+		databases?: [...close({name?: string})]
+		id?:        string
 
 		// MongoDB instance ID. Can be a plain UUID or a regional ID.
 		instance_id!: string

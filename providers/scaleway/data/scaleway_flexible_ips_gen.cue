@@ -25,9 +25,9 @@ scaleway_flexible_ips: {
 			project_id?:      string
 			reverse?:         string
 			status?:          string
-			tags?: [...string]
-			updated_at?: string
-			zone?:       string
+			tags?:            [...string]
+			updated_at?:      string
+			zone?:            string
 		})]
 
 		// The organization_id you want to attach the resource to

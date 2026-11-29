@@ -28,8 +28,8 @@ scaleway_edge_services_cache_stage: {
 
 		// Set of purge requests
 		purge_requests?: [...close({
-			all?: bool
-			assets?: [...string]
+			all?:         bool
+			assets?:      [...string]
 			pipeline_id?: string
 		})]
 

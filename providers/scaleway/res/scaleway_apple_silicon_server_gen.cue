@@ -4,9 +4,9 @@ scaleway_apple_silicon_server: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_apple_silicon_server")
 	close({
-		private_ips?: matchN(1, [#private_ips, [...#private_ips]])
+		private_ips?:     matchN(1, [#private_ips, [...#private_ips]])
 		private_network?: matchN(1, [#private_network, [...#private_network]])
-		timeouts?: #timeouts
+		timeouts?:        #timeouts
 
 		// The commitment period of the server
 		commitment?: string

@@ -374,7 +374,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					labels: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "A list of labels that should be applied to the runner."
 						description_kind: "plain"
 						computed:         true
@@ -534,7 +534,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					runner_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "List of runner ids attach to the server"
 						description_kind: "plain"
 						optional:         true
@@ -629,7 +629,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 									required:         true
 								}
 								ipam_ip_ids: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "List of IPAM IP IDs to attach to the server"
 									description_kind: "plain"
 									optional:         true
@@ -867,7 +867,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the AutoScaling Group."
 						description_kind: "markdown"
 						optional:         true
@@ -933,7 +933,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the Instance group"
 						description_kind: "plain"
 						optional:         true
@@ -991,7 +991,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						block: {
 							attributes: {
 								backend_ids: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "The Load Balancer backend IDs"
 									description_kind: "plain"
 									optional:         true
@@ -1189,7 +1189,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					private_network_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Private Network IDs to attach to the new Instance"
 						description_kind: "plain"
 						optional:         true
@@ -1226,7 +1226,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the Instance template"
 						description_kind: "plain"
 						optional:         true
@@ -1268,7 +1268,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 								optional:         true
 							}
 							tags: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "List of tags assigned to the volume"
 								description_kind: "plain"
 								optional:         true
@@ -1371,34 +1371,52 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					ips: {
-						type: ["list", ["object", {
-							address: "string"
-							id:      "string"
-							reverse: "string"
-							version: "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									address: "string"
+									id:      "string"
+									reverse: "string"
+									version: "string"
+								}
+							]
+						]
 						description:      "IP addresses attached to the server."
 						description_kind: "plain"
 						computed:         true
 					}
 					ipv4: {
-						type: ["list", ["object", {
-							address: "string"
-							id:      "string"
-							reverse: "string"
-							version: "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									address: "string"
+									id:      "string"
+									reverse: "string"
+									version: "string"
+								}
+							]
+						]
 						description:      "IPv4 addresses attached to the server"
 						description_kind: "plain"
 						computed:         true
 					}
 					ipv6: {
-						type: ["list", ["object", {
-							address: "string"
-							id:      "string"
-							reverse: "string"
-							version: "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									address: "string"
+									id:      "string"
+									reverse: "string"
+									version: "string"
+								}
+							]
+						]
 						description:      "IPv6 addresses attached to the server"
 						description_kind: "plain"
 						computed:         true
@@ -1521,16 +1539,16 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 					ssh_key_ids: {
 						type: ["list", "string"]
 						description: """
-									Array of SSH key IDs allowed to SSH to the server
+							Array of SSH key IDs allowed to SSH to the server
 
-									**NOTE** : If you are attempting to update your SSH key IDs, it will induce the reinstall of your server. 
-									If this behaviour is wanted, please set 'reinstall_on_ssh_key_changes' argument to true.
-									"""
+							**NOTE** : If you are attempting to update your SSH key IDs, it will induce the reinstall of your server. 
+							If this behaviour is wanted, please set 'reinstall_on_ssh_key_changes' argument to true.
+							"""
 						description_kind: "plain"
 						optional:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Array of tags to associate with the server"
 						description_kind: "plain"
 						optional:         true
@@ -1618,7 +1636,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 									required:         true
 								}
 								ipam_ip_ids: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "List of IPAM IP IDs to attach to the server"
 									description_kind: "plain"
 									optional:         true
@@ -1802,7 +1820,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					email_addresses: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "List of email addresses to receive email notifications. Precisely one of sms_phone_numbers, email_addresses, or webhook_urls must be set."
 						description_kind: "markdown"
 						optional:         true
@@ -1814,7 +1832,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					sms_phone_numbers: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "List of phone numbers to receive SMS notifications. Precisely one of sms_phone_numbers, email_addresses, or webhook_urls must be set."
 						description_kind: "markdown"
 						optional:         true
@@ -1832,7 +1850,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					webhook_urls: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "List of webhook URLs to receive webhook notifications. Precisely one of sms_phone_numbers, email_addresses, or webhook_urls must be set."
 						description_kind: "markdown"
 						optional:         true
@@ -1857,6 +1875,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description_kind: "markdown"
 						computed:         true
 					}
+					kms_key_id: {
+						type:             "string"
+						description:      "UUID of the KMS key used to protect the parent volume's encryption"
+						description_kind: "plain"
+						computed:         true
+					}
 					name: {
 						type:             "string"
 						description:      "The snapshot name"
@@ -1878,7 +1902,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the snapshot"
 						description_kind: "markdown"
 						optional:         true
@@ -1888,25 +1912,25 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -2001,6 +2025,13 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description_kind: "plain"
 						required:         true
 					}
+					kms_key_id: {
+						type:             "string"
+						description:      #"UUID of the KMS key used to protect the volume's encryption. Using this field will encrypt the new volume. Only available to the Private Beta's users. The KMS key must use symmetric encryption with the "AES-256-GCM" algorithm"#
+						description_kind: "plain"
+						optional:         true
+						computed:         true
+					}
 					name: {
 						type:             "string"
 						description:      "The volume name"
@@ -2035,7 +2066,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the volume"
 						description_kind: "plain"
 						optional:         true
@@ -2080,7 +2111,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					preconfigured_alert_ids: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "List of preconfigured alert rule IDs to enable explicitly. Use the scaleway_cockpit_preconfigured_alert data source to list available alerts."
 						description_kind: "plain"
 						optional:         true
@@ -2149,8 +2180,8 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					exported_products: {
-						type: ["list", "string"]
-						description:      "List of Scaleway products to export. Use [\"all\"] to export all products. Use scaleway_cockpit_products data source for valid product names."
+						type:             ["list", "string"]
+						description:      #"List of Scaleway products to export. Use ["all"] to export all products. Use scaleway_cockpit_products data source for valid product names."#
 						description_kind: "plain"
 						optional:         true
 					}
@@ -2234,7 +2265,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 									required:         true
 								}
 								headers: {
-									type: ["map", "string"]
+									type:             ["map", "string"]
 									description:      "Headers to include in requests"
 									description_kind: "plain"
 									optional:         true
@@ -2562,13 +2593,13 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					args: {
-						type: ["list", "string"]
-						description:      "Arguments passed to the command from the command \"field\". Overrides the arguments from the container image."
+						type:             ["list", "string"]
+						description:      #"Arguments passed to the command from the command "field". Overrides the arguments from the container image."#
 						description_kind: "plain"
 						optional:         true
 					}
 					command: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Command executed when the container starts. Overrides the command from the container image."
 						description_kind: "plain"
 						optional:         true
@@ -2622,7 +2653,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					environment_variables: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "The environment variables to be injected into your container at runtime."
 						description_kind: "plain"
 						optional:         true
@@ -2657,7 +2688,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 					}
 					image: {
 						type:             "string"
-						description:      "The image reference (e.g. \"rg.fr-par.scw.cloud/my-registry-namespace/image:tag\" or \"nginx:latest\")."
+						description:      #"The image reference (e.g. "rg.fr-par.scw.cloud/my-registry-namespace/image:tag" or "nginx:latest")."#
 						description_kind: "plain"
 						optional:         true
 						computed:         true
@@ -2785,7 +2816,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					secret_environment_variables: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "The secret environment variables to be injected into your container at runtime."
 						description_kind: "plain"
 						optional:         true
@@ -2804,8 +2835,8 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
-						description:      "List of tags [\"tag1\", \"tag2\", ...] attached to the container."
+						type:             ["list", "string"]
+						description:      #"List of tags ["tag1", "tag2", ...] attached to the container."#
 						description_kind: "plain"
 						optional:         true
 					}
@@ -3216,7 +3247,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					environment_variables: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "The environment variables of the container namespace"
 						description_kind: "plain"
 						optional:         true
@@ -3269,7 +3300,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					secret_environment_variables: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "The secret environment variables of the container namespace"
 						description_kind: "plain"
 						optional:         true
@@ -3282,8 +3313,8 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
-						description:      "List of tags [\"tag1\", \"tag2\", ...] attached to the container namespace"
+						type:             ["list", "string"]
+						description:      #"List of tags ["tag1", "tag2", ...] attached to the container namespace"#
 						description_kind: "plain"
 						optional:         true
 					}
@@ -3429,8 +3460,8 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
-						description:      "List of tags [\"tag1\", \"tag2\", ...] attached to the container trigger"
+						type:             ["list", "string"]
+						description:      #"List of tags ["tag1", "tag2", ...] attached to the container trigger"#
 						description_kind: "plain"
 						optional:         true
 					}
@@ -3447,20 +3478,20 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 									optional:         true
 								}
 								headers: {
-									type: ["map", "string"]
+									type:             ["map", "string"]
 									description:      "Additional headers to send to the container when the trigger is invoked."
 									description_kind: "plain"
 									optional:         true
 								}
 								schedule: {
 									type:             "string"
-									description:      "UNIX cron schedule to run job (e.g., \"* * * * *\")."
+									description:      #"UNIX cron schedule to run job (e.g., "* * * * *")."#
 									description_kind: "plain"
 									required:         true
 								}
 								timezone: {
 									type:             "string"
-									description:      "Timezone for the cron schedule, in tz database format (e.g., \"Europe/Paris\")."
+									description:      #"Timezone for the cron schedule, in tz database format (e.g., "Europe/Paris")."#
 									description_kind: "plain"
 									required:         true
 								}
@@ -3482,7 +3513,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 								}
 								http_path: {
 									type:             "string"
-									description:      "The HTTP path to send the request to (e.g., \"/my-webhook-endpoint\")."
+									description:      #"The HTTP path to send the request to (e.g., "/my-webhook-endpoint")."#
 									description_kind: "plain"
 									required:         true
 								}
@@ -3525,14 +3556,14 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 									computed:         true
 								}
 								server_urls: {
-									type: ["list", "string"]
-									description:      "The URLs of the NATS server (e.g., \"nats://nats.mnq.fr-par.scaleway.com:4222\")."
+									type:             ["list", "string"]
+									description:      #"The URLs of the NATS server (e.g., "nats://nats.mnq.fr-par.scaleway.com:4222")."#
 									description_kind: "plain"
 									required:         true
 								}
 								subject: {
 									type:             "string"
-									description:      "NATS subject to subscribe to (e.g., \"my-subject\")."
+									description:      #"NATS subject to subscribe to (e.g., "my-subject")."#
 									description_kind: "plain"
 									required:         true
 								}
@@ -3555,7 +3586,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 								}
 								endpoint: {
 									type:             "string"
-									description:      "Endpoint URL to use to access SQS (e.g., \"https://sqs.mnq.fr-par.scaleway.com\")."
+									description:      #"Endpoint URL to use to access SQS (e.g., "https://sqs.mnq.fr-par.scaleway.com")."#
 									description_kind: "plain"
 									required:         true
 								}
@@ -3773,7 +3804,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Tags associated with the Datalab instance."
 						description_kind: "markdown"
 						optional:         true
@@ -3856,6 +3887,132 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 					}
 				}
 				description:      "Manages a Scaleway Datalab instance."
+				description_kind: "markdown"
+			}
+		}
+		scaleway_dataorchestrator_workflow: {
+			version: 0
+			block: {
+				attributes: {
+					created_at: {
+						type:             "string"
+						description:      "Creation timestamp of the workflow definition."
+						description_kind: "markdown"
+						computed:         true
+					}
+					cron_schedule: {
+						nested_type: {
+							attributes: {
+								overlap: {
+									type:             "string"
+									description:      "Overlap policy: `forbid`, `buffer_one`, `buffer_all`, or `allow_all`."
+									description_kind: "markdown"
+									optional:         true
+									computed:         true
+								}
+								schedule: {
+									type:             "string"
+									description:      "UNIX cron expression (e.g. `0 6 * * *`)."
+									description_kind: "markdown"
+									required:         true
+								}
+								timezone_identifier: {
+									type:             "string"
+									description:      "Timezone in tz database format (e.g. `Europe/Paris`)."
+									description_kind: "markdown"
+									required:         true
+								}
+							}
+							nesting_mode: "single"
+						}
+						description:      "Optional cron schedule for the workflow."
+						description_kind: "markdown"
+						optional:         true
+					}
+					description: {
+						type:             "string"
+						description:      "Description of the workflow definition. Omit the attribute to leave it empty; an empty string is not allowed."
+						description_kind: "markdown"
+						optional:         true
+					}
+					environment_variables: {
+						type:             ["map", "string"]
+						description:      "Environment variables of the workflow definition."
+						description_kind: "markdown"
+						optional:         true
+					}
+					id: {
+						type:             "string"
+						description:      "The ID of the workflow definition, in the `{region}/{id}` format."
+						description_kind: "markdown"
+						computed:         true
+					}
+					name: {
+						type:             "string"
+						description:      "Name of the workflow definition. If omitted, a random name is generated."
+						description_kind: "markdown"
+						optional:         true
+						computed:         true
+					}
+					project_id: {
+						type:             "string"
+						description:      "Project ID. Defaults to the provider project ID."
+						description_kind: "markdown"
+						optional:         true
+						computed:         true
+					}
+					region: {
+						type:             "string"
+						description:      "Region of the workflow. Only `fr-par` is currently supported."
+						description_kind: "plain"
+						optional:         true
+						computed:         true
+					}
+					srn: {
+						type:             "string"
+						description:      "Scaleway Resource Name of the workflow definition."
+						description_kind: "markdown"
+						computed:         true
+					}
+					updated_at: {
+						type:             "string"
+						description:      "Last update timestamp of the workflow definition."
+						description_kind: "markdown"
+						computed:         true
+					}
+					version_description: {
+						type:             "string"
+						description:      "Description of the current workflow version. Omit the attribute to leave it empty; an empty string is not allowed."
+						description_kind: "markdown"
+						optional:         true
+					}
+					version_id: {
+						type:             "string"
+						description:      "ID of the current workflow version."
+						description_kind: "markdown"
+						computed:         true
+					}
+					version_name: {
+						type:             "string"
+						description:      "Name of the current workflow version (3-50 chars: letters, digits, `-`, `_`). Defaults to `v1-0-0` on create."
+						description_kind: "markdown"
+						optional:         true
+						computed:         true
+					}
+					workflow_dsl: {
+						type:             "string"
+						description:      "Open Workflow Specification YAML for the current workflow version."
+						description_kind: "markdown"
+						required:         true
+					}
+				}
+				description: """
+					Manages a Scaleway Data Orchestrator workflow definition (plan + schedule).
+
+					The `workflow_dsl` attribute is the Open Workflow Specification YAML for the current version.
+					Updating it calls `UpdateWorkflowVersion` in place (same as Save in the console).
+
+					"""
 				description_kind: "markdown"
 			}
 		}
@@ -4022,7 +4179,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "List of tags to apply"
 						description_kind: "plain"
 						optional:         true
@@ -4064,10 +4221,16 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 									required:         true
 								}
 								services: {
-									type: ["list", ["object", {
-										port:     "number"
-										protocol: "string"
-									}]]
+									type: [
+										"list",
+										[
+											"object",
+											{
+												port:     "number"
+												protocol: "string"
+											}
+										]
+									]
 									description:      "List of services exposed on the private endpoint"
 									description_kind: "plain"
 									computed:         true
@@ -4096,10 +4259,16 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 									computed:         true
 								}
 								services: {
-									type: ["list", ["object", {
-										port:     "number"
-										protocol: "string"
-									}]]
+									type: [
+										"list",
+										[
+											"object",
+											{
+												port:     "number"
+												protocol: "string"
+											}
+										]
+									]
 									description:      "List of services exposed on the public endpoint"
 									description_kind: "plain"
 									computed:         true
@@ -4280,13 +4449,13 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 								block: {
 									attributes: {
 										continents: {
-											type: ["list", "string"]
+											type:             ["list", "string"]
 											description:      "List of continents (eg: EU for Europe, NA for North America, AS for Asia...). List of all continents code: https://api.scaleway.com/domain-private/v2beta1/continents"
 											description_kind: "plain"
 											optional:         true
 										}
 										countries: {
-											type: ["list", "string"]
+											type:             ["list", "string"]
 											description:      "List of countries (eg: FR for France, US for the United States, GB for Great Britain...). List of all countries code: https://api.scaleway.com/domain-private/v2beta1/countries"
 											description_kind: "plain"
 											optional:         true
@@ -4313,7 +4482,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						block: {
 							attributes: {
 								ips: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "IPs to check"
 									description_kind: "plain"
 									required:         true
@@ -4436,51 +4605,76 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					administrative_contact: {
-						type: ["list", ["object", {
-							address_line_1:              "string"
-							address_line_2:              "string"
-							city:                        "string"
-							company_identification_code: "string"
-							company_name:                "string"
-							country:                     "string"
-							email:                       "string"
-							email_alt:                   "string"
-							extension_eu: ["list", ["object", {
-								european_citizenship: "string"
-							}]]
-							extension_fr: ["list", ["object", {
-								association_info: ["list", ["object", {
-									publication_jo:      "string"
-									publication_jo_page: "number"
-								}]]
-								code_auth_afnic_info: ["list", ["object", {
-									code_auth_afnic: "string"
-								}]]
-								duns_info: ["list", ["object", {
-									duns_id:  "string"
-									local_id: "string"
-								}]]
-								individual_info: ["list", ["object", {
-									whois_opt_in: "bool"
-								}]]
-								mode: "string"
-								trademark_info: ["list", ["object", {
-									trademark_inpi: "string"
-								}]]
-							}]]
-							extension_nl: ["list", "string"]
-							fax_number:              "string"
-							firstname:               "string"
-							lang:                    "string"
-							lastname:                "string"
-							legal_form:              "string"
-							phone_number:            "string"
-							resale:                  "bool"
-							state:                   "string"
-							vat_identification_code: "string"
-							whois_opt_in:            "bool"
-							zip:                     "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									address_line_1:              "string"
+									address_line_2:              "string"
+									city:                        "string"
+									company_identification_code: "string"
+									company_name:                "string"
+									country:                     "string"
+									email:                       "string"
+									email_alt:                   "string"
+									extension_eu:                ["list", ["object", {european_citizenship: "string"}]]
+									extension_fr: [
+										"list",
+										[
+											"object",
+											{
+												association_info: [
+													"list",
+													[
+														"object",
+														{
+															publication_jo:      "string"
+															publication_jo_page: "number"
+														}
+													]
+												]
+												code_auth_afnic_info: ["list", ["object", {code_auth_afnic: "string"}]]
+												duns_info: [
+													"list",
+													[
+														"object",
+														{
+															duns_id:  "string"
+															local_id: "string"
+														}
+													]
+												]
+												individual_info: ["list", ["object", {whois_opt_in: "bool"}]]
+												mode:            "string"
+												trademark_info:  ["list", ["object", {trademark_inpi: "string"}]]
+											}
+										]
+									]
+									extension_nl: [
+										"list",
+										[
+											"object",
+											{
+												legal_form:                     "string"
+												legal_form_registration_number: "string"
+											}
+										]
+									]
+									fax_number:              "string"
+									firstname:               "string"
+									lang:                    "string"
+									lastname:                "string"
+									legal_form:              "string"
+									phone_number:            "string"
+									resale:                  "bool"
+									state:                   "string"
+									vat_identification_code: "string"
+									whois_opt_in:            "bool"
+									zip:                     "string"
+								}
+							]
+						]
 						description:      "Details of the administrative contact (read-only, set by the API)."
 						description_kind: "plain"
 						computed:         true
@@ -4498,26 +4692,34 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					domain_names: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "List of domain names to be managed."
 						description_kind: "plain"
 						required:         true
 					}
 					ds_record: {
-						type: ["list", ["object", {
-							algorithm: "string"
-							digest: ["list", ["object", {
-								digest: "string"
-								public_key: ["list", ["object", {
-									key: "string"
-								}]]
-								type: "string"
-							}]]
-							key_id: "number"
-							public_key: ["list", ["object", {
-								key: "string"
-							}]]
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									algorithm: "string"
+									digest: [
+										"list",
+										[
+											"object",
+											{
+												digest:     "string"
+												public_key: ["list", ["object", {key: "string"}]]
+												type:       "string"
+											}
+										]
+									]
+									key_id:     "number"
+									public_key: ["list", ["object", {key: "string"}]]
+								}
+							]
+						]
 						description:      "dnssec DS record configuration."
 						description_kind: "plain"
 						computed:         true
@@ -4555,51 +4757,76 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					technical_contact: {
-						type: ["list", ["object", {
-							address_line_1:              "string"
-							address_line_2:              "string"
-							city:                        "string"
-							company_identification_code: "string"
-							company_name:                "string"
-							country:                     "string"
-							email:                       "string"
-							email_alt:                   "string"
-							extension_eu: ["list", ["object", {
-								european_citizenship: "string"
-							}]]
-							extension_fr: ["list", ["object", {
-								association_info: ["list", ["object", {
-									publication_jo:      "string"
-									publication_jo_page: "number"
-								}]]
-								code_auth_afnic_info: ["list", ["object", {
-									code_auth_afnic: "string"
-								}]]
-								duns_info: ["list", ["object", {
-									duns_id:  "string"
-									local_id: "string"
-								}]]
-								individual_info: ["list", ["object", {
-									whois_opt_in: "bool"
-								}]]
-								mode: "string"
-								trademark_info: ["list", ["object", {
-									trademark_inpi: "string"
-								}]]
-							}]]
-							extension_nl: ["list", "string"]
-							fax_number:              "string"
-							firstname:               "string"
-							lang:                    "string"
-							lastname:                "string"
-							legal_form:              "string"
-							phone_number:            "string"
-							resale:                  "bool"
-							state:                   "string"
-							vat_identification_code: "string"
-							whois_opt_in:            "bool"
-							zip:                     "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									address_line_1:              "string"
+									address_line_2:              "string"
+									city:                        "string"
+									company_identification_code: "string"
+									company_name:                "string"
+									country:                     "string"
+									email:                       "string"
+									email_alt:                   "string"
+									extension_eu:                ["list", ["object", {european_citizenship: "string"}]]
+									extension_fr: [
+										"list",
+										[
+											"object",
+											{
+												association_info: [
+													"list",
+													[
+														"object",
+														{
+															publication_jo:      "string"
+															publication_jo_page: "number"
+														}
+													]
+												]
+												code_auth_afnic_info: ["list", ["object", {code_auth_afnic: "string"}]]
+												duns_info: [
+													"list",
+													[
+														"object",
+														{
+															duns_id:  "string"
+															local_id: "string"
+														}
+													]
+												]
+												individual_info: ["list", ["object", {whois_opt_in: "bool"}]]
+												mode:            "string"
+												trademark_info:  ["list", ["object", {trademark_inpi: "string"}]]
+											}
+										]
+									]
+									extension_nl: [
+										"list",
+										[
+											"object",
+											{
+												legal_form:                     "string"
+												legal_form_registration_number: "string"
+											}
+										]
+									]
+									fax_number:              "string"
+									firstname:               "string"
+									lang:                    "string"
+									lastname:                "string"
+									legal_form:              "string"
+									phone_number:            "string"
+									resale:                  "bool"
+									state:                   "string"
+									vat_identification_code: "string"
+									whois_opt_in:            "bool"
+									zip:                     "string"
+								}
+							]
+						]
 						description:      "Details of the technical contact (read-only, set by the API)."
 						description_kind: "plain"
 						computed:         true
@@ -4659,13 +4886,6 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 									description_kind: "plain"
 									optional:         true
 								}
-								extension_nl: {
-									type: ["list", "string"]
-									description:      "Extension details specific to Dutch domain registrations."
-									description_kind: "plain"
-									optional:         true
-									computed:         true
-								}
 								fax_number: {
 									type:             "string"
 									description:      "Fax number for the contact (if available)."
@@ -4693,7 +4913,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 								}
 								legal_form: {
 									type:             "string"
-									description:      "Legal form of the contact (e.g., 'individual' or 'organization')."
+									description:      "Legal form of the contact (individual, corporate, association, or other). Not the SIDN .nl legal form — use extension_nl.legal_form for that."
 									description_kind: "plain"
 									required:         true
 								}
@@ -4852,6 +5072,28 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 									}
 									max_items: 1
 								}
+								extension_nl: {
+									nesting_mode: "list"
+									block: {
+										attributes: {
+											legal_form: {
+												type:             "string"
+												description:      "SIDN legal form for .nl domains (e.g. limited_company, natural_person). Distinct from the contact-level legal_form."
+												description_kind: "plain"
+												optional:         true
+											}
+											legal_form_registration_number: {
+												type:             "string"
+												description:      "KvK (Chamber of Commerce) or other registry registration number for the SIDN legal form."
+												description_kind: "plain"
+												optional:         true
+											}
+										}
+										description:      "SIDN-specific details for Dutch (.nl) domain registrations."
+										description_kind: "plain"
+									}
+									max_items: 1
+								}
 							}
 							description:      "Details of the owner contact. Either `owner_contact_id` or `owner_contact` must be provided."
 							description_kind: "plain"
@@ -4922,19 +5164,19 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					ns: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "NameServer list for zone."
 						description_kind: "plain"
 						computed:         true
 					}
 					ns_default: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "NameServer default list for zone."
 						description_kind: "plain"
 						computed:         true
 					}
 					ns_master: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "NameServer master list for zone."
 						description_kind: "plain"
 						computed:         true
@@ -5242,7 +5484,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 								optional:         true
 							}
 							assets: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "The list of asserts to purge"
 								description_kind: "plain"
 								optional:         true
@@ -5296,7 +5538,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					fqdns: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Fully Qualified Domain Name (in the format subdomain.example.com) to attach to the stage"
 						description_kind: "plain"
 						optional:         true
@@ -5575,7 +5817,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 							nesting_mode: "list"
 							block: {
 								attributes: method_filters: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "HTTP methods to filter for. A request using any of these methods will be considered to match the rule. Possible values are `get`, `post`, `put`, `patch`, `delete`, `head`, `options`. All methods will match if none is provided"
 									description_kind: "plain"
 									optional:         true
@@ -5895,7 +6137,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The list of tags assigned to the filesystem"
 						description_kind: "plain"
 						optional:         true
@@ -5984,7 +6226,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the flexible IP"
 						description_kind: "plain"
 						optional:         true
@@ -6069,10 +6311,10 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 					flexible_ip_ids_to_duplicate: {
 						type: ["set", "string"]
 						description: """
-									The IDs of the flexible IPs on which to duplicate the virtual MAC
+							The IDs of the flexible IPs on which to duplicate the virtual MAC
 
-									**NOTE** : The flexible IPs need to be attached to the same server for the operation to work.
-									"""
+							**NOTE** : The flexible IPs need to be attached to the same server for the operation to work.
+							"""
 						description_kind: "plain"
 						optional:         true
 					}
@@ -6178,7 +6420,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					environment_variables: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "The environment variables of the function"
 						description_kind: "plain"
 						optional:         true
@@ -6278,7 +6520,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					secret_environment_variables: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "The secret environment variables to be injected into your function at runtime."
 						description_kind: "plain"
 						optional:         true
@@ -6291,8 +6533,8 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
-						description:      "List of tags [\"tag1\", \"tag2\", ...] attached to the function."
+						type:             ["list", "string"]
+						description:      #"List of tags ["tag1", "tag2", ...] attached to the function."#
 						description_kind: "plain"
 						optional:         true
 					}
@@ -6539,7 +6781,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					environment_variables: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "The environment variables of the function namespace"
 						description_kind: "plain"
 						optional:         true
@@ -6590,7 +6832,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					secret_environment_variables: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "The environment variables of the function namespace"
 						description_kind: "plain"
 						optional:         true
@@ -6603,8 +6845,8 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
-						description:      "List of tags [\"tag1\", \"tag2\", ...] attached to the function namespace"
+						type:             ["list", "string"]
+						description:      #"List of tags ["tag1", "tag2", ...] attached to the function namespace"#
 						description_kind: "plain"
 						optional:         true
 					}
@@ -7013,7 +7255,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the application"
 						description_kind: "plain"
 						optional:         true
@@ -7037,7 +7279,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					application_ids: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "List of IDs of the applications attached to the group"
 						description_kind: "plain"
 						optional:         true
@@ -7087,7 +7329,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the group"
 						description_kind: "plain"
 						optional:         true
@@ -7099,7 +7341,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					user_ids: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "List of IDs of the users attached to the group"
 						description_kind: "plain"
 						optional:         true
@@ -7217,7 +7459,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the policy"
 						description_kind: "plain"
 						optional:         true
@@ -7252,13 +7494,13 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 								optional:         true
 							}
 							permission_set_names: {
-								type: ["set", "string"]
+								type:             ["set", "string"]
 								description:      "Names of permission sets bound to the rule."
 								description_kind: "plain"
 								required:         true
 							}
 							project_ids: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "List of project IDs scoped to the rule. Only one of project_ids and organization_id may be set."
 								description_kind: "plain"
 								optional:         true
@@ -7300,10 +7542,13 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					service_provider: {
-						type: ["object", {
-							assertion_consumer_service_url: "string"
-							entity_id:                      "string"
-						}]
+						type: [
+							"object",
+							{
+								assertion_consumer_service_url: "string"
+								entity_id:                      "string"
+							}
+						]
 						description:      "The Service Provider information"
 						description_kind: "markdown"
 						computed:         true
@@ -7688,7 +7933,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the user"
 						description_kind: "plain"
 						optional:         true
@@ -7816,7 +8061,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the deployment"
 						description_kind: "plain"
 						optional:         true
@@ -7995,14 +8240,26 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						required:         true
 					}
 					nodes_support: {
-						type: ["list", ["object", {
-							node_type_name: "string"
-							quantization: ["list", ["object", {
-								allowed:           "bool"
-								max_context_size:  "number"
-								quantization_bits: "number"
-							}]]
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									node_type_name: "string"
+									quantization: [
+										"list",
+										[
+											"object",
+											{
+												allowed:           "bool"
+												max_context_size:  "number"
+												quantization_bits: "number"
+											}
+										]
+									]
+								}
+							]
+						]
 						description:      "Supported node types with quantization options and context lengths."
 						description_kind: "plain"
 						computed:         true
@@ -8060,7 +8317,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the deployment"
 						description_kind: "plain"
 						computed:         true
@@ -8116,20 +8373,26 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					additional_volume_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The IDs of the additional volumes attached to the image"
 						description_kind: "plain"
 						optional:         true
 					}
 					additional_volumes: {
-						type: ["list", ["object", {
-							id:   "string"
-							name: "string"
-							server: ["map", "string"]
-							size: "number"
-							tags: ["list", "string"]
-							volume_type: "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									id:          "string"
+									name:        "string"
+									server:      ["map", "string"]
+									size:        "number"
+									tags:        ["list", "string"]
+									volume_type: "string"
+								}
+							]
+						]
 						description:      "Specs of the additional volumes attached to the image"
 						description_kind: "plain"
 						computed:         true
@@ -8191,12 +8454,18 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					root_volume: {
-						type: ["list", ["object", {
-							id:          "string"
-							name:        "string"
-							size:        "number"
-							volume_type: "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									id:          "string"
+									name:        "string"
+									size:        "number"
+									volume_type: "string"
+								}
+							]
+						]
 						description:      "Specs of the additional volumes attached to the image"
 						description_kind: "plain"
 						computed:         true
@@ -8214,8 +8483,8 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
-						description:      "List of tags [\"tag1\", \"tag2\", ...] attached to the image"
+						type:             ["list", "string"]
+						description:      #"List of tags ["tag1", "tag2", ...] attached to the image"#
 						description_kind: "plain"
 						optional:         true
 					}
@@ -8316,7 +8585,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the ip"
 						description_kind: "plain"
 						optional:         true
@@ -8465,7 +8734,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the placement group"
 						description_kind: "plain"
 						optional:         true
@@ -8507,14 +8776,14 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					ip_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "IPAM ip list, should be for internal use only"
 						description_kind: "plain"
 						deprecated:       true
 						optional:         true
 					}
 					ipam_ip_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "IPAM IDs of a pre-reserved IP addresses to assign to the Instance in the requested private network"
 						description_kind: "plain"
 						optional:         true
@@ -8563,7 +8832,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the private-nic"
 						description_kind: "plain"
 						optional:         true
@@ -8700,6 +8969,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 						computed:         true
 					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the security group"
+						description_kind: "plain"
+						computed:         true
+					}
 					stateful: {
 						type:             "bool"
 						description:      "The stateful value of the security group"
@@ -8707,7 +8982,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the security group"
 						description_kind: "plain"
 						optional:         true
@@ -8966,7 +9241,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					additional_volume_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The additional volumes attached to the server"
 						description_kind: "plain"
 						optional:         true
@@ -9023,7 +9298,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					ip_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The IDs of the reserved IP for the server"
 						description_kind: "plain"
 						optional:         true
@@ -9079,6 +9354,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 						computed:         true
 					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the server"
+						description_kind: "plain"
+						computed:         true
+					}
 					state: {
 						type:             "string"
 						description:      "The state of the server should be: started, stopped, standby"
@@ -9087,7 +9368,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the server"
 						description_kind: "plain"
 						optional:         true
@@ -9099,7 +9380,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						required:         true
 					}
 					user_data: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "The user data associated with the server"
 						description_kind: "plain"
 						optional:         true
@@ -9388,8 +9669,14 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description_kind: "plain"
 						computed:         true
 					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the snapshot"
+						description_kind: "plain"
+						computed:         true
+					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the snapshot"
 						description_kind: "plain"
 						optional:         true
@@ -9482,7 +9769,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					filesystem_ids: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "The IDs of the filesystems to attach to the servers created using the Instance Template."
 						description_kind: "markdown"
 						optional:         true
@@ -9507,7 +9794,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					private_networks: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "The IDs of the private networks to attach to the servers created using the Instance Template."
 						description_kind: "markdown"
 						optional:         true
@@ -9540,7 +9827,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					server_tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags that will be assigned to the servers created using the Instance Template."
 						description_kind: "markdown"
 						optional:         true
@@ -9558,7 +9845,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the Instance Template."
 						description_kind: "markdown"
 						optional:         true
@@ -9604,7 +9891,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 									required:         true
 								}
 								tags: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "The tags associated with the volume."
 									description_kind: "markdown"
 									optional:         true
@@ -9770,8 +10057,14 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description_kind: "plain"
 						optional:         true
 					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the volume"
+						description_kind: "plain"
+						computed:         true
+					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the volume"
 						description_kind: "plain"
 						optional:         true
@@ -9906,11 +10199,17 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					peer_bgp_config: {
-						type: ["list", ["object", {
-							asn:  "number"
-							ipv4: "string"
-							ipv6: "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									asn:  "number"
+									ipv4: "string"
+									ipv6: "string"
+								}
+							]
+						]
 						description:      "BGP configuration on peer's side (on-premises or other hosting provider)"
 						description_kind: "plain"
 						computed:         true
@@ -9950,11 +10249,17 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					scw_bgp_config: {
-						type: ["list", ["object", {
-							asn:  "number"
-							ipv4: "string"
-							ipv6: "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									asn:  "number"
+									ipv4: "string"
+									ipv6: "string"
+								}
+							]
+						]
 						description:      "BGP configuration on Scaleway's side"
 						description_kind: "plain"
 						computed:         true
@@ -9972,7 +10277,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "List of tags associated with the link"
 						description_kind: "plain"
 						optional:         true
@@ -10076,13 +10381,13 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					prefix_filter_in: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "IP prefixes to accept from the peer (ranges of route announcements to accept)"
 						description_kind: "plain"
 						optional:         true
 					}
 					prefix_filter_out: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "IP prefix filters to advertise to the peer (ranges of routes to advertise)"
 						description_kind: "plain"
 						optional:         true
@@ -10108,7 +10413,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The list of tags associated with the routing policy"
 						description_kind: "plain"
 						optional:         true
@@ -10248,7 +10553,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 												optional:         true
 											}
 											topics: {
-												type: ["list", "string"]
+												type:             ["list", "string"]
 												description:      "List of topics in the set"
 												description_kind: "plain"
 												optional:         true
@@ -10270,7 +10575,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 												optional:         true
 											}
 											topics: {
-												type: ["list", "string"]
+												type:             ["list", "string"]
 												description:      "List of topics in the set"
 												description_kind: "plain"
 												optional:         true
@@ -10621,7 +10926,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						block: {
 							attributes: {
 								headers: {
-									type: ["map", "string"]
+									type:             ["map", "string"]
 									description:      "The HTTP call extra headers"
 									description_kind: "plain"
 									required:         true
@@ -10754,21 +11059,33 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					resource: {
-						type: ["list", ["object", {
-							id:          "string"
-							mac_address: "string"
-							name:        "string"
-							type:        "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									id:          "string"
+									mac_address: "string"
+									name:        "string"
+									type:        "string"
+								}
+							]
+						]
 						description:      "The IP resource"
 						description_kind: "plain"
 						computed:         true
 					}
 					reverses: {
-						type: ["list", ["object", {
-							address:  "string"
-							hostname: "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									address:  "string"
+									hostname: "string"
+								}
+							]
+						]
 						description:      "The reverses DNS for this IP"
 						description_kind: "plain"
 						computed:         true
@@ -10780,7 +11097,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the IP"
 						description_kind: "plain"
 						optional:         true
@@ -10930,7 +11247,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					args: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Job arguments in list format. Overrides the default arguments defined in the job image."
 						description_kind: "plain"
 						optional:         true
@@ -10955,7 +11272,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					env: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "Environment variables to pass to the job"
 						description_kind: "plain"
 						optional:         true
@@ -11006,7 +11323,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					startup_command: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Command to use for the job (in list format). Overrides the default command defined in the job image."
 						description_kind: "plain"
 						optional:         true
@@ -11101,6 +11418,96 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 
 					"""
 				description_kind: "plain"
+			}
+		}
+		scaleway_job_trigger: {
+			version: 0
+			block: {
+				attributes: {
+					created_at: {
+						type:             "string"
+						description:      "The creation time of the trigger."
+						description_kind: "markdown"
+						computed:         true
+					}
+					cron_config: {
+						nested_type: {
+							attributes: {
+								args: {
+									type:             ["list", "string"]
+									description:      "The arguments passed to the startup command used by the triggered job."
+									description_kind: "markdown"
+									optional:         true
+								}
+								schedule: {
+									type:             "string"
+									description:      "The CRON schedule in UNIX format."
+									description_kind: "markdown"
+									required:         true
+								}
+								startup_command: {
+									type:             ["list", "string"]
+									description:      "The startup command that will be used by the triggered job."
+									description_kind: "markdown"
+									optional:         true
+								}
+								timezone: {
+									type:             "string"
+									description:      "The timezone for the CRON schedule."
+									description_kind: "markdown"
+									required:         true
+								}
+							}
+							nesting_mode: "single"
+						}
+						description:      "The configuration of the CRON trigger."
+						description_kind: "markdown"
+						required:         true
+					}
+					id: {
+						type:             "string"
+						description:      "The ID of the trigger."
+						description_kind: "markdown"
+						computed:         true
+					}
+					job_definition_id: {
+						type:             "string"
+						description:      "The ID of the job definition to trigger."
+						description_kind: "markdown"
+						required:         true
+					}
+					name: {
+						type:             "string"
+						description:      "The name of the trigger. If not provided, a random name will be generated."
+						description_kind: "markdown"
+						optional:         true
+						computed:         true
+					}
+					region: {
+						type:             "string"
+						description:      "The region in which the trigger exists."
+						description_kind: "markdown"
+						optional:         true
+						computed:         true
+					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the trigger."
+						description_kind: "markdown"
+						computed:         true
+					}
+					updated_at: {
+						type:             "string"
+						description:      "The last update time of the trigger."
+						description_kind: "markdown"
+						computed:         true
+					}
+				}
+				description: """
+					Creates and manages a Scaleway Serverless Job Trigger. For more information, see the [Scaleway documentation](https://www.scaleway.com/en/docs/serverless-jobs/concepts/#job-trigger).
+
+					"""
+				description_kind: "markdown"
 			}
 		}
 		scaleway_k8s_acl: {
@@ -11224,13 +11631,13 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					admission_plugins: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The list of admission plugins to enable on the cluster"
 						description_kind: "plain"
 						optional:         true
 					}
 					apiserver_cert_sans: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Additional Subject Alternative Names for the Kubernetes API server certificate"
 						description_kind: "plain"
 						optional:         true
@@ -11266,7 +11673,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					feature_gates: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The list of feature gates to enable on the cluster"
 						description_kind: "plain"
 						optional:         true
@@ -11278,12 +11685,18 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					kubeconfig: {
-						type: ["list", ["object", {
-							cluster_ca_certificate: "string"
-							config_file:            "string"
-							host:                   "string"
-							token:                  "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									cluster_ca_certificate: "string"
+									config_file:            "string"
+									host:                   "string"
+									token:                  "string"
+								}
+							]
+						]
 						description:      "The kubeconfig configuration file of the Kubernetes cluster"
 						description_kind: "plain"
 						computed:         true
@@ -11355,7 +11768,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the cluster"
 						description_kind: "plain"
 						optional:         true
@@ -11522,7 +11935,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 									required:         true
 								}
 								groups_claim: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "JWT claim to use as the user's group"
 									description_kind: "plain"
 									optional:         true
@@ -11540,7 +11953,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 									required:         true
 								}
 								required_claim: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "Multiple key=value pairs that describes a required claim in the ID Token"
 									description_kind: "plain"
 									optional:         true
@@ -11653,13 +12066,13 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					kubelet_args: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "The Kubelet arguments to be used by this pool"
 						description_kind: "plain"
 						optional:         true
 					}
 					labels: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "Kubernetes labels applied and reconciled on the nodes."
 						description_kind: "plain"
 						optional:         true
@@ -11691,18 +12104,30 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						required:         true
 					}
 					nodes: {
-						type: ["list", ["object", {
-							id:   "string"
-							name: "string"
-							private_ips: ["list", ["object", {
-								address: "string"
-								id:      "string"
-							}]]
-							public_ip:    "string"
-							public_ip_v6: "string"
-							srn:          "string"
-							status:       "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									id:   "string"
+									name: "string"
+									private_ips: [
+										"list",
+										[
+											"object",
+											{
+												address: "string"
+												id:      "string"
+											}
+										]
+									]
+									public_ip:    "string"
+									public_ip_v6: "string"
+									srn:          "string"
+									status:       "string"
+								}
+							]
+						]
 						description:      "List of nodes in the pool"
 						description_kind: "plain"
 						computed:         true
@@ -11773,7 +12198,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the pool"
 						description_kind: "plain"
 						optional:         true
@@ -11785,7 +12210,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					user_data: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "User data applied and reconciled with the pool, as a map of key to content"
 						description_kind: "plain"
 						optional:         true
@@ -11984,11 +12409,17 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					public_network: {
-						type: ["list", ["object", {
-							dns_records: ["list", "string"]
-							id:   "string"
-							port: "number"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									dns_records: ["list", "string"]
+									id:          "string"
+									port:        "number"
+								}
+							]
+						]
 						description:      "Public endpoint configuration"
 						description_kind: "plain"
 						computed:         true
@@ -12007,7 +12438,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "List of tags to apply"
 						description_kind: "plain"
 						optional:         true
@@ -12049,7 +12480,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						block: {
 							attributes: {
 								dns_records: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "DNS records for the private endpoint"
 									description_kind: "plain"
 									computed:         true
@@ -12213,7 +12644,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "List of the key's tags."
 						description_kind: "plain"
 						optional:         true
@@ -12404,7 +12835,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					ip_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "List of IP IDs to attach to the Load Balancer"
 						description_kind: "plain"
 						optional:         true
@@ -12430,10 +12861,16 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					private_ips: {
-						type: ["list", ["object", {
-							address: "string"
-							id:      "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									address: "string"
+									id:      "string"
+								}
+							]
+						]
 						description:      "List of private IPv4 and IPv6 addresses associated with the resource"
 						description_kind: "plain"
 						computed:         true
@@ -12465,7 +12902,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Array of tags to associate with the load-balancer"
 						description_kind: "plain"
 						optional:         true
@@ -12497,7 +12934,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 									computed:         true
 								}
 								ipam_ids: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "IPAM ID of a pre-reserved IP address to assign to the Load Balancer on this Private Network"
 									description_kind: "plain"
 									optional:         true
@@ -12510,7 +12947,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 									required:         true
 								}
 								static_config: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "Define an IP address in the subnet of your private network that will be assigned to your load balancer instance"
 									description_kind: "plain"
 									deprecated:       true
@@ -12683,19 +13120,19 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 									optional:         true
 								}
 								http_filter_value: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "A list of possible values to match for the given HTTP filter"
 									description_kind: "plain"
 									optional:         true
 								}
 								invert: {
 									type:             "bool"
-									description:      "If set to true, the condition will be of type \"unless\""
+									description:      #"If set to true, the condition will be of type "unless""#
 									description_kind: "plain"
 									optional:         true
 								}
 								ip_subnet: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "A list of IPs or CIDR v4/v6 addresses of the client of the session to match"
 									description_kind: "plain"
 									optional:         true
@@ -12738,11 +13175,11 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 					failover_host: {
 						type: "string"
 						description: """
-									Scaleway S3 bucket website to be served in case all backend servers are down
+							Scaleway S3 bucket website to be served in case all backend servers are down
 
-									**NOTE** : Only the host part of the Scaleway S3 bucket website is expected.
-									E.g. 'failover-website.s3-website.fr-par.scw.cloud' if your bucket website URL is 'https://failover-website.s3-website.fr-par.scw.cloud/'.
-									"""
+							**NOTE** : Only the host part of the Scaleway S3 bucket website is expected.
+							E.g. 'failover-website.s3-website.fr-par.scw.cloud' if your bucket website URL is 'https://failover-website.s3-website.fr-par.scw.cloud/'.
+							"""
 						description_kind: "plain"
 						optional:         true
 					}
@@ -12871,7 +13308,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					server_ips: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Backend server IP addresses list (IPv4 or IPv6)"
 						description_kind: "plain"
 						optional:         true
@@ -13097,7 +13534,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					subject_alternative_name: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The alternative domain names of the certificate"
 						description_kind: "plain"
 						computed:         true
@@ -13130,7 +13567,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 									required:         true
 								}
 								subject_alternative_name: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "The alternative domain names of the certificate"
 									description_kind: "plain"
 									optional:         true
@@ -13200,7 +13637,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					certificate_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Collection of Certificate IDs related to the load balancer and domain"
 						description_kind: "plain"
 						optional:         true
@@ -13364,19 +13801,19 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 												optional:         true
 											}
 											http_filter_value: {
-												type: ["list", "string"]
+												type:             ["list", "string"]
 												description:      "A list of possible values to match for the given HTTP filter"
 												description_kind: "plain"
 												optional:         true
 											}
 											invert: {
 												type:             "bool"
-												description:      "If set to true, the condition will be of type \"unless\""
+												description:      #"If set to true, the condition will be of type "unless""#
 												description_kind: "plain"
 												optional:         true
 											}
 											ip_subnet: {
-												type: ["list", "string"]
+												type:             ["list", "string"]
 												description:      "A list of IPs or CIDR v4/v6 addresses of the client of the session to match"
 												description_kind: "plain"
 												optional:         true
@@ -13490,7 +13927,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the flexible IP"
 						description_kind: "plain"
 						optional:         true
@@ -13555,7 +13992,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					ipam_ip_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "IPAM ID of a pre-reserved IP address to assign to the Load Balancer on this Private Network"
 						description_kind: "plain"
 						optional:         true
@@ -13733,6 +14170,20 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						type:             "string"
 						description:      "Full email address of the mailbox (local_part@domain)"
 						description_kind: "markdown"
+						computed:         true
+					}
+					forwarding_enabled: {
+						type:             "bool"
+						description:      "Whether email forwarding is enabled for this mailbox. When false, no forwarding rules deliver mail. Defaults to false when omitted."
+						description_kind: "markdown"
+						optional:         true
+						computed:         true
+					}
+					forwarding_keep_copy: {
+						type:             "bool"
+						description:      "Whether to keep a copy of forwarded emails in this mailbox. Defaults to false when omitted."
+						description_kind: "markdown"
+						optional:         true
 						computed:         true
 					}
 					id: {
@@ -14005,6 +14456,58 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 				description_kind: "markdown"
 			}
 		}
+		scaleway_mailbox_forwarding: {
+			version: 0
+			block: {
+				attributes: {
+					created_at: {
+						type:             "string"
+						description:      "Date and time of forwarding rule creation (RFC 3339 format)"
+						description_kind: "markdown"
+						computed:         true
+					}
+					email: {
+						type:             "string"
+						description:      "Destination email address. Must differ from the mailbox's own address. Can be updated in place."
+						description_kind: "markdown"
+						required:         true
+					}
+					id: {
+						type:             "string"
+						description:      "ID of the mailbox forwarding rule"
+						description_kind: "markdown"
+						computed:         true
+					}
+					mailbox_id: {
+						type:             "string"
+						description:      "ID of the mailbox for which to create the forwarding rule"
+						description_kind: "markdown"
+						required:         true
+					}
+					status: {
+						type:             "string"
+						description:      "Forwarding rule status (provisioning, ready, updating, deleting, …)"
+						description_kind: "markdown"
+						computed:         true
+					}
+					updated_at: {
+						type:             "string"
+						description:      "Date and time of last update (RFC 3339 format)"
+						description_kind: "markdown"
+						computed:         true
+					}
+				}
+				description: """
+					Creates and manages a Scaleway Mailbox forwarding rule.
+
+					A forwarding rule redirects all incoming mail for a `scaleway_mailbox` to a destination
+					email address. A mailbox can have up to five forwarding rules. The destination must differ
+					from the mailbox's own address.
+
+					"""
+				description_kind: "markdown"
+			}
+		}
 		scaleway_messageq_deployment: {
 			version: 0
 			block: {
@@ -14151,7 +14654,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "List of tags to apply"
 						description_kind: "markdown"
 						optional:         true
@@ -15043,7 +15546,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					settings: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "Map of engine settings applied to the instance (read-only)."
 						description_kind: "plain"
 						computed:         true
@@ -15069,8 +15572,8 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
-						description:      "List of tags [\"tag1\", \"tag2\", ...] attached to a MongoDB instance"
+						type:             ["list", "string"]
+						description:      #"List of tags ["tag1", "tag2", ...] attached to a MongoDB instance"#
 						description_kind: "plain"
 						optional:         true
 					}
@@ -15140,7 +15643,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						block: {
 							attributes: {
 								dns_records: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "List of DNS records for your endpoint"
 									description_kind: "plain"
 									computed:         true
@@ -15152,7 +15655,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 									computed:         true
 								}
 								ips: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "List of IP addresses for your endpoint"
 									description_kind: "plain"
 									computed:         true
@@ -15531,7 +16034,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						required:         true
 					}
 					metadata: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "Map of object's metadata, only lower case keys are allowed"
 						description_kind: "plain"
 						optional:         true
@@ -15564,7 +16067,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					tags: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "Map of object's tags"
 						description_kind: "plain"
 						optional:         true
@@ -15679,7 +16182,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "The tags associated with this bucket"
 						description_kind: "plain"
 						optional:         true
@@ -15691,25 +16194,25 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						block: {
 							attributes: {
 								allowed_headers: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "Allowed headers in the CORS rule"
 									description_kind: "plain"
 									optional:         true
 								}
 								allowed_methods: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "Allowed HTTP methods allowed in the CORS rule"
 									description_kind: "plain"
 									required:         true
 								}
 								allowed_origins: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "Allowed origins allowed in the CORS rule"
 									description_kind: "plain"
 									required:         true
 								}
 								expose_headers: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "Exposed headers in the CORS rule"
 									description_kind: "plain"
 									optional:         true
@@ -15767,7 +16270,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 									optional:         true
 								}
 								tags: {
-									type: ["map", "string"]
+									type:             ["map", "string"]
 									description:      "The tags associated with the bucket lifecycle"
 									description_kind: "plain"
 									optional:         true
@@ -16136,8 +16639,8 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 					}
 					id: {
 						type:             "string"
+						description:      "The regional ID of the bucket policy, in the `{region}/{bucket}` format."
 						description_kind: "plain"
-						optional:         true
 						computed:         true
 					}
 					policy: {
@@ -16148,8 +16651,8 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 					}
 					project_id: {
 						type:             "string"
-						description:      "The project_id you want to attach the resource to"
-						description_kind: "plain"
+						description:      "The project ID the bucket belongs to."
+						description_kind: "markdown"
 						optional:         true
 						computed:         true
 					}
@@ -16161,23 +16664,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 				}
-				block_types: timeouts: {
-					nesting_mode: "single"
-					block: {
-						attributes: default: {
-							type:             "string"
-							description_kind: "plain"
-							optional:         true
-						}
-						description_kind: "plain"
-					}
-				}
 				description: """
 					The `scaleway_object_bucket_policy` resource allows you to create and manage
 					bucket policies for [Scaleway Object storage][1].
 
 					"""
-				description_kind: "plain"
+				description_kind: "markdown"
 			}
 		}
 		scaleway_object_bucket_server_side_encryption_configuration: {
@@ -16348,16 +16840,28 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					endpoints: {
-						type: ["list", ["object", {
-							id:                 "string"
-							private_network_id: "string"
-							public:             "bool"
-							services: ["list", ["object", {
-								name: "string"
-								port: "number"
-								url:  "string"
-							}]]
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									id:                 "string"
+									private_network_id: "string"
+									public:             "bool"
+									services: [
+										"list",
+										[
+											"object",
+											{
+												name: "string"
+												port: "number"
+												url:  "string"
+											}
+										]
+									]
+								}
+							]
+						]
 						description:      "List of all endpoints returned by the API"
 						description_kind: "plain"
 						computed:         true
@@ -16428,7 +16932,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "List of tags to apply"
 						description_kind: "plain"
 						optional:         true
@@ -17099,7 +17603,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					init_settings: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "Map of engine settings to be set at database initialisation."
 						description_kind: "plain"
 						optional:         true
@@ -17112,15 +17616,21 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					maintenances: {
-						type: ["list", ["object", {
-							closed_at:     "string"
-							forced_at:     "string"
-							is_applicable: "bool"
-							reason:        "string"
-							starts_at:     "string"
-							status:        "string"
-							stops_at:      "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									closed_at:     "string"
+									forced_at:     "string"
+									is_applicable: "bool"
+									reason:        "string"
+									starts_at:     "string"
+									status:        "string"
+									stops_at:      "string"
+								}
+							]
+						]
 						description:      "List of scheduled maintenance events on the database instance"
 						description_kind: "plain"
 						computed:         true
@@ -17172,11 +17682,17 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					read_replicas: {
-						type: ["list", ["object", {
-							ip:   "string"
-							name: "string"
-							port: "number"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									ip:   "string"
+									name: "string"
+									port: "number"
+								}
+							]
+						]
 						description:      "Read replicas of the database instance"
 						description_kind: "plain"
 						computed:         true
@@ -17189,7 +17705,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					settings: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "Map of engine settings to be set on a running instance."
 						description_kind: "plain"
 						optional:         true
@@ -17202,18 +17718,24 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					tags: {
-						type: ["list", "string"]
-						description:      "List of tags [\"tag1\", \"tag2\", ...] attached to a database instance"
+						type:             ["list", "string"]
+						description:      #"List of tags ["tag1", "tag2", ...] attached to a database instance"#
 						description_kind: "plain"
 						optional:         true
 					}
 					upgradable_versions: {
-						type: ["list", ["object", {
-							id:            "string"
-							minor_version: "string"
-							name:          "string"
-							version:       "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									id:            "string"
+									minor_version: "string"
+									name:          "string"
+									version:       "string"
+								}
+							]
+						]
 						description:      "List of available engine versions for upgrade"
 						description_kind: "plain"
 						computed:         true
@@ -18000,7 +18522,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					settings: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "Map of settings to define for the cluster."
 						description_kind: "plain"
 						optional:         true
@@ -18012,8 +18534,8 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
-						description:      "List of tags [\"tag1\", \"tag2\", ...] attached to a redis cluster"
+						type:             ["list", "string"]
+						description:      #"List of tags ["tag1", "tag2", ...] attached to a redis cluster"#
 						description_kind: "plain"
 						optional:         true
 					}
@@ -18116,7 +18638,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 									required:         true
 								}
 								ips: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "List of IPv4 addresses of the endpoint"
 									description_kind: "plain"
 									computed:         true
@@ -18128,7 +18650,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 									computed:         true
 								}
 								service_ips: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "List of IPv4 addresses of the private network in CIDR notation (IPv6 is not supported by the Scaleway API)"
 									description_kind: "plain"
 									optional:         true
@@ -18157,7 +18679,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 									computed:         true
 								}
 								ips: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "List of IPv4 addresses of the endpoint"
 									description_kind: "plain"
 									optional:         true
@@ -18317,21 +18839,33 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					bgp_session_ipv4: {
-						type: ["list", ["object", {
-							peer_private_ip:   "string"
-							private_ip:        "string"
-							routing_policy_id: "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									peer_private_ip:   "string"
+									private_ip:        "string"
+									routing_policy_id: "string"
+								}
+							]
+						]
 						description:      "The BGP IPv4 session information (read-only)"
 						description_kind: "plain"
 						computed:         true
 					}
 					bgp_session_ipv6: {
-						type: ["list", ["object", {
-							peer_private_ip:   "string"
-							private_ip:        "string"
-							routing_policy_id: "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									peer_private_ip:   "string"
+									private_ip:        "string"
+									routing_policy_id: "string"
+								}
+							]
+						]
 						description:      "The BGP IPv6 session information (read-only)"
 						description_kind: "plain"
 						computed:         true
@@ -18448,7 +18982,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The list of tags to apply to the connection"
 						description_kind: "plain"
 						optional:         true
@@ -18661,7 +19195,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The list of tags to apply to the customer gateway"
 						description_kind: "plain"
 						optional:         true
@@ -18769,7 +19303,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The list of tags to apply to the VPN gateway"
 						description_kind: "plain"
 						optional:         true
@@ -18892,13 +19426,13 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					prefix_filter_in: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "IP prefixes to accept from the peer (ranges of route announcements to accept)"
 						description_kind: "plain"
 						optional:         true
 					}
 					prefix_filter_out: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "IP prefix filters to advertise to the peer (ranges of routes to advertise)"
 						description_kind: "plain"
 						optional:         true
@@ -18924,7 +19458,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The list of tags to apply to the routing policy"
 						description_kind: "plain"
 						optional:         true
@@ -19125,8 +19659,8 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
-						description:      "List of tags [\"tag1\", \"tag2\", ...] associated to secret"
+						type:             ["list", "string"]
+						description:      #"List of tags ["tag1", "tag2", ...] associated to secret"#
 						description_kind: "plain"
 						optional:         true
 					}
@@ -19149,15 +19683,21 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					versions: {
-						type: ["list", ["object", {
-							created_at:  "string"
-							description: "string"
-							latest:      "bool"
-							revision:    "string"
-							secret_id:   "string"
-							status:      "string"
-							updated_at:  "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									created_at:  "string"
+									description: "string"
+									latest:      "bool"
+									revision:    "string"
+									secret_id:   "string"
+									status:      "string"
+									updated_at:  "string"
+								}
+							]
+						]
 						description:      "List of the versions of the secret"
 						description_kind: "plain"
 						computed:         true
@@ -19478,13 +20018,19 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					reputation: {
-						type: ["list", ["object", {
-							previous_score:     "number"
-							previous_scored_at: "string"
-							score:              "number"
-							scored_at:          "string"
-							status:             "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									previous_score:     "number"
+									previous_scored_at: "string"
+									score:              "number"
+									scored_at:          "string"
+									status:             "string"
+								}
+							]
+						]
 						description:      "The domain's reputation"
 						description_kind: "plain"
 						computed:         true
@@ -19676,7 +20222,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						required:         true
 					}
 					event_types: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "List of event types"
 						description_kind: "plain"
 						required:         true
@@ -19814,7 +20360,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the VPC"
 						description_kind: "plain"
 						optional:         true
@@ -19995,7 +20541,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the VPC connector"
 						description_kind: "plain"
 						optional:         true
@@ -20272,7 +20818,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the ingress rule"
 						description_kind: "plain"
 						optional:         true
@@ -20366,7 +20912,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with private network"
 						description_kind: "plain"
 						optional:         true
@@ -20525,7 +21071,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					allowed_ip_ranges: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "Set a definitive list of IP ranges (in CIDR notation) allowed to connect to the SSH bastion"
 						description_kind: "plain"
 						optional:         true
@@ -20622,7 +21168,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with public gateway"
 						description_kind: "plain"
 						optional:         true
@@ -20640,7 +21186,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					upstream_dns_servers: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "override the gateway's default recursive DNS servers, if DNS features are enabled"
 						description_kind: "plain"
 						deprecated:       true
@@ -20720,14 +21266,14 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					dns_search: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Additional DNS search paths."
 						description_kind: "plain"
 						optional:         true
 						computed:         true
 					}
 					dns_servers_override: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Override the DNS server list pushed to DHCP clients, instead of the gateway itself."
 						description_kind: "plain"
 						optional:         true
@@ -20986,7 +21532,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with public gateway IP"
 						description_kind: "plain"
 						optional:         true
@@ -21243,7 +21789,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the Route"
 						description_kind: "plain"
 						optional:         true
@@ -21366,7 +21912,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					option_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "IDs of the selected options for the hosting"
 						description_kind: "markdown"
 						optional:         true
@@ -21478,7 +22024,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags of the hosting"
 						description_kind: "markdown"
 						optional:         true
@@ -21614,14 +22160,20 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					projects: {
-						type: ["list", ["object", {
-							created_at:      "string"
-							description:     "string"
-							id:              "string"
-							name:            "string"
-							organization_id: "string"
-							updated_at:      "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									created_at:      "string"
+									description:     "string"
+									id:              "string"
+									name:            "string"
+									organization_id: "string"
+									updated_at:      "string"
+								}
+							]
+						]
 						description:      "The list of projects"
 						description_kind: "plain"
 						computed:         true
@@ -21914,27 +22466,39 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					events: {
-						type: ["list", ["object", {
-							id:              "string"
-							locality:        "string"
-							method_name:     "string"
-							organization_id: "string"
-							principal_id:    "string"
-							product_name:    "string"
-							project_id:      "string"
-							recorded_at:     "string"
-							request_body:    "string"
-							request_id:      "string"
-							resources: ["list", ["object", {
-								id:   "string"
-								name: "string"
-								type: "string"
-							}]]
-							service_name: "string"
-							source_ip:    "string"
-							status_code:  "number"
-							user_agent:   "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									id:              "string"
+									locality:        "string"
+									method_name:     "string"
+									organization_id: "string"
+									principal_id:    "string"
+									product_name:    "string"
+									project_id:      "string"
+									recorded_at:     "string"
+									request_body:    "string"
+									request_id:      "string"
+									resources: [
+										"list",
+										[
+											"object",
+											{
+												id:   "string"
+												name: "string"
+												type: "string"
+											}
+										]
+									]
+									service_name: "string"
+									source_ip:    "string"
+									status_code:  "number"
+									user_agent:   "string"
+								}
+							]
+						]
 						description:      "List of Audit Trail events"
 						description_kind: "plain"
 						computed:         true
@@ -22046,11 +22610,17 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					capacity: {
-						type: ["list", ["object", {
-							cooldown_delay: "number"
-							max_replicas:   "number"
-							min_replicas:   "number"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									cooldown_delay: "number"
+									max_replicas:   "number"
+									min_replicas:   "number"
+								}
+							]
+						]
 						description:      "The specification of the minimum and maximum replicas for the Instance group, and the cooldown interval between two scaling events"
 						description_kind: "plain"
 						computed:         true
@@ -22080,11 +22650,17 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					load_balancer: {
-						type: ["list", ["object", {
-							backend_ids: ["list", "string"]
-							id:                 "string"
-							private_network_id: "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									backend_ids:        ["list", "string"]
+									id:                 "string"
+									private_network_id: "string"
+								}
+							]
+						]
 						description:      "The specification of the Load Balancer to link to the Instance group"
 						description_kind: "plain"
 						computed:         true
@@ -22102,7 +22678,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the Instance group"
 						description_kind: "plain"
 						computed:         true
@@ -22162,15 +22738,21 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					metric: {
-						type: ["list", ["object", {
-							aggregate:           "string"
-							cockpit_metric_name: "string"
-							managed_metric:      "string"
-							name:                "string"
-							operator:            "string"
-							sampling_range_min:  "number"
-							threshold:           "number"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									aggregate:           "string"
+									cockpit_metric_name: "string"
+									managed_metric:      "string"
+									name:                "string"
+									operator:            "string"
+									sampling_range_min:  "number"
+									threshold:           "number"
+								}
+							]
+						]
 						description:      "Cockpit metric to use when determining whether to trigger a scale up/down action"
 						description_kind: "plain"
 						computed:         true
@@ -22236,7 +22818,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					zones: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Availability Zones (AZ)"
 						description_kind: "plain"
 						computed:         true
@@ -22277,21 +22859,33 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					cpu: {
-						type: ["list", ["object", {
-							core_count:   "number"
-							frequency:    "number"
-							name:         "string"
-							thread_count: "number"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									core_count:   "number"
+									frequency:    "number"
+									name:         "string"
+									thread_count: "number"
+								}
+							]
+						]
 						description:      "CPU specifications of the offer"
 						description_kind: "plain"
 						computed:         true
 					}
 					disk: {
-						type: ["list", ["object", {
-							capacity: "number"
-							type:     "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									capacity: "number"
+									type:     "string"
+								}
+							]
+						]
 						description:      "Disk specifications of the offer"
 						description_kind: "plain"
 						computed:         true
@@ -22309,12 +22903,18 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					memory: {
-						type: ["list", ["object", {
-							capacity:  "number"
-							frequency: "number"
-							is_ecc:    "bool"
-							type:      "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									capacity:  "number"
+									frequency: "number"
+									is_ecc:    "bool"
+									type:      "string"
+								}
+							]
+						]
 						description:      "Memory specifications of the offer"
 						description_kind: "plain"
 						computed:         true
@@ -22541,34 +23141,52 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					ips: {
-						type: ["list", ["object", {
-							address: "string"
-							id:      "string"
-							reverse: "string"
-							version: "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									address: "string"
+									id:      "string"
+									reverse: "string"
+									version: "string"
+								}
+							]
+						]
 						description:      "IP addresses attached to the server."
 						description_kind: "plain"
 						computed:         true
 					}
 					ipv4: {
-						type: ["list", ["object", {
-							address: "string"
-							id:      "string"
-							reverse: "string"
-							version: "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									address: "string"
+									id:      "string"
+									reverse: "string"
+									version: "string"
+								}
+							]
+						]
 						description:      "IPv4 addresses attached to the server"
 						description_kind: "plain"
 						computed:         true
 					}
 					ipv6: {
-						type: ["list", ["object", {
-							address: "string"
-							id:      "string"
-							reverse: "string"
-							version: "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									address: "string"
+									id:      "string"
+									reverse: "string"
+									version: "string"
+								}
+							]
+						]
 						description:      "IPv6 addresses attached to the server"
 						description_kind: "plain"
 						computed:         true
@@ -22598,11 +23216,17 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					options: {
-						type: ["set", ["object", {
-							expires_at: "string"
-							id:         "string"
-							name:       "string"
-						}]]
+						type: [
+							"set",
+							[
+								"object",
+								{
+									expires_at: "string"
+									id:         "string"
+									name:       "string"
+								}
+							]
+						]
 						description:      "The options to enable on server. Retrieving them using the scaleway_baremetal_option datasource is highly recommended."
 						description_kind: "plain"
 						computed:         true
@@ -22651,24 +23275,36 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					private_ips: {
-						type: ["list", ["object", {
-							address: "string"
-							id:      "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									address: "string"
+									id:      "string"
+								}
+							]
+						]
 						description:      "List of private IPv4 and IPv6 addresses associated with the resource"
 						description_kind: "plain"
 						computed:         true
 					}
 					private_network: {
-						type: ["set", ["object", {
-							created_at: "string"
-							id:         "string"
-							ipam_ip_ids: ["list", "string"]
-							mapping_id: "string"
-							status:     "string"
-							updated_at: "string"
-							vlan:       "number"
-						}]]
+						type: [
+							"set",
+							[
+								"object",
+								{
+									created_at:  "string"
+									id:          "string"
+									ipam_ip_ids: ["list", "string"]
+									mapping_id:  "string"
+									status:      "string"
+									updated_at:  "string"
+									vlan:        "number"
+								}
+							]
+						]
 						description:      "The private networks to attach to the server. Requires an option with the private_network attribute to be enabled."
 						description_kind: "plain"
 						computed:         true
@@ -22725,16 +23361,16 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 					ssh_key_ids: {
 						type: ["list", "string"]
 						description: """
-									Array of SSH key IDs allowed to SSH to the server
+							Array of SSH key IDs allowed to SSH to the server
 
-									**NOTE** : If you are attempting to update your SSH key IDs, it will induce the reinstall of your server. 
-									If this behaviour is wanted, please set 'reinstall_on_ssh_key_changes' argument to true.
-									"""
+							**NOTE** : If you are attempting to update your SSH key IDs, it will induce the reinstall of your server. 
+							If this behaviour is wanted, please set 'reinstall_on_ssh_key_changes' argument to true.
+							"""
 						description_kind: "plain"
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Array of tags to associate with the server"
 						description_kind: "plain"
 						computed:         true
@@ -22912,7 +23548,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					recipients: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "List of recipients for this notification"
 						description_kind: "markdown"
 						computed:         true
@@ -22944,15 +23580,21 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					consumptions: {
-						type: ["list", ["object", {
-							billed_quantity: "string"
-							category_name:   "string"
-							product_name:    "string"
-							project_id:      "string"
-							sku:             "string"
-							unit:            "string"
-							value:           "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									billed_quantity: "string"
+									category_name:   "string"
+									product_name:    "string"
+									project_id:      "string"
+									sku:             "string"
+									unit:            "string"
+									value:           "string"
+								}
+							]
+						]
 						description:      "List of the consumptions."
 						description_kind: "plain"
 						computed:         true
@@ -23007,24 +23649,30 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					invoices: {
-						type: ["list", ["object", {
-							billing_period:    "string"
-							due_date:          "string"
-							id:                "string"
-							invoice_type:      "string"
-							issued_date:       "string"
-							number:            "number"
-							organization_name: "string"
-							seller_name:       "string"
-							start_date:        "string"
-							state:             "string"
-							stop_date:         "string"
-							total_discount:    "string"
-							total_tax:         "string"
-							total_taxed:       "string"
-							total_undiscount:  "string"
-							total_untaxed:     "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									billing_period:    "string"
+									due_date:          "string"
+									id:                "string"
+									invoice_type:      "string"
+									issued_date:       "string"
+									number:            "number"
+									organization_name: "string"
+									seller_name:       "string"
+									start_date:        "string"
+									state:             "string"
+									stop_date:         "string"
+									total_discount:    "string"
+									total_tax:         "string"
+									total_taxed:       "string"
+									total_undiscount:  "string"
+									total_untaxed:     "string"
+								}
+							]
+						]
 						description:      "List of invoices"
 						description_kind: "plain"
 						computed:         true
@@ -23065,6 +23713,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description_kind: "markdown"
 						computed:         true
 					}
+					kms_key_id: {
+						type:             "string"
+						description:      "UUID of the KMS key used to protect the parent volume's encryption"
+						description_kind: "markdown"
+						computed:         true
+					}
 					name: {
 						type:             "string"
 						description:      "The snapshot name"
@@ -23092,7 +23746,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the snapshot"
 						description_kind: "markdown"
 						computed:         true
@@ -23153,6 +23807,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 									description_kind: "markdown"
 									computed:         true
 								}
+								kms_key_id: {
+									type:             "string"
+									description:      "UUID of the KMS key used to protect the parent volume's encryption"
+									description_kind: "markdown"
+									computed:         true
+								}
 								name: {
 									type:             "string"
 									description:      "Name of the snapshot"
@@ -23172,7 +23832,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 									computed:         true
 								}
 								tags: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "List of tags assigned to the snapshot"
 									description_kind: "markdown"
 									computed:         true
@@ -23197,7 +23857,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Filter snapshots by tags. Only snapshots with one or more matching tags will be returned"
 						description_kind: "markdown"
 						optional:         true
@@ -23242,6 +23902,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description_kind: "markdown"
 						computed:         true
 					}
+					kms_key_id: {
+						type:             "string"
+						description:      "UUID of the KMS key used to protect the volume's encryption"
+						description_kind: "markdown"
+						computed:         true
+					}
 					name: {
 						type:             "string"
 						description:      "The volume name"
@@ -23275,7 +23941,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the volume"
 						description_kind: "markdown"
 						computed:         true
@@ -23307,31 +23973,49 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					custom_logs_retention: {
-						type: ["list", ["object", {
-							default_days: "number"
-							max_days:     "number"
-							min_days:     "number"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									default_days: "number"
+									max_days:     "number"
+									min_days:     "number"
+								}
+							]
+						]
 						description:      "Retention limits and default for custom logs data sources."
 						description_kind: "plain"
 						computed:         true
 					}
 					custom_metrics_retention: {
-						type: ["list", ["object", {
-							default_days: "number"
-							max_days:     "number"
-							min_days:     "number"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									default_days: "number"
+									max_days:     "number"
+									min_days:     "number"
+								}
+							]
+						]
 						description:      "Retention limits and default for custom metrics data sources."
 						description_kind: "plain"
 						computed:         true
 					}
 					custom_traces_retention: {
-						type: ["list", ["object", {
-							default_days: "number"
-							max_days:     "number"
-							min_days:     "number"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									default_days: "number"
+									max_days:     "number"
+									min_days:     "number"
+								}
+							]
+						]
 						description:      "Retention limits and default for custom traces data sources."
 						description_kind: "plain"
 						computed:         true
@@ -23343,21 +24027,33 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					product_logs_retention: {
-						type: ["list", ["object", {
-							default_days: "number"
-							max_days:     "number"
-							min_days:     "number"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									default_days: "number"
+									max_days:     "number"
+									min_days:     "number"
+								}
+							]
+						]
 						description:      "Retention limits and default for Scaleway product logs data sources."
 						description_kind: "plain"
 						computed:         true
 					}
 					product_metrics_retention: {
-						type: ["list", ["object", {
-							default_days: "number"
-							max_days:     "number"
-							min_days:     "number"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									default_days: "number"
+									max_days:     "number"
+									min_days:     "number"
+								}
+							]
+						]
 						description:      "Retention limits and default for Scaleway product metrics data sources."
 						description_kind: "plain"
 						computed:         true
@@ -23388,10 +24084,16 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					datadog_destination: {
-						type: ["list", ["object", {
-							api_key:  "string"
-							endpoint: "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									api_key:  "string"
+									endpoint: "string"
+								}
+							]
+						]
 						description:      "Datadog destination configuration"
 						description_kind: "plain"
 						computed:         true
@@ -23409,8 +24111,8 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					exported_products: {
-						type: ["list", "string"]
-						description:      "List of Scaleway products to export. Use [\"all\"] to export all products. Use scaleway_cockpit_products data source for valid product names."
+						type:             ["list", "string"]
+						description:      #"List of Scaleway products to export. Use ["all"] to export all products. Use scaleway_cockpit_products data source for valid product names."#
 						description_kind: "plain"
 						computed:         true
 					}
@@ -23427,10 +24129,16 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					otlp_destination: {
-						type: ["list", ["object", {
-							endpoint: "string"
-							headers: ["map", "string"]
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									endpoint: "string"
+									headers:  ["map", "string"]
+								}
+							]
+						]
 						description:      "OTLP destination configuration"
 						description_kind: "plain"
 						computed:         true
@@ -23540,7 +24248,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Dashboard tags"
 						description_kind: "markdown"
 						computed:         true
@@ -23558,7 +24266,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					variables: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Dashboard variables"
 						description_kind: "markdown"
 						computed:         true
@@ -23589,7 +24297,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 									computed:         true
 								}
 								tags: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "Dashboard tags"
 									description_kind: "markdown"
 									computed:         true
@@ -23607,7 +24315,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 									computed:         true
 								}
 								variables: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "Dashboard variables"
 									description_kind: "markdown"
 									computed:         true
@@ -23626,7 +24334,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					names: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "List of dashboard names"
 						description_kind: "markdown"
 						computed:         true
@@ -23639,7 +24347,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Filter dashboards by tags (e.g. rdb, lb)"
 						description_kind: "markdown"
 						optional:         true
@@ -23661,20 +24369,26 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					alerts: {
-						type: ["list", ["object", {
-							annotations: ["map", "string"]
-							data_source_id:        "string"
-							display_description:   "string"
-							display_name:          "string"
-							duration:              "string"
-							name:                  "string"
-							preconfigured_rule_id: "string"
-							product_family:        "string"
-							product_name:          "string"
-							rule:                  "string"
-							rule_status:           "string"
-							state:                 "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									annotations:           ["map", "string"]
+									data_source_id:        "string"
+									display_description:   "string"
+									display_name:          "string"
+									duration:              "string"
+									name:                  "string"
+									preconfigured_rule_id: "string"
+									product_family:        "string"
+									product_name:          "string"
+									rule:                  "string"
+									rule_status:           "string"
+									state:                 "string"
+								}
+							]
+						]
 						description:      "List of preconfigured alerts"
 						description_kind: "plain"
 						computed:         true
@@ -23730,17 +24444,23 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					names: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "List of product names for use in scaleway_cockpit_exporter.exported_products."
 						description_kind: "plain"
 						computed:         true
 					}
 					products: {
-						type: ["list", ["object", {
-							display_name: "string"
-							family_name:  "string"
-							name:         "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									display_name: "string"
+									family_name:  "string"
+									name:         "string"
+								}
+							]
+						]
 						description:      "List of Cockpit products available for exported_products in scaleway_cockpit_exporter."
 						description_kind: "plain"
 						computed:         true
@@ -23903,21 +24623,27 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					sources: {
-						type: ["list", ["object", {
-							created_at:                "string"
-							id:                        "string"
-							name:                      "string"
-							origin:                    "string"
-							project_id:                "string"
-							push_url:                  "string"
-							region:                    "string"
-							retention_days:            "number"
-							srn:                       "string"
-							synchronized_with_grafana: "bool"
-							type:                      "string"
-							updated_at:                "string"
-							url:                       "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									created_at:                "string"
+									id:                        "string"
+									name:                      "string"
+									origin:                    "string"
+									project_id:                "string"
+									push_url:                  "string"
+									region:                    "string"
+									retention_days:            "number"
+									srn:                       "string"
+									synchronized_with_grafana: "bool"
+									type:                      "string"
+									updated_at:                "string"
+									url:                       "string"
+								}
+							]
+						]
 						description:      "List of cockpit sources."
 						description_kind: "plain"
 						computed:         true
@@ -24056,13 +24782,13 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					args: {
-						type: ["list", "string"]
-						description:      "Arguments passed to the command from the command \"field\". Overrides the arguments from the container image."
+						type:             ["list", "string"]
+						description:      #"Arguments passed to the command from the command "field". Overrides the arguments from the container image."#
 						description_kind: "plain"
 						computed:         true
 					}
 					command: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Command executed when the container starts. Overrides the command from the container image."
 						description_kind: "plain"
 						computed:         true
@@ -24116,7 +24842,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					environment_variables: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "The environment variables to be injected into your container at runtime."
 						description_kind: "plain"
 						computed:         true
@@ -24128,14 +24854,18 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					health_check: {
-						type: ["list", ["object", {
-							failure_threshold: "number"
-							http: ["list", ["object", {
-								path: "string"
-							}]]
-							interval: "string"
-							tcp:      "bool"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									failure_threshold: "number"
+									http:              ["list", ["object", {path: "string"}]]
+									interval:          "string"
+									tcp:               "bool"
+								}
+							]
+						]
 						description:      "Health check configuration of the container."
 						description_kind: "plain"
 						computed:         true
@@ -24160,20 +24890,24 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 					}
 					image: {
 						type:             "string"
-						description:      "The image reference (e.g. \"rg.fr-par.scw.cloud/my-registry-namespace/image:tag\" or \"nginx:latest\")."
+						description:      #"The image reference (e.g. "rg.fr-par.scw.cloud/my-registry-namespace/image:tag" or "nginx:latest")."#
 						description_kind: "plain"
 						computed:         true
 					}
 					liveness_probe: {
-						type: ["list", ["object", {
-							failure_threshold: "number"
-							http: ["list", ["object", {
-								path: "string"
-							}]]
-							interval: "string"
-							tcp:      "bool"
-							timeout:  "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									failure_threshold: "number"
+									http:              ["list", ["object", {path: "string"}]]
+									interval:          "string"
+									tcp:               "bool"
+									timeout:           "string"
+								}
+							]
+						]
 						description:      "Defines how to check if the container is running."
 						description_kind: "plain"
 						computed:         true
@@ -24293,17 +25027,23 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					scaling_option: {
-						type: ["set", ["object", {
-							concurrent_requests_threshold: "number"
-							cpu_usage_threshold:           "number"
-							memory_usage_threshold:        "number"
-						}]]
+						type: [
+							"set",
+							[
+								"object",
+								{
+									concurrent_requests_threshold: "number"
+									cpu_usage_threshold:           "number"
+									memory_usage_threshold:        "number"
+								}
+							]
+						]
 						description:      "Configuration used to decide when to scale up or down."
 						description_kind: "plain"
 						computed:         true
 					}
 					secret_environment_variables: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "The secret environment variables to be injected into your container at runtime."
 						description_kind: "plain"
 						computed:         true
@@ -24316,15 +25056,19 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					startup_probe: {
-						type: ["list", ["object", {
-							failure_threshold: "number"
-							http: ["list", ["object", {
-								path: "string"
-							}]]
-							interval: "string"
-							tcp:      "bool"
-							timeout:  "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									failure_threshold: "number"
+									http:              ["list", ["object", {path: "string"}]]
+									interval:          "string"
+									tcp:               "bool"
+									timeout:           "string"
+								}
+							]
+						]
 						description:      "Defines how to check if the container has started successfully."
 						description_kind: "plain"
 						computed:         true
@@ -24336,8 +25080,8 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
-						description:      "List of tags [\"tag1\", \"tag2\", ...] attached to the container."
+						type:             ["list", "string"]
+						description:      #"List of tags ["tag1", "tag2", ...] attached to the container."#
 						description_kind: "plain"
 						computed:         true
 					}
@@ -24372,7 +25116,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					environment_variables: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "The environment variables of the container namespace"
 						description_kind: "plain"
 						computed:         true
@@ -24426,7 +25170,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					secret_environment_variables: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "The secret environment variables of the container namespace"
 						description_kind: "plain"
 						computed:         true
@@ -24439,8 +25183,8 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
-						description:      "List of tags [\"tag1\", \"tag2\", ...] attached to the container namespace"
+						type:             ["list", "string"]
+						description:      #"List of tags ["tag1", "tag2", ...] attached to the container namespace"#
 						description_kind: "plain"
 						computed:         true
 					}
@@ -24586,7 +25330,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Tags associated with the Datalab instance."
 						description_kind: "markdown"
 						computed:         true
@@ -24726,7 +25470,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 									computed:         true
 								}
 								tags: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "Tags associated with the Datalab instance."
 									description_kind: "markdown"
 									computed:         true
@@ -24769,13 +25513,241 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags to filter Datalabs by."
 						description_kind: "markdown"
 						optional:         true
 					}
 				}
 				description:      "Lists Scaleway Datalab instances."
+				description_kind: "markdown"
+			}
+		}
+		scaleway_dataorchestrator_workflow: {
+			version: 0
+			block: {
+				attributes: {
+					created_at: {
+						type:             "string"
+						description:      "Creation timestamp."
+						description_kind: "markdown"
+						computed:         true
+					}
+					cron_schedule: {
+						nested_type: {
+							attributes: {
+								overlap: {
+									type:             "string"
+									description:      "Overlap policy."
+									description_kind: "markdown"
+									computed:         true
+								}
+								schedule: {
+									type:             "string"
+									description:      "UNIX cron expression."
+									description_kind: "markdown"
+									computed:         true
+								}
+								timezone_identifier: {
+									type:             "string"
+									description:      "Timezone identifier."
+									description_kind: "markdown"
+									computed:         true
+								}
+							}
+							nesting_mode: "single"
+						}
+						description:      "Cron schedule of the workflow, if any."
+						description_kind: "markdown"
+						computed:         true
+					}
+					description: {
+						type:             "string"
+						description:      "Description of the workflow definition."
+						description_kind: "markdown"
+						computed:         true
+					}
+					environment_variables: {
+						type:             ["map", "string"]
+						description:      "Environment variables of the workflow."
+						description_kind: "markdown"
+						computed:         true
+					}
+					id: {
+						type:             "string"
+						description:      "The ID of the workflow definition, in the `{region}/{id}` format."
+						description_kind: "markdown"
+						computed:         true
+					}
+					name: {
+						type:             "string"
+						description:      "Name of the workflow definition."
+						description_kind: "markdown"
+						computed:         true
+					}
+					project_id: {
+						type:             "string"
+						description:      "Project ID."
+						description_kind: "markdown"
+						computed:         true
+					}
+					region: {
+						type:             "string"
+						description:      "Region of the workflow."
+						description_kind: "markdown"
+						optional:         true
+						computed:         true
+					}
+					srn: {
+						type:             "string"
+						description:      "Scaleway Resource Name."
+						description_kind: "markdown"
+						computed:         true
+					}
+					updated_at: {
+						type:             "string"
+						description:      "Last update timestamp."
+						description_kind: "markdown"
+						computed:         true
+					}
+					version_description: {
+						type:             "string"
+						description:      "Description of the current workflow version."
+						description_kind: "markdown"
+						computed:         true
+					}
+					version_id: {
+						type:             "string"
+						description:      "ID of the current workflow version."
+						description_kind: "markdown"
+						computed:         true
+					}
+					version_name: {
+						type:             "string"
+						description:      "Name of the current workflow version."
+						description_kind: "markdown"
+						computed:         true
+					}
+					workflow_dsl: {
+						type:             "string"
+						description:      "Current workflow version DSL (YAML)."
+						description_kind: "markdown"
+						computed:         true
+					}
+					workflow_id: {
+						type:             "string"
+						description:      "UUID of the workflow definition. Can be a regional ID."
+						description_kind: "markdown"
+						required:         true
+					}
+				}
+				description: """
+					Gets information about a Scaleway Data Orchestrator workflow definition.
+
+					"""
+				description_kind: "markdown"
+			}
+		}
+		scaleway_dataorchestrator_workflow_run: {
+			version: 0
+			block: {
+				attributes: {
+					created_at: {
+						type:             "string"
+						description:      "Creation timestamp."
+						description_kind: "markdown"
+						computed:         true
+					}
+					error_message: {
+						type:             "string"
+						description:      "Error message of the workflow run, if any."
+						description_kind: "markdown"
+						computed:         true
+					}
+					id: {
+						type:             "string"
+						description:      "The ID of the workflow run, in the `{region}/{id}` format."
+						description_kind: "markdown"
+						computed:         true
+					}
+					output: {
+						type:             "string"
+						description:      "Output of the workflow run, if any."
+						description_kind: "markdown"
+						computed:         true
+					}
+					project_id: {
+						type:             "string"
+						description:      "Project ID."
+						description_kind: "markdown"
+						computed:         true
+					}
+					region: {
+						type:             "string"
+						description:      "Region of the workflow run."
+						description_kind: "markdown"
+						optional:         true
+						computed:         true
+					}
+					run_id: {
+						type:             "string"
+						description:      "UUID of the workflow run. Can be a regional ID."
+						description_kind: "markdown"
+						required:         true
+					}
+					srn: {
+						type:             "string"
+						description:      "Scaleway Resource Name."
+						description_kind: "markdown"
+						computed:         true
+					}
+					status: {
+						type:             "string"
+						description:      "Status of the workflow run."
+						description_kind: "markdown"
+						computed:         true
+					}
+					terminated_at: {
+						type:             "string"
+						description:      "Termination timestamp, if any."
+						description_kind: "markdown"
+						computed:         true
+					}
+					trigger_type: {
+						type:             "string"
+						description:      "Trigger type of the workflow run."
+						description_kind: "markdown"
+						computed:         true
+					}
+					updated_at: {
+						type:             "string"
+						description:      "Last update timestamp."
+						description_kind: "markdown"
+						computed:         true
+					}
+					workflow_definition_id: {
+						type:             "string"
+						description:      "ID of the workflow definition."
+						description_kind: "markdown"
+						computed:         true
+					}
+					workflow_dsl: {
+						type:             "string"
+						description:      "DSL snapshot used for this run."
+						description_kind: "markdown"
+						computed:         true
+					}
+					workflow_version_id: {
+						type:             "string"
+						description:      "ID of the workflow version that was run."
+						description_kind: "markdown"
+						computed:         true
+					}
+				}
+				description: """
+					Gets information about a Scaleway Data Orchestrator workflow run.
+
+					"""
 				description_kind: "markdown"
 			}
 		}
@@ -24802,25 +25774,43 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					geo_ip: {
-						type: ["list", ["object", {
-							matches: ["list", ["object", {
-								continents: ["list", "string"]
-								countries: ["list", "string"]
-								data: "string"
-							}]]
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									matches: [
+										"list",
+										[
+											"object",
+											{
+												continents: ["list", "string"]
+												countries:  ["list", "string"]
+												data:       "string"
+											}
+										]
+									]
+								}
+							]
+						]
 						description:      "Return record based on client localisation"
 						description_kind: "plain"
 						computed:         true
 					}
 					http_service: {
-						type: ["list", ["object", {
-							ips: ["list", "string"]
-							must_contain: "string"
-							strategy:     "string"
-							url:          "string"
-							user_agent:   "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									ips:          ["list", "string"]
+									must_contain: "string"
+									strategy:     "string"
+									url:          "string"
+									user_agent:   "string"
+								}
+							]
+						]
 						description:      "Return record based on client localisation"
 						description_kind: "plain"
 						computed:         true
@@ -24874,19 +25864,31 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					view: {
-						type: ["list", ["object", {
-							data:   "string"
-							subnet: "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									data:   "string"
+									subnet: "string"
+								}
+							]
+						]
 						description:      "Return record based on client subnet"
 						description_kind: "plain"
 						computed:         true
 					}
 					weighted: {
-						type: ["list", ["object", {
-							ip:     "string"
-							weight: "number"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									ip:     "string"
+									weight: "number"
+								}
+							]
+						]
 						description:      "Return record based on weight"
 						description_kind: "plain"
 						computed:         true
@@ -24904,51 +25906,76 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					administrative_contact: {
-						type: ["list", ["object", {
-							address_line_1:              "string"
-							address_line_2:              "string"
-							city:                        "string"
-							company_identification_code: "string"
-							company_name:                "string"
-							country:                     "string"
-							email:                       "string"
-							email_alt:                   "string"
-							extension_eu: ["list", ["object", {
-								european_citizenship: "string"
-							}]]
-							extension_fr: ["list", ["object", {
-								association_info: ["list", ["object", {
-									publication_jo:      "string"
-									publication_jo_page: "number"
-								}]]
-								code_auth_afnic_info: ["list", ["object", {
-									code_auth_afnic: "string"
-								}]]
-								duns_info: ["list", ["object", {
-									duns_id:  "string"
-									local_id: "string"
-								}]]
-								individual_info: ["list", ["object", {
-									whois_opt_in: "bool"
-								}]]
-								mode: "string"
-								trademark_info: ["list", ["object", {
-									trademark_inpi: "string"
-								}]]
-							}]]
-							extension_nl: ["list", "string"]
-							fax_number:              "string"
-							firstname:               "string"
-							lang:                    "string"
-							lastname:                "string"
-							legal_form:              "string"
-							phone_number:            "string"
-							resale:                  "bool"
-							state:                   "string"
-							vat_identification_code: "string"
-							whois_opt_in:            "bool"
-							zip:                     "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									address_line_1:              "string"
+									address_line_2:              "string"
+									city:                        "string"
+									company_identification_code: "string"
+									company_name:                "string"
+									country:                     "string"
+									email:                       "string"
+									email_alt:                   "string"
+									extension_eu:                ["list", ["object", {european_citizenship: "string"}]]
+									extension_fr: [
+										"list",
+										[
+											"object",
+											{
+												association_info: [
+													"list",
+													[
+														"object",
+														{
+															publication_jo:      "string"
+															publication_jo_page: "number"
+														}
+													]
+												]
+												code_auth_afnic_info: ["list", ["object", {code_auth_afnic: "string"}]]
+												duns_info: [
+													"list",
+													[
+														"object",
+														{
+															duns_id:  "string"
+															local_id: "string"
+														}
+													]
+												]
+												individual_info: ["list", ["object", {whois_opt_in: "bool"}]]
+												mode:            "string"
+												trademark_info:  ["list", ["object", {trademark_inpi: "string"}]]
+											}
+										]
+									]
+									extension_nl: [
+										"list",
+										[
+											"object",
+											{
+												legal_form:                     "string"
+												legal_form_registration_number: "string"
+											}
+										]
+									]
+									fax_number:              "string"
+									firstname:               "string"
+									lang:                    "string"
+									lastname:                "string"
+									legal_form:              "string"
+									phone_number:            "string"
+									resale:                  "bool"
+									state:                   "string"
+									vat_identification_code: "string"
+									whois_opt_in:            "bool"
+									zip:                     "string"
+								}
+							]
+						]
 						description:      "Details of the administrative contact (read-only, set by the API)."
 						description_kind: "plain"
 						computed:         true
@@ -24972,26 +25999,34 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						required:         true
 					}
 					domain_names: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "List of domain names in the registration."
 						description_kind: "plain"
 						computed:         true
 					}
 					ds_record: {
-						type: ["list", ["object", {
-							algorithm: "string"
-							digest: ["list", ["object", {
-								digest: "string"
-								public_key: ["list", ["object", {
-									key: "string"
-								}]]
-								type: "string"
-							}]]
-							key_id: "number"
-							public_key: ["list", ["object", {
-								key: "string"
-							}]]
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									algorithm: "string"
+									digest: [
+										"list",
+										[
+											"object",
+											{
+												digest:     "string"
+												public_key: ["list", ["object", {key: "string"}]]
+												type:       "string"
+											}
+										]
+									]
+									key_id:     "number"
+									public_key: ["list", ["object", {key: "string"}]]
+								}
+							]
+						]
 						description:      "dnssec DS record configuration."
 						description_kind: "plain"
 						computed:         true
@@ -25009,51 +26044,76 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					owner_contact: {
-						type: ["list", ["object", {
-							address_line_1:              "string"
-							address_line_2:              "string"
-							city:                        "string"
-							company_identification_code: "string"
-							company_name:                "string"
-							country:                     "string"
-							email:                       "string"
-							email_alt:                   "string"
-							extension_eu: ["list", ["object", {
-								european_citizenship: "string"
-							}]]
-							extension_fr: ["list", ["object", {
-								association_info: ["list", ["object", {
-									publication_jo:      "string"
-									publication_jo_page: "number"
-								}]]
-								code_auth_afnic_info: ["list", ["object", {
-									code_auth_afnic: "string"
-								}]]
-								duns_info: ["list", ["object", {
-									duns_id:  "string"
-									local_id: "string"
-								}]]
-								individual_info: ["list", ["object", {
-									whois_opt_in: "bool"
-								}]]
-								mode: "string"
-								trademark_info: ["list", ["object", {
-									trademark_inpi: "string"
-								}]]
-							}]]
-							extension_nl: ["list", "string"]
-							fax_number:              "string"
-							firstname:               "string"
-							lang:                    "string"
-							lastname:                "string"
-							legal_form:              "string"
-							phone_number:            "string"
-							resale:                  "bool"
-							state:                   "string"
-							vat_identification_code: "string"
-							whois_opt_in:            "bool"
-							zip:                     "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									address_line_1:              "string"
+									address_line_2:              "string"
+									city:                        "string"
+									company_identification_code: "string"
+									company_name:                "string"
+									country:                     "string"
+									email:                       "string"
+									email_alt:                   "string"
+									extension_eu:                ["list", ["object", {european_citizenship: "string"}]]
+									extension_fr: [
+										"list",
+										[
+											"object",
+											{
+												association_info: [
+													"list",
+													[
+														"object",
+														{
+															publication_jo:      "string"
+															publication_jo_page: "number"
+														}
+													]
+												]
+												code_auth_afnic_info: ["list", ["object", {code_auth_afnic: "string"}]]
+												duns_info: [
+													"list",
+													[
+														"object",
+														{
+															duns_id:  "string"
+															local_id: "string"
+														}
+													]
+												]
+												individual_info: ["list", ["object", {whois_opt_in: "bool"}]]
+												mode:            "string"
+												trademark_info:  ["list", ["object", {trademark_inpi: "string"}]]
+											}
+										]
+									]
+									extension_nl: [
+										"list",
+										[
+											"object",
+											{
+												legal_form:                     "string"
+												legal_form_registration_number: "string"
+											}
+										]
+									]
+									fax_number:              "string"
+									firstname:               "string"
+									lang:                    "string"
+									lastname:                "string"
+									legal_form:              "string"
+									phone_number:            "string"
+									resale:                  "bool"
+									state:                   "string"
+									vat_identification_code: "string"
+									whois_opt_in:            "bool"
+									zip:                     "string"
+								}
+							]
+						]
 						description:      "Details of the owner contact. Either `owner_contact_id` or `owner_contact` must be provided."
 						description_kind: "plain"
 						computed:         true
@@ -25077,51 +26137,76 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					technical_contact: {
-						type: ["list", ["object", {
-							address_line_1:              "string"
-							address_line_2:              "string"
-							city:                        "string"
-							company_identification_code: "string"
-							company_name:                "string"
-							country:                     "string"
-							email:                       "string"
-							email_alt:                   "string"
-							extension_eu: ["list", ["object", {
-								european_citizenship: "string"
-							}]]
-							extension_fr: ["list", ["object", {
-								association_info: ["list", ["object", {
-									publication_jo:      "string"
-									publication_jo_page: "number"
-								}]]
-								code_auth_afnic_info: ["list", ["object", {
-									code_auth_afnic: "string"
-								}]]
-								duns_info: ["list", ["object", {
-									duns_id:  "string"
-									local_id: "string"
-								}]]
-								individual_info: ["list", ["object", {
-									whois_opt_in: "bool"
-								}]]
-								mode: "string"
-								trademark_info: ["list", ["object", {
-									trademark_inpi: "string"
-								}]]
-							}]]
-							extension_nl: ["list", "string"]
-							fax_number:              "string"
-							firstname:               "string"
-							lang:                    "string"
-							lastname:                "string"
-							legal_form:              "string"
-							phone_number:            "string"
-							resale:                  "bool"
-							state:                   "string"
-							vat_identification_code: "string"
-							whois_opt_in:            "bool"
-							zip:                     "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									address_line_1:              "string"
+									address_line_2:              "string"
+									city:                        "string"
+									company_identification_code: "string"
+									company_name:                "string"
+									country:                     "string"
+									email:                       "string"
+									email_alt:                   "string"
+									extension_eu:                ["list", ["object", {european_citizenship: "string"}]]
+									extension_fr: [
+										"list",
+										[
+											"object",
+											{
+												association_info: [
+													"list",
+													[
+														"object",
+														{
+															publication_jo:      "string"
+															publication_jo_page: "number"
+														}
+													]
+												]
+												code_auth_afnic_info: ["list", ["object", {code_auth_afnic: "string"}]]
+												duns_info: [
+													"list",
+													[
+														"object",
+														{
+															duns_id:  "string"
+															local_id: "string"
+														}
+													]
+												]
+												individual_info: ["list", ["object", {whois_opt_in: "bool"}]]
+												mode:            "string"
+												trademark_info:  ["list", ["object", {trademark_inpi: "string"}]]
+											}
+										]
+									]
+									extension_nl: [
+										"list",
+										[
+											"object",
+											{
+												legal_form:                     "string"
+												legal_form_registration_number: "string"
+											}
+										]
+									]
+									fax_number:              "string"
+									firstname:               "string"
+									lang:                    "string"
+									lastname:                "string"
+									legal_form:              "string"
+									phone_number:            "string"
+									resale:                  "bool"
+									state:                   "string"
+									vat_identification_code: "string"
+									whois_opt_in:            "bool"
+									zip:                     "string"
+								}
+							]
+						]
 						description:      "Details of the technical contact (read-only, set by the API)."
 						description_kind: "plain"
 						computed:         true
@@ -25157,19 +26242,19 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					ns: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "NameServer list for zone."
 						description_kind: "plain"
 						computed:         true
 					}
 					ns_default: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "NameServer default list for zone."
 						description_kind: "plain"
 						computed:         true
 					}
 					ns_master: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "NameServer master list for zone."
 						description_kind: "plain"
 						computed:         true
@@ -25229,10 +26314,16 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					container_backend_config: {
-						type: ["list", ["object", {
-							container_id: "string"
-							region:       "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									container_id: "string"
+									region:       "string"
+								}
+							]
+						]
 						description:      "The Scaleway Serverless Container backend linked to the backend stage"
 						description_kind: "plain"
 						computed:         true
@@ -25244,10 +26335,16 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					function_backend_config: {
-						type: ["list", ["object", {
-							function_id: "string"
-							region:      "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									function_id: "string"
+									region:      "string"
+								}
+							]
+						]
 						description:      "The Scaleway Serverless Function backend linked to the backend stage"
 						description_kind: "plain"
 						computed:         true
@@ -25259,11 +26356,28 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					lb_backend_config: {
-						type: ["list", ["object", {
-							lb_config: ["list", ["object", {
-								domain_name: "string", frontend_id: "string", has_websocket: "bool", id: "string", is_ssl: "bool", zone: "string"
-							}]]
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									lb_config: [
+										"list",
+										[
+											"object",
+											{
+												domain_name:   "string"
+												frontend_id:   "string"
+												has_websocket: "bool"
+												id:            "string"
+												is_ssl:        "bool"
+												zone:          "string"
+											}
+										]
+									]
+								}
+							]
+						]
 						description:      "The Scaleway Load Balancer origin linked to the backend stage"
 						description_kind: "plain"
 						computed:         true
@@ -25287,11 +26401,17 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					s3_backend_config: {
-						type: ["list", ["object", {
-							bucket_name:   "string"
-							bucket_region: "string"
-							is_website:    "bool"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									bucket_name:   "string"
+									bucket_region: "string"
+									is_website:    "bool"
+								}
+							]
+						]
 						description:      "The Scaleway Object Storage origin bucket (S3) linked to the backend stage"
 						description_kind: "plain"
 						computed:         true
@@ -25365,11 +26485,17 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					purge_requests: {
-						type: ["set", ["object", {
-							all: "bool"
-							assets: ["list", "string"]
-							pipeline_id: "string"
-						}]]
+						type: [
+							"set",
+							[
+								"object",
+								{
+									all:         "bool"
+									assets:      ["list", "string"]
+									pipeline_id: "string"
+								}
+							]
+						]
 						description:      "Set of purge requests"
 						description_kind: "plain"
 						computed:         true
@@ -25449,7 +26575,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					fqdns: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Fully Qualified Domain Name (in the format subdomain.example.com) to attach to the stage"
 						description_kind: "plain"
 						computed:         true
@@ -25609,21 +26735,45 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					rule: {
-						type: ["list", ["object", {
-							backend_stage_id: "string"
-							rule_http_match: ["list", ["object", {
-								host_filter: ["list", ["object", {
-									host_filter_type: "string"
-									value:            "string"
-								}]]
-								method_filters: ["list", "string"]
-								path_filter: ["list", ["object", {
-									path_filter_type: "string"
-									value:            "string"
-								}]]
-							}]]
-							waf_stage_id: "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									backend_stage_id: "string"
+									rule_http_match: [
+										"list",
+										[
+											"object",
+											{
+												host_filter: [
+													"list",
+													[
+														"object",
+														{
+															host_filter_type: "string"
+															value:            "string"
+														}
+													]
+												]
+												method_filters: ["list", "string"]
+												path_filter: [
+													"list",
+													[
+														"object",
+														{
+															path_filter_type: "string"
+															value:            "string"
+														}
+													]
+												]
+											}
+										]
+									]
+									waf_stage_id: "string"
+								}
+							]
+						]
 						description:      "List of rules to be checked against every HTTP request. The first matching rule will forward the request to its specified backend stage. If no rules are matched, the request is forwarded to the WAF stage defined by `waf_stage_id`"
 						description_kind: "plain"
 						computed:         true
@@ -25721,10 +26871,16 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					secrets: {
-						type: ["list", ["object", {
-							region:    "string"
-							secret_id: "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									region:    "string"
+									secret_id: "string"
+								}
+							]
+						]
 						description:      "The TLS secrets"
 						description_kind: "plain"
 						computed:         true
@@ -25774,9 +26930,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					exclusion_rules: {
-						type: ["list", ["object", {
-							rule_id: "number"
-						}]]
+						type:             ["list", ["object", {rule_id: "number"}]]
 						description:      "List of OWASP CRS rule IDs excluded from the WAF"
 						description_kind: "plain"
 						computed:         true
@@ -25911,7 +27065,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the flexible IP"
 						description_kind: "plain"
 						computed:         true
@@ -25947,28 +27101,40 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					ips: {
-						type: ["list", ["object", {
-							created_at:  "string"
-							description: "string"
-							id:          "string"
-							ip_address:  "string"
-							mac_address: ["list", ["object", {
-								created_at:  "string"
-								id:          "string"
-								mac_address: "string"
-								mac_type:    "string"
-								status:      "string"
-								updated_at:  "string"
-								zone:        "string"
-							}]]
-							organization_id: "string"
-							project_id:      "string"
-							reverse:         "string"
-							status:          "string"
-							tags: ["list", "string"]
-							updated_at: "string"
-							zone:       "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									created_at:  "string"
+									description: "string"
+									id:          "string"
+									ip_address:  "string"
+									mac_address: [
+										"list",
+										[
+											"object",
+											{
+												created_at:  "string"
+												id:          "string"
+												mac_address: "string"
+												mac_type:    "string"
+												status:      "string"
+												updated_at:  "string"
+												zone:        "string"
+											}
+										]
+									]
+									organization_id: "string"
+									project_id:      "string"
+									reverse:         "string"
+									status:          "string"
+									tags:            ["list", "string"]
+									updated_at:      "string"
+									zone:            "string"
+								}
+							]
+						]
 						description:      "List of flexible IPs"
 						description_kind: "plain"
 						computed:         true
@@ -25987,13 +27153,13 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					server_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Flexible IPs that are attached to these server IDs are listed"
 						description_kind: "plain"
 						optional:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Flexible IPs with these exact tags are listed"
 						description_kind: "plain"
 						optional:         true
@@ -26042,7 +27208,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					environment_variables: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "The environment variables of the function"
 						description_kind: "plain"
 						computed:         true
@@ -26144,7 +27310,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					secret_environment_variables: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "The secret environment variables to be injected into your function at runtime."
 						description_kind: "plain"
 						computed:         true
@@ -26157,8 +27323,8 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
-						description:      "List of tags [\"tag1\", \"tag2\", ...] attached to the function."
+						type:             ["list", "string"]
+						description:      #"List of tags ["tag1", "tag2", ...] attached to the function."#
 						description_kind: "plain"
 						computed:         true
 					}
@@ -26199,7 +27365,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					environment_variables: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "The environment variables of the function namespace"
 						description_kind: "plain"
 						computed:         true
@@ -26253,7 +27419,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					secret_environment_variables: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "The environment variables of the function namespace"
 						description_kind: "plain"
 						computed:         true
@@ -26266,8 +27432,8 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
-						description:      "List of tags [\"tag1\", \"tag2\", ...] attached to the function namespace"
+						type:             ["list", "string"]
+						description:      #"List of tags ["tag1", "tag2", ...] attached to the function namespace"#
 						description_kind: "plain"
 						computed:         true
 					}
@@ -26422,7 +27588,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the application"
 						description_kind: "plain"
 						computed:         true
@@ -26446,7 +27612,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					application_ids: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "List of IDs of the applications attached to the group"
 						description_kind: "plain"
 						computed:         true
@@ -26500,7 +27666,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the group"
 						description_kind: "plain"
 						computed:         true
@@ -26512,7 +27678,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					user_ids: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "List of IDs of the users attached to the group"
 						description_kind: "plain"
 						computed:         true
@@ -26590,12 +27756,18 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					rule: {
-						type: ["list", ["object", {
-							condition:       "string"
-							organization_id: "string"
-							permission_set_names: ["set", "string"]
-							project_ids: ["list", "string"]
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									condition:            "string"
+									organization_id:      "string"
+									permission_set_names: ["set", "string"]
+									project_ids:          ["list", "string"]
+								}
+							]
+						]
 						description:      "Rules of the policy to create"
 						description_kind: "plain"
 						computed:         true
@@ -26607,7 +27779,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the policy"
 						description_kind: "plain"
 						computed:         true
@@ -26657,10 +27829,13 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					service_provider: {
-						type: ["object", {
-							assertion_consumer_service_url: "string"
-							entity_id:                      "string"
-						}]
+						type: [
+							"object",
+							{
+								assertion_consumer_service_url: "string"
+								entity_id:                      "string"
+							}
+						]
 						description:      "The Service Provider information"
 						description_kind: "markdown"
 						computed:         true
@@ -27032,7 +28207,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the user"
 						description_kind: "plain"
 						optional:         true
@@ -27111,14 +28286,26 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					nodes_support: {
-						type: ["list", ["object", {
-							node_type_name: "string"
-							quantization: ["list", ["object", {
-								allowed:           "bool"
-								max_context_size:  "number"
-								quantization_bits: "number"
-							}]]
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									node_type_name: "string"
+									quantization: [
+										"list",
+										[
+											"object",
+											{
+												allowed:           "bool"
+												max_context_size:  "number"
+												quantization_bits: "number"
+											}
+										]
+									]
+								}
+							]
+						]
 						description:      "Supported node types with quantization options and context lengths."
 						description_kind: "plain"
 						computed:         true
@@ -27173,7 +28360,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the deployment"
 						description_kind: "plain"
 						computed:         true
@@ -27203,7 +28390,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					additional_volume_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The additional volume IDs attached to the image"
 						description_kind: "plain"
 						computed:         true
@@ -27355,7 +28542,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the ip"
 						description_kind: "plain"
 						computed:         true
@@ -27434,7 +28621,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the placement group"
 						description_kind: "plain"
 						computed:         true
@@ -27464,13 +28651,13 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					ip_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "IPAM ip list, should be for internal use only"
 						description_kind: "plain"
 						computed:         true
 					}
 					ipam_ip_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "IPAM IDs of a pre-reserved IP addresses to assign to the Instance in the requested private network"
 						description_kind: "plain"
 						computed:         true
@@ -27482,10 +28669,16 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					private_ips: {
-						type: ["list", ["object", {
-							address: "string"
-							id:      "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									address: "string"
+									id:      "string"
+								}
+							]
+						]
 						description:      "List of private IPv4 and IPv6 addresses associated with the resource"
 						description_kind: "plain"
 						computed:         true
@@ -27533,7 +28726,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the private-nic"
 						description_kind: "plain"
 						optional:         true
@@ -27587,14 +28780,20 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					inbound_rule: {
-						type: ["list", ["object", {
-							action:     "string"
-							ip:         "string"
-							ip_range:   "string"
-							port:       "number"
-							port_range: "string"
-							protocol:   "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									action:     "string"
+									ip:         "string"
+									ip_range:   "string"
+									port:       "number"
+									port_range: "string"
+									protocol:   "string"
+								}
+							]
+						]
 						description:      "Inbound rules for this security group"
 						description_kind: "plain"
 						computed:         true
@@ -27618,14 +28817,20 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					outbound_rule: {
-						type: ["list", ["object", {
-							action:     "string"
-							ip:         "string"
-							ip_range:   "string"
-							port:       "number"
-							port_range: "string"
-							protocol:   "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									action:     "string"
+									ip:         "string"
+									ip_range:   "string"
+									port:       "number"
+									port_range: "string"
+									protocol:   "string"
+								}
+							]
+						]
 						description:      "Outbound rules for this security group"
 						description_kind: "plain"
 						computed:         true
@@ -27642,6 +28847,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description_kind: "plain"
 						optional:         true
 					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the security group"
+						description_kind: "plain"
+						computed:         true
+					}
 					stateful: {
 						type:             "bool"
 						description:      "The stateful value of the security group"
@@ -27649,7 +28860,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the security group"
 						description_kind: "plain"
 						computed:         true
@@ -27673,7 +28884,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					additional_volume_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The additional volumes attached to the server"
 						description_kind: "plain"
 						computed:         true
@@ -27709,10 +28920,16 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					filesystems: {
-						type: ["list", ["object", {
-							filesystem_id: "string"
-							status:        "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									filesystem_id: "string"
+									status:        "string"
+								}
+							]
+						]
 						description:      "Filesystems attach to the server"
 						description_kind: "plain"
 						computed:         true
@@ -27736,7 +28953,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					ip_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The IDs of the reserved IP for the server"
 						description_kind: "plain"
 						computed:         true
@@ -27766,22 +28983,34 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					private_ips: {
-						type: ["list", ["object", {
-							address: "string"
-							id:      "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									address: "string"
+									id:      "string"
+								}
+							]
+						]
 						description:      "List of private IPv4 and IPv6 addresses associated with the resource"
 						description_kind: "plain"
 						computed:         true
 					}
 					private_network: {
-						type: ["list", ["object", {
-							mac_address: "string"
-							pn_id:       "string"
-							pnic_id:     "string"
-							status:      "string"
-							zone:        "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									mac_address: "string"
+									pn_id:       "string"
+									pnic_id:     "string"
+									status:      "string"
+									zone:        "string"
+								}
+							]
+						]
 						description:      "List of private network to connect with your instance"
 						description_kind: "plain"
 						computed:         true
@@ -27799,15 +29028,21 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					public_ips: {
-						type: ["list", ["object", {
-							address:           "string"
-							dynamic:           "bool"
-							family:            "string"
-							gateway:           "string"
-							id:                "string"
-							netmask:           "string"
-							provisioning_mode: "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									address:           "string"
+									dynamic:           "bool"
+									family:            "string"
+									gateway:           "string"
+									id:                "string"
+									netmask:           "string"
+									provisioning_mode: "string"
+								}
+							]
+						]
 						description:      "List of private IPv4 and IPv6 addresses attached to your instance"
 						description_kind: "plain"
 						computed:         true
@@ -27819,15 +29054,21 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					root_volume: {
-						type: ["list", ["object", {
-							boot:                  "bool"
-							delete_on_termination: "bool"
-							name:                  "string"
-							sbs_iops:              "number"
-							size_in_gb:            "number"
-							volume_id:             "string"
-							volume_type:           "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									boot:                  "bool"
+									delete_on_termination: "bool"
+									name:                  "string"
+									sbs_iops:              "number"
+									size_in_gb:            "number"
+									volume_id:             "string"
+									volume_type:           "string"
+								}
+							]
+						]
 						description:      "Root volume attached to the server on creation"
 						description_kind: "plain"
 						computed:         true
@@ -27844,6 +29085,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description_kind: "plain"
 						optional:         true
 					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the server"
+						description_kind: "plain"
+						computed:         true
+					}
 					state: {
 						type:             "string"
 						description:      "The state of the server should be: started, stopped, standby"
@@ -27851,7 +29098,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the server"
 						description_kind: "plain"
 						computed:         true
@@ -27863,7 +29110,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					user_data: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "The user data associated with the server"
 						description_kind: "plain"
 						computed:         true
@@ -27899,10 +29146,16 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					capabilities: {
-						type: ["list", ["object", {
-							boot_types: ["list", "string"]
-							max_file_systems: "number"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									boot_types:       ["list", "string"]
+									max_file_systems: "number"
+								}
+							]
+						]
 						description:      "The specific capabilities of the server type"
 						description_kind: "plain"
 						computed:         true
@@ -27944,11 +29197,17 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						required:         true
 					}
 					network: {
-						type: ["list", ["object", {
-							block_bandwidth:    "number"
-							internal_bandwidth: "number"
-							public_bandwidth:   "number"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									block_bandwidth:    "number"
+									internal_bandwidth: "number"
+									public_bandwidth:   "number"
+								}
+							]
+						]
 						description:      "The network specifications of the server type"
 						description_kind: "plain"
 						computed:         true
@@ -27960,14 +29219,20 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					volumes: {
-						type: ["list", ["object", {
-							block_storage:             "bool"
-							max_size_per_local_volume: "number"
-							max_size_total:            "number"
-							min_size_per_local_volume: "number"
-							min_size_total:            "number"
-							scratch_storage_max_size:  "number"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									block_storage:             "bool"
+									max_size_per_local_volume: "number"
+									max_size_total:            "number"
+									min_size_per_local_volume: "number"
+									min_size_total:            "number"
+									scratch_storage_max_size:  "number"
+								}
+							]
+						]
 						description:      "The specifications of volumes allowed for the server type"
 						description_kind: "plain"
 						computed:         true
@@ -28017,42 +29282,60 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					servers: {
-						type: ["list", ["object", {
-							boot_type:                        "string"
-							bootscript_id:                    "string"
-							enable_dynamic_ip:                "bool"
-							id:                               "string"
-							image:                            "string"
-							name:                             "string"
-							organization_id:                  "string"
-							placement_group_id:               "string"
-							placement_group_policy_respected: "bool"
-							private_ips: ["list", ["object", {
-								address: "string"
-								id:      "string"
-							}]]
-							project_id: "string"
-							public_ips: ["list", ["object", {
-								address:           "string"
-								dynamic:           "bool"
-								family:            "string"
-								gateway:           "string"
-								id:                "string"
-								netmask:           "string"
-								provisioning_mode: "string"
-							}]]
-							security_group_id: "string"
-							state:             "string"
-							tags: ["list", "string"]
-							type: "string"
-							zone: "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									boot_type:                        "string"
+									bootscript_id:                    "string"
+									enable_dynamic_ip:                "bool"
+									id:                               "string"
+									image:                            "string"
+									name:                             "string"
+									organization_id:                  "string"
+									placement_group_id:               "string"
+									placement_group_policy_respected: "bool"
+									private_ips: [
+										"list",
+										[
+											"object",
+											{
+												address: "string"
+												id:      "string"
+											}
+										]
+									]
+									project_id: "string"
+									public_ips: [
+										"list",
+										[
+											"object",
+											{
+												address:           "string"
+												dynamic:           "bool"
+												family:            "string"
+												gateway:           "string"
+												id:                "string"
+												netmask:           "string"
+												provisioning_mode: "string"
+											}
+										]
+									]
+									security_group_id: "string"
+									state:             "string"
+									tags:              ["list", "string"]
+									type:              "string"
+									zone:              "string"
+								}
+							]
+						]
 						description:      "Servers"
 						description_kind: "plain"
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Servers with these exact tags are listed."
 						description_kind: "plain"
 						optional:         true
@@ -28089,10 +29372,16 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					import: {
-						type: ["list", ["object", {
-							bucket: "string"
-							key:    "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									bucket: "string"
+									key:    "string"
+								}
+							]
+						]
 						description:      "Import snapshot from a qcow"
 						description_kind: "plain"
 						computed:         true
@@ -28127,8 +29416,14 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description_kind: "plain"
 						optional:         true
 					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the snapshot"
+						description_kind: "plain"
+						computed:         true
+					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the snapshot"
 						description_kind: "plain"
 						computed:         true
@@ -28211,8 +29506,14 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description_kind: "plain"
 						computed:         true
 					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the volume"
+						description_kind: "plain"
+						computed:         true
+					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the volume"
 						description_kind: "plain"
 						computed:         true
@@ -28248,7 +29549,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					available_link_bandwidths: {
-						type: ["list", "number"]
+						type:             ["list", "number"]
 						description:      "Sizes of the links supported on this dedicated connection"
 						description_kind: "plain"
 						computed:         true
@@ -28328,7 +29629,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "List of tags associated with the dedicated connection"
 						description_kind: "plain"
 						computed:         true
@@ -28340,10 +29641,16 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					vlan_range: {
-						type: ["list", ["object", {
-							end:   "number"
-							start: "number"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									end:   "number"
+									start: "number"
+								}
+							]
+						]
 						description:      "VLAN range for self-hosted links on this dedicated connection"
 						description_kind: "plain"
 						computed:         true
@@ -28442,11 +29749,17 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					peer_bgp_config: {
-						type: ["list", ["object", {
-							asn:  "number"
-							ipv4: "string"
-							ipv6: "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									asn:  "number"
+									ipv4: "string"
+									ipv6: "string"
+								}
+							]
+						]
 						description:      "BGP configuration on peer's side (on-premises or other hosting provider)"
 						description_kind: "plain"
 						computed:         true
@@ -28482,11 +29795,17 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					scw_bgp_config: {
-						type: ["list", ["object", {
-							asn:  "number"
-							ipv4: "string"
-							ipv6: "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									asn:  "number"
+									ipv4: "string"
+									ipv6: "string"
+								}
+							]
+						]
 						description:      "BGP configuration on Scaleway's side"
 						description_kind: "plain"
 						computed:         true
@@ -28504,7 +29823,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "List of tags associated with the link"
 						description_kind: "plain"
 						computed:         true
@@ -28624,22 +29943,28 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					partners: {
-						type: ["list", ["object", {
-							contact_email: "string"
-							created_at:    "string"
-							id:            "string"
-							logo_url:      "string"
-							name:          "string"
-							portal_url:    "string"
-							srn:           "string"
-							updated_at:    "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									contact_email: "string"
+									created_at:    "string"
+									id:            "string"
+									logo_url:      "string"
+									name:          "string"
+									portal_url:    "string"
+									srn:           "string"
+									updated_at:    "string"
+								}
+							]
+						]
 						description:      "List of partners"
 						description_kind: "plain"
 						computed:         true
 					}
 					pop_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Filter for partners present in one of these PoPs"
 						description_kind: "plain"
 						optional:         true
@@ -28672,7 +29997,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					available_link_bandwidths_mbps: {
-						type: ["list", "number"]
+						type:             ["list", "number"]
 						description:      "Available bandwidth options in Mbps for hosted links"
 						description_kind: "plain"
 						computed:         true
@@ -28784,18 +30109,24 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					pops: {
-						type: ["list", ["object", {
-							address: "string"
-							available_link_bandwidths_mbps: ["list", "number"]
-							city:                  "string"
-							display_name:          "string"
-							hosting_provider_name: "string"
-							id:                    "string"
-							logo_url:              "string"
-							name:                  "string"
-							region:                "string"
-							srn:                   "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									address:                        "string"
+									available_link_bandwidths_mbps: ["list", "number"]
+									city:                           "string"
+									display_name:                   "string"
+									hosting_provider_name:          "string"
+									id:                             "string"
+									logo_url:                       "string"
+									name:                           "string"
+									region:                         "string"
+									srn:                            "string"
+								}
+							]
+						]
 						description:      "List of PoPs"
 						description_kind: "plain"
 						computed:         true
@@ -28852,13 +30183,13 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					prefix_filter_in: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "IP prefixes to accept from the peer (ranges of route announcements to accept)"
 						description_kind: "plain"
 						computed:         true
 					}
 					prefix_filter_out: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "IP prefix filters to advertise to the peer (ranges of routes to advertise)"
 						description_kind: "plain"
 						computed:         true
@@ -28888,7 +30219,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The list of tags associated with the routing policy"
 						description_kind: "plain"
 						computed:         true
@@ -28926,10 +30257,16 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					certificate: {
-						type: ["list", ["object", {
-							crt: "string"
-							key: "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									crt: "string"
+									key: "string"
+								}
+							]
+						]
 						description:      "Certificate section of the device"
 						description_kind: "plain"
 						computed:         true
@@ -28978,16 +30315,34 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					message_filters: {
-						type: ["list", ["object", {
-							publish: ["list", ["object", {
-								policy: "string"
-								topics: ["list", "string"]
-							}]]
-							subscribe: ["list", ["object", {
-								policy: "string"
-								topics: ["list", "string"]
-							}]]
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									publish: [
+										"list",
+										[
+											"object",
+											{
+												policy: "string"
+												topics: ["list", "string"]
+											}
+										]
+									]
+									subscribe: [
+										"list",
+										[
+											"object",
+											{
+												policy: "string"
+												topics: ["list", "string"]
+											}
+										]
+									]
+								}
+							]
+						]
 						description:      "Rules to authorize or deny the device to publish/subscribe to specific topics"
 						description_kind: "plain"
 						computed:         true
@@ -29235,7 +30590,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the IP"
 						description_kind: "plain"
 						optional:         true
@@ -29306,22 +30661,34 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					ips: {
-						type: ["list", ["object", {
-							address:    "string"
-							created_at: "string"
-							id:         "string"
-							project_id: "string"
-							region:     "string"
-							resource: ["list", ["object", {
-								id:          "string"
-								mac_address: "string"
-								name:        "string"
-								type:        "string"
-							}]]
-							tags: ["list", "string"]
-							updated_at: "string"
-							zone:       "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									address:    "string"
+									created_at: "string"
+									id:         "string"
+									project_id: "string"
+									region:     "string"
+									resource: [
+										"list",
+										[
+											"object",
+											{
+												id:          "string"
+												mac_address: "string"
+												name:        "string"
+												type:        "string"
+											}
+										]
+									]
+									tags:       ["list", "string"]
+									updated_at: "string"
+									zone:       "string"
+								}
+							]
+						]
 						description:      "IPs to filter for"
 						description_kind: "plain"
 						computed:         true
@@ -29359,7 +30726,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the IP to filter for"
 						description_kind: "plain"
 						optional:         true
@@ -29417,13 +30784,13 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					admission_plugins: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The list of admission plugins to enable on the cluster"
 						description_kind: "plain"
 						computed:         true
 					}
 					apiserver_cert_sans: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Additional Subject Alternative Names for the Kubernetes API server certificate"
 						description_kind: "plain"
 						computed:         true
@@ -29435,30 +30802,42 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					auto_upgrade: {
-						type: ["list", ["object", {
-							enable:                        "bool"
-							maintenance_window_day:        "string"
-							maintenance_window_start_hour: "number"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									enable:                        "bool"
+									maintenance_window_day:        "string"
+									maintenance_window_start_hour: "number"
+								}
+							]
+						]
 						description:      "The auto upgrade configuration for the cluster"
 						description_kind: "plain"
 						computed:         true
 					}
 					autoscaler_config: {
-						type: ["list", ["object", {
-							balance_similar_node_groups:      "bool"
-							disable_scale_down:               "bool"
-							estimator:                        "string"
-							expander:                         "string"
-							expendable_pods_priority_cutoff:  "number"
-							ignore_daemonsets_utilization:    "bool"
-							log_level:                        "number"
-							max_graceful_termination_sec:     "number"
-							scale_down_delay_after_add:       "string"
-							scale_down_unneeded_time:         "string"
-							scale_down_utilization_threshold: "number"
-							skip_nodes_with_local_storage:    "bool"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									balance_similar_node_groups:      "bool"
+									disable_scale_down:               "bool"
+									estimator:                        "string"
+									expander:                         "string"
+									expendable_pods_priority_cutoff:  "number"
+									ignore_daemonsets_utilization:    "bool"
+									log_level:                        "number"
+									max_graceful_termination_sec:     "number"
+									scale_down_delay_after_add:       "string"
+									scale_down_unneeded_time:         "string"
+									scale_down_utilization_threshold: "number"
+									skip_nodes_with_local_storage:    "bool"
+								}
+							]
+						]
 						description:      "The autoscaler configuration for the cluster"
 						description_kind: "plain"
 						computed:         true
@@ -29488,7 +30867,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					feature_gates: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The list of feature gates to enable on the cluster"
 						description_kind: "plain"
 						computed:         true
@@ -29500,12 +30879,18 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					kubeconfig: {
-						type: ["list", ["object", {
-							cluster_ca_certificate: "string"
-							config_file:            "string"
-							host:                   "string"
-							token:                  "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									cluster_ca_certificate: "string"
+									config_file:            "string"
+									host:                   "string"
+									token:                  "string"
+								}
+							]
+						]
 						description:      "The kubeconfig configuration file of the Kubernetes cluster"
 						description_kind: "plain"
 						computed:         true
@@ -29518,15 +30903,21 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					open_id_connect_config: {
-						type: ["list", ["object", {
-							client_id: "string"
-							groups_claim: ["list", "string"]
-							groups_prefix: "string"
-							issuer_url:    "string"
-							required_claim: ["list", "string"]
-							username_claim:  "string"
-							username_prefix: "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									client_id:       "string"
+									groups_claim:    ["list", "string"]
+									groups_prefix:   "string"
+									issuer_url:      "string"
+									required_claim:  ["list", "string"]
+									username_claim:  "string"
+									username_prefix: "string"
+								}
+							]
+						]
 						description:      "The OpenID Connect configuration of the cluster"
 						description_kind: "plain"
 						computed:         true
@@ -29586,7 +30977,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the cluster"
 						description_kind: "plain"
 						computed:         true
@@ -29684,13 +31075,13 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					kubelet_args: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "The Kubelet arguments to be used by this pool"
 						description_kind: "plain"
 						computed:         true
 					}
 					labels: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "Kubernetes labels applied and reconciled on the nodes."
 						description_kind: "plain"
 						computed:         true
@@ -29720,18 +31111,30 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					nodes: {
-						type: ["list", ["object", {
-							id:   "string"
-							name: "string"
-							private_ips: ["list", ["object", {
-								address: "string"
-								id:      "string"
-							}]]
-							public_ip:    "string"
-							public_ip_v6: "string"
-							srn:          "string"
-							status:       "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									id:   "string"
+									name: "string"
+									private_ips: [
+										"list",
+										[
+											"object",
+											{
+												address: "string"
+												id:      "string"
+											}
+										]
+									]
+									public_ip:    "string"
+									public_ip_v6: "string"
+									srn:          "string"
+									status:       "string"
+								}
+							]
+						]
 						description:      "List of nodes in the pool"
 						description_kind: "plain"
 						computed:         true
@@ -29797,11 +31200,17 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					startup_taints: {
-						type: ["set", ["object", {
-							effect: "string"
-							key:    "string"
-							value:  "string"
-						}]]
+						type: [
+							"set",
+							[
+								"object",
+								{
+									effect: "string"
+									key:    "string"
+									value:  "string"
+								}
+							]
+						]
 						description:      "Kubernetes taints applied at node creation but not reconciled afterwards."
 						description_kind: "plain"
 						computed:         true
@@ -29813,17 +31222,23 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the pool"
 						description_kind: "plain"
 						computed:         true
 					}
 					taints: {
-						type: ["set", ["object", {
-							effect: "string"
-							key:    "string"
-							value:  "string"
-						}]]
+						type: [
+							"set",
+							[
+								"object",
+								{
+									effect: "string"
+									key:    "string"
+									value:  "string"
+								}
+							]
+						]
 						description:      "Kubernetes taints applied and reconciled on the nodes."
 						description_kind: "plain"
 						computed:         true
@@ -29835,16 +31250,22 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					upgrade_policy: {
-						type: ["list", ["object", {
-							max_surge:       "number"
-							max_unavailable: "number"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									max_surge:       "number"
+									max_unavailable: "number"
+								}
+							]
+						]
 						description:      "The Pool upgrade policy"
 						description_kind: "plain"
 						computed:         true
 					}
 					user_data: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "User data applied and reconciled with the pool, as a map of key to content"
 						description_kind: "plain"
 						computed:         true
@@ -29882,20 +31303,20 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					available_cnis: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The list of supported Container Network Interface (CNI) plugins for this version"
 						description_kind: "plain"
 						computed:         true
 					}
 					available_container_runtimes: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The list of supported container runtimes for this version"
 						description_kind: "plain"
 						deprecated:       true
 						computed:         true
 					}
 					available_feature_gates: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The list of supported feature gates for this version"
 						description_kind: "plain"
 						computed:         true
@@ -30003,12 +31424,18 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						sensitive:        true
 					}
 					private_network: {
-						type: ["list", ["object", {
-							dns_records: ["list", "string"]
-							id:    "string"
-							pn_id: "string"
-							port:  "number"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									dns_records: ["list", "string"]
+									id:          "string"
+									pn_id:       "string"
+									port:        "number"
+								}
+							]
+						]
 						description:      "Private network to expose your Kafka cluster"
 						description_kind: "plain"
 						computed:         true
@@ -30020,11 +31447,17 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					public_network: {
-						type: ["list", ["object", {
-							dns_records: ["list", "string"]
-							id:   "string"
-							port: "number"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									dns_records: ["list", "string"]
+									id:          "string"
+									port:        "number"
+								}
+							]
+						]
 						description:      "Public endpoint configuration"
 						description_kind: "plain"
 						computed:         true
@@ -30042,7 +31475,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "List of tags to apply"
 						description_kind: "plain"
 						computed:         true
@@ -30347,10 +31780,16 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					rotation_policy: {
-						type: ["list", ["object", {
-							next_rotation_at: "string"
-							rotation_period:  "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									next_rotation_at: "string"
+									rotation_period:  "string"
+								}
+							]
+						]
 						description:      "Key rotation policy."
 						description_kind: "plain"
 						computed:         true
@@ -30368,7 +31807,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "List of the key's tags."
 						description_kind: "plain"
 						computed:         true
@@ -30496,7 +31935,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					ip_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "List of IP IDs to attach to the Load Balancer"
 						description_kind: "plain"
 						computed:         true
@@ -30526,23 +31965,35 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					private_ips: {
-						type: ["list", ["object", {
-							address: "string"
-							id:      "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									address: "string"
+									id:      "string"
+								}
+							]
+						]
 						description:      "List of private IPv4 and IPv6 addresses associated with the resource"
 						description_kind: "plain"
 						computed:         true
 					}
 					private_network: {
-						type: ["set", ["object", {
-							dhcp_config: "bool"
-							ipam_ids: ["list", "string"]
-							private_network_id: "string"
-							static_config: ["list", "string"]
-							status: "string"
-							zone:   "string"
-						}]]
+						type: [
+							"set",
+							[
+								"object",
+								{
+									dhcp_config:        "bool"
+									ipam_ids:           ["list", "string"]
+									private_network_id: "string"
+									static_config:      ["list", "string"]
+									status:             "string"
+									zone:               "string"
+								}
+							]
+						]
 						description:      "List of private network to connect with your load balancer"
 						description_kind: "plain"
 						computed:         true
@@ -30572,7 +32023,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Array of tags to associate with the load-balancer"
 						description_kind: "plain"
 						computed:         true
@@ -30602,31 +32053,55 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					acls: {
-						type: ["list", ["object", {
-							action: ["list", ["object", {
-								redirect: ["list", ["object", {
-									code:   "number"
-									target: "string"
-									type:   "string"
-								}]]
-								type: "string"
-							}]]
-							created_at:  "string"
-							description: "string"
-							frontend_id: "string"
-							id:          "string"
-							index:       "number"
-							match: ["list", ["object", {
-								http_filter:        "string"
-								http_filter_option: "string"
-								http_filter_value: ["list", "string"]
-								invert: "bool"
-								ip_subnet: ["list", "string"]
-								ips_edge_services: "bool"
-							}]]
-							name:      "string"
-							update_at: "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									action: [
+										"list",
+										[
+											"object",
+											{
+												redirect: [
+													"list",
+													[
+														"object",
+														{
+															code:   "number"
+															target: "string"
+															type:   "string"
+														}
+													]
+												]
+												type: "string"
+											}
+										]
+									]
+									created_at:  "string"
+									description: "string"
+									frontend_id: "string"
+									id:          "string"
+									index:       "number"
+									match: [
+										"list",
+										[
+											"object",
+											{
+												http_filter:        "string"
+												http_filter_option: "string"
+												http_filter_value:  ["list", "string"]
+												invert:             "bool"
+												ip_subnet:          ["list", "string"]
+												ips_edge_services:  "bool"
+											}
+										]
+									]
+									name:      "string"
+									update_at: "string"
+								}
+							]
+						]
 						description:      "ACLs that are listed."
 						description_kind: "plain"
 						computed:         true
@@ -30690,11 +32165,11 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 					failover_host: {
 						type: "string"
 						description: """
-									Scaleway S3 bucket website to be served in case all backend servers are down
+							Scaleway S3 bucket website to be served in case all backend servers are down
 
-									**NOTE** : Only the host part of the Scaleway S3 bucket website is expected.
-									E.g. 'failover-website.s3-website.fr-par.scw.cloud' if your bucket website URL is 'https://failover-website.s3-website.fr-par.scw.cloud/'.
-									"""
+							**NOTE** : Only the host part of the Scaleway S3 bucket website is expected.
+							E.g. 'failover-website.s3-website.fr-par.scw.cloud' if your bucket website URL is 'https://failover-website.s3-website.fr-par.scw.cloud/'.
+							"""
 						description_kind: "plain"
 						computed:         true
 					}
@@ -30723,24 +32198,36 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					health_check_http: {
-						type: ["list", ["object", {
-							code:        "number"
-							host_header: "string"
-							method:      "string"
-							uri:         "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									code:        "number"
+									host_header: "string"
+									method:      "string"
+									uri:         "string"
+								}
+							]
+						]
 						description:      "HTTP Health check"
 						description_kind: "plain"
 						computed:         true
 					}
 					health_check_https: {
-						type: ["list", ["object", {
-							code:        "number"
-							host_header: "string"
-							method:      "string"
-							sni:         "string"
-							uri:         "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									code:        "number"
+									host_header: "string"
+									method:      "string"
+									sni:         "string"
+									uri:         "string"
+								}
+							]
+						]
 						description:      "HTTPS Health check"
 						description_kind: "plain"
 						computed:         true
@@ -30764,7 +32251,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					health_check_tcp: {
-						type: ["list", ["object", {}]]
+						type:             ["list", ["object", {}]]
 						description:      "TCP Health check"
 						description_kind: "plain"
 						computed:         true
@@ -30848,7 +32335,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					server_ips: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Backend server IP addresses list (IPv4 or IPv6)"
 						description_kind: "plain"
 						computed:         true
@@ -30908,46 +32395,64 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					backends: {
-						type: ["list", ["object", {
-							created_at:             "string"
-							failover_host:          "string"
-							forward_port:           "number"
-							forward_port_algorithm: "string"
-							forward_protocol:       "string"
-							health_check_delay:     "string"
-							health_check_http: ["list", ["object", {
-								code:        "number"
-								host_header: "string"
-								method:      "string"
-								uri:         "string"
-							}]]
-							health_check_https: ["list", ["object", {
-								code:        "number"
-								host_header: "string"
-								method:      "string"
-								sni:         "string"
-								uri:         "string"
-							}]]
-							health_check_max_retries: "number"
-							health_check_port:        "number"
-							health_check_tcp: ["list", ["object", {}]]
-							health_check_timeout:     "string"
-							host:                     "string"
-							id:                       "string"
-							ignore_ssl_server_verify: "bool"
-							lb_id:                    "string"
-							name:                     "string"
-							on_marked_down_action:    "string"
-							proxy_protocol:           "string"
-							server_ips: ["list", "string"]
-							ssl_bridging:                "bool"
-							sticky_sessions:             "string"
-							sticky_sessions_cookie_name: "string"
-							timeout_connect:             "string"
-							timeout_server:              "string"
-							timeout_tunnel:              "string"
-							update_at:                   "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									created_at:             "string"
+									failover_host:          "string"
+									forward_port:           "number"
+									forward_port_algorithm: "string"
+									forward_protocol:       "string"
+									health_check_delay:     "string"
+									health_check_http: [
+										"list",
+										[
+											"object",
+											{
+												code:        "number"
+												host_header: "string"
+												method:      "string"
+												uri:         "string"
+											}
+										]
+									]
+									health_check_https: [
+										"list",
+										[
+											"object",
+											{
+												code:        "number"
+												host_header: "string"
+												method:      "string"
+												sni:         "string"
+												uri:         "string"
+											}
+										]
+									]
+									health_check_max_retries:    "number"
+									health_check_port:           "number"
+									health_check_tcp:            ["list", ["object", {}]]
+									health_check_timeout:        "string"
+									host:                        "string"
+									id:                          "string"
+									ignore_ssl_server_verify:    "bool"
+									lb_id:                       "string"
+									name:                        "string"
+									on_marked_down_action:       "string"
+									proxy_protocol:              "string"
+									server_ips:                  ["list", "string"]
+									ssl_bridging:                "bool"
+									sticky_sessions:             "string"
+									sticky_sessions_cookie_name: "string"
+									timeout_connect:             "string"
+									timeout_server:              "string"
+									timeout_tunnel:              "string"
+									update_at:                   "string"
+								}
+							]
+						]
 						description:      "List of backends."
 						description_kind: "plain"
 						computed:         true
@@ -31015,9 +32520,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					custom_certificate: {
-						type: ["list", ["object", {
-							certificate_chain: "string"
-						}]]
+						type:             ["list", ["object", {certificate_chain: "string"}]]
 						description:      "The custom type certificate type configuration"
 						description_kind: "plain"
 						computed:         true
@@ -31041,10 +32544,16 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					letsencrypt: {
-						type: ["list", ["object", {
-							common_name: "string"
-							subject_alternative_name: ["list", "string"]
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									common_name:              "string"
+									subject_alternative_name: ["list", "string"]
+								}
+							]
+						]
 						description:      "The Let's Encrypt type certificate configuration"
 						description_kind: "plain"
 						computed:         true
@@ -31074,7 +32583,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					subject_alternative_name: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The alternative domain names of the certificate"
 						description_kind: "plain"
 						computed:         true
@@ -31092,28 +32601,52 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					acl: {
-						type: ["list", ["object", {
-							action: ["list", ["object", {
-								redirect: ["list", ["object", {
-									code:   "number"
-									target: "string"
-									type:   "string"
-								}]]
-								type: "string"
-							}]]
-							created_at:  "string"
-							description: "string"
-							match: ["list", ["object", {
-								http_filter:        "string"
-								http_filter_option: "string"
-								http_filter_value: ["list", "string"]
-								invert: "bool"
-								ip_subnet: ["list", "string"]
-								ips_edge_services: "bool"
-							}]]
-							name:       "string"
-							updated_at: "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									action: [
+										"list",
+										[
+											"object",
+											{
+												redirect: [
+													"list",
+													[
+														"object",
+														{
+															code:   "number"
+															target: "string"
+															type:   "string"
+														}
+													]
+												]
+												type: "string"
+											}
+										]
+									]
+									created_at:  "string"
+									description: "string"
+									match: [
+										"list",
+										[
+											"object",
+											{
+												http_filter:        "string"
+												http_filter_option: "string"
+												http_filter_value:  ["list", "string"]
+												invert:             "bool"
+												ip_subnet:          ["list", "string"]
+												ips_edge_services:  "bool"
+											}
+										]
+									]
+									name:       "string"
+									updated_at: "string"
+								}
+							]
+						]
 						description:      "ACL rules"
 						description_kind: "plain"
 						computed:         true
@@ -31131,7 +32664,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					certificate_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Collection of Certificate IDs related to the load balancer and domain"
 						description_kind: "plain"
 						computed:         true
@@ -31221,20 +32754,26 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					frontends: {
-						type: ["list", ["object", {
-							backend_id: "string"
-							certificate_ids: ["list", "string"]
-							connection_rate_limit: "number"
-							created_at:            "string"
-							enable_access_logs:    "bool"
-							enable_http3:          "bool"
-							id:                    "string"
-							inbound_port:          "number"
-							lb_id:                 "string"
-							name:                  "string"
-							timeout_client:        "string"
-							update_at:             "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									backend_id:            "string"
+									certificate_ids:       ["list", "string"]
+									connection_rate_limit: "number"
+									created_at:            "string"
+									enable_access_logs:    "bool"
+									enable_http3:          "bool"
+									id:                    "string"
+									inbound_port:          "number"
+									lb_id:                 "string"
+									name:                  "string"
+									timeout_client:        "string"
+									update_at:             "string"
+								}
+							]
+						]
 						description:      "List of frontends."
 						description_kind: "plain"
 						computed:         true
@@ -31344,7 +32883,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the flexible IP"
 						description_kind: "plain"
 						computed:         true
@@ -31386,16 +32925,22 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					ips: {
-						type: ["list", ["object", {
-							id:              "string"
-							ip_address:      "string"
-							lb_id:           "string"
-							organization_id: "string"
-							project_id:      "string"
-							reverse:         "string"
-							tags: ["list", "string"]
-							zone: "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									id:              "string"
+									ip_address:      "string"
+									lb_id:           "string"
+									organization_id: "string"
+									project_id:      "string"
+									reverse:         "string"
+									tags:            ["list", "string"]
+									zone:            "string"
+								}
+							]
+						]
 						description:      "List of IPs"
 						description_kind: "plain"
 						computed:         true
@@ -31414,7 +32959,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "IPs with these exact tags are listed"
 						description_kind: "plain"
 						optional:         true
@@ -31536,16 +33081,22 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					routes: {
-						type: ["list", ["object", {
-							backend_id:        "string"
-							created_at:        "string"
-							frontend_id:       "string"
-							id:                "string"
-							match_host_header: "string"
-							match_sni:         "string"
-							match_subdomains:  "bool"
-							update_at:         "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									backend_id:        "string"
+									created_at:        "string"
+									frontend_id:       "string"
+									id:                "string"
+									match_host_header: "string"
+									match_sni:         "string"
+									match_subdomains:  "bool"
+									update_at:         "string"
+								}
+							]
+						]
 						description:      "List of routes."
 						description_kind: "plain"
 						computed:         true
@@ -31576,42 +33127,60 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					lbs: {
-						type: ["list", ["object", {
-							backend_count:  "number"
-							created_at:     "string"
-							description:    "string"
-							frontend_count: "number"
-							id:             "string"
-							instances: ["list", ["object", {
-								created_at: "string"
-								id:         "string"
-								ip_address: "string"
-								status:     "string"
-								updated_at: "string"
-								zone:       "string"
-							}]]
-							ips: ["list", ["object", {
-								id:              "string"
-								ip_address:      "string"
-								lb_id:           "string"
-								organization_id: "string"
-								project_id:      "string"
-								reverse:         "string"
-								zone:            "string"
-							}]]
-							name:                    "string"
-							organization_id:         "string"
-							private_network_count:   "number"
-							project_id:              "string"
-							route_count:             "number"
-							ssl_compatibility_level: "string"
-							status:                  "string"
-							subscriber:              "string"
-							tags: ["list", "string"]
-							type:       "string"
-							updated_at: "string"
-							zone:       "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									backend_count:  "number"
+									created_at:     "string"
+									description:    "string"
+									frontend_count: "number"
+									id:             "string"
+									instances: [
+										"list",
+										[
+											"object",
+											{
+												created_at: "string"
+												id:         "string"
+												ip_address: "string"
+												status:     "string"
+												updated_at: "string"
+												zone:       "string"
+											}
+										]
+									]
+									ips: [
+										"list",
+										[
+											"object",
+											{
+												id:              "string"
+												ip_address:      "string"
+												lb_id:           "string"
+												organization_id: "string"
+												project_id:      "string"
+												reverse:         "string"
+												zone:            "string"
+											}
+										]
+									]
+									name:                    "string"
+									organization_id:         "string"
+									private_network_count:   "number"
+									project_id:              "string"
+									route_count:             "number"
+									ssl_compatibility_level: "string"
+									status:                  "string"
+									subscriber:              "string"
+									tags:                    ["list", "string"]
+									type:                    "string"
+									updated_at:              "string"
+									zone:                    "string"
+								}
+							]
+						]
 						description:      "List of LBs"
 						description_kind: "plain"
 						computed:         true
@@ -31636,7 +33205,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "LBs with these exact tags are listed"
 						description_kind: "plain"
 						optional:         true
@@ -31947,7 +33516,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "List of tags applied to the deployment"
 						description_kind: "markdown"
 						computed:         true
@@ -32243,9 +33812,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					databases: {
-						type: ["list", ["object", {
-							name: "string"
-						}]]
+						type:             ["list", ["object", {name: "string"}]]
 						description:      "List of databases on the MongoDB instance."
 						description_kind: "plain"
 						computed:         true
@@ -32345,22 +33912,34 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					private_ip: {
-						type: ["list", ["object", {
-							address: "string"
-							id:      "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									address: "string"
+									id:      "string"
+								}
+							]
+						]
 						description:      "The private IPv4 address associated with the resource"
 						description_kind: "plain"
 						computed:         true
 					}
 					private_network: {
-						type: ["list", ["object", {
-							dns_records: ["list", "string"]
-							id: "string"
-							ips: ["list", "string"]
-							pn_id: "string"
-							port:  "number"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									dns_records: ["list", "string"]
+									id:          "string"
+									ips:         ["list", "string"]
+									pn_id:       "string"
+									port:        "number"
+								}
+							]
+						]
 						description:      "Private network to expose your mongodb instance"
 						description_kind: "plain"
 						computed:         true
@@ -32372,11 +33951,17 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					public_network: {
-						type: ["list", ["object", {
-							dns_record: "string"
-							id:         "string"
-							port:       "number"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									dns_record: "string"
+									id:         "string"
+									port:       "number"
+								}
+							]
+						]
 						description:      "Public network specs details"
 						description_kind: "plain"
 						computed:         true
@@ -32388,7 +33973,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					settings: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "Map of engine settings applied to the instance (read-only)."
 						description_kind: "plain"
 						computed:         true
@@ -32412,8 +33997,8 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
-						description:      "List of tags [\"tag1\", \"tag2\", ...] attached to a MongoDB instance"
+						type:             ["list", "string"]
+						description:      #"List of tags ["tag1", "tag2", ...] attached to a MongoDB instance"#
 						description_kind: "plain"
 						computed:         true
 					}
@@ -32514,7 +34099,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						required:         true
 					}
 					metadata: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "Map of object's metadata, only lower case keys are allowed"
 						description_kind: "plain"
 						computed:         true
@@ -32545,7 +34130,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "Map of object's tags"
 						description_kind: "plain"
 						computed:         true
@@ -32581,13 +34166,19 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					cors_rule: {
-						type: ["list", ["object", {
-							allowed_headers: ["list", "string"]
-							allowed_methods: ["list", "string"]
-							allowed_origins: ["list", "string"]
-							expose_headers: ["list", "string"]
-							max_age_seconds: "number"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									allowed_headers: ["list", "string"]
+									allowed_methods: ["list", "string"]
+									allowed_origins: ["list", "string"]
+									expose_headers:  ["list", "string"]
+									max_age_seconds: "number"
+								}
+							]
+						]
 						description:      "List of CORS rules"
 						description_kind: "plain"
 						computed:         true
@@ -32611,34 +34202,64 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					lifecycle_rule: {
-						type: ["list", ["object", {
-							abort_incomplete_multipart_upload_days: "number"
-							enabled:                                "bool"
-							expiration: ["list", ["object", {
-								date:                         "string"
-								days:                         "number"
-								expired_object_delete_marker: "bool"
-							}]]
-							id: "string"
-							noncurrent_version_expiration: ["list", ["object", {
-								newer_noncurrent_versions: "number"
-								noncurrent_days:           "number"
-							}]]
-							noncurrent_version_transition: ["set", ["object", {
-								newer_noncurrent_versions: "number"
-								noncurrent_days:           "number"
-								storage_class:             "string"
-							}]]
-							object_size_greater_than: "number"
-							object_size_less_than:    "number"
-							prefix:                   "string"
-							tags: ["map", "string"]
-							transition: ["set", ["object", {
-								date:          "string"
-								days:          "number"
-								storage_class: "string"
-							}]]
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									abort_incomplete_multipart_upload_days: "number"
+									enabled:                                "bool"
+									expiration: [
+										"list",
+										[
+											"object",
+											{
+												date:                         "string"
+												days:                         "number"
+												expired_object_delete_marker: "bool"
+											}
+										]
+									]
+									id: "string"
+									noncurrent_version_expiration: [
+										"list",
+										[
+											"object",
+											{
+												newer_noncurrent_versions: "number"
+												noncurrent_days:           "number"
+											}
+										]
+									]
+									noncurrent_version_transition: [
+										"set",
+										[
+											"object",
+											{
+												newer_noncurrent_versions: "number"
+												noncurrent_days:           "number"
+												storage_class:             "string"
+											}
+										]
+									]
+									object_size_greater_than: "number"
+									object_size_less_than:    "number"
+									prefix:                   "string"
+									tags:                     ["map", "string"]
+									transition: [
+										"set",
+										[
+											"object",
+											{
+												date:          "string"
+												days:          "number"
+												storage_class: "string"
+											}
+										]
+									]
+								}
+							]
+						]
 						description:      "Lifecycle configuration is a set of rules that define actions that Scaleway Object Storage applies to a group of objects"
 						description_kind: "plain"
 						computed:         true
@@ -32668,15 +34289,13 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					tags: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "The tags associated with this bucket"
 						description_kind: "plain"
 						computed:         true
 					}
 					versioning: {
-						type: ["list", ["object", {
-							enabled: "bool"
-						}]]
+						type:             ["list", ["object", {enabled: "bool"}]]
 						description:      "Allow multiple versions of an object in the same bucket"
 						description_kind: "plain"
 						computed:         true
@@ -32701,8 +34320,8 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 					}
 					id: {
 						type:             "string"
+						description:      "The regional ID of the bucket policy, in the `{region}/{bucket}` format."
 						description_kind: "plain"
-						optional:         true
 						computed:         true
 					}
 					policy: {
@@ -32713,22 +34332,24 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 					}
 					project_id: {
 						type:             "string"
-						description:      "The project_id you want to attach the resource to"
+						description:      "The project ID the bucket belongs to."
 						description_kind: "plain"
 						optional:         true
+						computed:         true
 					}
 					region: {
 						type:             "string"
 						description:      "The region you want to attach the resource to"
 						description_kind: "plain"
 						optional:         true
+						computed:         true
 					}
 				}
 				description: """
 					The `scaleway_object_bucket_policy` data source is used to retrieve information about the bucket policy of an Object Storage bucket.
 
 					"""
-				description_kind: "plain"
+				description_kind: "markdown"
 			}
 		}
 		scaleway_object_bucket_server_side_encryption_configuration: {
@@ -32766,13 +34387,25 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					rule: {
-						type: ["set", ["object", {
-							apply_server_side_encryption_by_default: ["list", ["object", {
-								kms_master_key_id: "string"
-								sse_algorithm:     "string"
-							}]]
-							bucket_key_enabled: "bool"
-						}]]
+						type: [
+							"set",
+							[
+								"object",
+								{
+									apply_server_side_encryption_by_default: [
+										"list",
+										[
+											"object",
+											{
+												kms_master_key_id: "string"
+												sse_algorithm:     "string"
+											}
+										]
+									]
+									bucket_key_enabled: "bool"
+								}
+							]
+						]
 						description:      "Set of server-side encryption configuration rules"
 						description_kind: "plain"
 						computed:         true
@@ -32802,16 +34435,28 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					endpoints: {
-						type: ["list", ["object", {
-							id:                 "string"
-							private_network_id: "string"
-							public:             "bool"
-							services: ["list", ["object", {
-								name: "string"
-								port: "number"
-								url:  "string"
-							}]]
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									id:                 "string"
+									private_network_id: "string"
+									public:             "bool"
+									services: [
+										"list",
+										[
+											"object",
+											{
+												name: "string"
+												port: "number"
+												url:  "string"
+											}
+										]
+									]
+								}
+							]
+						]
 						description:      "List of all endpoints returned by the API"
 						description_kind: "plain"
 						computed:         true
@@ -32854,9 +34499,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						sensitive:        true
 					}
 					private_network: {
-						type: ["list", ["object", {
-							private_network_id: "string"
-						}]]
+						type:             ["list", ["object", {private_network_id: "string"}]]
 						description:      "Private network configuration"
 						description_kind: "plain"
 						computed:         true
@@ -32886,7 +34529,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "List of tags to apply"
 						description_kind: "plain"
 						computed:         true
@@ -32910,10 +34553,16 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					volume: {
-						type: ["list", ["object", {
-							size_in_gb: "number"
-							type:       "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									size_in_gb: "number"
+									type:       "string"
+								}
+							]
+						]
 						description:      "Volume configuration"
 						description_kind: "plain"
 						computed:         true
@@ -32931,10 +34580,16 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					acl_rules: {
-						type: ["list", ["object", {
-							description: "string"
-							ip:          "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									description: "string"
+									ip:          "string"
+								}
+							]
+						]
 						description:      "List of ACL rules to apply"
 						description_kind: "plain"
 						computed:         true
@@ -33132,18 +34787,30 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					engines: {
-						type: ["list", ["object", {
-							logo_url: "string"
-							name:     "string"
-							region:   "string"
-							versions: ["list", ["object", {
-								beta:        "bool"
-								disabled:    "bool"
-								end_of_life: "string"
-								name:        "string"
-								version:     "string"
-							}]]
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									logo_url: "string"
+									name:     "string"
+									region:   "string"
+									versions: [
+										"list",
+										[
+											"object",
+											{
+												beta:        "bool"
+												disabled:    "bool"
+												end_of_life: "string"
+												name:        "string"
+												version:     "string"
+											}
+										]
+									]
+								}
+							]
+						]
 						description:      "List of available database engines."
 						description_kind: "plain"
 						computed:         true
@@ -33254,7 +34921,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					init_settings: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "Map of engine settings to be set at database initialisation."
 						description_kind: "plain"
 						computed:         true
@@ -33272,36 +34939,54 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					load_balancer: {
-						type: ["list", ["object", {
-							endpoint_id: "string"
-							hostname:    "string"
-							ip:          "string"
-							name:        "string"
-							port:        "number"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									endpoint_id: "string"
+									hostname:    "string"
+									ip:          "string"
+									name:        "string"
+									port:        "number"
+								}
+							]
+						]
 						description:      "Load balancer of the database instance"
 						description_kind: "plain"
 						computed:         true
 					}
 					logs_policy: {
-						type: ["list", ["object", {
-							max_age_retention:    "number"
-							total_disk_retention: "number"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									max_age_retention:    "number"
+									total_disk_retention: "number"
+								}
+							]
+						]
 						description:      "Logs policy configuration for remote logs retention on the Database Instance"
 						description_kind: "plain"
 						computed:         true
 					}
 					maintenances: {
-						type: ["list", ["object", {
-							closed_at:     "string"
-							forced_at:     "string"
-							is_applicable: "bool"
-							reason:        "string"
-							starts_at:     "string"
-							status:        "string"
-							stops_at:      "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									closed_at:     "string"
+									forced_at:     "string"
+									is_applicable: "bool"
+									reason:        "string"
+									starts_at:     "string"
+									status:        "string"
+									stops_at:      "string"
+								}
+							]
+						]
 						description:      "List of scheduled maintenance events on the database instance"
 						description_kind: "plain"
 						computed:         true
@@ -33344,26 +35029,38 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					private_ip: {
-						type: ["list", ["object", {
-							address: "string"
-							id:      "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									address: "string"
+									id:      "string"
+								}
+							]
+						]
 						description:      "The private IPv4 address associated with the resource"
 						description_kind: "plain"
 						computed:         true
 					}
 					private_network: {
-						type: ["list", ["object", {
-							enable_ipam: "bool"
-							endpoint_id: "string"
-							hostname:    "string"
-							ip:          "string"
-							ip_net:      "string"
-							name:        "string"
-							pn_id:       "string"
-							port:        "number"
-							zone:        "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									enable_ipam: "bool"
+									endpoint_id: "string"
+									hostname:    "string"
+									ip:          "string"
+									ip_net:      "string"
+									name:        "string"
+									pn_id:       "string"
+									port:        "number"
+									zone:        "string"
+								}
+							]
+						]
 						description:      "List of private network to expose your database instance"
 						description_kind: "plain"
 						computed:         true
@@ -33375,11 +35072,17 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					read_replicas: {
-						type: ["list", ["object", {
-							ip:   "string"
-							name: "string"
-							port: "number"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									ip:   "string"
+									name: "string"
+									port: "number"
+								}
+							]
+						]
 						description:      "Read replicas of the database instance"
 						description_kind: "plain"
 						computed:         true
@@ -33391,7 +35094,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					settings: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "Map of engine settings to be set on a running instance."
 						description_kind: "plain"
 						computed:         true
@@ -33403,18 +35106,24 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
-						description:      "List of tags [\"tag1\", \"tag2\", ...] attached to a database instance"
+						type:             ["list", "string"]
+						description:      #"List of tags ["tag1", "tag2", ...] attached to a database instance"#
 						description_kind: "plain"
 						computed:         true
 					}
 					upgradable_versions: {
-						type: ["list", ["object", {
-							id:            "string"
-							minor_version: "string"
-							name:          "string"
-							version:       "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									id:            "string"
+									minor_version: "string"
+									name:          "string"
+									version:       "string"
+								}
+							]
+						]
 						description:      "List of available engine versions for upgrade"
 						description_kind: "plain"
 						computed:         true
@@ -33673,26 +35382,38 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					node_types: {
-						type: ["list", ["object", {
-							available_volume_types: ["list", ["object", {
-								chunk_size_in_gb: "number"
-								class:            "string"
-								description:      "string"
-								max_size_in_gb:   "number"
-								min_size_in_gb:   "number"
-								type:             "string"
-							}]]
-							beta:              "bool"
-							description:       "string"
-							disabled:          "bool"
-							generation:        "string"
-							instance_range:    "string"
-							is_ha_required:    "bool"
-							memory_size_in_gb: "number"
-							name:              "string"
-							stock_status:      "string"
-							vcpus:             "number"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									available_volume_types: [
+										"list",
+										[
+											"object",
+											{
+												chunk_size_in_gb: "number"
+												class:            "string"
+												description:      "string"
+												max_size_in_gb:   "number"
+												min_size_in_gb:   "number"
+												type:             "string"
+											}
+										]
+									]
+									beta:              "bool"
+									description:       "string"
+									disabled:          "bool"
+									generation:        "string"
+									instance_range:    "string"
+									is_ha_required:    "bool"
+									memory_size_in_gb: "number"
+									name:              "string"
+									stock_status:      "string"
+									vcpus:             "number"
+								}
+							]
+						]
 						description:      "List of available RDB node types."
 						description_kind: "plain"
 						computed:         true
@@ -33779,11 +35500,17 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					acl: {
-						type: ["set", ["object", {
-							description: "string"
-							id:          "string"
-							ip:          "string"
-						}]]
+						type: [
+							"set",
+							[
+								"object",
+								{
+									description: "string"
+									id:          "string"
+									ip:          "string"
+								}
+							]
+						]
 						description:      "List of acl rules."
 						description_kind: "plain"
 						computed:         true
@@ -33857,23 +35584,35 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					private_ips: {
-						type: ["list", ["object", {
-							address: "string"
-							id:      "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									address: "string"
+									id:      "string"
+								}
+							]
+						]
 						description:      "List of private IPv4 addresses associated with the resource"
 						description_kind: "plain"
 						computed:         true
 					}
 					private_network: {
-						type: ["set", ["object", {
-							endpoint_id: "string"
-							id:          "string"
-							ips: ["list", "string"]
-							port: "number"
-							service_ips: ["list", "string"]
-							zone: "string"
-						}]]
+						type: [
+							"set",
+							[
+								"object",
+								{
+									endpoint_id: "string"
+									id:          "string"
+									ips:         ["list", "string"]
+									port:        "number"
+									service_ips: ["list", "string"]
+									zone:        "string"
+								}
+							]
+						]
 						description:      "Private network specs details"
 						description_kind: "plain"
 						computed:         true
@@ -33885,17 +35624,23 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					public_network: {
-						type: ["list", ["object", {
-							id: "string"
-							ips: ["list", "string"]
-							port: "number"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									id:   "string"
+									ips:  ["list", "string"]
+									port: "number"
+								}
+							]
+						]
 						description:      "Public network specs details"
 						description_kind: "plain"
 						computed:         true
 					}
 					settings: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "Map of settings to define for the cluster."
 						description_kind: "plain"
 						computed:         true
@@ -33907,8 +35652,8 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
-						description:      "List of tags [\"tag1\", \"tag2\", ...] attached to a redis cluster"
+						type:             ["list", "string"]
+						description:      #"List of tags ["tag1", "tag2", ...] attached to a redis cluster"#
 						description_kind: "plain"
 						computed:         true
 					}
@@ -33985,12 +35730,18 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					versions: {
-						type: ["list", ["object", {
-							end_of_life_at: "string"
-							logo_url:       "string"
-							released_at:    "string"
-							version:        "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									end_of_life_at: "string"
+									logo_url:       "string"
+									released_at:    "string"
+									version:        "string"
+								}
+							]
+						]
 						description:      "List of available Redis™ cluster versions."
 						description_kind: "plain"
 						computed:         true
@@ -34029,15 +35780,21 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					node_types: {
-						type: ["list", ["object", {
-							beta:              "bool"
-							description:       "string"
-							disabled:          "bool"
-							memory_size_in_gb: "number"
-							name:              "string"
-							stock_status:      "string"
-							vcpus:             "number"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									beta:              "bool"
+									description:       "string"
+									disabled:          "bool"
+									memory_size_in_gb: "number"
+									name:              "string"
+									stock_status:      "string"
+									vcpus:             "number"
+								}
+							]
+						]
 						description:      "List of available Redis™ node types."
 						description_kind: "plain"
 						computed:         true
@@ -34115,7 +35872,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the registry image"
 						description_kind: "plain"
 						optional:         true
@@ -34292,41 +36049,65 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					bgp_config_ipv4: {
-						type: ["list", ["object", {
-							peer_private_ip:   "string"
-							private_ip:        "string"
-							routing_policy_id: "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									peer_private_ip:   "string"
+									private_ip:        "string"
+									routing_policy_id: "string"
+								}
+							]
+						]
 						description:      "The list of IKE v2 ciphers proposed for the IPsec tunnel"
 						description_kind: "plain"
 						computed:         true
 					}
 					bgp_config_ipv6: {
-						type: ["list", ["object", {
-							peer_private_ip:   "string"
-							private_ip:        "string"
-							routing_policy_id: "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									peer_private_ip:   "string"
+									private_ip:        "string"
+									routing_policy_id: "string"
+								}
+							]
+						]
 						description:      "The list of IKE v2 ciphers proposed for the IPsec tunnel"
 						description_kind: "plain"
 						computed:         true
 					}
 					bgp_session_ipv4: {
-						type: ["list", ["object", {
-							peer_private_ip:   "string"
-							private_ip:        "string"
-							routing_policy_id: "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									peer_private_ip:   "string"
+									private_ip:        "string"
+									routing_policy_id: "string"
+								}
+							]
+						]
 						description:      "The BGP IPv4 session information (read-only)"
 						description_kind: "plain"
 						computed:         true
 					}
 					bgp_session_ipv6: {
-						type: ["list", ["object", {
-							peer_private_ip:   "string"
-							private_ip:        "string"
-							routing_policy_id: "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									peer_private_ip:   "string"
+									private_ip:        "string"
+									routing_policy_id: "string"
+								}
+							]
+						]
 						description:      "The BGP IPv6 session information (read-only)"
 						description_kind: "plain"
 						computed:         true
@@ -34368,11 +36149,17 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					esp_ciphers: {
-						type: ["list", ["object", {
-							dh_group:   "string"
-							encryption: "string"
-							integrity:  "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									dh_group:   "string"
+									encryption: "string"
+									integrity:  "string"
+								}
+							]
+						]
 						description:      "The list of ESP ciphers proposed for the IPsec tunnel"
 						description_kind: "plain"
 						computed:         true
@@ -34384,11 +36171,17 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					ikev2_ciphers: {
-						type: ["list", ["object", {
-							dh_group:   "string"
-							encryption: "string"
-							integrity:  "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									dh_group:   "string"
+									encryption: "string"
+									integrity:  "string"
+								}
+							]
+						]
 						description:      "The list of IKE v2 ciphers proposed for the IPsec tunnel"
 						description_kind: "plain"
 						computed:         true
@@ -34460,7 +36253,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The list of tags to apply to the connection"
 						description_kind: "plain"
 						computed:         true
@@ -34562,7 +36355,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The list of tags to apply to the customer gateway"
 						description_kind: "plain"
 						computed:         true
@@ -34646,10 +36439,16 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					public_config: {
-						type: ["list", ["object", {
-							ipam_ipv4_id: "string"
-							ipam_ipv6_id: "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									ipam_ipv4_id: "string"
+									ipam_ipv6_id: "string"
+								}
+							]
+						]
 						description:      "The public endpoint configuration of the VPN gateway"
 						description_kind: "plain"
 						computed:         true
@@ -34673,7 +36472,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The list of tags to apply to the VPN gateway"
 						description_kind: "plain"
 						computed:         true
@@ -34739,13 +36538,13 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					prefix_filter_in: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "IP prefixes to accept from the peer (ranges of route announcements to accept)"
 						description_kind: "plain"
 						computed:         true
 					}
 					prefix_filter_out: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "IP prefix filters to advertise to the peer (ranges of routes to advertise)"
 						description_kind: "plain"
 						computed:         true
@@ -34775,7 +36574,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The list of tags to apply to the routing policy"
 						description_kind: "plain"
 						computed:         true
@@ -34818,11 +36617,17 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					versions: {
-						type: ["list", ["object", {
-							end_of_life_at: "string"
-							name:           "string"
-							srn:            "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									end_of_life_at: "string"
+									name:           "string"
+									srn:            "string"
+								}
+							]
+						]
 						description:      "List of available Serverless SQL Database versions."
 						description_kind: "plain"
 						computed:         true
@@ -34854,11 +36659,17 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					ephemeral_policy: {
-						type: ["list", ["object", {
-							action:                "string"
-							expires_once_accessed: "bool"
-							ttl:                   "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									action:                "string"
+									expires_once_accessed: "bool"
+									ttl:                   "string"
+								}
+							]
+						]
 						description:      "Ephemeral policy of the secret. Policy that defines whether/when a secret's versions expire. By default, the policy is applied to all the secret's versions."
 						description_kind: "plain"
 						computed:         true
@@ -34931,8 +36742,8 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
-						description:      "List of tags [\"tag1\", \"tag2\", ...] associated to secret"
+						type:             ["list", "string"]
+						description:      #"List of tags ["tag1", "tag2", ...] associated to secret"#
 						description_kind: "plain"
 						computed:         true
 					}
@@ -34955,15 +36766,21 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					versions: {
-						type: ["list", ["object", {
-							created_at:  "string"
-							description: "string"
-							latest:      "bool"
-							revision:    "string"
-							secret_id:   "string"
-							status:      "string"
-							updated_at:  "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									created_at:  "string"
+									description: "string"
+									latest:      "bool"
+									revision:    "string"
+									secret_id:   "string"
+									status:      "string"
+									updated_at:  "string"
+								}
+							]
+						]
 						description:      "List of the versions of the secret"
 						description_kind: "plain"
 						computed:         true
@@ -35194,13 +37011,19 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					reputation: {
-						type: ["list", ["object", {
-							previous_score:     "number"
-							previous_scored_at: "string"
-							score:              "number"
-							scored_at:          "string"
-							status:             "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									previous_score:     "number"
+									previous_scored_at: "string"
+									score:              "number"
+									scored_at:          "string"
+									status:             "string"
+								}
+							]
+						]
 						description:      "The domain's reputation"
 						description_kind: "plain"
 						computed:         true
@@ -35444,7 +37267,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the VPC"
 						description_kind: "plain"
 						computed:         true
@@ -35498,17 +37321,23 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					rules: {
-						type: ["list", ["object", {
-							action:        "string"
-							description:   "string"
-							destination:   "string"
-							dst_port_high: "number"
-							dst_port_low:  "number"
-							protocol:      "string"
-							source:        "string"
-							src_port_high: "number"
-							src_port_low:  "number"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									action:        "string"
+									description:   "string"
+									destination:   "string"
+									dst_port_high: "number"
+									dst_port_low:  "number"
+									protocol:      "string"
+									source:        "string"
+									src_port_high: "number"
+									src_port_low:  "number"
+								}
+							]
+						]
 						description:      "The list of Network ACL rules"
 						description_kind: "plain"
 						computed:         true
@@ -35586,7 +37415,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the VPC connector"
 						description_kind: "plain"
 						optional:         true
@@ -35672,10 +37501,16 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					ipam_config: {
-						type: ["list", ["object", {
-							ipam_ip_id:         "string"
-							push_default_route: "bool"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									ipam_ip_id:         "string"
+									push_default_route: "bool"
+								}
+							]
+						]
 						description:      "Auto-configure the Gateway Network using IPAM (IP address management service)"
 						description_kind: "plain"
 						computed:         true
@@ -35687,10 +37522,16 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					private_ip: {
-						type: ["list", ["object", {
-							address: "string"
-							id:      "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									address: "string"
+									id:      "string"
+								}
+							]
+						]
 						description:      "The private IPv4 address associated with the resource."
 						description_kind: "plain"
 						computed:         true
@@ -35805,7 +37646,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the ingress rule"
 						description_kind: "plain"
 						optional:         true
@@ -35855,31 +37696,43 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					ipv4_subnet: {
-						type: ["list", ["object", {
-							address:       "string"
-							created_at:    "string"
-							id:            "string"
-							prefix_length: "number"
-							srn:           "string"
-							subnet:        "string"
-							subnet_mask:   "string"
-							updated_at:    "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									address:       "string"
+									created_at:    "string"
+									id:            "string"
+									prefix_length: "number"
+									srn:           "string"
+									subnet:        "string"
+									subnet_mask:   "string"
+									updated_at:    "string"
+								}
+							]
+						]
 						description:      "The IPv4 subnet associated with the private network"
 						description_kind: "plain"
 						computed:         true
 					}
 					ipv6_subnets: {
-						type: ["set", ["object", {
-							address:       "string"
-							created_at:    "string"
-							id:            "string"
-							prefix_length: "number"
-							srn:           "string"
-							subnet:        "string"
-							subnet_mask:   "string"
-							updated_at:    "string"
-						}]]
+						type: [
+							"set",
+							[
+								"object",
+								{
+									address:       "string"
+									created_at:    "string"
+									id:            "string"
+									prefix_length: "number"
+									srn:           "string"
+									subnet:        "string"
+									subnet_mask:   "string"
+									updated_at:    "string"
+								}
+							]
+						]
 						description:      "The IPv6 subnet associated with the private network"
 						description_kind: "plain"
 						computed:         true
@@ -35927,7 +37780,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with private network"
 						description_kind: "plain"
 						computed:         true
@@ -35963,7 +37816,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					allowed_ip_ranges: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "Set a definitive list of IP ranges (in CIDR notation) allowed to connect to the SSH bastion"
 						description_kind: "plain"
 						computed:         true
@@ -36059,7 +37912,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with public gateway"
 						description_kind: "plain"
 						computed:         true
@@ -36077,7 +37930,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					upstream_dns_servers: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "override the gateway's default recursive DNS servers, if DNS features are enabled"
 						description_kind: "plain"
 						computed:         true
@@ -36125,13 +37978,13 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					dns_search: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Additional DNS search paths."
 						description_kind: "plain"
 						computed:         true
 					}
 					dns_servers_override: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Override the DNS server list pushed to DHCP clients, instead of the gateway itself."
 						description_kind: "plain"
 						computed:         true
@@ -36365,7 +38218,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with public gateway IP"
 						description_kind: "plain"
 						computed:         true
@@ -36552,7 +38405,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags associated with the Route"
 						description_kind: "plain"
 						optional:         true
@@ -36619,26 +38472,32 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					routes: {
-						type: ["list", ["object", {
-							created_at:                 "string"
-							description:                "string"
-							destination:                "string"
-							id:                         "string"
-							nexthop_ip:                 "string"
-							nexthop_name:               "string"
-							nexthop_private_network_id: "string"
-							nexthop_resource_id:        "string"
-							nexthop_resource_type:      "string"
-							region:                     "string"
-							tags: ["list", "string"]
-							vpc_id: "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									created_at:                 "string"
+									description:                "string"
+									destination:                "string"
+									id:                         "string"
+									nexthop_ip:                 "string"
+									nexthop_name:               "string"
+									nexthop_private_network_id: "string"
+									nexthop_resource_id:        "string"
+									nexthop_resource_type:      "string"
+									region:                     "string"
+									tags:                       ["list", "string"]
+									vpc_id:                     "string"
+								}
+							]
+						]
 						description:      "List of routes"
 						description_kind: "plain"
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Routes with these exact tags are listed."
 						description_kind: "plain"
 						optional:         true
@@ -36694,23 +38553,29 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "VPCs with these exact tags are listed."
 						description_kind: "plain"
 						optional:         true
 					}
 					vpcs: {
-						type: ["list", ["object", {
-							created_at:      "string"
-							id:              "string"
-							is_default:      "bool"
-							name:            "string"
-							organization_id: "string"
-							project_id:      "string"
-							region:          "string"
-							tags: ["list", "string"]
-							update_at: "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									created_at:      "string"
+									id:              "string"
+									is_default:      "bool"
+									name:            "string"
+									organization_id: "string"
+									project_id:      "string"
+									region:          "string"
+									tags:            ["list", "string"]
+									update_at:       "string"
+								}
+							]
+						]
 						description:      "List of VPCs."
 						description_kind: "plain"
 						computed:         true
@@ -36820,7 +38685,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					option_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "IDs of the selected options for the hosting"
 						description_kind: "markdown"
 						computed:         true
@@ -36932,7 +38797,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags of the hosting"
 						description_kind: "markdown"
 						computed:         true
@@ -37490,9 +39355,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					associated_data: {
-						type: ["object", {
-							value: "string"
-						}]
+						type:             ["object", {value: "string"}]
 						description:      "Must match the associated_data value passed in the encryption request. Only supported by keys with a usage set to `symmetric_encryption`."
 						description_kind: "plain"
 						optional:         true
@@ -37537,9 +39400,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					associated_data: {
-						type: ["object", {
-							value: "string"
-						}]
+						type:             ["object", {value: "string"}]
 						description:      "Additional authenticated data. Additional data which will not be encrypted, but authenticated and appended to the encrypted payload. Only supported by keys with a usage set to `symmetric_encryption`."
 						description_kind: "plain"
 						optional:         true
@@ -37792,7 +39653,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					project_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Filter projects by project IDs"
 						description_kind: "plain"
 						optional:         true
@@ -37824,25 +39685,25 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					project_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Project IDs of the block snapshot to filter on Use '*' to list across all projects"
 						description_kind: "plain"
 						optional:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Tags of the snapshot to filter on"
 						description_kind: "plain"
 						optional:         true
 					}
 					volume_ids: {
-						type: ["list", "string"]
-						description:      "Volume IDs to list snapshots from. Use [\"*\"] only to include all volumes in each selected zone and project. Otherwise each value must be a zonal ID (`zone/uuid`) or a bare volume UUID."
+						type:             ["list", "string"]
+						description:      #"Volume IDs to list snapshots from. Use ["*"] only to include all volumes in each selected zone and project. Otherwise each value must be a zonal ID (`zone/uuid`) or a bare volume UUID."#
 						description_kind: "plain"
 						optional:         true
 					}
 					zones: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Zones of the block snapshot to filter on Use '*' to list from all zones"
 						description_kind: "plain"
 						optional:         true
@@ -37868,19 +39729,19 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					project_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Project IDs of the block volume to filter on Use '*' to list across all projects"
 						description_kind: "plain"
 						optional:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Tags of the volume to filter on"
 						description_kind: "plain"
 						optional:         true
 					}
 					zones: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Zones of the block volume to filter on Use '*' to list from all zones"
 						description_kind: "plain"
 						optional:         true
@@ -37894,8 +39755,8 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					dns_zones: {
-						type: ["list", "string"]
-						description:      "DNS zone FQDNs to list records from. Use [\"*\"] to list records across all zones in each selected project. Must contain at least one value."
+						type:             ["list", "string"]
+						description:      #"DNS zone FQDNs to list records from. Use ["*"] to list records across all zones in each selected project. Must contain at least one value."#
 						description_kind: "plain"
 						required:         true
 					}
@@ -37906,7 +39767,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					project_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Project IDs to filter DNS zone records on Use '*' to list across all projects"
 						description_kind: "plain"
 						optional:         true
@@ -37938,19 +39799,19 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					dns_zones: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Filter by DNS zone FQDNs (for example subdomain.example.com or example.com for a root zone)."
 						description_kind: "plain"
 						optional:         true
 					}
 					domains: {
-						type: ["list", "string"]
-						description:      "Domain apex names to list DNS zones for. Use [\"*\"] to list zones across all domains. Must contain at least one value."
+						type:             ["list", "string"]
+						description:      #"Domain apex names to list DNS zones for. Use ["*"] to list zones across all domains. Must contain at least one value."#
 						description_kind: "plain"
 						required:         true
 					}
 					project_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Project IDs to filter DNS zones on Use '*' to list across all projects"
 						description_kind: "plain"
 						optional:         true
@@ -37976,7 +39837,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					filesystem_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "FileSystem IDs to filter on. Use '*' to list all UUIDs."
 						description_kind: "plain"
 						optional:         true
@@ -37994,19 +39855,19 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					project_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Project IDs to filter on. Use '*' to list across all projects"
 						description_kind: "plain"
 						optional:         true
 					}
 					regions: {
-						type: ["list", "string"]
-						description:      "Regions to filter on. For now, only \"fr-par\" is supported. Use '*' to list from all regions"
+						type:             ["list", "string"]
+						description:      #"Regions to filter on. For now, only "fr-par" is supported. Use '*' to list from all regions"#
 						description_kind: "plain"
 						optional:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Tags to filter on."
 						description_kind: "plain"
 						optional:         true
@@ -38020,7 +39881,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					access_keys: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Filter by a list of access keys"
 						description_kind: "plain"
 						optional:         true
@@ -38070,7 +39931,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					application_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Filter applications by application IDs"
 						description_kind: "plain"
 						optional:         true
@@ -38108,7 +39969,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					application_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Filter groups by application IDs"
 						description_kind: "plain"
 						optional:         true
@@ -38132,7 +39993,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					user_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Filter groups by user IDs"
 						description_kind: "plain"
 						optional:         true
@@ -38146,7 +40007,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					application_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Filter policies by application IDs"
 						description_kind: "plain"
 						optional:         true
@@ -38158,7 +40019,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					group_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Filter policies by group IDs"
 						description_kind: "plain"
 						optional:         true
@@ -38176,7 +40037,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					policy_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Filter policies by policy IDs"
 						description_kind: "plain"
 						optional:         true
@@ -38194,7 +40055,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					user_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Filter policies by user IDs"
 						description_kind: "plain"
 						optional:         true
@@ -38220,7 +40081,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					project_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Project IDs to filter for Use '*' to list across all projects"
 						description_kind: "plain"
 						optional:         true
@@ -38258,7 +40119,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					user_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Filter users by user IDs"
 						description_kind: "plain"
 						optional:         true
@@ -38308,19 +40169,19 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					project_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Project IDs to filter for. Use '*' to list across all projects"
 						description_kind: "plain"
 						optional:         true
 					}
 					regions: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Regions to filter for. Use '*' to list from all regions"
 						description_kind: "plain"
 						optional:         true
 					}
 					resource_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Resource IDs to filter for"
 						description_kind: "plain"
 						optional:         true
@@ -38338,7 +40199,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					resource_types: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Resource types to filter for"
 						description_kind: "plain"
 						optional:         true
@@ -38356,7 +40217,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Tags to filter for"
 						description_kind: "plain"
 						optional:         true
@@ -38388,7 +40249,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					project_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Project IDs to filter for Use '*' to list across all projects"
 						description_kind: "plain"
 						optional:         true
@@ -38400,7 +40261,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					regions: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Regions to filter for Use '*' to list from all regions"
 						description_kind: "plain"
 						optional:         true
@@ -38412,7 +40273,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Tags to filter for"
 						description_kind: "plain"
 						optional:         true
@@ -38444,19 +40305,19 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					project_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Project IDs to filter for. Use '*' to list across all projects"
 						description_kind: "plain"
 						optional:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Tags of the Load Balancer to filter for"
 						description_kind: "plain"
 						optional:         true
 					}
 					zones: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Zones to filter for. Use '*' to list from all zones"
 						description_kind: "plain"
 						optional:         true
@@ -38470,7 +40331,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					lb_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Load Balancer IDs to list backends for."
 						description_kind: "plain"
 						required:         true
@@ -38482,7 +40343,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					zones: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Zones to filter for. Use '*' to list from all zones"
 						description_kind: "plain"
 						optional:         true
@@ -38496,7 +40357,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					lb_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Load Balancer IDs to list frontends for."
 						description_kind: "plain"
 						required:         true
@@ -38508,7 +40369,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					zones: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Zones to filter for. Use '*' to list from all zones"
 						description_kind: "plain"
 						optional:         true
@@ -38534,19 +40395,19 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					project_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Project IDs of the MongoDB instance to filter on Use '*' to list across all projects"
 						description_kind: "plain"
 						optional:         true
 					}
 					regions: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Regions of the MongoDB instance to filter on Use '*' to list from all regions"
 						description_kind: "plain"
 						optional:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Tags of the MongoDB instance to filter on"
 						description_kind: "plain"
 						optional:         true
@@ -38560,13 +40421,13 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					project_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Project IDs to filter on. Use '*' to list across all projects"
 						description_kind: "plain"
 						optional:         true
 					}
 					regions: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Regions to filter on. Use '*' to list from all regions"
 						description_kind: "plain"
 						optional:         true
@@ -38592,26 +40453,26 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					project_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Project IDs of the OpenSearch deployment to filter on Use '*' to list across all projects"
 						description_kind: "plain"
 						optional:         true
 					}
 					regions: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Regions of the OpenSearch deployment to filter on Use '*' to list from all regions"
 						description_kind: "plain"
 						optional:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Tags of the OpenSearch deployment to filter on"
 						description_kind: "plain"
 						optional:         true
 					}
 					version: {
 						type:             "string"
-						description:      "OpenSearch engine version to filter on (same value as the deployment `version` attribute, e.g. \"2.15\")"
+						description:      #"OpenSearch engine version to filter on (same value as the deployment `version` attribute, e.g. "2.15")"#
 						description_kind: "plain"
 						optional:         true
 					}
@@ -38669,8 +40530,8 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					instance_ids: {
-						type: ["list", "string"]
-						description:      "Database Instance IDs to list databases from. Use [\"*\"] only to include all instances in each selected region and project. Otherwise each value must be a regional ID (`region/uuid`) or a bare instance UUID."
+						type:             ["list", "string"]
+						description:      #"Database Instance IDs to list databases from. Use ["*"] only to include all instances in each selected region and project. Otherwise each value must be a regional ID (`region/uuid`) or a bare instance UUID."#
 						description_kind: "plain"
 						required:         true
 					}
@@ -38699,13 +40560,13 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					project_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Project IDs of the RDB Database Instance to filter on Use '*' to list across all projects"
 						description_kind: "plain"
 						optional:         true
 					}
 					regions: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Regions of the RDB Database Instance to filter on Use '*' to list from all regions"
 						description_kind: "plain"
 						optional:         true
@@ -38719,8 +40580,8 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					instance_ids: {
-						type: ["list", "string"]
-						description:      "Database Instance IDs to list backups from. Use [\"*\"] only to include all instances in each selected region and project. Otherwise each value must be a regional ID (`region/uuid`) or a bare instance UUID."
+						type:             ["list", "string"]
+						description:      #"Database Instance IDs to list backups from. Use ["*"] only to include all instances in each selected region and project. Otherwise each value must be a regional ID (`region/uuid`) or a bare instance UUID."#
 						description_kind: "plain"
 						required:         true
 					}
@@ -38731,13 +40592,13 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					project_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Project IDs of the RDB Database Instance to filter backups on Use '*' to list across all projects"
 						description_kind: "plain"
 						optional:         true
 					}
 					regions: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Regions of the RDB Database Instance to filter backups on Use '*' to list from all regions"
 						description_kind: "plain"
 						optional:         true
@@ -38769,19 +40630,19 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					project_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Project IDs of the RDB instance to filter on Use '*' to list across all projects"
 						description_kind: "plain"
 						optional:         true
 					}
 					regions: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Regions of the RDB instance to filter on Use '*' to list from all regions"
 						description_kind: "plain"
 						optional:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Tags of the RDB instance to filter on"
 						description_kind: "plain"
 						optional:         true
@@ -38795,8 +40656,8 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			block: {
 				attributes: {
 					instance_ids: {
-						type: ["list", "string"]
-						description:      "Database Instance IDs to list snapshots from. Use [\"*\"] only to include all instances in each selected region and project. Otherwise each value must be a regional ID (`region/uuid`) or a bare instance UUID."
+						type:             ["list", "string"]
+						description:      #"Database Instance IDs to list snapshots from. Use ["*"] only to include all instances in each selected region and project. Otherwise each value must be a regional ID (`region/uuid`) or a bare instance UUID."#
 						description_kind: "plain"
 						required:         true
 					}
@@ -38807,13 +40668,13 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					project_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Project IDs of the RDB Database Instance to filter snapshots on Use '*' to list across all projects"
 						description_kind: "plain"
 						optional:         true
 					}
 					regions: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Regions of the RDB Database Instance to filter snapshots on Use '*' to list from all regions"
 						description_kind: "plain"
 						optional:         true
@@ -38839,13 +40700,13 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					project_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Project IDs of the Redis cluster to filter on Use '*' to list across all projects"
 						description_kind: "plain"
 						optional:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Tags of the Redis cluster to filter on"
 						description_kind: "plain"
 						optional:         true
@@ -38857,7 +40718,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					zones: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Zones of the Redis cluster to filter on Use '*' to list from all zones"
 						description_kind: "plain"
 						optional:         true
@@ -38895,13 +40756,13 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					project_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Project IDs to filter for. Use '*' to list across all projects Use '*' to list across all projects"
 						description_kind: "plain"
 						optional:         true
 					}
 					regions: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Regions to target. Use '*' to list from all regions Use '*' to list from all regions"
 						description_kind: "plain"
 						optional:         true
@@ -38913,7 +40774,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Filter by tags"
 						description_kind: "plain"
 						optional:         true
@@ -38939,25 +40800,25 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					project_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Project IDs to filter for. Use '*' to list across all projects Use '*' to list across all projects"
 						description_kind: "plain"
 						optional:         true
 					}
 					regions: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Regions to target. Use '*' to list from all regions Use '*' to list from all regions"
 						description_kind: "plain"
 						optional:         true
 					}
 					secret_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "IDs of the secrets to list versions for. Use '*' to list versions from all secrets. If empty, returns an error."
 						description_kind: "plain"
 						required:         true
 					}
 					status: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Filter by status"
 						description_kind: "plain"
 						optional:         true
@@ -38989,13 +40850,13 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					project_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Project IDs of the VPC to list for Use '*' to list across all projects"
 						description_kind: "plain"
 						optional:         true
 					}
 					regions: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Regions of the VPC to list for Use '*' to list from all regions"
 						description_kind: "plain"
 						optional:         true
@@ -39007,7 +40868,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Tags of the VPC to list for"
 						description_kind: "plain"
 						optional:         true
@@ -39033,19 +40894,19 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					project_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Project IDs to filter for. Use '*' to list across all projects"
 						description_kind: "plain"
 						optional:         true
 					}
 					regions: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Regions to filter for. Use '*' to list from all regions"
 						description_kind: "plain"
 						optional:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Tags of the VPC connector to filter for"
 						description_kind: "plain"
 						optional:         true
@@ -39083,19 +40944,19 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					project_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Project IDs to filter for. Use '*' to list across all projects"
 						description_kind: "plain"
 						optional:         true
 					}
 					regions: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Regions to filter for. Use '*' to list from all regions"
 						description_kind: "plain"
 						optional:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Tags of the private network to filter for"
 						description_kind: "plain"
 						optional:         true
@@ -39127,31 +40988,31 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					private_network_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Filter for gateways attached to these Private Networks (accepts zonal IDs like fr-par-1/uuid or raw UUIDs)"
 						description_kind: "plain"
 						optional:         true
 					}
 					project_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Project IDs to filter for. Use '*' to list across all projects"
 						description_kind: "plain"
 						optional:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Tags of the Public Gateway to filter for"
 						description_kind: "plain"
 						optional:         true
 					}
 					types: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Filter for gateways of these types (e.g. VPC-GW-S, VPC-GW-M)"
 						description_kind: "plain"
 						optional:         true
 					}
 					zones: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Zones to filter for. Use '*' to list from all zones"
 						description_kind: "plain"
 						optional:         true
@@ -39177,7 +41038,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					project_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Project IDs to filter for. Use '*' to list across all projects"
 						description_kind: "plain"
 						optional:         true
@@ -39189,13 +41050,13 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Tags to filter for."
 						description_kind: "plain"
 						optional:         true
 					}
 					zones: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Zones to filter for. Use '*' to list from all zones"
 						description_kind: "plain"
 						optional:         true
@@ -39245,13 +41106,13 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 					}
 					regions: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Regions to filter for. Use '*' to list from all regions"
 						description_kind: "plain"
 						optional:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Tags of the VPC route to filter for"
 						description_kind: "plain"
 						optional:         true
@@ -39272,31 +41133,37 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			description: "Given a regional ID string value, returns the ID without the region prefix."
 			summary:     "Extract the ID without region from a regional ID"
 			return_type: "string"
-			parameters: [{
-				name:        "regional_id"
-				description: "regional ID to extract the ID from"
-				type:        "string"
-			}, {
-				name:        "skip_region_validation"
-				description: "If true, will skip region validation with the region known by the Scaleway SDK."
-				is_nullable: true
-				type:        "bool"
-			}]
+			parameters: [
+				{
+					name:        "regional_id"
+					description: "regional ID to extract the ID from"
+					type:        "string"
+				},
+				{
+					name:        "skip_region_validation"
+					description: "If true, will skip region validation with the region known by the Scaleway SDK."
+					is_nullable: true
+					type:        "bool"
+				}
+			]
 		}
 		region_from_id: {
 			description: "Given an ID string value, returns the region contained in the ID."
 			summary:     "Extract a region from the ID"
 			return_type: "string"
-			parameters: [{
-				name:        "id"
-				description: "id to extract the region from"
-				type:        "string"
-			}, {
-				name:        "skip_region_validation"
-				description: "If true, will skip region validation with the region known by the Scaleway SDK."
-				is_nullable: true
-				type:        "bool"
-			}]
+			parameters: [
+				{
+					name:        "id"
+					description: "id to extract the region from"
+					type:        "string"
+				},
+				{
+					name:        "skip_region_validation"
+					description: "If true, will skip region validation with the region known by the Scaleway SDK."
+					is_nullable: true
+					type:        "bool"
+				}
+			]
 		}
 	}
 	resource_identity_schemas: {
@@ -39520,6 +41387,19 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			}
 		}
 		scaleway_datalab: {
+			version: 0
+			attributes: {
+				id: {
+					type:                "string"
+					required_for_import: true
+				}
+				region: {
+					type:                "string"
+					required_for_import: true
+				}
+			}
+		}
+		scaleway_dataorchestrator_workflow: {
 			version: 0
 			attributes: {
 				id: {
@@ -40263,6 +42143,13 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			}
 		}
 		scaleway_mailbox_domain: {
+			version: 0
+			attributes: id: {
+				type:                "string"
+				required_for_import: true
+			}
+		}
+		scaleway_mailbox_forwarding: {
 			version: 0
 			attributes: id: {
 				type:                "string"
@@ -41241,6 +43128,105 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 				"""
 			description_kind: "markdown"
 		}
+		scaleway_dataorchestrator_workflow_pause: block: {
+			attributes: {
+				region: {
+					type:             "string"
+					description:      "Region of the workflow run. If unset, derived from a regional ID or the provider default region."
+					description_kind: "plain"
+					optional:         true
+				}
+				workflow_run_id: {
+					type:             "string"
+					description:      "ID of the workflow run to pause."
+					description_kind: "plain"
+					required:         true
+				}
+			}
+			description: """
+				Pauses a Scaleway Data Orchestrator workflow run.
+
+				"""
+			description_kind: "markdown"
+		}
+		scaleway_dataorchestrator_workflow_resume: block: {
+			attributes: {
+				region: {
+					type:             "string"
+					description:      "Region of the workflow run. If unset, derived from a regional ID or the provider default region."
+					description_kind: "plain"
+					optional:         true
+				}
+				workflow_run_id: {
+					type:             "string"
+					description:      "ID of the workflow run to resume."
+					description_kind: "plain"
+					required:         true
+				}
+			}
+			description: """
+				Resumes a paused Scaleway Data Orchestrator workflow run.
+
+				"""
+			description_kind: "markdown"
+		}
+		scaleway_dataorchestrator_workflow_start: block: {
+			attributes: {
+				environment_variables: {
+					type:             ["map", "string"]
+					description:      "Contextual environment variables for this run."
+					description_kind: "plain"
+					optional:         true
+				}
+				region: {
+					type:             "string"
+					description:      "Region of the workflow definition. If unset, derived from a regional ID or the provider default region."
+					description_kind: "plain"
+					optional:         true
+				}
+				wait_for_completion: {
+					type:             "bool"
+					description:      "If true, wait until the run reaches a terminal state. Defaults to false."
+					description_kind: "plain"
+					optional:         true
+				}
+				workflow_definition_id: {
+					type:             "string"
+					description:      "ID of the workflow definition to start. Plain UUID or regional ID."
+					description_kind: "plain"
+					required:         true
+				}
+			}
+			description: """
+				Starts a Scaleway Data Orchestrator workflow definition run.
+
+				Set `wait_for_completion` to `true` to block until the run reaches a terminal state
+				(fails the action if the run does not succeed).
+
+				"""
+			description_kind: "markdown"
+		}
+		scaleway_dataorchestrator_workflow_terminate: block: {
+			attributes: {
+				region: {
+					type:             "string"
+					description:      "Region of the workflow run. If unset, derived from a regional ID or the provider default region."
+					description_kind: "plain"
+					optional:         true
+				}
+				workflow_run_id: {
+					type:             "string"
+					description:      "ID of the workflow run to terminate."
+					description_kind: "plain"
+					required:         true
+				}
+			}
+			description: """
+				Terminates a Scaleway Data Orchestrator workflow run.
+
+				"""
+			description_kind: "markdown"
+		}
 		scaleway_iam_update_saml_configuration: block: {
 			attributes: {
 				entity_id: {
@@ -41279,7 +43265,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 					optional:         true
 				}
 				tags: {
-					type: ["list", "string"]
+					type:             ["list", "string"]
 					description:      "List of tags associated with the snapshot"
 					description_kind: "plain"
 					optional:         true
@@ -41390,7 +43376,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 		scaleway_job_definition_start: block: {
 			attributes: {
 				args: {
-					type: ["list", "string"]
+					type:             ["list", "string"]
 					description:      "Arguments passed to the startup command at job runtime (in list of strings format)."
 					description_kind: "plain"
 					optional:         true
@@ -41403,7 +43389,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 					optional:         true
 				}
 				environment_variables: {
-					type: ["map", "string"]
+					type:             ["map", "string"]
 					description:      "Contextual environment variables for this specific job run."
 					description_kind: "plain"
 					optional:         true
@@ -41427,7 +43413,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 					optional:         true
 				}
 				startup_command: {
-					type: ["list", "string"]
+					type:             ["list", "string"]
 					description:      "Contextual startup command for this specific job run (in list of strings format)."
 					description_kind: "plain"
 					optional:         true

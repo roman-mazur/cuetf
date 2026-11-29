@@ -5,7 +5,7 @@ scaleway_secret: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_secret")
 	close({
 		ephemeral_policy?: matchN(1, [#ephemeral_policy, [...#ephemeral_policy]])
-		timeouts?: #timeouts
+		timeouts?:         #timeouts
 
 		// Date and time of secret's creation (RFC 3339 format)
 		created_at?: string
@@ -77,7 +77,5 @@ scaleway_secret: {
 		ttl?: string
 	})
 
-	#timeouts: close({
-		default?: string
-	})
+	#timeouts: close({default?: string})
 }

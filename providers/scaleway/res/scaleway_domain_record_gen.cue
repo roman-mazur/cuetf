@@ -6,11 +6,11 @@ scaleway_domain_record: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_domain_record")
 	close({
-		geo_ip?: matchN(1, [#geo_ip, list.MaxItems(1) & [...#geo_ip]])
+		geo_ip?:       matchN(1, [#geo_ip, list.MaxItems(1) & [...#geo_ip]])
 		http_service?: matchN(1, [#http_service, list.MaxItems(1) & [...#http_service]])
-		timeouts?: #timeouts
-		view?: matchN(1, [#view, [...#view]])
-		weighted?: matchN(1, [#weighted, [...#weighted]])
+		timeouts?:     #timeouts
+		view?:         matchN(1, [#view, [...#view]])
+		weighted?:     matchN(1, [#weighted, [...#weighted]])
 
 		// The data of the record
 		data!: string
@@ -42,7 +42,10 @@ scaleway_domain_record: {
 	})
 
 	#geo_ip: close({
-		matches!: matchN(1, [_#defs."/$defs/geo_ip/$defs/matches", [_, ...] & [..._#defs."/$defs/geo_ip/$defs/matches"]])
+		matches!: matchN(1, [
+			_#defs."/$defs/geo_ip/$defs/matches",
+			list.MinItems(1) & [..._#defs."/$defs/geo_ip/$defs/matches"],
+		])
 	})
 
 	#http_service: close({

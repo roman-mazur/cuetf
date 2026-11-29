@@ -22,10 +22,10 @@ scaleway_lb_acls: {
 			match?: [...close({
 				http_filter?:        string
 				http_filter_option?: string
-				http_filter_value?: [...string]
-				invert?: bool
-				ip_subnet?: [...string]
-				ips_edge_services?: bool
+				http_filter_value?:  [...string]
+				invert?:             bool
+				ip_subnet?:          [...string]
+				ips_edge_services?:  bool
 			})]
 			name?:      string
 			update_at?: string

@@ -5,7 +5,7 @@ scaleway_k8s_acl: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_k8s_acl")
 	close({
 		acl_rules?: matchN(1, [#acl_rules, [...#acl_rules]])
-		timeouts?: #timeouts
+		timeouts?:  #timeouts
 
 		// Cluster on which the ACL should be applied
 		cluster_id!: string

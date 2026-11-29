@@ -16,6 +16,13 @@ scaleway_mailbox: {
 		// Full email address of the mailbox (local_part@domain)
 		email?: string
 
+		// Whether email forwarding is enabled for this mailbox. When false, no
+		// forwarding rules deliver mail. Defaults to false when omitted.
+		forwarding_enabled?: bool
+
+		// Whether to keep a copy of forwarded emails in this mailbox. Defaults to false when omitted.
+		forwarding_keep_copy?: bool
+
 		// ID of the mailbox
 		id?: string
 

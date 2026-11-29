@@ -14,30 +14,25 @@ scaleway_domain_registration: {
 			country?:                     string
 			email?:                       string
 			email_alt?:                   string
-			extension_eu?: [...close({
-				european_citizenship?: string
-			})]
+			extension_eu?:                [...close({european_citizenship?: string})]
 			extension_fr?: [...close({
 				association_info?: [...close({
 					publication_jo?:      string
 					publication_jo_page?: number
 				})]
-				code_auth_afnic_info?: [...close({
-					code_auth_afnic?: string
-				})]
+				code_auth_afnic_info?: [...close({code_auth_afnic?: string})]
 				duns_info?: [...close({
 					duns_id?:  string
 					local_id?: string
 				})]
-				individual_info?: [...close({
-					whois_opt_in?: bool
-				})]
-				mode?: string
-				trademark_info?: [...close({
-					trademark_inpi?: string
-				})]
+				individual_info?: [...close({whois_opt_in?: bool})]
+				mode?:            string
+				trademark_info?:  [...close({trademark_inpi?: string})]
 			})]
-			extension_nl?: [...string]
+			extension_nl?: [...close({
+				legal_form?:                     string
+				legal_form_registration_number?: string
+			})]
 			fax_number?:              string
 			firstname?:               string
 			lang?:                    string
@@ -67,16 +62,12 @@ scaleway_domain_registration: {
 		ds_record?: [...close({
 			algorithm?: string
 			digest?: [...close({
-				digest?: string
-				public_key?: [...close({
-					key?: string
-				})]
-				type?: string
+				digest?:     string
+				public_key?: [...close({key?: string})]
+				type?:       string
 			})]
-			key_id?: number
-			public_key?: [...close({
-				key?: string
-			})]
+			key_id?:     number
+			public_key?: [...close({key?: string})]
 		})]
 
 		// Duration of the registration period in years.
@@ -93,30 +84,25 @@ scaleway_domain_registration: {
 			country?:                     string
 			email?:                       string
 			email_alt?:                   string
-			extension_eu?: [...close({
-				european_citizenship?: string
-			})]
+			extension_eu?:                [...close({european_citizenship?: string})]
 			extension_fr?: [...close({
 				association_info?: [...close({
 					publication_jo?:      string
 					publication_jo_page?: number
 				})]
-				code_auth_afnic_info?: [...close({
-					code_auth_afnic?: string
-				})]
+				code_auth_afnic_info?: [...close({code_auth_afnic?: string})]
 				duns_info?: [...close({
 					duns_id?:  string
 					local_id?: string
 				})]
-				individual_info?: [...close({
-					whois_opt_in?: bool
-				})]
-				mode?: string
-				trademark_info?: [...close({
-					trademark_inpi?: string
-				})]
+				individual_info?: [...close({whois_opt_in?: bool})]
+				mode?:            string
+				trademark_info?:  [...close({trademark_inpi?: string})]
 			})]
-			extension_nl?: [...string]
+			extension_nl?: [...close({
+				legal_form?:                     string
+				legal_form_registration_number?: string
+			})]
 			fax_number?:              string
 			firstname?:               string
 			lang?:                    string
@@ -149,30 +135,25 @@ scaleway_domain_registration: {
 			country?:                     string
 			email?:                       string
 			email_alt?:                   string
-			extension_eu?: [...close({
-				european_citizenship?: string
-			})]
+			extension_eu?:                [...close({european_citizenship?: string})]
 			extension_fr?: [...close({
 				association_info?: [...close({
 					publication_jo?:      string
 					publication_jo_page?: number
 				})]
-				code_auth_afnic_info?: [...close({
-					code_auth_afnic?: string
-				})]
+				code_auth_afnic_info?: [...close({code_auth_afnic?: string})]
 				duns_info?: [...close({
 					duns_id?:  string
 					local_id?: string
 				})]
-				individual_info?: [...close({
-					whois_opt_in?: bool
-				})]
-				mode?: string
-				trademark_info?: [...close({
-					trademark_inpi?: string
-				})]
+				individual_info?: [...close({whois_opt_in?: bool})]
+				mode?:            string
+				trademark_info?:  [...close({trademark_inpi?: string})]
 			})]
-			extension_nl?: [...string]
+			extension_nl?: [...close({
+				legal_form?:                     string
+				legal_form_registration_number?: string
+			})]
 			fax_number?:              string
 			firstname?:               string
 			lang?:                    string

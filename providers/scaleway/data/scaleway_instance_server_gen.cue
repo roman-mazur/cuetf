@@ -102,6 +102,9 @@ scaleway_instance_server: {
 		// The ID of the server
 		server_id?: string
 
+		// The Scaleway Resource Name (SRN) of the server
+		srn?: string
+
 		// The state of the server should be: started, stopped, standby
 		state?: string
 

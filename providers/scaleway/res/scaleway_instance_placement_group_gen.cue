@@ -26,7 +26,5 @@ scaleway_instance_placement_group: {
 		zone?: string
 	})
 
-	#timeouts: close({
-		default?: string
-	})
+	#timeouts: close({default?: string})
 }

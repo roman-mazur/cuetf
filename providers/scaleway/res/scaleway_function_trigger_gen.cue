@@ -6,8 +6,8 @@ scaleway_function_trigger: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_function_trigger")
 	close({
-		nats?: matchN(1, [#nats, list.MaxItems(1) & [...#nats]])
-		sqs?: matchN(1, [#sqs, list.MaxItems(1) & [...#sqs]])
+		nats?:     matchN(1, [#nats, list.MaxItems(1) & [...#nats]])
+		sqs?:      matchN(1, [#sqs, list.MaxItems(1) & [...#sqs]])
 		timeouts?: #timeouts
 
 		// The trigger description

@@ -35,7 +35,5 @@ scaleway_domain_zone: {
 		updated_at?: string
 	})
 
-	#timeouts: close({
-		default?: string
-	})
+	#timeouts: close({default?: string})
 }

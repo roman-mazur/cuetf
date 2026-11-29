@@ -6,10 +6,10 @@ scaleway_lb_backend: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_lb_backend")
 	close({
-		health_check_http?: matchN(1, [#health_check_http, list.MaxItems(1) & [...#health_check_http]])
+		health_check_http?:  matchN(1, [#health_check_http, list.MaxItems(1) & [...#health_check_http]])
 		health_check_https?: matchN(1, [#health_check_https, list.MaxItems(1) & [...#health_check_https]])
-		health_check_tcp?: matchN(1, [#health_check_tcp, list.MaxItems(1) & [...#health_check_tcp]])
-		timeouts?: #timeouts
+		health_check_tcp?:   matchN(1, [#health_check_tcp, list.MaxItems(1) & [...#health_check_tcp]])
+		timeouts?:           #timeouts
 
 		// Scaleway S3 bucket website to be served in case all backend servers are down
 		//

@@ -6,7 +6,10 @@ scaleway_edge_services_backend_stage: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_edge_services_backend_stage")
 	close({
-		container_backend_config?: matchN(1, [#container_backend_config, list.MaxItems(1) & [...#container_backend_config]])
+		container_backend_config?: matchN(1, [
+			#container_backend_config,
+			list.MaxItems(1) & [...#container_backend_config],
+		])
 		function_backend_config?: matchN(1, [#function_backend_config, list.MaxItems(1) & [...#function_backend_config]])
 		lb_backend_config?: matchN(1, [#lb_backend_config, [...#lb_backend_config]])
 		s3_backend_config?: matchN(1, [#s3_backend_config, list.MaxItems(1) & [...#s3_backend_config]])
@@ -42,7 +45,10 @@ scaleway_edge_services_backend_stage: {
 	})
 
 	#lb_backend_config: close({
-		lb_config?: matchN(1, [_#defs."/$defs/lb_backend_config/$defs/lb_config", list.MaxItems(1) & [..._#defs."/$defs/lb_backend_config/$defs/lb_config"]])
+		lb_config?: matchN(1, [
+			_#defs."/$defs/lb_backend_config/$defs/lb_config",
+			list.MaxItems(1) & [..._#defs."/$defs/lb_backend_config/$defs/lb_config"],
+		])
 	})
 
 	#s3_backend_config: close({

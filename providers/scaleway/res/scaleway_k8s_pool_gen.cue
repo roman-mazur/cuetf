@@ -7,8 +7,8 @@ scaleway_k8s_pool: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_k8s_pool")
 	close({
 		startup_taints?: matchN(1, [#startup_taints, [...#startup_taints]])
-		taints?: matchN(1, [#taints, [...#taints]])
-		timeouts?: #timeouts
+		taints?:         matchN(1, [#taints, [...#taints]])
+		timeouts?:       #timeouts
 		upgrade_policy?: matchN(1, [#upgrade_policy, list.MaxItems(1) & [...#upgrade_policy]])
 
 		// Enable the autohealing on the pool

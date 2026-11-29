@@ -11,9 +11,7 @@ scaleway_lb_certificate: {
 		common_name?: string
 
 		// The custom type certificate type configuration
-		custom_certificate?: [...close({
-			certificate_chain?: string
-		})]
+		custom_certificate?: [...close({certificate_chain?: string})]
 
 		// The identifier (SHA-1) of the certificate
 		fingerprint?: string
@@ -24,7 +22,7 @@ scaleway_lb_certificate: {
 
 		// The Let's Encrypt type certificate configuration
 		letsencrypt?: [...close({
-			common_name?: string
+			common_name?:              string
 			subject_alternative_name?: [...string]
 		})]
 

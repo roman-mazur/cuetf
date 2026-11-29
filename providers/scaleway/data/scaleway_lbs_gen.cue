@@ -38,10 +38,10 @@ scaleway_lbs: {
 			ssl_compatibility_level?: string
 			status?:                  string
 			subscriber?:              string
-			tags?: [...string]
-			type?:       string
-			updated_at?: string
-			zone?:       string
+			tags?:                    [...string]
+			type?:                    string
+			updated_at?:              string
+			zone?:                    string
 		})]
 
 		// LBs with a name like it are listed.

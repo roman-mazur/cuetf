@@ -5,8 +5,8 @@ scaleway_vpc_gateway_network: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_vpc_gateway_network")
 	close({
 		ipam_config?: matchN(1, [#ipam_config, [...#ipam_config]])
-		private_ip?: matchN(1, [#private_ip, [...#private_ip]])
-		timeouts?: #timeouts
+		private_ip?:  matchN(1, [#private_ip, [...#private_ip]])
+		timeouts?:    #timeouts
 
 		// The date and time of the creation of the gateway network
 		created_at?: string

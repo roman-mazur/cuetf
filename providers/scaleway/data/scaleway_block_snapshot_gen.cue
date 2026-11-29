@@ -7,6 +7,9 @@ scaleway_block_snapshot: {
 		// The ID of the snapshot, in the `{zone}/{id}` format.
 		id?: string
 
+		// UUID of the KMS key used to protect the parent volume's encryption
+		kms_key_id?: string
+
 		// The snapshot name
 		name?: string
 

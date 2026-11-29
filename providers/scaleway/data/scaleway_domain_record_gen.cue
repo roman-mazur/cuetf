@@ -17,14 +17,14 @@ scaleway_domain_record: {
 		geo_ip?: [...close({
 			matches?: [...close({
 				continents?: [...string]
-				countries?: [...string]
-				data?: string
+				countries?:  [...string]
+				data?:       string
 			})]
 		})]
 
 		// Return record based on client localisation
 		http_service?: [...close({
-			ips?: [...string]
+			ips?:          [...string]
 			must_contain?: string
 			strategy?:     string
 			url?:          string

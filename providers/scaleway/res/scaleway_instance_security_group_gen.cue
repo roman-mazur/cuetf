@@ -4,9 +4,9 @@ scaleway_instance_security_group: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_instance_security_group")
 	close({
-		inbound_rule?: matchN(1, [#inbound_rule, [...#inbound_rule]])
+		inbound_rule?:  matchN(1, [#inbound_rule, [...#inbound_rule]])
 		outbound_rule?: matchN(1, [#outbound_rule, [...#outbound_rule]])
-		timeouts?: #timeouts
+		timeouts?:      #timeouts
 
 		// The description of the security group
 		description?: string
@@ -32,6 +32,9 @@ scaleway_instance_security_group: {
 
 		// The project_id you want to attach the resource to
 		project_id?: string
+
+		// The Scaleway Resource Name (SRN) of the security group
+		srn?: string
 
 		// The stateful value of the security group
 		stateful?: bool
@@ -77,7 +80,5 @@ scaleway_instance_security_group: {
 		protocol?: string
 	})
 
-	#timeouts: close({
-		default?: string
-	})
+	#timeouts: close({default?: string})
 }

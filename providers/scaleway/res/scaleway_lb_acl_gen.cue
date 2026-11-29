@@ -6,8 +6,8 @@ scaleway_lb_acl: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_lb_acl")
 	close({
-		action!: matchN(1, [#action, list.MaxItems(1) & [_, ...] & [...#action]])
-		match?: matchN(1, [#match, list.MaxItems(1) & [...#match]])
+		action!:   matchN(1, [#action, list.MaxItems(1) & list.MinItems(1) & [...#action]])
+		match?:    matchN(1, [#match, list.MaxItems(1) & [...#match]])
 		timeouts?: #timeouts
 
 		// IsDate and time of ACL's creation (RFC 3339 format)
@@ -57,9 +57,7 @@ scaleway_lb_acl: {
 		ips_edge_services?: bool
 	})
 
-	#timeouts: close({
-		default?: string
-	})
+	#timeouts: close({default?: string})
 
 	_#defs: "/$defs/action/$defs/redirect": close({
 		// The HTTP redirect code to use

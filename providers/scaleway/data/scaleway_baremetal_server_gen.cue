@@ -102,13 +102,13 @@ scaleway_baremetal_server: {
 		// The private networks to attach to the server. Requires an option with the
 		// private_network attribute to be enabled.
 		private_network?: [...close({
-			created_at?: string
-			id?:         string
+			created_at?:  string
+			id?:          string
 			ipam_ip_ids?: [...string]
-			mapping_id?: string
-			status?:     string
-			updated_at?: string
-			vlan?:       number
+			mapping_id?:  string
+			status?:      string
+			updated_at?:  string
+			vlan?:        number
 		})]
 
 		// The project_id you want to attach the resource to

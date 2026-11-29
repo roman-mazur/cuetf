@@ -4,7 +4,7 @@ scaleway_autoscaling_instance_group: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_autoscaling_instance_group")
 	close({
-		capacity?: matchN(1, [#capacity, [...#capacity]])
+		capacity?:      matchN(1, [#capacity, [...#capacity]])
 		load_balancer?: matchN(1, [#load_balancer, [...#load_balancer]])
 
 		// The date and time of the creation of the Instance group

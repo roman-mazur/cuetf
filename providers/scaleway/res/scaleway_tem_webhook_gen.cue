@@ -12,7 +12,7 @@ scaleway_tem_webhook: {
 
 		// List of event types
 		event_types!: [...string]
-		id?: string
+		id?:          string
 
 		// The name of the webhook
 		name?: string

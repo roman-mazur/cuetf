@@ -52,6 +52,9 @@ scaleway_instance_security_group: {
 		// The ID of the security group
 		security_group_id?: string
 
+		// The Scaleway Resource Name (SRN) of the security group
+		srn?: string
+
 		// The stateful value of the security group
 		stateful?: bool
 

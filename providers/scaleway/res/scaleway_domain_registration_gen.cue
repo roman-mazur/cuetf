@@ -7,7 +7,7 @@ scaleway_domain_registration: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_domain_registration")
 	close({
 		owner_contact?: matchN(1, [#owner_contact, list.MaxItems(1) & [...#owner_contact]])
-		timeouts?: #timeouts
+		timeouts?:      #timeouts
 
 		// Details of the administrative contact (read-only, set by the API).
 		administrative_contact?: [...close({
@@ -19,30 +19,25 @@ scaleway_domain_registration: {
 			country?:                     string
 			email?:                       string
 			email_alt?:                   string
-			extension_eu?: [...close({
-				european_citizenship?: string
-			})]
+			extension_eu?:                [...close({european_citizenship?: string})]
 			extension_fr?: [...close({
 				association_info?: [...close({
 					publication_jo?:      string
 					publication_jo_page?: number
 				})]
-				code_auth_afnic_info?: [...close({
-					code_auth_afnic?: string
-				})]
+				code_auth_afnic_info?: [...close({code_auth_afnic?: string})]
 				duns_info?: [...close({
 					duns_id?:  string
 					local_id?: string
 				})]
-				individual_info?: [...close({
-					whois_opt_in?: bool
-				})]
-				mode?: string
-				trademark_info?: [...close({
-					trademark_inpi?: string
-				})]
+				individual_info?: [...close({whois_opt_in?: bool})]
+				mode?:            string
+				trademark_info?:  [...close({trademark_inpi?: string})]
 			})]
-			extension_nl?: [...string]
+			extension_nl?: [...close({
+				legal_form?:                     string
+				legal_form_registration_number?: string
+			})]
 			fax_number?:              string
 			firstname?:               string
 			lang?:                    string
@@ -69,16 +64,12 @@ scaleway_domain_registration: {
 		ds_record?: [...close({
 			algorithm?: string
 			digest?: [...close({
-				digest?: string
-				public_key?: [...close({
-					key?: string
-				})]
-				type?: string
+				digest?:     string
+				public_key?: [...close({key?: string})]
+				type?:       string
 			})]
-			key_id?: number
-			public_key?: [...close({
-				key?: string
-			})]
+			key_id?:     number
+			public_key?: [...close({key?: string})]
 		})]
 
 		// Duration of the registration period in years.
@@ -104,30 +95,25 @@ scaleway_domain_registration: {
 			country?:                     string
 			email?:                       string
 			email_alt?:                   string
-			extension_eu?: [...close({
-				european_citizenship?: string
-			})]
+			extension_eu?:                [...close({european_citizenship?: string})]
 			extension_fr?: [...close({
 				association_info?: [...close({
 					publication_jo?:      string
 					publication_jo_page?: number
 				})]
-				code_auth_afnic_info?: [...close({
-					code_auth_afnic?: string
-				})]
+				code_auth_afnic_info?: [...close({code_auth_afnic?: string})]
 				duns_info?: [...close({
 					duns_id?:  string
 					local_id?: string
 				})]
-				individual_info?: [...close({
-					whois_opt_in?: bool
-				})]
-				mode?: string
-				trademark_info?: [...close({
-					trademark_inpi?: string
-				})]
+				individual_info?: [...close({whois_opt_in?: bool})]
+				mode?:            string
+				trademark_info?:  [...close({trademark_inpi?: string})]
 			})]
-			extension_nl?: [...string]
+			extension_nl?: [...close({
+				legal_form?:                     string
+				legal_form_registration_number?: string
+			})]
 			fax_number?:              string
 			firstname?:               string
 			lang?:                    string
@@ -143,8 +129,18 @@ scaleway_domain_registration: {
 	})
 
 	#owner_contact: close({
-		extension_eu?: matchN(1, [_#defs."/$defs/owner_contact/$defs/extension_eu", list.MaxItems(1) & [..._#defs."/$defs/owner_contact/$defs/extension_eu"]])
-		extension_fr?: matchN(1, [_#defs."/$defs/owner_contact/$defs/extension_fr", list.MaxItems(1) & [..._#defs."/$defs/owner_contact/$defs/extension_fr"]])
+		extension_eu?: matchN(1, [
+			_#defs."/$defs/owner_contact/$defs/extension_eu",
+			list.MaxItems(1) & [..._#defs."/$defs/owner_contact/$defs/extension_eu"],
+		])
+		extension_fr?: matchN(1, [
+			_#defs."/$defs/owner_contact/$defs/extension_fr",
+			list.MaxItems(1) & [..._#defs."/$defs/owner_contact/$defs/extension_fr"],
+		])
+		extension_nl?: matchN(1, [
+			_#defs."/$defs/owner_contact/$defs/extension_nl",
+			list.MaxItems(1) & [..._#defs."/$defs/owner_contact/$defs/extension_nl"],
+		])
 
 		// Primary address line for the contact.
 		address_line_1!: string
@@ -170,9 +166,6 @@ scaleway_domain_registration: {
 		// Alternative email address for the contact.
 		email_alt?: string
 
-		// Extension details specific to Dutch domain registrations.
-		extension_nl?: [...string]
-
 		// Fax number for the contact (if available).
 		fax_number?: string
 
@@ -185,7 +178,8 @@ scaleway_domain_registration: {
 		// Last name of the contact.
 		lastname!: string
 
-		// Legal form of the contact (e.g., 'individual' or 'organization').
+		// Legal form of the contact (individual, corporate, association, or other). Not
+		// the SIDN .nl legal form — use extension_nl.legal_form for that.
 		legal_form!: string
 
 		// Primary phone number of the contact.
@@ -221,11 +215,26 @@ scaleway_domain_registration: {
 	})
 
 	_#defs: "/$defs/owner_contact/$defs/extension_fr": close({
-		association_info?: matchN(1, [_#defs."/$defs/owner_contact/$defs/extension_fr/$defs/association_info", list.MaxItems(1) & [..._#defs."/$defs/owner_contact/$defs/extension_fr/$defs/association_info"]])
-		code_auth_afnic_info?: matchN(1, [_#defs."/$defs/owner_contact/$defs/extension_fr/$defs/code_auth_afnic_info", list.MaxItems(1) & [..._#defs."/$defs/owner_contact/$defs/extension_fr/$defs/code_auth_afnic_info"]])
-		duns_info?: matchN(1, [_#defs."/$defs/owner_contact/$defs/extension_fr/$defs/duns_info", list.MaxItems(1) & [..._#defs."/$defs/owner_contact/$defs/extension_fr/$defs/duns_info"]])
-		individual_info?: matchN(1, [_#defs."/$defs/owner_contact/$defs/extension_fr/$defs/individual_info", list.MaxItems(1) & [..._#defs."/$defs/owner_contact/$defs/extension_fr/$defs/individual_info"]])
-		trademark_info?: matchN(1, [_#defs."/$defs/owner_contact/$defs/extension_fr/$defs/trademark_info", list.MaxItems(1) & [..._#defs."/$defs/owner_contact/$defs/extension_fr/$defs/trademark_info"]])
+		association_info?: matchN(1, [
+			_#defs."/$defs/owner_contact/$defs/extension_fr/$defs/association_info",
+			list.MaxItems(1) & [..._#defs."/$defs/owner_contact/$defs/extension_fr/$defs/association_info"],
+		])
+		code_auth_afnic_info?: matchN(1, [
+			_#defs."/$defs/owner_contact/$defs/extension_fr/$defs/code_auth_afnic_info",
+			list.MaxItems(1) & [..._#defs."/$defs/owner_contact/$defs/extension_fr/$defs/code_auth_afnic_info"],
+		])
+		duns_info?: matchN(1, [
+			_#defs."/$defs/owner_contact/$defs/extension_fr/$defs/duns_info",
+			list.MaxItems(1) & [..._#defs."/$defs/owner_contact/$defs/extension_fr/$defs/duns_info"],
+		])
+		individual_info?: matchN(1, [
+			_#defs."/$defs/owner_contact/$defs/extension_fr/$defs/individual_info",
+			list.MaxItems(1) & [..._#defs."/$defs/owner_contact/$defs/extension_fr/$defs/individual_info"],
+		])
+		trademark_info?: matchN(1, [
+			_#defs."/$defs/owner_contact/$defs/extension_fr/$defs/trademark_info",
+			list.MaxItems(1) & [..._#defs."/$defs/owner_contact/$defs/extension_fr/$defs/trademark_info"],
+		])
 
 		// Mode of the French extension (e.g., 'individual', 'duns', 'association', etc.).
 		mode?: string
@@ -260,5 +269,14 @@ scaleway_domain_registration: {
 	_#defs: "/$defs/owner_contact/$defs/extension_fr/$defs/trademark_info": close({
 		// Trademark information from INPI (French extension).
 		trademark_inpi?: string
+	})
+
+	_#defs: "/$defs/owner_contact/$defs/extension_nl": close({
+		// SIDN legal form for .nl domains (e.g. limited_company, natural_person).
+		// Distinct from the contact-level legal_form.
+		legal_form?: string
+
+		// KvK (Chamber of Commerce) or other registry registration number for the SIDN legal form.
+		legal_form_registration_number?: string
 	})
 }

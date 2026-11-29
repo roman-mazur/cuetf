@@ -44,11 +44,9 @@ scaleway_container: {
 		// Health check configuration of the container.
 		health_check?: [...close({
 			failure_threshold?: number
-			http?: [...close({
-				path?: string
-			})]
-			interval?: string
-			tcp?:      bool
+			http?:              [...close({path?: string})]
+			interval?:          string
+			tcp?:               bool
 		})]
 
 		// HTTP traffic configuration
@@ -66,12 +64,10 @@ scaleway_container: {
 		// Defines how to check if the container is running.
 		liveness_probe?: [...close({
 			failure_threshold?: number
-			http?: [...close({
-				path?: string
-			})]
-			interval?: string
-			tcp?:      bool
-			timeout?:  string
+			http?:              [...close({path?: string})]
+			interval?:          string
+			tcp?:               bool
+			timeout?:           string
 		})]
 
 		// Local storage limit of the container (in MB)
@@ -150,12 +146,10 @@ scaleway_container: {
 		// Defines how to check if the container has started successfully.
 		startup_probe?: [...close({
 			failure_threshold?: number
-			http?: [...close({
-				path?: string
-			})]
-			interval?: string
-			tcp?:      bool
-			timeout?:  string
+			http?:              [...close({path?: string})]
+			interval?:          string
+			tcp?:               bool
+			timeout?:           string
 		})]
 
 		// The container status

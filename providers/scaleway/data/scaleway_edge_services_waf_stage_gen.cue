@@ -11,10 +11,8 @@ scaleway_edge_services_waf_stage: {
 		created_at?: string
 
 		// List of OWASP CRS rule IDs excluded from the WAF
-		exclusion_rules?: [...close({
-			rule_id?: number
-		})]
-		id?: string
+		exclusion_rules?: [...close({rule_id?: number})]
+		id?:              string
 
 		// Mode defining WAF behavior (`disable`/`log_only`/`enable`)
 		mode?: string

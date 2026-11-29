@@ -24,7 +24,7 @@ scaleway_edge_services_dns_stage: {
 
 		// Fully Qualified Domain Name (in the format subdomain.example.com) to attach to the stage
 		fqdns?: [...string]
-		id?: string
+		id?:    string
 
 		// The ID of the pipeline
 		pipeline_id?: string

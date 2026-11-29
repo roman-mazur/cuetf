@@ -6,8 +6,8 @@ scaleway_lb_frontends: {
 	close({
 		// List of frontends.
 		frontends?: [...close({
-			backend_id?: string
-			certificate_ids?: [...string]
+			backend_id?:            string
+			certificate_ids?:       [...string]
 			connection_rate_limit?: number
 			created_at?:            string
 			enable_access_logs?:    bool

@@ -33,7 +33,5 @@ scaleway_lb_route: {
 		updated_at?: string
 	})
 
-	#timeouts: close({
-		default?: string
-	})
+	#timeouts: close({default?: string})
 }

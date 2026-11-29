@@ -63,10 +63,10 @@ scaleway_redis_cluster: {
 		private_network?: [...close({
 			endpoint_id?: string
 			id?:          string
-			ips?: [...string]
-			port?: number
+			ips?:         [...string]
+			port?:        number
 			service_ips?: [...string]
-			zone?: string
+			zone?:        string
 		})]
 
 		// The project_id you want to attach the resource to
@@ -74,8 +74,8 @@ scaleway_redis_cluster: {
 
 		// Public network specs details
 		public_network?: [...close({
-			id?: string
-			ips?: [...string]
+			id?:   string
+			ips?:  [...string]
 			port?: number
 		})]
 

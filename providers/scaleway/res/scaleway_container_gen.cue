@@ -6,11 +6,11 @@ scaleway_container: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/scaleway_container")
 	close({
-		health_check?: matchN(1, [#health_check, list.MaxItems(1) & [...#health_check]])
+		health_check?:   matchN(1, [#health_check, list.MaxItems(1) & [...#health_check]])
 		liveness_probe?: matchN(1, [#liveness_probe, list.MaxItems(1) & [...#liveness_probe]])
 		scaling_option?: matchN(1, [#scaling_option, [...#scaling_option]])
-		startup_probe?: matchN(1, [#startup_probe, list.MaxItems(1) & [...#startup_probe]])
-		timeouts?: #timeouts
+		startup_probe?:  matchN(1, [#startup_probe, list.MaxItems(1) & [...#startup_probe]])
+		timeouts?:       #timeouts
 
 		// Arguments passed to the command from the command "field". Overrides the
 		// arguments from the container image.
@@ -112,7 +112,10 @@ scaleway_container: {
 	})
 
 	#health_check: close({
-		http?: matchN(1, [_#defs."/$defs/health_check/$defs/http", list.MaxItems(1) & [..._#defs."/$defs/health_check/$defs/http"]])
+		http?: matchN(1, [
+			_#defs."/$defs/health_check/$defs/http",
+			list.MaxItems(1) & [..._#defs."/$defs/health_check/$defs/http"],
+		])
 
 		// Number of consecutive health check failures before considering the container unhealthy.
 		failure_threshold?: number
@@ -125,7 +128,10 @@ scaleway_container: {
 	})
 
 	#liveness_probe: close({
-		http?: matchN(1, [_#defs."/$defs/liveness_probe/$defs/http", list.MaxItems(1) & [..._#defs."/$defs/liveness_probe/$defs/http"]])
+		http?: matchN(1, [
+			_#defs."/$defs/liveness_probe/$defs/http",
+			list.MaxItems(1) & [..._#defs."/$defs/liveness_probe/$defs/http"],
+		])
 
 		// Number of consecutive failures before considering the container has to be restarted.
 		failure_threshold!: number
@@ -152,7 +158,10 @@ scaleway_container: {
 	})
 
 	#startup_probe: close({
-		http?: matchN(1, [_#defs."/$defs/startup_probe/$defs/http", list.MaxItems(1) & [..._#defs."/$defs/startup_probe/$defs/http"]])
+		http?: matchN(1, [
+			_#defs."/$defs/startup_probe/$defs/http",
+			list.MaxItems(1) & [..._#defs."/$defs/startup_probe/$defs/http"],
+		])
 
 		// Number of consecutive failures before considering the container has to be restarted.
 		failure_threshold!: number

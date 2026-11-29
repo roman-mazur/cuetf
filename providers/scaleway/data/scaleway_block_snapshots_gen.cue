@@ -21,6 +21,9 @@ scaleway_block_snapshots: {
 			// ID of the snapshot in zone/uuid format
 			id?: string
 
+			// UUID of the KMS key used to protect the parent volume's encryption
+			kms_key_id?: string
+
 			// Name of the snapshot
 			name?: string
 
@@ -41,6 +44,9 @@ scaleway_block_snapshots: {
 		}), [...close({
 			// ID of the snapshot in zone/uuid format
 			id?: string
+
+			// UUID of the KMS key used to protect the parent volume's encryption
+			kms_key_id?: string
 
 			// Name of the snapshot
 			name?: string

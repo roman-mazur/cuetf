@@ -22,16 +22,16 @@ scaleway_interlink_pops: {
 
 		// List of PoPs
 		pops?: [...close({
-			address?: string
+			address?:                        string
 			available_link_bandwidths_mbps?: [...number]
-			city?:                  string
-			display_name?:          string
-			hosting_provider_name?: string
-			id?:                    string
-			logo_url?:              string
-			name?:                  string
-			region?:                string
-			srn?:                   string
+			city?:                           string
+			display_name?:                   string
+			hosting_provider_name?:          string
+			id?:                             string
+			logo_url?:                       string
+			name?:                           string
+			region?:                         string
+			srn?:                            string
 		})]
 
 		// The region you want to attach the resource to

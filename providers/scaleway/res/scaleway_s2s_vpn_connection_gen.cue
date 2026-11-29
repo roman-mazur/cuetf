@@ -6,8 +6,8 @@ scaleway_s2s_vpn_connection: {
 	close({
 		bgp_config_ipv4?: matchN(1, [#bgp_config_ipv4, [...#bgp_config_ipv4]])
 		bgp_config_ipv6?: matchN(1, [#bgp_config_ipv6, [...#bgp_config_ipv6]])
-		esp_ciphers?: matchN(1, [#esp_ciphers, [...#esp_ciphers]])
-		ikev2_ciphers?: matchN(1, [#ikev2_ciphers, [...#ikev2_ciphers]])
+		esp_ciphers?:     matchN(1, [#esp_ciphers, [...#esp_ciphers]])
+		ikev2_ciphers?:   matchN(1, [#ikev2_ciphers, [...#ikev2_ciphers]])
 
 		// The BGP IPv4 session information (read-only)
 		bgp_session_ipv4?: [...close({
