@@ -6,7 +6,10 @@ azurerm_app_service_source_control: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_app_service_source_control")
 	close({
-		github_action_configuration?: matchN(1, [#github_action_configuration, list.MaxItems(1) & [...#github_action_configuration]])
+		github_action_configuration?: matchN(1, [
+			#github_action_configuration,
+			list.MaxItems(1) & [...#github_action_configuration],
+		])
 		timeouts?: #timeouts
 
 		// The ID of the Windows or Linux Web App.
@@ -19,37 +22,42 @@ azurerm_app_service_source_control: {
 		// The URL for the repository.
 		repo_url?: string
 
-		// Should the Deployment Rollback be enabled? Defaults to `false`.
+		// Should the Deployment Rollback be enabled?
 		rollback_enabled?: bool
 
 		// The SCM Type in use. This value is decoded by the service from the repository
 		// information supplied.
 		scm_type?: string
 
-		// Should the App use local Git configuration.
+		// Should the App use local Git configuration?
 		use_local_git?: bool
 
-		// Should code be deployed manually. Set to `false` to enable continuous
-		// integration, such as webhooks into online repos such as GitHub. Defaults to
-		// `false`.
+		// Should code be deployed manually? Set to `false` to enable continuous
+		// integration, such as webhooks into online repos such as GitHub.
 		use_manual_integration?: bool
 
-		// The repository specified is Mercurial. Defaults to `false`.
+		// The repository specified is Mercurial.
 		use_mercurial?: bool
 
-		// Indicates if the Slot uses a GitHub action for deployment. This value is
-		// decoded by the service from the repository information supplied.
+		// Whether the Slot uses a GitHub action for deployment. This value is decoded
+		// by the service from the repository information supplied.
 		uses_github_action?: bool
 	})
 
 	#github_action_configuration: close({
-		code_configuration?: matchN(1, [_#defs."/$defs/github_action_configuration/$defs/code_configuration", list.MaxItems(1) & [..._#defs."/$defs/github_action_configuration/$defs/code_configuration"]])
-		container_configuration?: matchN(1, [_#defs."/$defs/github_action_configuration/$defs/container_configuration", list.MaxItems(1) & [..._#defs."/$defs/github_action_configuration/$defs/container_configuration"]])
+		code_configuration?: matchN(1, [
+			_#defs."/$defs/github_action_configuration/$defs/code_configuration",
+			list.MaxItems(1) & [..._#defs."/$defs/github_action_configuration/$defs/code_configuration"],
+		])
+		container_configuration?: matchN(1, [
+			_#defs."/$defs/github_action_configuration/$defs/container_configuration",
+			list.MaxItems(1) & [..._#defs."/$defs/github_action_configuration/$defs/container_configuration"],
+		])
 
-		// Should the service generate the GitHub Action Workflow file. Defaults to `true`
+		// Should the service generate the GitHub Action Workflow file?
 		generate_workflow_file?: bool
 
-		// Denotes this action uses a Linux base image.
+		// Whether this action uses a Linux base image.
 		linux_action?: bool
 	})
 

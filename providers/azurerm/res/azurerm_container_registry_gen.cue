@@ -6,8 +6,8 @@ azurerm_container_registry: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_container_registry")
 	close({
-		georeplications?: matchN(1, [#georeplications, [...#georeplications]])
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		georeplications?:                              matchN(1, [#georeplications, [...#georeplications]])
+		identity?:                                     matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
 		timeouts?:                                     #timeouts
 		admin_enabled?:                                bool
 		admin_password?:                               string
@@ -15,7 +15,7 @@ azurerm_container_registry: {
 		anonymous_pull_enabled?:                       bool
 		azuread_authentication_as_arm_policy_enabled?: bool
 		data_endpoint_enabled?:                        bool
-		data_endpoint_host_names?: [...string]
+		data_endpoint_host_names?:                     [...string]
 		encryption?: [...close({
 			identity_client_id?: string
 			key_vault_key_id?:   string

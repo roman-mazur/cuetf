@@ -12,7 +12,5 @@ azurerm_application_security_group: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

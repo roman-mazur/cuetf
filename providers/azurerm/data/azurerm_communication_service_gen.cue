@@ -18,7 +18,5 @@ azurerm_communication_service: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

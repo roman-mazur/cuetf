@@ -12,7 +12,5 @@ azurerm_kubernetes_fleet_manager: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

@@ -6,7 +6,7 @@ azurerm_synapse_sql_pool: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_synapse_sql_pool")
 	close({
-		restore?: matchN(1, [#restore, list.MaxItems(1) & [...#restore]])
+		restore?:                   matchN(1, [#restore, list.MaxItems(1) & [...#restore]])
 		timeouts?:                  #timeouts
 		collation?:                 string
 		create_mode?:               string

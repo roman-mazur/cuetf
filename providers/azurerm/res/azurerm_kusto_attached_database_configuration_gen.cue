@@ -6,9 +6,9 @@ azurerm_kusto_attached_database_configuration: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_kusto_attached_database_configuration")
 	close({
-		sharing?: matchN(1, [#sharing, list.MaxItems(1) & [...#sharing]])
-		timeouts?: #timeouts
-		attached_database_names?: [...string]
+		sharing?:                             matchN(1, [#sharing, list.MaxItems(1) & [...#sharing]])
+		timeouts?:                            #timeouts
+		attached_database_names?:             [...string]
 		cluster_id!:                          string
 		cluster_name!:                        string
 		database_name!:                       string
@@ -22,14 +22,14 @@ azurerm_kusto_attached_database_configuration: {
 	})
 
 	#sharing: close({
-		external_tables_to_exclude?: [...string]
-		external_tables_to_include?: [...string]
-		functions_to_exclude?: [...string]
-		functions_to_include?: [...string]
+		external_tables_to_exclude?:    [...string]
+		external_tables_to_include?:    [...string]
+		functions_to_exclude?:          [...string]
+		functions_to_include?:          [...string]
 		materialized_views_to_exclude?: [...string]
 		materialized_views_to_include?: [...string]
-		tables_to_exclude?: [...string]
-		tables_to_include?: [...string]
+		tables_to_exclude?:             [...string]
+		tables_to_include?:             [...string]
 	})
 
 	#timeouts: close({

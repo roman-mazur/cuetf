@@ -6,11 +6,11 @@ azurerm_machine_learning_workspace: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_machine_learning_workspace")
 	close({
-		encryption?: matchN(1, [#encryption, list.MaxItems(1) & [...#encryption]])
-		feature_store?: matchN(1, [#feature_store, list.MaxItems(1) & [...#feature_store]])
-		identity!: matchN(1, [#identity, list.MaxItems(1) & [_, ...] & [...#identity]])
-		managed_network?: matchN(1, [#managed_network, list.MaxItems(1) & [...#managed_network]])
-		serverless_compute?: matchN(1, [#serverless_compute, list.MaxItems(1) & [...#serverless_compute]])
+		encryption?:                      matchN(1, [#encryption, list.MaxItems(1) & [...#encryption]])
+		feature_store?:                   matchN(1, [#feature_store, list.MaxItems(1) & [...#feature_store]])
+		identity!:                        matchN(1, [#identity, list.MaxItems(1) & list.MinItems(1) & [...#identity]])
+		managed_network?:                 matchN(1, [#managed_network, list.MaxItems(1) & [...#managed_network]])
+		serverless_compute?:              matchN(1, [#serverless_compute, list.MaxItems(1) & [...#serverless_compute]])
 		timeouts?:                        #timeouts
 		application_insights_id!:         string
 		container_registry_id?:           string

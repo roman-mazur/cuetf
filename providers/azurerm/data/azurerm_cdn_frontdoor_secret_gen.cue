@@ -12,14 +12,12 @@ azurerm_cdn_frontdoor_secret: {
 		resource_group_name!:      string
 		secret?: [...close({
 			customer_certificate?: [...close({
-				expiration_date?:          string
-				key_vault_certificate_id?: string
+				expiration_date?:           string
+				key_vault_certificate_id?:  string
 				subject_alternative_names?: [...string]
 			})]
 		})]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

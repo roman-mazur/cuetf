@@ -23,14 +23,12 @@ azurerm_policy_set_definition: {
 			parameter_values?: string
 			parameters?: [string]: string
 			policy_definition_id?: string
-			policy_group_names?: [...string]
-			reference_id?: string
+			policy_group_names?:   [...string]
+			reference_id?:         string
 		})]
 		policy_definitions?: string
 		policy_type?:        string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

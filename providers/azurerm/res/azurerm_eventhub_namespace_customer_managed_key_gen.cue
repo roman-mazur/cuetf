@@ -8,8 +8,8 @@ azurerm_eventhub_namespace_customer_managed_key: {
 		eventhub_namespace_id!:             string
 		id?:                                string
 		infrastructure_encryption_enabled?: bool
-		key_vault_key_ids!: [...string]
-		user_assigned_identity_id?: string
+		key_vault_key_ids!:                 [...string]
+		user_assigned_identity_id?:         string
 	})
 
 	#timeouts: close({

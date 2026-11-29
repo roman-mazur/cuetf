@@ -13,7 +13,5 @@ azurerm_network_ddos_protection_plan: {
 		virtual_network_ids?: [...string]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

@@ -12,7 +12,5 @@ azurerm_cosmosdb_mongo_database: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

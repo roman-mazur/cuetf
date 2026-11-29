@@ -7,9 +7,9 @@ azurerm_mssql_server: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_mssql_server")
 	close({
 		azuread_administrator?: matchN(1, [#azuread_administrator, list.MaxItems(1) & [...#azuread_administrator]])
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
-		timeouts?:                                 #timeouts
-		administrator_login?:                      string
+		identity?:              matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		timeouts?:              #timeouts
+		administrator_login?:   string
 		administrator_login_password?:             string
 		administrator_login_password_wo?:          string
 		administrator_login_password_wo_version?:  number
@@ -24,7 +24,7 @@ azurerm_mssql_server: {
 		primary_user_assigned_identity_id?:        string
 		public_network_access_enabled?:            bool
 		resource_group_name!:                      string
-		restorable_dropped_database_ids?: [...string]
+		restorable_dropped_database_ids?:          [...string]
 		tags?: [string]: string
 		transparent_data_encryption_key_vault_key_id?: string
 		version!:                                      string

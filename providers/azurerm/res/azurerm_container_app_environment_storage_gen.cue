@@ -9,8 +9,7 @@ azurerm_container_app_environment_storage: {
 		// The Storage Account Access Key.
 		access_key?: string
 
-		// The access mode to connect this storage to the Container App. Possible values
-		// include `ReadOnly` and `ReadWrite`.
+		// The access mode to connect this storage to the Container App.
 		access_mode!: string
 
 		// The Azure Storage Account in which the Share to be used is located.

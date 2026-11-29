@@ -14,7 +14,5 @@ azurerm_trusted_signing_account: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

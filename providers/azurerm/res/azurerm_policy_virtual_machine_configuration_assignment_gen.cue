@@ -6,7 +6,7 @@ azurerm_policy_virtual_machine_configuration_assignment: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_policy_virtual_machine_configuration_assignment")
 	close({
-		configuration!: matchN(1, [#configuration, list.MaxItems(1) & [_, ...] & [...#configuration]])
+		configuration!:      matchN(1, [#configuration, list.MaxItems(1) & list.MinItems(1) & [...#configuration]])
 		timeouts?:           #timeouts
 		id?:                 string
 		location!:           string
@@ -15,7 +15,10 @@ azurerm_policy_virtual_machine_configuration_assignment: {
 	})
 
 	#configuration: close({
-		parameter?: matchN(1, [_#defs."/$defs/configuration/$defs/parameter", [..._#defs."/$defs/configuration/$defs/parameter"]])
+		parameter?: matchN(1, [
+			_#defs."/$defs/configuration/$defs/parameter",
+			[..._#defs."/$defs/configuration/$defs/parameter"],
+		])
 		assignment_type?: string
 		content_hash?:    string
 		content_uri?:     string

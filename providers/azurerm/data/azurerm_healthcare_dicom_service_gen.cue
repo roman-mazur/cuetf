@@ -6,14 +6,14 @@ azurerm_healthcare_dicom_service: {
 	close({
 		timeouts?: #timeouts
 		authentication?: [...close({
-			audience?: [...string]
+			audience?:  [...string]
 			authority?: string
 		})]
 		cors?: [...close({
-			allow_credentials?: bool
-			allowed_headers?: [...string]
-			allowed_methods?: [...string]
-			allowed_origins?: [...string]
+			allow_credentials?:  bool
+			allowed_headers?:    [...string]
+			allowed_methods?:    [...string]
+			allowed_origins?:    [...string]
 			max_age_in_seconds?: number
 		})]
 		data_partitions_enabled?: bool
@@ -40,7 +40,5 @@ azurerm_healthcare_dicom_service: {
 		workspace_id!: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

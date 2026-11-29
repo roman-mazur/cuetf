@@ -19,7 +19,5 @@ azurerm_nginx_configuration: {
 		root_file?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

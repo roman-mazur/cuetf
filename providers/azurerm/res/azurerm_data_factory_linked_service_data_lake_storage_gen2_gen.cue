@@ -6,7 +6,7 @@ azurerm_data_factory_linked_service_data_lake_storage_gen2: {
 	close({
 		timeouts?: #timeouts
 		additional_properties?: [string]: string
-		annotations?: [...string]
+		annotations?:              [...string]
 		data_factory_id!:          string
 		description?:              string
 		id?:                       string

@@ -6,13 +6,14 @@ azurerm_aadb2c_directory: {
 	close({
 		timeouts?: #timeouts
 
-		// The type of billing for the B2C tenant. Possible values include: `MAU` or `Auths`.
+		// The type of billing for the AAD B2C tenant.
 		billing_type?: string
 
-		// Location in which the B2C tenant is hosted and data resides.
+		// Location in which the B2C tenant is hosted and data resides. See [official
+		// docs](https://aka.ms/B2CDataResidency) for more information.
 		data_residency_location?: string
 
-		// Domain name of the B2C tenant, including onmicrosoft.com suffix.
+		// Domain name of the B2C tenant, including the `.onmicrosoft.com` suffix.
 		domain_name!: string
 
 		// The date from which the billing type took effect. May not be populated until
@@ -20,16 +21,15 @@ azurerm_aadb2c_directory: {
 		effective_start_date?: string
 		id?:                   string
 
-		// Billing SKU for the B2C tenant.
+		// Billing SKU for the B2C tenant. See [official
+		// docs](https://aka.ms/b2cBilling) for more information.
 		sku_name?:            string
 		resource_group_name!: string
 
-		// The Tenant ID for the B2C tenant.
+		// The Tenant ID for the AAD B2C tenant.
 		tenant_id?: string
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

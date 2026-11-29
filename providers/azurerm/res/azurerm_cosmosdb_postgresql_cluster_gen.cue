@@ -6,10 +6,10 @@ azurerm_cosmosdb_postgresql_cluster: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_cosmosdb_postgresql_cluster")
 	close({
-		maintenance_window?: matchN(1, [#maintenance_window, list.MaxItems(1) & [...#maintenance_window]])
-		timeouts?:                             #timeouts
-		administrator_login_password?:         string
-		citus_version?:                        string
+		maintenance_window?:           matchN(1, [#maintenance_window, list.MaxItems(1) & [...#maintenance_window]])
+		timeouts?:                     #timeouts
+		administrator_login_password?: string
+		citus_version?:                string
 		coordinator_public_ip_access_enabled?: bool
 		coordinator_server_edition?:           string
 		coordinator_storage_quota_in_mb?:      number

@@ -7,9 +7,15 @@ azurerm_mssql_database: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_mssql_database")
 	close({
 		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
-		import?: matchN(1, [#import, list.MaxItems(1) & [...#import]])
-		long_term_retention_policy?: matchN(1, [#long_term_retention_policy, list.MaxItems(1) & [...#long_term_retention_policy]])
-		short_term_retention_policy?: matchN(1, [#short_term_retention_policy, list.MaxItems(1) & [...#short_term_retention_policy]])
+		import?:   matchN(1, [#import, list.MaxItems(1) & [...#import]])
+		long_term_retention_policy?: matchN(1, [
+			#long_term_retention_policy,
+			list.MaxItems(1) & [...#long_term_retention_policy],
+		])
+		short_term_retention_policy?: matchN(1, [
+			#short_term_retention_policy,
+			list.MaxItems(1) & [...#short_term_retention_policy],
+		])
 		threat_detection_policy?: matchN(1, [#threat_detection_policy, list.MaxItems(1) & [...#threat_detection_policy]])
 		timeouts?:                              #timeouts
 		auto_pause_delay_in_minutes?:           number
@@ -47,7 +53,7 @@ azurerm_mssql_database: {
 
 	#identity: close({
 		identity_ids!: [...string]
-		type!: string
+		type!:         string
 	})
 
 	#import: close({
@@ -73,13 +79,13 @@ azurerm_mssql_database: {
 	})
 
 	#threat_detection_policy: close({
-		disabled_alerts?: [...string]
+		disabled_alerts?:              [...string]
 		email_account_admins_enabled?: bool
-		email_addresses?: [...string]
-		retention_days?:             number
-		state?:                      string
-		storage_account_access_key?: string
-		storage_endpoint?:           string
+		email_addresses?:              [...string]
+		retention_days?:               number
+		state?:                        string
+		storage_account_access_key?:   string
+		storage_endpoint?:             string
 	})
 
 	#timeouts: close({

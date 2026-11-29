@@ -13,19 +13,17 @@ azurerm_lb: {
 			private_ip_address_version?:    string
 			public_ip_address_id?:          string
 			subnet_id?:                     string
-			zones?: [...string]
+			zones?:                         [...string]
 		})]
-		id?:                 string
-		location?:           string
-		name!:               string
-		private_ip_address?: string
+		id?:                   string
+		location?:             string
+		name!:                 string
+		private_ip_address?:   string
 		private_ip_addresses?: [...string]
-		resource_group_name!: string
-		sku?:                 string
+		resource_group_name!:  string
+		sku?:                  string
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

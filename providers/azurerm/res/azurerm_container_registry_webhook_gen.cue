@@ -5,7 +5,7 @@ azurerm_container_registry_webhook: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_container_registry_webhook")
 	close({
 		timeouts?: #timeouts
-		actions!: [...string]
+		actions!:  [...string]
 		custom_headers?: [string]: string
 		id?:                  string
 		location!:            string

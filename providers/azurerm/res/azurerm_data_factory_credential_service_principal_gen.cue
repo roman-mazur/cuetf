@@ -7,25 +7,25 @@ azurerm_data_factory_credential_service_principal: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_data_factory_credential_service_principal")
 	close({
 		service_principal_key?: matchN(1, [#service_principal_key, list.MaxItems(1) & [...#service_principal_key]])
-		timeouts?: #timeouts
+		timeouts?:              #timeouts
 
-		// (Optional) List of string annotations.
+		// List of string annotations.
 		annotations?: [...string]
 
-		// The resource ID of the parent Data Factory
+		// The resource ID of the parent Data Factory.
 		data_factory_id!: string
 
-		// (Optional) Short text description
+		// Short text description.
 		description?: string
 		id?:          string
 
-		// The desired name of the credential resource
+		// The desired name of the credential resource.
 		name!: string
 
-		// The Client ID of the Service Principal
+		// The Client ID of the Service Principal.
 		service_principal_id!: string
 
-		// The Tenant ID of the Service Principal
+		// The Tenant ID of the Service Principal.
 		tenant_id!: string
 	})
 

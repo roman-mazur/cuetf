@@ -33,7 +33,5 @@ azurerm_data_factory: {
 		})]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

@@ -20,10 +20,10 @@ azurerm_virtual_machine_scale_set: {
 			power_state?:          string
 			private_ip_address?:   string
 			private_ip_addresses?: [...string]
-			public_ip_address?: string
-			public_ip_addresses?: [...string]
-			virtual_machine_id?: string
-			zone?:               string
+			public_ip_address?:    string
+			public_ip_addresses?:  [...string]
+			virtual_machine_id?:   string
+			zone?:                 string
 		})]
 		location?: string
 		name!:     string
@@ -31,14 +31,14 @@ azurerm_virtual_machine_scale_set: {
 			accelerated_networking_enabled?: bool
 			auxiliary_mode?:                 string
 			auxiliary_sku?:                  string
-			dns_servers?: [...string]
+			dns_servers?:                    [...string]
 			ip_configuration?: [...close({
 				application_gateway_backend_address_pool_ids?: [...string]
-				application_security_group_ids?: [...string]
-				load_balancer_backend_address_pool_ids?: [...string]
-				load_balancer_inbound_nat_rules_ids?: [...string]
-				name?:    string
-				primary?: bool
+				application_security_group_ids?:               [...string]
+				load_balancer_backend_address_pool_ids?:       [...string]
+				load_balancer_inbound_nat_rules_ids?:          [...string]
+				name?:                                         string
+				primary?:                                      bool
 				public_ip_address?: [...close({
 					domain_name_label?:       string
 					idle_timeout_in_minutes?: number
@@ -61,7 +61,5 @@ azurerm_virtual_machine_scale_set: {
 		resource_group_name!: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

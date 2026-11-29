@@ -24,7 +24,5 @@ azurerm_shared_image_version: {
 		})]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

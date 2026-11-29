@@ -13,7 +13,5 @@ azurerm_key_vault_encrypted_value: {
 		plain_text_value?:         string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

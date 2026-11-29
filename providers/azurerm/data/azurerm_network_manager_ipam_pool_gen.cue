@@ -4,8 +4,8 @@ azurerm_network_manager_ipam_pool: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/azurerm_network_manager_ipam_pool")
 	close({
-		timeouts?: #timeouts
-		address_prefixes?: [...string]
+		timeouts?:           #timeouts
+		address_prefixes?:   [...string]
 		description?:        string
 		display_name?:       string
 		id?:                 string
@@ -16,7 +16,5 @@ azurerm_network_manager_ipam_pool: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

@@ -7,9 +7,15 @@ azurerm_site_recovery_replication_recovery_plan: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_site_recovery_replication_recovery_plan")
 	close({
 		azure_to_azure_settings?: matchN(1, [#azure_to_azure_settings, list.MaxItems(1) & [...#azure_to_azure_settings]])
-		boot_recovery_group!: matchN(1, [#boot_recovery_group, [_, ...] & [...#boot_recovery_group]])
-		failover_recovery_group!: matchN(1, [#failover_recovery_group, list.MaxItems(1) & [_, ...] & [...#failover_recovery_group]])
-		shutdown_recovery_group!: matchN(1, [#shutdown_recovery_group, list.MaxItems(1) & [_, ...] & [...#shutdown_recovery_group]])
+		boot_recovery_group!: matchN(1, [#boot_recovery_group, list.MinItems(1) & [...#boot_recovery_group]])
+		failover_recovery_group!: matchN(1, [
+			#failover_recovery_group,
+			list.MaxItems(1) & list.MinItems(1) & [...#failover_recovery_group],
+		])
+		shutdown_recovery_group!: matchN(1, [
+			#shutdown_recovery_group,
+			list.MaxItems(1) & list.MinItems(1) & [...#shutdown_recovery_group],
+		])
 		timeouts?:                  #timeouts
 		id?:                        string
 		name!:                      string
@@ -26,19 +32,37 @@ azurerm_site_recovery_replication_recovery_plan: {
 	})
 
 	#boot_recovery_group: close({
-		post_action?: matchN(1, [_#defs."/$defs/boot_recovery_group/$defs/post_action", [..._#defs."/$defs/boot_recovery_group/$defs/post_action"]])
-		pre_action?: matchN(1, [_#defs."/$defs/boot_recovery_group/$defs/pre_action", [..._#defs."/$defs/boot_recovery_group/$defs/pre_action"]])
+		post_action?: matchN(1, [
+			_#defs."/$defs/boot_recovery_group/$defs/post_action",
+			[..._#defs."/$defs/boot_recovery_group/$defs/post_action"],
+		])
+		pre_action?: matchN(1, [
+			_#defs."/$defs/boot_recovery_group/$defs/pre_action",
+			[..._#defs."/$defs/boot_recovery_group/$defs/pre_action"],
+		])
 		replicated_protected_items?: [...string]
 	})
 
 	#failover_recovery_group: close({
-		post_action?: matchN(1, [_#defs."/$defs/failover_recovery_group/$defs/post_action", [..._#defs."/$defs/failover_recovery_group/$defs/post_action"]])
-		pre_action?: matchN(1, [_#defs."/$defs/failover_recovery_group/$defs/pre_action", [..._#defs."/$defs/failover_recovery_group/$defs/pre_action"]])
+		post_action?: matchN(1, [
+			_#defs."/$defs/failover_recovery_group/$defs/post_action",
+			[..._#defs."/$defs/failover_recovery_group/$defs/post_action"],
+		])
+		pre_action?: matchN(1, [
+			_#defs."/$defs/failover_recovery_group/$defs/pre_action",
+			[..._#defs."/$defs/failover_recovery_group/$defs/pre_action"],
+		])
 	})
 
 	#shutdown_recovery_group: close({
-		post_action?: matchN(1, [_#defs."/$defs/shutdown_recovery_group/$defs/post_action", [..._#defs."/$defs/shutdown_recovery_group/$defs/post_action"]])
-		pre_action?: matchN(1, [_#defs."/$defs/shutdown_recovery_group/$defs/pre_action", [..._#defs."/$defs/shutdown_recovery_group/$defs/pre_action"]])
+		post_action?: matchN(1, [
+			_#defs."/$defs/shutdown_recovery_group/$defs/post_action",
+			[..._#defs."/$defs/shutdown_recovery_group/$defs/post_action"],
+		])
+		pre_action?: matchN(1, [
+			_#defs."/$defs/shutdown_recovery_group/$defs/pre_action",
+			[..._#defs."/$defs/shutdown_recovery_group/$defs/pre_action"],
+		])
 	})
 
 	#timeouts: close({
@@ -49,9 +73,9 @@ azurerm_site_recovery_replication_recovery_plan: {
 	})
 
 	_#defs: "/$defs/boot_recovery_group/$defs/post_action": close({
-		fabric_location?: string
-		fail_over_directions!: [...string]
-		fail_over_types!: [...string]
+		fabric_location?:           string
+		fail_over_directions!:      [...string]
+		fail_over_types!:           [...string]
 		manual_action_instruction?: string
 		name!:                      string
 		runbook_id?:                string
@@ -60,9 +84,9 @@ azurerm_site_recovery_replication_recovery_plan: {
 	})
 
 	_#defs: "/$defs/boot_recovery_group/$defs/pre_action": close({
-		fabric_location?: string
-		fail_over_directions!: [...string]
-		fail_over_types!: [...string]
+		fabric_location?:           string
+		fail_over_directions!:      [...string]
+		fail_over_types!:           [...string]
 		manual_action_instruction?: string
 		name!:                      string
 		runbook_id?:                string
@@ -71,9 +95,9 @@ azurerm_site_recovery_replication_recovery_plan: {
 	})
 
 	_#defs: "/$defs/failover_recovery_group/$defs/post_action": close({
-		fabric_location?: string
-		fail_over_directions!: [...string]
-		fail_over_types!: [...string]
+		fabric_location?:           string
+		fail_over_directions!:      [...string]
+		fail_over_types!:           [...string]
 		manual_action_instruction?: string
 		name!:                      string
 		runbook_id?:                string
@@ -82,9 +106,9 @@ azurerm_site_recovery_replication_recovery_plan: {
 	})
 
 	_#defs: "/$defs/failover_recovery_group/$defs/pre_action": close({
-		fabric_location?: string
-		fail_over_directions!: [...string]
-		fail_over_types!: [...string]
+		fabric_location?:           string
+		fail_over_directions!:      [...string]
+		fail_over_types!:           [...string]
 		manual_action_instruction?: string
 		name!:                      string
 		runbook_id?:                string
@@ -93,9 +117,9 @@ azurerm_site_recovery_replication_recovery_plan: {
 	})
 
 	_#defs: "/$defs/shutdown_recovery_group/$defs/post_action": close({
-		fabric_location?: string
-		fail_over_directions!: [...string]
-		fail_over_types!: [...string]
+		fabric_location?:           string
+		fail_over_directions!:      [...string]
+		fail_over_types!:           [...string]
 		manual_action_instruction?: string
 		name!:                      string
 		runbook_id?:                string
@@ -104,9 +128,9 @@ azurerm_site_recovery_replication_recovery_plan: {
 	})
 
 	_#defs: "/$defs/shutdown_recovery_group/$defs/pre_action": close({
-		fabric_location?: string
-		fail_over_directions!: [...string]
-		fail_over_types!: [...string]
+		fabric_location?:           string
+		fail_over_directions!:      [...string]
+		fail_over_types!:           [...string]
 		manual_action_instruction?: string
 		name!:                      string
 		runbook_id?:                string

@@ -12,9 +12,7 @@ azurerm_cdn_frontdoor_profile: {
 			tenant_id?:    string
 			type?:         string
 		})]
-		log_scrubbing_rule?: [...close({
-			match_variable?: string
-		})]
+		log_scrubbing_rule?:       [...close({match_variable?: string})]
 		name!:                     string
 		resource_group_name!:      string
 		resource_guid?:            string
@@ -23,7 +21,5 @@ azurerm_cdn_frontdoor_profile: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

@@ -49,10 +49,8 @@ azurerm_vpn_server_configuration: {
 		resource_group_name!: string
 		tags?: [string]: string
 		vpn_authentication_types?: [...string]
-		vpn_protocols?: [...string]
+		vpn_protocols?:            [...string]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

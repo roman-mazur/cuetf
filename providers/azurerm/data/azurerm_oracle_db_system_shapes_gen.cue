@@ -31,13 +31,11 @@ azurerm_oracle_db_system_shapes: {
 			shape_family?:                             string
 		})]
 
-		// Filter the versions by zone
+		// Filter the versions by zone.
 		zone?:     string
 		id?:       string
 		location!: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

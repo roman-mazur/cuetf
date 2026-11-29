@@ -6,7 +6,7 @@ azurerm_dev_test_virtual_network: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_dev_test_virtual_network")
 	close({
-		subnet?: matchN(1, [#subnet, list.MaxItems(1) & [...#subnet]])
+		subnet?:              matchN(1, [#subnet, list.MaxItems(1) & [...#subnet]])
 		timeouts?:            #timeouts
 		description?:         string
 		id?:                  string
@@ -18,7 +18,10 @@ azurerm_dev_test_virtual_network: {
 	})
 
 	#subnet: close({
-		shared_public_ip_address?: matchN(1, [_#defs."/$defs/subnet/$defs/shared_public_ip_address", list.MaxItems(1) & [..._#defs."/$defs/subnet/$defs/shared_public_ip_address"]])
+		shared_public_ip_address?: matchN(1, [
+			_#defs."/$defs/subnet/$defs/shared_public_ip_address",
+			list.MaxItems(1) & [..._#defs."/$defs/subnet/$defs/shared_public_ip_address"],
+		])
 		name?:                            string
 		use_in_virtual_machine_creation?: string
 		use_public_ip_address?:           string
@@ -32,7 +35,10 @@ azurerm_dev_test_virtual_network: {
 	})
 
 	_#defs: "/$defs/subnet/$defs/shared_public_ip_address": close({
-		allowed_ports?: matchN(1, [_#defs."/$defs/subnet/$defs/shared_public_ip_address/$defs/allowed_ports", [..._#defs."/$defs/subnet/$defs/shared_public_ip_address/$defs/allowed_ports"]])
+		allowed_ports?: matchN(1, [
+			_#defs."/$defs/subnet/$defs/shared_public_ip_address/$defs/allowed_ports",
+			[..._#defs."/$defs/subnet/$defs/shared_public_ip_address/$defs/allowed_ports"],
+		])
 	})
 
 	_#defs: "/$defs/subnet/$defs/shared_public_ip_address/$defs/allowed_ports": close({

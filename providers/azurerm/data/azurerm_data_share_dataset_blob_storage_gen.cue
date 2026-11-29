@@ -19,7 +19,5 @@ azurerm_data_share_dataset_blob_storage: {
 		})]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

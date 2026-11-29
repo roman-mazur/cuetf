@@ -17,7 +17,5 @@ azurerm_policy_virtual_machine_configuration_assignment: {
 		virtual_machine_name!:           string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

@@ -6,8 +6,8 @@ azurerm_web_pubsub_socketio: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_web_pubsub_socketio")
 	close({
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
-		sku!: matchN(1, [#sku, list.MaxItems(1) & [_, ...] & [...#sku]])
+		identity?:                             matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		sku!:                                  matchN(1, [#sku, list.MaxItems(1) & list.MinItems(1) & [...#sku]])
 		timeouts?:                             #timeouts
 		aad_auth_enabled?:                     bool
 		external_ip?:                          string

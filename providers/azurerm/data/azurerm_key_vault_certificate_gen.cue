@@ -8,9 +8,7 @@ azurerm_key_vault_certificate: {
 		certificate_data?:        string
 		certificate_data_base64?: string
 		certificate_policy?: [...close({
-			issuer_parameters?: [...close({
-				name?: string
-			})]
+			issuer_parameters?: [...close({name?: string})]
 			key_properties?: [...close({
 				curve?:      string
 				exportable?: bool
@@ -19,25 +17,21 @@ azurerm_key_vault_certificate: {
 				reuse_key?:  bool
 			})]
 			lifetime_action?: [...close({
-				action?: [...close({
-					action_type?: string
-				})]
+				action?: [...close({action_type?: string})]
 				trigger?: [...close({
 					days_before_expiry?:  number
 					lifetime_percentage?: number
 				})]
 			})]
-			secret_properties?: [...close({
-				content_type?: string
-			})]
+			secret_properties?: [...close({content_type?: string})]
 			x509_certificate_properties?: [...close({
 				extended_key_usage?: [...string]
-				key_usage?: [...string]
-				subject?: string
+				key_usage?:          [...string]
+				subject?:            string
 				subject_alternative_names?: [...close({
 					dns_names?: [...string]
-					emails?: [...string]
-					upns?: [...string]
+					emails?:    [...string]
+					upns?:      [...string]
 				})]
 				validity_in_months?: number
 			})]
@@ -57,7 +51,5 @@ azurerm_key_vault_certificate: {
 		versionless_secret_id?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

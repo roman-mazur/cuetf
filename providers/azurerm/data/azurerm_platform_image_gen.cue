@@ -13,7 +13,5 @@ azurerm_platform_image: {
 		version?:   string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

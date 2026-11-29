@@ -6,14 +6,14 @@ azurerm_key_vault_key: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_key_vault_key")
 	close({
-		release_policy?: matchN(1, [#release_policy, list.MaxItems(1) & [...#release_policy]])
-		rotation_policy?: matchN(1, [#rotation_policy, list.MaxItems(1) & [...#rotation_policy]])
-		timeouts?:        #timeouts
-		curve?:           string
-		e?:               string
-		expiration_date?: string
-		id?:              string
-		key_opts!: [...string]
+		release_policy?:          matchN(1, [#release_policy, list.MaxItems(1) & [...#release_policy]])
+		rotation_policy?:         matchN(1, [#rotation_policy, list.MaxItems(1) & [...#rotation_policy]])
+		timeouts?:                #timeouts
+		curve?:                   string
+		e?:                       string
+		expiration_date?:         string
+		id?:                      string
+		key_opts!:                [...string]
 		key_size?:                number
 		key_type!:                string
 		key_vault_id!:            string
@@ -37,7 +37,10 @@ azurerm_key_vault_key: {
 	})
 
 	#rotation_policy: close({
-		automatic?: matchN(1, [_#defs."/$defs/rotation_policy/$defs/automatic", list.MaxItems(1) & [..._#defs."/$defs/rotation_policy/$defs/automatic"]])
+		automatic?: matchN(1, [
+			_#defs."/$defs/rotation_policy/$defs/automatic",
+			list.MaxItems(1) & [..._#defs."/$defs/rotation_policy/$defs/automatic"],
+		])
 		expire_after?:         string
 		notify_before_expiry?: string
 	})

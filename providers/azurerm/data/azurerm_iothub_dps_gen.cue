@@ -16,7 +16,5 @@ azurerm_iothub_dps: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

@@ -29,7 +29,5 @@ azurerm_elastic_san_volume_group: {
 		protocol_type?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

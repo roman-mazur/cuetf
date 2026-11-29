@@ -16,9 +16,9 @@ azurerm_spring_cloud_service: {
 					password?: string
 					username?: string
 				})]
-				label?: string
-				name?:  string
-				pattern?: [...string]
+				label?:        string
+				name?:         string
+				pattern?:      [...string]
 				search_paths?: [...string]
 				ssh_auth?: [...close({
 					host_key?:                         string
@@ -37,22 +37,20 @@ azurerm_spring_cloud_service: {
 			})]
 			uri?: string
 		})]
-		id?:       string
-		location?: string
-		name!:     string
+		id?:                           string
+		location?:                     string
+		name!:                         string
 		outbound_public_ip_addresses?: [...string]
 		required_network_traffic_rules?: [...close({
-			direction?: string
-			fqdns?: [...string]
+			direction?:    string
+			fqdns?:        [...string]
 			ip_addresses?: [...string]
-			port?:     number
-			protocol?: string
+			port?:         number
+			protocol?:     string
 		})]
 		resource_group_name!: string
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

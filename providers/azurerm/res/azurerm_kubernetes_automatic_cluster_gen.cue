@@ -7,11 +7,11 @@ azurerm_kubernetes_automatic_cluster: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_kubernetes_automatic_cluster")
 	close({
 		api_server_access?: matchN(1, [#api_server_access, list.MaxItems(1) & [...#api_server_access]])
-		hosted_system?: matchN(1, [#hosted_system, list.MaxItems(1) & [...#hosted_system]])
-		identity!: matchN(1, [#identity, list.MaxItems(1) & [_, ...] & [...#identity]])
-		private_cluster?: matchN(1, [#private_cluster, list.MaxItems(1) & [...#private_cluster]])
-		service_mesh?: matchN(1, [#service_mesh, list.MaxItems(1) & [...#service_mesh]])
-		timeouts?: #timeouts
+		hosted_system?:     matchN(1, [#hosted_system, list.MaxItems(1) & [...#hosted_system]])
+		identity!:          matchN(1, [#identity, list.MaxItems(1) & list.MinItems(1) & [...#identity]])
+		private_cluster?:   matchN(1, [#private_cluster, list.MaxItems(1) & [...#private_cluster]])
+		service_mesh?:      matchN(1, [#service_mesh, list.MaxItems(1) & [...#service_mesh]])
+		timeouts?:          #timeouts
 		web_app_routing_ingress?: matchN(1, [#web_app_routing_ingress, list.MaxItems(1) & [...#web_app_routing_ingress]])
 		current_kubernetes_version?:  string
 		fully_qualified_domain_name?: string
@@ -37,7 +37,7 @@ azurerm_kubernetes_automatic_cluster: {
 
 	#api_server_access: close({
 		authorized_ip_ranges?: [...string]
-		subnet_id?: string
+		subnet_id?:            string
 	})
 
 	#hosted_system: close({
@@ -58,11 +58,14 @@ azurerm_kubernetes_automatic_cluster: {
 	})
 
 	#service_mesh: close({
-		certificate_authority?: matchN(1, [_#defs."/$defs/service_mesh/$defs/certificate_authority", list.MaxItems(1) & [..._#defs."/$defs/service_mesh/$defs/certificate_authority"]])
+		certificate_authority?: matchN(1, [
+			_#defs."/$defs/service_mesh/$defs/certificate_authority",
+			list.MaxItems(1) & [..._#defs."/$defs/service_mesh/$defs/certificate_authority"],
+		])
 		external_ingress_gateway_enabled?: bool
 		internal_ingress_gateway_enabled?: bool
 		proxy_redirect_mechanism?:         string
-		revisions!: [...string]
+		revisions!:                        [...string]
 	})
 
 	#timeouts: close({
@@ -74,8 +77,8 @@ azurerm_kubernetes_automatic_cluster: {
 
 	#web_app_routing_ingress: close({
 		default_nginx_controller?: string
-		dns_zone_ids?: [...string]
-		istio_enabled?: bool
+		dns_zone_ids?:             [...string]
+		istio_enabled?:            bool
 		web_app_routing_identity?: [...close({
 			client_id?:                 string
 			object_id?:                 string

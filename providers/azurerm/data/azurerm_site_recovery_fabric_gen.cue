@@ -12,7 +12,5 @@ azurerm_site_recovery_fabric: {
 		resource_group_name!: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

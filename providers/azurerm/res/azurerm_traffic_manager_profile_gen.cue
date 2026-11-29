@@ -6,8 +6,8 @@ azurerm_traffic_manager_profile: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_traffic_manager_profile")
 	close({
-		dns_config!: matchN(1, [#dns_config, list.MaxItems(1) & [_, ...] & [...#dns_config]])
-		monitor_config!: matchN(1, [#monitor_config, list.MaxItems(1) & [_, ...] & [...#monitor_config]])
+		dns_config!:          matchN(1, [#dns_config, list.MaxItems(1) & list.MinItems(1) & [...#dns_config]])
+		monitor_config!:      matchN(1, [#monitor_config, list.MaxItems(1) & list.MinItems(1) & [...#monitor_config]])
 		timeouts?:            #timeouts
 		fqdn?:                string
 		id?:                  string
@@ -26,8 +26,11 @@ azurerm_traffic_manager_profile: {
 	})
 
 	#monitor_config: close({
-		custom_header?: matchN(1, [_#defs."/$defs/monitor_config/$defs/custom_header", [..._#defs."/$defs/monitor_config/$defs/custom_header"]])
-		expected_status_code_ranges?: [...string]
+		custom_header?: matchN(1, [
+			_#defs."/$defs/monitor_config/$defs/custom_header",
+			[..._#defs."/$defs/monitor_config/$defs/custom_header"],
+		])
+		expected_status_code_ranges?:  [...string]
 		interval_in_seconds?:          number
 		path?:                         string
 		port!:                         number

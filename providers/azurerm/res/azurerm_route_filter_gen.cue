@@ -10,10 +10,10 @@ azurerm_route_filter: {
 		name!:                string
 		resource_group_name!: string
 		rule?: [...close({
-			access?: string
+			access?:      string
 			communities?: [...string]
-			name?:      string
-			rule_type?: string
+			name?:        string
+			rule_type?:   string
 		})]
 		tags?: [string]: string
 	})

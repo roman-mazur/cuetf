@@ -17,7 +17,7 @@ azurerm_traffic_manager_profile: {
 				name?:  string
 				value?: string
 			})]
-			expected_status_code_ranges?: [...string]
+			expected_status_code_ranges?:  [...string]
 			interval_in_seconds?:          number
 			path?:                         string
 			port?:                         number
@@ -33,7 +33,5 @@ azurerm_traffic_manager_profile: {
 		traffic_view_enabled?:   bool
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

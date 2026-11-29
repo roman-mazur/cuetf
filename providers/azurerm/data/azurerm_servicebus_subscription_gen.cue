@@ -20,7 +20,5 @@ azurerm_servicebus_subscription: {
 		topic_id!:                                  string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

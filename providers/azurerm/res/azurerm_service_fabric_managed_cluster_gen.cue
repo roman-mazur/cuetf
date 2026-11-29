@@ -6,10 +6,10 @@ azurerm_service_fabric_managed_cluster: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_service_fabric_managed_cluster")
 	close({
-		authentication?: matchN(1, [#authentication, list.MaxItems(1) & [...#authentication]])
-		custom_fabric_setting?: matchN(1, [#custom_fabric_setting, [...#custom_fabric_setting]])
-		lb_rule!: matchN(1, [#lb_rule, [_, ...] & [...#lb_rule]])
-		node_type?: matchN(1, [#node_type, [...#node_type]])
+		authentication?:         matchN(1, [#authentication, list.MaxItems(1) & [...#authentication]])
+		custom_fabric_setting?:  matchN(1, [#custom_fabric_setting, [...#custom_fabric_setting]])
+		lb_rule!:                matchN(1, [#lb_rule, list.MinItems(1) & [...#lb_rule]])
+		node_type?:              matchN(1, [#node_type, [...#node_type]])
 		timeouts?:               #timeouts
 		backup_service_enabled?: bool
 		client_connection_port!: number
@@ -29,8 +29,14 @@ azurerm_service_fabric_managed_cluster: {
 	})
 
 	#authentication: close({
-		active_directory?: matchN(1, [_#defs."/$defs/authentication/$defs/active_directory", list.MaxItems(1) & [..._#defs."/$defs/authentication/$defs/active_directory"]])
-		certificate?: matchN(1, [_#defs."/$defs/authentication/$defs/certificate", [..._#defs."/$defs/authentication/$defs/certificate"]])
+		active_directory?: matchN(1, [
+			_#defs."/$defs/authentication/$defs/active_directory",
+			list.MaxItems(1) & [..._#defs."/$defs/authentication/$defs/active_directory"],
+		])
+		certificate?: matchN(1, [
+			_#defs."/$defs/authentication/$defs/certificate",
+			[..._#defs."/$defs/authentication/$defs/certificate"],
+		])
 	})
 
 	#custom_fabric_setting: close({
@@ -48,7 +54,10 @@ azurerm_service_fabric_managed_cluster: {
 	})
 
 	#node_type: close({
-		vm_secrets?: matchN(1, [_#defs."/$defs/node_type/$defs/vm_secrets", [..._#defs."/$defs/node_type/$defs/vm_secrets"]])
+		vm_secrets?: matchN(1, [
+			_#defs."/$defs/node_type/$defs/vm_secrets",
+			[..._#defs."/$defs/node_type/$defs/vm_secrets"],
+		])
 		application_port_range!: string
 		capacities?: [string]: string
 		data_disk_size_gb!:                 number
@@ -88,7 +97,10 @@ azurerm_service_fabric_managed_cluster: {
 	})
 
 	_#defs: "/$defs/node_type/$defs/vm_secrets": close({
-		certificates!: matchN(1, [_#defs."/$defs/node_type/$defs/vm_secrets/$defs/certificates", [_, ...] & [..._#defs."/$defs/node_type/$defs/vm_secrets/$defs/certificates"]])
+		certificates!: matchN(1, [
+			_#defs."/$defs/node_type/$defs/vm_secrets/$defs/certificates",
+			list.MinItems(1) & [..._#defs."/$defs/node_type/$defs/vm_secrets/$defs/certificates"],
+		])
 		vault_id!: string
 	})
 

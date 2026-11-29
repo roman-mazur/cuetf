@@ -4,21 +4,36 @@ azurerm_api_management_product: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/azurerm_api_management_product")
 	close({
-		timeouts?:              #timeouts
-		api_management_name!:   string
-		approval_required?:     bool
-		description?:           string
-		display_name?:          string
-		id?:                    string
-		product_id!:            string
-		published?:             bool
-		resource_group_name!:   string
+		timeouts?:            #timeouts
+		api_management_name!: string
+
+		// Do subscribers need to be approved prior to being able to use the Product?
+		approval_required?: bool
+
+		// The description of this Product, which may include HTML formatting tags.
+		description?: string
+
+		// The Display Name for this API Management Product.
+		display_name?: string
+
+		// The Identifier for the API Management Product.
+		product_id!: string
+		id?:         string
+
+		// Is this Product Published?
+		published?: bool
+
+		// Is a Subscription required to access API's included in this Product?
 		subscription_required?: bool
-		subscriptions_limit?:   number
-		terms?:                 string
+
+		// The number of subscriptions a user can have to this Product at the same time.
+		subscriptions_limit?: number
+		resource_group_name!: string
+
+		// Any Terms and Conditions for this Product, which must be accepted by
+		// Developers before they can begin the Subscription process.
+		terms?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

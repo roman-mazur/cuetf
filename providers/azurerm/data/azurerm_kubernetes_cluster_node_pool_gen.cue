@@ -18,9 +18,9 @@ azurerm_kubernetes_cluster_node_pool: {
 		node_count?:              number
 		node_image_version?:      string
 		node_labels?: [string]: string
-		node_public_ip_enabled?:   bool
-		node_public_ip_prefix_id?: string
-		node_taints?: [...string]
+		node_public_ip_enabled?:       bool
+		node_public_ip_prefix_id?:     string
+		node_taints?:                  [...string]
 		orchestrator_version?:         string
 		os_disk_size_gb?:              number
 		os_disk_type?:                 string
@@ -39,10 +39,8 @@ azurerm_kubernetes_cluster_node_pool: {
 		})]
 		vm_size?:        string
 		vnet_subnet_id?: string
-		zones?: [...string]
+		zones?:          [...string]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

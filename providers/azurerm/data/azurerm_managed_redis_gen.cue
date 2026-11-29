@@ -10,13 +10,13 @@ azurerm_managed_redis: {
 			user_assigned_identity_id?: string
 		})]
 		default_database?: [...close({
-			access_keys_authentication_enabled?: bool
-			client_protocol?:                    string
-			clustering_policy?:                  string
-			eviction_policy?:                    string
-			geo_replication_group_name?:         string
+			access_keys_authentication_enabled?:  bool
+			client_protocol?:                     string
+			clustering_policy?:                   string
+			eviction_policy?:                     string
+			geo_replication_group_name?:          string
 			geo_replication_linked_database_ids?: [...string]
-			id?: string
+			id?:                                  string
 			module?: [...close({
 				args?:    string
 				name?:    string
@@ -45,7 +45,5 @@ azurerm_managed_redis: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

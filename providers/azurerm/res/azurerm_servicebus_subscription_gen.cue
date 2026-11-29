@@ -6,7 +6,10 @@ azurerm_servicebus_subscription: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_servicebus_subscription")
 	close({
-		client_scoped_subscription?: matchN(1, [#client_scoped_subscription, list.MaxItems(1) & [...#client_scoped_subscription]])
+		client_scoped_subscription?: matchN(1, [
+			#client_scoped_subscription,
+			list.MaxItems(1) & [...#client_scoped_subscription],
+		])
 		timeouts?:                                  #timeouts
 		auto_delete_on_idle?:                       string
 		batched_operations_enabled?:                bool

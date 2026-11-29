@@ -6,7 +6,7 @@ azurerm_stack_hci_cluster: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_stack_hci_cluster")
 	close({
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		identity?:                    matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
 		timeouts?:                    #timeouts
 		automanage_configuration_id?: string
 		client_id?:                   string

@@ -11,7 +11,5 @@ azurerm_billing_mca_account_scope: {
 		invoice_section_name!: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

@@ -13,7 +13,5 @@ azurerm_eventhub_consumer_group: {
 		user_metadata?:       string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

@@ -7,9 +7,9 @@ azurerm_data_factory_linked_service_odata: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_data_factory_linked_service_odata")
 	close({
 		basic_authentication?: matchN(1, [#basic_authentication, list.MaxItems(1) & [...#basic_authentication]])
-		timeouts?: #timeouts
+		timeouts?:             #timeouts
 		additional_properties?: [string]: string
-		annotations?: [...string]
+		annotations?:              [...string]
 		data_factory_id!:          string
 		description?:              string
 		id?:                       string

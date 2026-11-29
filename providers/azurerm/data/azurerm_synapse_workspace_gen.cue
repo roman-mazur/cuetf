@@ -19,7 +19,5 @@ azurerm_synapse_workspace: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

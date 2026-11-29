@@ -8,21 +8,24 @@ azurerm_batch_pool: {
 	close({
 		auto_scale?: matchN(1, [#auto_scale, list.MaxItems(1) & [...#auto_scale]])
 		container_configuration?: matchN(1, [#container_configuration, list.MaxItems(1) & [...#container_configuration]])
-		data_disks?: matchN(1, [#data_disks, [...#data_disks]])
-		disk_encryption?: matchN(1, [#disk_encryption, [...#disk_encryption]])
-		extensions?: matchN(1, [#extensions, [...#extensions]])
-		fixed_scale?: matchN(1, [#fixed_scale, list.MaxItems(1) & [...#fixed_scale]])
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
-		mount?: matchN(1, [#mount, [...#mount]])
+		data_disks?:            matchN(1, [#data_disks, [...#data_disks]])
+		disk_encryption?:       matchN(1, [#disk_encryption, [...#disk_encryption]])
+		extensions?:            matchN(1, [#extensions, [...#extensions]])
+		fixed_scale?:           matchN(1, [#fixed_scale, list.MaxItems(1) & [...#fixed_scale]])
+		identity?:              matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		mount?:                 matchN(1, [#mount, [...#mount]])
 		network_configuration?: matchN(1, [#network_configuration, list.MaxItems(1) & [...#network_configuration]])
-		node_placement?: matchN(1, [#node_placement, [...#node_placement]])
-		security_profile?: matchN(1, [#security_profile, list.MaxItems(1) & [...#security_profile]])
-		start_task?: matchN(1, [#start_task, list.MaxItems(1) & [...#start_task]])
-		storage_image_reference!: matchN(1, [#storage_image_reference, list.MaxItems(1) & [_, ...] & [...#storage_image_reference]])
-		task_scheduling_policy?: matchN(1, [#task_scheduling_policy, [...#task_scheduling_policy]])
-		timeouts?: #timeouts
-		user_accounts?: matchN(1, [#user_accounts, [...#user_accounts]])
-		windows?: matchN(1, [#windows, [...#windows]])
+		node_placement?:        matchN(1, [#node_placement, [...#node_placement]])
+		security_profile?:      matchN(1, [#security_profile, list.MaxItems(1) & [...#security_profile]])
+		start_task?:            matchN(1, [#start_task, list.MaxItems(1) & [...#start_task]])
+		storage_image_reference!: matchN(1, [
+			#storage_image_reference,
+			list.MaxItems(1) & list.MinItems(1) & [...#storage_image_reference],
+		])
+		task_scheduling_policy?:   matchN(1, [#task_scheduling_policy, [...#task_scheduling_policy]])
+		timeouts?:                 #timeouts
+		user_accounts?:            matchN(1, [#user_accounts, [...#user_accounts]])
+		windows?:                  matchN(1, [#windows, [...#windows]])
 		account_name!:             string
 		display_name?:             string
 		id?:                       string
@@ -62,9 +65,7 @@ azurerm_batch_pool: {
 		storage_account_type?: string
 	})
 
-	#disk_encryption: close({
-		disk_encryption_target!: string
-	})
+	#disk_encryption: close({disk_encryption_target!: string})
 
 	#extensions: close({
 		auto_upgrade_minor_version?: bool
@@ -72,10 +73,10 @@ azurerm_batch_pool: {
 		name!:                       string
 		protected_settings?:         string
 		provision_after_extensions?: [...string]
-		publisher!:            string
-		settings_json?:        string
-		type!:                 string
-		type_handler_version?: string
+		publisher!:                  string
+		settings_json?:              string
+		type!:                       string
+		type_handler_version?:       string
 	})
 
 	#fixed_scale: close({
@@ -87,28 +88,35 @@ azurerm_batch_pool: {
 
 	#identity: close({
 		identity_ids!: [...string]
-		type!: string
+		type!:         string
 	})
 
 	#mount: close({
-		azure_blob_file_system?: matchN(1, [_#defs."/$defs/mount/$defs/azure_blob_file_system", list.MaxItems(1) & [..._#defs."/$defs/mount/$defs/azure_blob_file_system"]])
-		azure_file_share?: matchN(1, [_#defs."/$defs/mount/$defs/azure_file_share", [..._#defs."/$defs/mount/$defs/azure_file_share"]])
+		azure_blob_file_system?: matchN(1, [
+			_#defs."/$defs/mount/$defs/azure_blob_file_system",
+			list.MaxItems(1) & [..._#defs."/$defs/mount/$defs/azure_blob_file_system"],
+		])
+		azure_file_share?: matchN(1, [
+			_#defs."/$defs/mount/$defs/azure_file_share",
+			[..._#defs."/$defs/mount/$defs/azure_file_share"],
+		])
 		cifs_mount?: matchN(1, [_#defs."/$defs/mount/$defs/cifs_mount", [..._#defs."/$defs/mount/$defs/cifs_mount"]])
-		nfs_mount?: matchN(1, [_#defs."/$defs/mount/$defs/nfs_mount", [..._#defs."/$defs/mount/$defs/nfs_mount"]])
+		nfs_mount?:  matchN(1, [_#defs."/$defs/mount/$defs/nfs_mount", [..._#defs."/$defs/mount/$defs/nfs_mount"]])
 	})
 
 	#network_configuration: close({
-		endpoint_configuration?: matchN(1, [_#defs."/$defs/network_configuration/$defs/endpoint_configuration", [..._#defs."/$defs/network_configuration/$defs/endpoint_configuration"]])
+		endpoint_configuration?: matchN(1, [
+			_#defs."/$defs/network_configuration/$defs/endpoint_configuration",
+			[..._#defs."/$defs/network_configuration/$defs/endpoint_configuration"],
+		])
 		accelerated_networking_enabled?:   bool
 		dynamic_vnet_assignment_scope?:    string
 		public_address_provisioning_type?: string
-		public_ips?: [...string]
-		subnet_id?: string
+		public_ips?:                       [...string]
+		subnet_id?:                        string
 	})
 
-	#node_placement: close({
-		policy?: string
-	})
+	#node_placement: close({policy?: string})
 
 	#security_profile: close({
 		host_encryption_enabled?: bool
@@ -118,9 +126,18 @@ azurerm_batch_pool: {
 	})
 
 	#start_task: close({
-		container?: matchN(1, [_#defs."/$defs/start_task/$defs/container", [..._#defs."/$defs/start_task/$defs/container"]])
-		resource_file?: matchN(1, [_#defs."/$defs/start_task/$defs/resource_file", [..._#defs."/$defs/start_task/$defs/resource_file"]])
-		user_identity!: matchN(1, [_#defs."/$defs/start_task/$defs/user_identity", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/start_task/$defs/user_identity"]])
+		container?: matchN(1, [
+			_#defs."/$defs/start_task/$defs/container",
+			[..._#defs."/$defs/start_task/$defs/container"],
+		])
+		resource_file?: matchN(1, [
+			_#defs."/$defs/start_task/$defs/resource_file",
+			[..._#defs."/$defs/start_task/$defs/resource_file"],
+		])
+		user_identity!: matchN(1, [
+			_#defs."/$defs/start_task/$defs/user_identity",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/start_task/$defs/user_identity"],
+		])
 		command_line!: string
 		common_environment_properties?: [string]: string
 		task_retry_maximum?: number
@@ -135,9 +152,7 @@ azurerm_batch_pool: {
 		version?:   string
 	})
 
-	#task_scheduling_policy: close({
-		node_fill_type?: string
-	})
+	#task_scheduling_policy: close({node_fill_type?: string})
 
 	#timeouts: close({
 		create?: string
@@ -147,16 +162,20 @@ azurerm_batch_pool: {
 	})
 
 	#user_accounts: close({
-		linux_user_configuration?: matchN(1, [_#defs."/$defs/user_accounts/$defs/linux_user_configuration", [..._#defs."/$defs/user_accounts/$defs/linux_user_configuration"]])
-		windows_user_configuration?: matchN(1, [_#defs."/$defs/user_accounts/$defs/windows_user_configuration", [..._#defs."/$defs/user_accounts/$defs/windows_user_configuration"]])
+		linux_user_configuration?: matchN(1, [
+			_#defs."/$defs/user_accounts/$defs/linux_user_configuration",
+			[..._#defs."/$defs/user_accounts/$defs/linux_user_configuration"],
+		])
+		windows_user_configuration?: matchN(1, [
+			_#defs."/$defs/user_accounts/$defs/windows_user_configuration",
+			[..._#defs."/$defs/user_accounts/$defs/windows_user_configuration"],
+		])
 		elevation_level!: string
 		name!:            string
 		password!:        string
 	})
 
-	#windows: close({
-		enable_automatic_updates?: bool
-	})
+	#windows: close({enable_automatic_updates?: bool})
 
 	_#defs: "/$defs/mount/$defs/azure_blob_file_system": close({
 		account_key?:         string
@@ -191,7 +210,10 @@ azurerm_batch_pool: {
 	})
 
 	_#defs: "/$defs/network_configuration/$defs/endpoint_configuration": close({
-		network_security_group_rules?: matchN(1, [_#defs."/$defs/network_configuration/$defs/endpoint_configuration/$defs/network_security_group_rules", [..._#defs."/$defs/network_configuration/$defs/endpoint_configuration/$defs/network_security_group_rules"]])
+		network_security_group_rules?: matchN(1, [
+			_#defs."/$defs/network_configuration/$defs/endpoint_configuration/$defs/network_security_group_rules",
+			[..._#defs."/$defs/network_configuration/$defs/endpoint_configuration/$defs/network_security_group_rules"],
+		])
 		backend_port!:        number
 		frontend_port_range!: string
 		name!:                string
@@ -202,11 +224,14 @@ azurerm_batch_pool: {
 		access!:                string
 		priority!:              number
 		source_address_prefix!: string
-		source_port_ranges?: [...string]
+		source_port_ranges?:    [...string]
 	})
 
 	_#defs: "/$defs/start_task/$defs/container": close({
-		registry?: matchN(1, [_#defs."/$defs/start_task/$defs/container/$defs/registry", [..._#defs."/$defs/start_task/$defs/container/$defs/registry"]])
+		registry?: matchN(1, [
+			_#defs."/$defs/start_task/$defs/container/$defs/registry",
+			[..._#defs."/$defs/start_task/$defs/container/$defs/registry"],
+		])
 		image_name!:        string
 		run_options?:       string
 		working_directory?: string
@@ -232,7 +257,10 @@ azurerm_batch_pool: {
 	})
 
 	_#defs: "/$defs/start_task/$defs/user_identity": close({
-		auto_user?: matchN(1, [_#defs."/$defs/start_task/$defs/user_identity/$defs/auto_user", list.MaxItems(1) & [..._#defs."/$defs/start_task/$defs/user_identity/$defs/auto_user"]])
+		auto_user?: matchN(1, [
+			_#defs."/$defs/start_task/$defs/user_identity/$defs/auto_user",
+			list.MaxItems(1) & [..._#defs."/$defs/start_task/$defs/user_identity/$defs/auto_user"],
+		])
 		user_name?: string
 	})
 
@@ -247,7 +275,5 @@ azurerm_batch_pool: {
 		uid?:             number
 	})
 
-	_#defs: "/$defs/user_accounts/$defs/windows_user_configuration": close({
-		login_mode!: string
-	})
+	_#defs: "/$defs/user_accounts/$defs/windows_user_configuration": close({login_mode!: string})
 }

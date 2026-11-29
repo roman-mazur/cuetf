@@ -6,23 +6,32 @@ azurerm_frontdoor: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_frontdoor")
 	close({
-		backend_pool!: matchN(1, [#backend_pool, [_, ...] & [...#backend_pool]])
-		backend_pool_health_probe!: matchN(1, [#backend_pool_health_probe, list.MaxItems(5000) & [_, ...] & [...#backend_pool_health_probe]])
-		backend_pool_load_balancing!: matchN(1, [#backend_pool_load_balancing, list.MaxItems(5000) & [_, ...] & [...#backend_pool_load_balancing]])
+		backend_pool!: matchN(1, [#backend_pool, list.MinItems(1) & [...#backend_pool]])
+		backend_pool_health_probe!: matchN(1, [
+			#backend_pool_health_probe,
+			list.MaxItems(5000) & list.MinItems(1) & [...#backend_pool_health_probe],
+		])
+		backend_pool_load_balancing!: matchN(1, [
+			#backend_pool_load_balancing,
+			list.MaxItems(5000) & list.MinItems(1) & [...#backend_pool_load_balancing],
+		])
 		backend_pool_settings?: matchN(1, [#backend_pool_settings, [...#backend_pool_settings]])
-		frontend_endpoint!: matchN(1, [#frontend_endpoint, list.MaxItems(500) & [_, ...] & [...#frontend_endpoint]])
-		routing_rule!: matchN(1, [#routing_rule, list.MaxItems(500) & [_, ...] & [...#routing_rule]])
-		timeouts?: #timeouts
+		frontend_endpoint!: matchN(1, [
+			#frontend_endpoint,
+			list.MaxItems(500) & list.MinItems(1) & [...#frontend_endpoint],
+		])
+		routing_rule!: matchN(1, [#routing_rule, list.MaxItems(500) & list.MinItems(1) & [...#routing_rule]])
+		timeouts?:     #timeouts
 		backend_pool_health_probes?: [string]:           string
 		backend_pool_load_balancing_settings?: [string]: string
 		backend_pools?: [string]:                        string
 		cname?: string
 		explicit_resource_order?: [...close({
-			backend_pool_health_probe_ids?: [...string]
-			backend_pool_ids?: [...string]
+			backend_pool_health_probe_ids?:   [...string]
+			backend_pool_ids?:                [...string]
 			backend_pool_load_balancing_ids?: [...string]
-			frontend_endpoint_ids?: [...string]
-			routing_rule_ids?: [...string]
+			frontend_endpoint_ids?:           [...string]
+			routing_rule_ids?:                [...string]
 		})]
 		friendly_name?: string
 		frontend_endpoints?: [string]: string
@@ -36,7 +45,10 @@ azurerm_frontdoor: {
 	})
 
 	#backend_pool: close({
-		backend!: matchN(1, [_#defs."/$defs/backend_pool/$defs/backend", list.MaxItems(500) & [_, ...] & [..._#defs."/$defs/backend_pool/$defs/backend"]])
+		backend!: matchN(1, [
+			_#defs."/$defs/backend_pool/$defs/backend",
+			list.MaxItems(500) & list.MinItems(1) & [..._#defs."/$defs/backend_pool/$defs/backend"],
+		])
 		health_probe_name!:   string
 		id?:                  string
 		load_balancing_name!: string
@@ -76,14 +88,20 @@ azurerm_frontdoor: {
 	})
 
 	#routing_rule: close({
-		forwarding_configuration?: matchN(1, [_#defs."/$defs/routing_rule/$defs/forwarding_configuration", list.MaxItems(1) & [..._#defs."/$defs/routing_rule/$defs/forwarding_configuration"]])
-		redirect_configuration?: matchN(1, [_#defs."/$defs/routing_rule/$defs/redirect_configuration", list.MaxItems(1) & [..._#defs."/$defs/routing_rule/$defs/redirect_configuration"]])
+		forwarding_configuration?: matchN(1, [
+			_#defs."/$defs/routing_rule/$defs/forwarding_configuration",
+			list.MaxItems(1) & [..._#defs."/$defs/routing_rule/$defs/forwarding_configuration"],
+		])
+		redirect_configuration?: matchN(1, [
+			_#defs."/$defs/routing_rule/$defs/redirect_configuration",
+			list.MaxItems(1) & [..._#defs."/$defs/routing_rule/$defs/redirect_configuration"],
+		])
 		accepted_protocols!: [...string]
-		enabled?: bool
+		enabled?:            bool
 		frontend_endpoints!: [...string]
-		id?:   string
-		name!: string
-		patterns_to_match!: [...string]
+		id?:                 string
+		name!:               string
+		patterns_to_match!:  [...string]
 	})
 
 	#timeouts: close({
@@ -108,10 +126,10 @@ azurerm_frontdoor: {
 		cache_duration?:                        string
 		cache_enabled?:                         bool
 		cache_query_parameter_strip_directive?: string
-		cache_query_parameters?: [...string]
-		cache_use_dynamic_compression?: bool
-		custom_forwarding_path?:        string
-		forwarding_protocol?:           string
+		cache_query_parameters?:                [...string]
+		cache_use_dynamic_compression?:         bool
+		custom_forwarding_path?:                string
+		forwarding_protocol?:                   string
 	})
 
 	_#defs: "/$defs/routing_rule/$defs/redirect_configuration": close({

@@ -6,30 +6,30 @@ azurerm_virtual_network: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_virtual_network")
 	close({
-		ddos_protection_plan?: matchN(1, [#ddos_protection_plan, list.MaxItems(1) & [...#ddos_protection_plan]])
-		encryption?: matchN(1, [#encryption, list.MaxItems(1) & [...#encryption]])
-		ip_address_pool?: matchN(1, [#ip_address_pool, list.MaxItems(2) & [...#ip_address_pool]])
-		timeouts?: #timeouts
-		address_space?: [...string]
+		ddos_protection_plan?:        matchN(1, [#ddos_protection_plan, list.MaxItems(1) & [...#ddos_protection_plan]])
+		encryption?:                  matchN(1, [#encryption, list.MaxItems(1) & [...#encryption]])
+		ip_address_pool?:             matchN(1, [#ip_address_pool, list.MaxItems(2) & [...#ip_address_pool]])
+		timeouts?:                    #timeouts
+		address_space?:               [...string]
 		advertised_gateway_prefixes?: [...string]
-		bgp_community?: string
-		dns_servers?: [...string]
-		edge_zone?:                      string
-		flow_timeout_in_minutes?:        number
-		guid?:                           string
-		id?:                             string
-		location!:                       string
-		name!:                           string
+		bgp_community?:               string
+		dns_servers?:                 [...string]
+		edge_zone?:                   string
+		flow_timeout_in_minutes?:     number
+		guid?:                        string
+		id?:                          string
+		location!:                    string
+		name!:                        string
 		private_endpoint_vnet_policies?: string
 		resource_group_name!:            string
 		subnet?: [...close({
-			address_prefixes?: [...string]
+			address_prefixes?:                [...string]
 			default_outbound_access_enabled?: bool
 			delegation?: [...close({
 				name?: string
 				service_delegation?: [...close({
 					actions?: [...string]
-					name?: string
+					name?:    string
 				})]
 			})]
 			id?:                                            string
@@ -52,14 +52,12 @@ azurerm_virtual_network: {
 		id!:     string
 	})
 
-	#encryption: close({
-		enforcement!: string
-	})
+	#encryption: close({enforcement!: string})
 
 	#ip_address_pool: close({
 		allocated_ip_address_prefixes?: [...string]
-		id!:                     string
-		number_of_ip_addresses!: string
+		id!:                            string
+		number_of_ip_addresses!:        string
 	})
 
 	#timeouts: close({

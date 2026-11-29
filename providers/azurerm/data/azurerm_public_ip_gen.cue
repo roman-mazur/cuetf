@@ -28,7 +28,5 @@ azurerm_public_ip: {
 		zones?: [...string]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

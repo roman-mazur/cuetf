@@ -22,7 +22,5 @@ azurerm_app_configuration_keys: {
 		label?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

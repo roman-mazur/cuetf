@@ -12,7 +12,5 @@ azurerm_storage_queue: {
 		url?:                string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

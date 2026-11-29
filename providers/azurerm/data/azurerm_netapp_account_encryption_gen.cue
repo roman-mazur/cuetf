@@ -16,7 +16,5 @@ azurerm_netapp_account_encryption: {
 		user_assigned_identity_id?:             string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

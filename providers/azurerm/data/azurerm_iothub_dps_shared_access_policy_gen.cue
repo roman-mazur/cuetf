@@ -15,7 +15,5 @@ azurerm_iothub_dps_shared_access_policy: {
 		secondary_key?:               string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

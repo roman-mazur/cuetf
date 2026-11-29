@@ -7,9 +7,9 @@ azurerm_data_factory_linked_service_azure_file_storage: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_data_factory_linked_service_azure_file_storage")
 	close({
 		key_vault_password?: matchN(1, [#key_vault_password, list.MaxItems(1) & [...#key_vault_password]])
-		timeouts?: #timeouts
+		timeouts?:           #timeouts
 		additional_properties?: [string]: string
-		annotations?: [...string]
+		annotations?:              [...string]
 		connection_string!:        string
 		data_factory_id!:          string
 		description?:              string

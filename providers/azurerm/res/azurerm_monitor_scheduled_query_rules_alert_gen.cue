@@ -6,9 +6,9 @@ azurerm_monitor_scheduled_query_rules_alert: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_monitor_scheduled_query_rules_alert")
 	close({
-		action!: matchN(1, [#action, list.MaxItems(1) & [_, ...] & [...#action]])
-		timeouts?: #timeouts
-		trigger!: matchN(1, [#trigger, list.MaxItems(1) & [_, ...] & [...#trigger]])
+		action!:                  matchN(1, [#action, list.MaxItems(1) & list.MinItems(1) & [...#action]])
+		timeouts?:                #timeouts
+		trigger!:                 matchN(1, [#trigger, list.MaxItems(1) & list.MinItems(1) & [...#trigger]])
 		authorized_resource_ids?: [...string]
 		auto_mitigation_enabled?: bool
 		data_source_id!:          string
@@ -28,7 +28,7 @@ azurerm_monitor_scheduled_query_rules_alert: {
 	})
 
 	#action: close({
-		action_group!: [...string]
+		action_group!:           [...string]
 		custom_webhook_payload?: string
 		email_subject?:          string
 	})
@@ -41,7 +41,10 @@ azurerm_monitor_scheduled_query_rules_alert: {
 	})
 
 	#trigger: close({
-		metric_trigger?: matchN(1, [_#defs."/$defs/trigger/$defs/metric_trigger", list.MaxItems(1) & [..._#defs."/$defs/trigger/$defs/metric_trigger"]])
+		metric_trigger?: matchN(1, [
+			_#defs."/$defs/trigger/$defs/metric_trigger",
+			list.MaxItems(1) & [..._#defs."/$defs/trigger/$defs/metric_trigger"],
+		])
 		operator!:  string
 		threshold!: number
 	})

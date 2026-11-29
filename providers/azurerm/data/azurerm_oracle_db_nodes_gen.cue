@@ -33,7 +33,5 @@ azurerm_oracle_db_nodes: {
 		id?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

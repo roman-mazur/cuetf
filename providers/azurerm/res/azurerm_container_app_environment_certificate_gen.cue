@@ -6,7 +6,7 @@ azurerm_container_app_environment_certificate: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_container_app_environment_certificate")
 	close({
-		certificate_key_vault?: matchN(1, [#certificate_key_vault, list.MaxItems(1) & [...#certificate_key_vault]])
+		certificate_key_vault?:   matchN(1, [#certificate_key_vault, list.MaxItems(1) & [...#certificate_key_vault]])
 		timeouts?:                #timeouts
 		certificate_blob_base64?: string
 

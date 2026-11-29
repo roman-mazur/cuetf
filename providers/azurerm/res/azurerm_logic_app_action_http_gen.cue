@@ -5,8 +5,8 @@ azurerm_logic_app_action_http: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_logic_app_action_http")
 	close({
 		run_after?: matchN(1, [#run_after, [...#run_after]])
-		timeouts?: #timeouts
-		body?:     string
+		timeouts?:  #timeouts
+		body?:      string
 		headers?: [string]: string
 		id?:           string
 		logic_app_id!: string

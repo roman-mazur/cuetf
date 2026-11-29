@@ -10,7 +10,5 @@ azurerm_network_security_perimeter_profile: {
 		network_security_perimeter_id!: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

@@ -11,7 +11,5 @@ azurerm_eventhub_sas: {
 		sas?:               string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

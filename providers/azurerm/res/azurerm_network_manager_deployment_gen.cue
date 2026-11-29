@@ -4,8 +4,8 @@ azurerm_network_manager_deployment: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_network_manager_deployment")
 	close({
-		timeouts?: #timeouts
-		configuration_ids!: [...string]
+		timeouts?:           #timeouts
+		configuration_ids!:  [...string]
 		id?:                 string
 		location!:           string
 		network_manager_id!: string

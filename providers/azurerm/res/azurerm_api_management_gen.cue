@@ -6,78 +6,174 @@ azurerm_api_management: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_api_management")
 	close({
-		additional_location?: matchN(1, [#additional_location, [...#additional_location]])
-		certificate?: matchN(1, [#certificate, list.MaxItems(10) & [...#certificate]])
-		delegation?: matchN(1, [#delegation, list.MaxItems(1) & [...#delegation]])
+		additional_location?:    matchN(1, [#additional_location, [...#additional_location]])
+		certificate?:            matchN(1, [#certificate, list.MaxItems(10) & [...#certificate]])
+		delegation?:             matchN(1, [#delegation, list.MaxItems(1) & [...#delegation]])
 		hostname_configuration?: matchN(1, [#hostname_configuration, list.MaxItems(1) & [...#hostname_configuration]])
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
-		protocols?: matchN(1, [#protocols, list.MaxItems(1) & [...#protocols]])
-		security?: matchN(1, [#security, list.MaxItems(1) & [...#security]])
-		sign_in?: matchN(1, [#sign_in, list.MaxItems(1) & [...#sign_in]])
-		sign_up?: matchN(1, [#sign_up, list.MaxItems(1) & [...#sign_up]])
-		tenant_access?: matchN(1, [#tenant_access, list.MaxItems(1) & [...#tenant_access]])
-		timeouts?: #timeouts
-		virtual_network_configuration?: matchN(1, [#virtual_network_configuration, list.MaxItems(1) & [...#virtual_network_configuration]])
+		identity?:               matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		protocols?:              matchN(1, [#protocols, list.MaxItems(1) & [...#protocols]])
+		security?:               matchN(1, [#security, list.MaxItems(1) & [...#security]])
+		sign_in?:                matchN(1, [#sign_in, list.MaxItems(1) & [...#sign_in]])
+		sign_up?:                matchN(1, [#sign_up, list.MaxItems(1) & [...#sign_up]])
+		tenant_access?:          matchN(1, [#tenant_access, list.MaxItems(1) & [...#tenant_access]])
+		timeouts?:               #timeouts
+		virtual_network_configuration?: matchN(1, [
+			#virtual_network_configuration,
+			list.MaxItems(1) & [...#virtual_network_configuration],
+		])
+
+		// Enforce a client certificate to be presented on each request to the gateway?
+		// This is only supported when SKU type is `Consumption`.
 		client_certificate_enabled?: bool
-		developer_portal_url?:       string
-		gateway_disabled?:           bool
-		gateway_regional_url?:       string
-		gateway_url?:                string
-		id?:                         string
-		location!:                   string
-		management_api_url?:         string
-		min_api_version?:            string
-		name!:                       string
-		notification_sender_email?:  string
-		portal_url?:                 string
+
+		// The URL for the Developer Portal associated with this API Management service.
+		developer_portal_url?: string
+
+		// Disable the gateway in main region? This is only supported when `additional_location` is set.
+		gateway_disabled?: bool
+
+		// The Region URL for the Gateway of the API Management Service.
+		gateway_regional_url?: string
+
+		// The URL of the Gateway for the API Management Service.
+		gateway_url?: string
+		id?:          string
+
+		// The URL for the Management API associated with this API Management service.
+		management_api_url?: string
+		location!:           string
+
+		// The version which the control plane API calls to API Management service are
+		// limited with version equal to or newer than.
+		min_api_version?: string
+
+		// Email address from which the notification will be sent.
+		notification_sender_email?: string
+
+		// The URL for the Publisher Portal associated with this API Management service.
+		portal_url?: string
+		name!:       string
+
+		// The Private IP addresses of the API Management Service.
 		private_ip_addresses?: [...string]
+
+		// ID of a standard SKU IPv4 Public IP.
 		public_ip_address_id?: string
+
+		// The Public IP addresses of the API Management Service.
 		public_ip_addresses?: [...string]
+
+		// Is public access to the service allowed?
 		public_network_access_enabled?: bool
-		publisher_email!:               string
-		publisher_name!:                string
-		resource_group_name!:           string
-		scm_url?:                       string
-		sku_name!:                      string
-		tags?: [string]: string
+
+		// The email of publisher/company.
+		publisher_email!: string
+
+		// The name of publisher/company.
+		publisher_name!: string
+
+		// The URL for the SCM (Source Code Management) Endpoint associated with this
+		// API Management service.
+		scm_url?: string
+
+		// `sku_name` is a string consisting of two parts separated by an
+		// underscore(\_). The first part is the `name`. The second part is the
+		// `capacity` (e.g. the number of deployed units of the `sku`), which must be a
+		// positive `integer` (e.g. `Developer_1`).
+		sku_name!: string
+
+		// The type of Virtual Network you want to use.
 		virtual_network_type?: string
+		resource_group_name!:  string
+		tags?: [string]: string
 		zones?: [...string]
 	})
 
 	#additional_location: close({
-		virtual_network_configuration?: matchN(1, [_#defs."/$defs/additional_location/$defs/virtual_network_configuration", list.MaxItems(1) & [..._#defs."/$defs/additional_location/$defs/virtual_network_configuration"]])
-		capacity?:             number
-		gateway_disabled?:     bool
+		virtual_network_configuration?: matchN(1, [
+			_#defs."/$defs/additional_location/$defs/virtual_network_configuration",
+			list.MaxItems(1) & [..._#defs."/$defs/additional_location/$defs/virtual_network_configuration"],
+		])
+
+		// The number of compute units in this region.
+		capacity?: number
+
+		// Only valid for an API Management service deployed in multiple locations. This
+		// can be used to disable the gateway in this additional location.
+		gateway_disabled?: bool
+
+		// The URL of the Regional Gateway for the API Management Service in the specified region.
 		gateway_regional_url?: string
 		location!:             string
+
+		// The Private IP addresses of the API Management Service. Available only when
+		// the API Manager instance is using Virtual Network mode.
 		private_ip_addresses?: [...string]
+
+		// ID of a standard SKU IPv4 Public IP.
 		public_ip_address_id?: string
+
+		// Public Static Load Balanced IP addresses of the API Management service in the
+		// additional location. Available only for Basic, Standard and Premium SKU.
 		public_ip_addresses?: [...string]
-		zones?: [...string]
+		zones?:               [...string]
 	})
 
 	#certificate: close({
+		// The password for the certificate.
 		certificate_password?: string
-		encoded_certificate!:  string
-		expiry?:               string
-		store_name!:           string
-		subject?:              string
-		thumbprint?:           string
+
+		// The Base64 Encoded PFX or Base64 Encoded X.509 Certificate.
+		encoded_certificate!: string
+
+		// The expiration date of the certificate in RFC3339 format: `2000-01-02T03:04:05Z`.
+		expiry?: string
+
+		// The name of the Certificate Store where this certificate should be stored.
+		store_name!: string
+
+		// The subject of the certificate.
+		subject?: string
+
+		// The thumbprint of the certificate.
+		thumbprint?: string
 	})
 
 	#delegation: close({
-		subscriptions_enabled?:     bool
-		url?:                       string
+		// Should subscription requests be delegated to an external URL?
+		subscriptions_enabled?: bool
+
+		// The delegation URL.
+		url?: string
+
+		// Should user registration requests be delegated to an external URL?
 		user_registration_enabled?: bool
-		validation_key?:            string
+
+		// A base64-encoded validation key to validate, that a request is coming from Azure API Management.
+		validation_key?: string
 	})
 
 	#hostname_configuration: close({
-		developer_portal?: matchN(1, [_#defs."/$defs/hostname_configuration/$defs/developer_portal", [..._#defs."/$defs/hostname_configuration/$defs/developer_portal"]])
-		management?: matchN(1, [_#defs."/$defs/hostname_configuration/$defs/management", [..._#defs."/$defs/hostname_configuration/$defs/management"]])
-		portal?: matchN(1, [_#defs."/$defs/hostname_configuration/$defs/portal", [..._#defs."/$defs/hostname_configuration/$defs/portal"]])
-		proxy?: matchN(1, [_#defs."/$defs/hostname_configuration/$defs/proxy", [..._#defs."/$defs/hostname_configuration/$defs/proxy"]])
-		scm?: matchN(1, [_#defs."/$defs/hostname_configuration/$defs/scm", [..._#defs."/$defs/hostname_configuration/$defs/scm"]])
+		developer_portal?: matchN(1, [
+			_#defs."/$defs/hostname_configuration/$defs/developer_portal",
+			[..._#defs."/$defs/hostname_configuration/$defs/developer_portal"],
+		])
+		management?: matchN(1, [
+			_#defs."/$defs/hostname_configuration/$defs/management",
+			[..._#defs."/$defs/hostname_configuration/$defs/management"],
+		])
+		portal?: matchN(1, [
+			_#defs."/$defs/hostname_configuration/$defs/portal",
+			[..._#defs."/$defs/hostname_configuration/$defs/portal"],
+		])
+		proxy?: matchN(1, [
+			_#defs."/$defs/hostname_configuration/$defs/proxy",
+			[..._#defs."/$defs/hostname_configuration/$defs/proxy"],
+		])
+		scm?: matchN(1, [
+			_#defs."/$defs/hostname_configuration/$defs/scm",
+			[..._#defs."/$defs/hostname_configuration/$defs/scm"],
+		])
 	})
 
 	#identity: close({
@@ -88,43 +184,91 @@ azurerm_api_management: {
 	})
 
 	#protocols: close({
+		// Should HTTP/2 be supported by the API Management Service?
 		http2_enabled?: bool
 	})
 
 	#security: close({
-		backend_ssl30_enabled?:                               bool
-		backend_tls10_enabled?:                               bool
-		backend_tls11_enabled?:                               bool
-		frontend_ssl30_enabled?:                              bool
-		frontend_tls10_enabled?:                              bool
-		frontend_tls11_enabled?:                              bool
+		// Should SSL 3.0 be enabled on the backend of the gateway?
+		backend_ssl30_enabled?: bool
+
+		// Should TLS 1.0 be enabled on the backend of the gateway?
+		backend_tls10_enabled?: bool
+
+		// Should TLS 1.1 be enabled on the backend of the gateway?
+		backend_tls11_enabled?: bool
+
+		// Should SSL 3.0 be enabled on the frontend of the gateway?
+		frontend_ssl30_enabled?: bool
+
+		// Should TLS 1.0 be enabled on the frontend of the gateway?
+		frontend_tls10_enabled?: bool
+
+		// Should TLS 1.1 be enabled on the frontend of the gateway?
+		frontend_tls11_enabled?: bool
+
+		// Should the `TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA` cipher be enabled?
 		tls_ecdhe_ecdsa_with_aes128_cbc_sha_ciphers_enabled?: bool
+
+		// Should the `TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA` cipher be enabled?
 		tls_ecdhe_ecdsa_with_aes256_cbc_sha_ciphers_enabled?: bool
-		tls_ecdhe_rsa_with_aes128_cbc_sha_ciphers_enabled?:   bool
-		tls_ecdhe_rsa_with_aes256_cbc_sha_ciphers_enabled?:   bool
-		tls_rsa_with_aes128_cbc_sha256_ciphers_enabled?:      bool
-		tls_rsa_with_aes128_cbc_sha_ciphers_enabled?:         bool
-		tls_rsa_with_aes128_gcm_sha256_ciphers_enabled?:      bool
-		tls_rsa_with_aes256_cbc_sha256_ciphers_enabled?:      bool
-		tls_rsa_with_aes256_cbc_sha_ciphers_enabled?:         bool
-		tls_rsa_with_aes256_gcm_sha384_ciphers_enabled?:      bool
-		triple_des_ciphers_enabled?:                          bool
+
+		// Should the `TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA` cipher be enabled?
+		tls_ecdhe_rsa_with_aes128_cbc_sha_ciphers_enabled?: bool
+
+		// Should the `TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA` cipher be enabled?
+		tls_ecdhe_rsa_with_aes256_cbc_sha_ciphers_enabled?: bool
+
+		// Should the `TLS_RSA_WITH_AES_128_CBC_SHA256` cipher be enabled?
+		tls_rsa_with_aes128_cbc_sha256_ciphers_enabled?: bool
+
+		// Should the `TLS_RSA_WITH_AES_128_CBC_SHA` cipher be enabled?
+		tls_rsa_with_aes128_cbc_sha_ciphers_enabled?: bool
+
+		// Should the `TLS_RSA_WITH_AES_128_GCM_SHA256` cipher be enabled?
+		tls_rsa_with_aes128_gcm_sha256_ciphers_enabled?: bool
+
+		// Should the `TLS_RSA_WITH_AES_256_CBC_SHA256` cipher be enabled?
+		tls_rsa_with_aes256_cbc_sha256_ciphers_enabled?: bool
+
+		// Should the `TLS_RSA_WITH_AES_256_CBC_SHA` cipher be enabled?
+		tls_rsa_with_aes256_cbc_sha_ciphers_enabled?: bool
+
+		// Should the `TLS_RSA_WITH_AES_256_GCM_SHA384` cipher be enabled?
+		tls_rsa_with_aes256_gcm_sha384_ciphers_enabled?: bool
+
+		// Should the `TLS_RSA_WITH_3DES_EDE_CBC_SHA` cipher be enabled for alL TLS
+		// versions (1.0, 1.1 and 1.2)?
+		triple_des_ciphers_enabled?: bool
 	})
 
 	#sign_in: close({
+		// Should anonymous users be redirected to the sign in page?
 		enabled!: bool
 	})
 
 	#sign_up: close({
-		terms_of_service!: matchN(1, [_#defs."/$defs/sign_up/$defs/terms_of_service", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/sign_up/$defs/terms_of_service"]])
+		terms_of_service!: matchN(1, [
+			_#defs."/$defs/sign_up/$defs/terms_of_service",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/sign_up/$defs/terms_of_service"],
+		])
+
+		// Can users sign up on the development portal?
 		enabled!: bool
 	})
 
 	#tenant_access: close({
-		enabled!:       bool
-		primary_key?:   string
+		// Should the access to the management API be enabled?
+		enabled!: bool
+
+		// Primary access key for the tenant access information contract.
+		primary_key?: string
+
+		// Secondary access key for the tenant access information contract.
 		secondary_key?: string
-		tenant_id?:     string
+
+		// The identifier for the tenant access information contract.
+		tenant_id?: string
 	})
 
 	#timeouts: close({
@@ -135,87 +279,179 @@ azurerm_api_management: {
 	})
 
 	#virtual_network_configuration: close({
+		// The ID of the subnet that will be used for the API Management.
 		subnet_id!: string
 	})
 
 	_#defs: "/$defs/additional_location/$defs/virtual_network_configuration": close({
+		// The ID of the subnet that will be used for the API Management.
 		subnet_id!: string
 	})
 
 	_#defs: "/$defs/hostname_configuration/$defs/developer_portal": close({
-		certificate?:                     string
-		certificate_password?:            string
-		certificate_source?:              string
-		certificate_status?:              string
-		expiry?:                          string
-		host_name!:                       string
-		key_vault_certificate_id?:        string
-		negotiate_client_certificate?:    bool
+		// The Base64-encoded certificate.
+		certificate?: string
+
+		// The password associated with the certificate provided above.
+		certificate_password?: string
+
+		// The source of the certificate.
+		certificate_source?: string
+
+		// The status of the certificate.
+		certificate_status?: string
+		expiry?:             string
+
+		// The host name to use.
+		host_name!: string
+
+		// The ID of the Key Vault Secret containing the SSL Certificate, which must be
+		// of the type `application/x-pkcs12`.
+		key_vault_certificate_id?: string
+
+		// Should Client Certificate Negotiation be enabled for this Hostname?
+		negotiate_client_certificate?: bool
+
+		// The Managed Service Identity Client ID, which has `GET` access to the Key
+		// Vault containing the SSL certificate.
 		ssl_keyvault_identity_client_id?: string
 		subject?:                         string
 		thumbprint?:                      string
 	})
 
 	_#defs: "/$defs/hostname_configuration/$defs/management": close({
-		certificate?:                     string
-		certificate_password?:            string
-		certificate_source?:              string
-		certificate_status?:              string
-		expiry?:                          string
-		host_name!:                       string
-		key_vault_certificate_id?:        string
-		negotiate_client_certificate?:    bool
+		// The Base64-encoded certificate.
+		certificate?: string
+
+		// The password associated with the certificate provided above.
+		certificate_password?: string
+
+		// The source of the certificate.
+		certificate_source?: string
+
+		// The status of the certificate.
+		certificate_status?: string
+		expiry?:             string
+
+		// The host name to use.
+		host_name!: string
+
+		// The ID of the Key Vault Secret containing the SSL Certificate, which must be
+		// of the type `application/x-pkcs12`.
+		key_vault_certificate_id?: string
+
+		// Should Client Certificate Negotiation be enabled for this Hostname?
+		negotiate_client_certificate?: bool
+
+		// The Managed Service Identity Client ID, which has `GET` access to the Key
+		// Vault containing the SSL certificate.
 		ssl_keyvault_identity_client_id?: string
 		subject?:                         string
 		thumbprint?:                      string
 	})
 
 	_#defs: "/$defs/hostname_configuration/$defs/portal": close({
-		certificate?:                     string
-		certificate_password?:            string
-		certificate_source?:              string
-		certificate_status?:              string
-		expiry?:                          string
-		host_name!:                       string
-		key_vault_certificate_id?:        string
-		negotiate_client_certificate?:    bool
+		// The Base64-encoded certificate.
+		certificate?: string
+
+		// The password associated with the certificate provided above.
+		certificate_password?: string
+
+		// The source of the certificate.
+		certificate_source?: string
+
+		// The status of the certificate.
+		certificate_status?: string
+		expiry?:             string
+
+		// The host name to use.
+		host_name!: string
+
+		// The ID of the Key Vault Secret containing the SSL Certificate, which must be
+		// of the type `application/x-pkcs12`.
+		key_vault_certificate_id?: string
+
+		// Should Client Certificate Negotiation be enabled for this Hostname?
+		negotiate_client_certificate?: bool
+
+		// The Managed Service Identity Client ID, which has `GET` access to the Key
+		// Vault containing the SSL certificate.
 		ssl_keyvault_identity_client_id?: string
 		subject?:                         string
 		thumbprint?:                      string
 	})
 
 	_#defs: "/$defs/hostname_configuration/$defs/proxy": close({
-		certificate?:                     string
-		certificate_password?:            string
-		certificate_source?:              string
-		certificate_status?:              string
-		default_ssl_binding?:             bool
-		expiry?:                          string
-		host_name!:                       string
-		key_vault_certificate_id?:        string
-		negotiate_client_certificate?:    bool
+		// The Base64-encoded certificate.
+		certificate?: string
+
+		// The password associated with the certificate provided above.
+		certificate_password?: string
+
+		// The source of the certificate.
+		certificate_source?: string
+
+		// The status of the certificate.
+		certificate_status?:  string
+		default_ssl_binding?: bool
+		expiry?:              string
+
+		// The host name to use.
+		host_name!: string
+
+		// The ID of the Key Vault Secret containing the SSL Certificate, which must be
+		// of the type `application/x-pkcs12`.
+		key_vault_certificate_id?: string
+
+		// Should Client Certificate Negotiation be enabled for this Hostname?
+		negotiate_client_certificate?: bool
+
+		// The Managed Service Identity Client ID, which has `GET` access to the Key
+		// Vault containing the SSL certificate.
 		ssl_keyvault_identity_client_id?: string
 		subject?:                         string
 		thumbprint?:                      string
 	})
 
 	_#defs: "/$defs/hostname_configuration/$defs/scm": close({
-		certificate?:                     string
-		certificate_password?:            string
-		certificate_source?:              string
-		certificate_status?:              string
-		expiry?:                          string
-		host_name!:                       string
-		key_vault_certificate_id?:        string
-		negotiate_client_certificate?:    bool
+		// The Base64-encoded certificate.
+		certificate?: string
+
+		// The password associated with the certificate provided above.
+		certificate_password?: string
+
+		// The source of the certificate.
+		certificate_source?: string
+
+		// The status of the certificate.
+		certificate_status?: string
+		expiry?:             string
+
+		// The host name to use.
+		host_name!: string
+
+		// The ID of the Key Vault Secret containing the SSL Certificate, which must be
+		// of the type `application/x-pkcs12`.
+		key_vault_certificate_id?: string
+
+		// Should Client Certificate Negotiation be enabled for this Hostname?
+		negotiate_client_certificate?: bool
+
+		// The Managed Service Identity Client ID, which has `GET` access to the Key
+		// Vault containing the SSL certificate.
 		ssl_keyvault_identity_client_id?: string
 		subject?:                         string
 		thumbprint?:                      string
 	})
 
 	_#defs: "/$defs/sign_up/$defs/terms_of_service": close({
+		// Should the user be asked for consent during sign up?
 		consent_required!: bool
-		enabled!:          bool
-		text?:             string
+
+		// Should Terms of Service be displayed during sign up?
+		enabled!: bool
+
+		// The Terms of Service which users are required to agree to in order to sign up.
+		text?: string
 	})
 }

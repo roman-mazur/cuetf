@@ -14,7 +14,5 @@ azurerm_automation_variable_bool: {
 		value?:                   bool
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

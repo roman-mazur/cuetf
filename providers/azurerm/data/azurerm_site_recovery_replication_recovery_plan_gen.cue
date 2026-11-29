@@ -16,9 +16,9 @@ azurerm_site_recovery_replication_recovery_plan: {
 		name!:                      string
 		recovery_group?: [...close({
 			post_action?: [...[...close({
-				fabric_location?: string
-				fail_over_directions?: [...string]
-				fail_over_types?: [...string]
+				fabric_location?:           string
+				fail_over_directions?:      [...string]
+				fail_over_types?:           [...string]
 				manual_action_instruction?: string
 				name?:                      string
 				runbook_id?:                string
@@ -26,9 +26,9 @@ azurerm_site_recovery_replication_recovery_plan: {
 				type?:                      string
 			})]]
 			pre_action?: [...[...close({
-				fabric_location?: string
-				fail_over_directions?: [...string]
-				fail_over_types?: [...string]
+				fabric_location?:           string
+				fail_over_directions?:      [...string]
+				fail_over_types?:           [...string]
 				manual_action_instruction?: string
 				name?:                      string
 				runbook_id?:                string
@@ -36,14 +36,12 @@ azurerm_site_recovery_replication_recovery_plan: {
 				type?:                      string
 			})]]
 			replicated_protected_items?: [...string]
-			type?: string
+			type?:                       string
 		})]
 		recovery_vault_id!:         string
 		source_recovery_fabric_id?: string
 		target_recovery_fabric_id?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

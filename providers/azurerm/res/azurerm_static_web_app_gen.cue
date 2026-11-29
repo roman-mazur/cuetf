@@ -7,9 +7,9 @@ azurerm_static_web_app: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_static_web_app")
 	close({
 		basic_auth?: matchN(1, [#basic_auth, list.MaxItems(1) & [...#basic_auth]])
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
-		timeouts?: #timeouts
-		api_key?:  string
+		identity?:   matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		timeouts?:   #timeouts
+		api_key?:    string
 		app_settings?: [string]: string
 		configuration_file_changes_enabled?: bool
 		default_host_name?:                  string

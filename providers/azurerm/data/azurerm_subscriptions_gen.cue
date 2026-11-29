@@ -21,7 +21,5 @@ azurerm_subscriptions: {
 		})]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

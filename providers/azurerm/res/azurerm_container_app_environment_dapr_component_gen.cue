@@ -5,7 +5,7 @@ azurerm_container_app_environment_dapr_component: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_container_app_environment_dapr_component")
 	close({
 		metadata?: matchN(1, [#metadata, [...#metadata]])
-		secret?: matchN(1, [#secret, [...#secret]])
+		secret?:   matchN(1, [#secret, [...#secret]])
 		timeouts?: #timeouts
 
 		// The Dapr Component Type. For example `state.azure.blobstorage`.
@@ -15,11 +15,10 @@ azurerm_container_app_environment_dapr_component: {
 		container_app_environment_id!: string
 		id?:                           string
 
-		// Should the Dapr sidecar to continue initialisation if the component fails to
-		// load. Defaults to `false`
+		// Should the Dapr sidecar to continue initialisation if the component fails to load?
 		ignore_errors?: bool
 
-		// The component initialisation timeout in ISO8601 format. e.g. `5s`, `2h`, `1m`. Defaults to `5s`.
+		// The component initialisation timeout in ISO8601 format. e.g. `5s`, `2h`, `1m`.
 		init_timeout?: string
 
 		// The name for this Dapr Component.
@@ -45,7 +44,7 @@ azurerm_container_app_environment_dapr_component: {
 	})
 
 	#secret: close({
-		// The identity to use for accessing key vault reference.
+		// The identity to use for accessing Key Vault reference.
 		identity?: string
 
 		// The Key Vault Secret ID. Could be either one of `id` or `versionless_id`.

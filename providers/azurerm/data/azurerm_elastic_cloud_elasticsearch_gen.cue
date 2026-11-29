@@ -4,7 +4,7 @@ azurerm_elastic_cloud_elasticsearch: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/azurerm_elastic_cloud_elasticsearch")
 	close({
-		logs?: matchN(1, [#logs, [...#logs]])
+		logs?:                          matchN(1, [#logs, [...#logs]])
 		timeouts?:                      #timeouts
 		elastic_cloud_deployment_id?:   string
 		elastic_cloud_email_address?:   string
@@ -33,7 +33,5 @@ azurerm_elastic_cloud_elasticsearch: {
 		send_subscription_logs?: bool
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

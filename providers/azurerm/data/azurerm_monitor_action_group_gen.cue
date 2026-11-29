@@ -83,7 +83,5 @@ azurerm_monitor_action_group: {
 		})]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

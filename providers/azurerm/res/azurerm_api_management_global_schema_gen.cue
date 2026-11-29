@@ -6,12 +6,20 @@ azurerm_api_management_global_schema: {
 	close({
 		timeouts?:            #timeouts
 		api_management_name!: string
-		description?:         string
-		id?:                  string
-		resource_group_name!: string
-		schema_id!:           string
+
+		// The description of the schema.
+		description?: string
+
+		// A unique identifier for this Schema.
+		schema_id!: string
+		id?:        string
+
+		// The content type of the Schema.
 		type!:                string
-		value!:               string
+		resource_group_name!: string
+
+		// The string defining the document representing the Schema.
+		value!: string
 	})
 
 	#timeouts: close({

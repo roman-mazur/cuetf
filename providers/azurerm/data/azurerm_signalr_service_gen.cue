@@ -7,9 +7,7 @@ azurerm_signalr_service: {
 		timeouts?:                  #timeouts
 		aad_auth_enabled?:          bool
 		connectivity_logs_enabled?: bool
-		cors?: [...close({
-			allowed_origins?: [...string]
-		})]
+		cors?:                      [...close({allowed_origins?: [...string]})]
 		hostname?:                  string
 		http_request_logs_enabled?: bool
 		id?:                        string
@@ -47,15 +45,13 @@ azurerm_signalr_service: {
 		tags?: [string]: string
 		tls_client_cert_enabled?: bool
 		upstream_endpoint?: [...close({
-			category_pattern?: [...string]
-			event_pattern?: [...string]
-			hub_pattern?: [...string]
+			category_pattern?:          [...string]
+			event_pattern?:             [...string]
+			hub_pattern?:               [...string]
 			url_template?:              string
 			user_assigned_identity_id?: string
 		})]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

@@ -6,8 +6,8 @@ azurerm_container_app_environment: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_container_app_environment")
 	close({
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
-		timeouts?: #timeouts
+		identity?:         matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		timeouts?:         #timeouts
 		workload_profile?: matchN(1, [#workload_profile, [...#workload_profile]])
 
 		// The ID of the Custom Domain Verification for this Container App Environment.
@@ -17,7 +17,7 @@ azurerm_container_app_environment: {
 		// Service communication telemetry.
 		dapr_application_insights_connection_string?: string
 
-		// The default publicly resolvable name of this Container App Environment
+		// The default publicly resolvable name of this Container App Environment.
 		default_domain?: string
 
 		// The network addressing in which the Container Apps in this Container App
@@ -25,10 +25,10 @@ azurerm_container_app_environment: {
 		docker_bridge_cidr?: string
 		id?:                 string
 
-		// Name of the platform-managed resource group created for the Managed
+		// Name of the platform-managed Resource Group created for the Managed
 		// Environment to host infrastructure resources. **Note:** Only valid if a
 		// `workload_profile` is specified. If `infrastructure_subnet_id` is specified,
-		// this resource group will be created in the same subscription as
+		// this Resource Group will be created in the same subscription as
 		// `infrastructure_subnet_id`.
 		infrastructure_resource_group_name?: string
 
@@ -37,23 +37,22 @@ azurerm_container_app_environment: {
 		infrastructure_subnet_id?: string
 
 		// Should the Container Environment operate in Internal Load Balancing Mode?
-		// Defaults to `false`. **Note:** can only be set to `true` if
-		// `infrastructure_subnet_id` is specified.
+		// **Note:** can only be set to `true` if `infrastructure_subnet_id` is
+		// specified.
 		internal_load_balancer_enabled?: bool
 
 		// The ID for the Log Analytics Workspace to link this Container Apps Managed Environment to.
 		log_analytics_workspace_id?: string
 		location!:                   string
 
-		// The destination for the application logs. Possible values include
-		// `log-analytics` and `azure-monitor`. Omitting this value will result in logs
-		// being streamed only.
+		// The destination for the application logs. Omitting this value will result in
+		// logs being streamed only.
 		logs_destination?: string
 
-		// Should mutual transport layer security (mTLS) be enabled? Defaults to
-		// `false`. **Note:** This feature is in public preview. Enabling mTLS for your
-		// applications may increase response latency and reduce maximum throughput in
-		// high-load scenarios.
+		// Should mutual transport layer security (mTLS) be enabled? **Note:** This
+		// feature is in public preview. Enabling mTLS for your applications may
+		// increase response latency and reduce maximum throughput in high-load
+		// scenarios.
 		mutual_tls_enabled?: bool
 
 		// The name of the Container Apps Managed Environment.

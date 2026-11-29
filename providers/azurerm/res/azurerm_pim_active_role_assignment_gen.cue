@@ -7,38 +7,41 @@ azurerm_pim_active_role_assignment: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_pim_active_role_assignment")
 	close({
 		schedule?: matchN(1, [#schedule, list.MaxItems(1) & [...#schedule]])
-		ticket?: matchN(1, [#ticket, list.MaxItems(1) & [...#ticket]])
+		ticket?:   matchN(1, [#ticket, list.MaxItems(1) & [...#ticket]])
 		timeouts?: #timeouts
 		id?:       string
 
-		// The justification for this role assignment
+		// The justification for this Role Assignment.
 		justification?: string
 
-		// Object ID of the principal for this role assignment
+		// Object ID of the principal for this Role Assignment.
 		principal_id!: string
 
-		// Type of principal to which the role will be assigned
+		// Type of principal to which the role will be assigned.
 		principal_type?: string
 
-		// Role definition ID for this role assignment
+		// Role Definition ID for this Role Assignment.
 		role_definition_id!: string
 
-		// Scope for this role assignment, should be a valid resource ID
+		// Scope for this Role Assignment, should be a valid resource ID.
 		scope!: string
 	})
 
 	#schedule: close({
-		expiration?: matchN(1, [_#defs."/$defs/schedule/$defs/expiration", list.MaxItems(1) & [..._#defs."/$defs/schedule/$defs/expiration"]])
+		expiration?: matchN(1, [
+			_#defs."/$defs/schedule/$defs/expiration",
+			list.MaxItems(1) & [..._#defs."/$defs/schedule/$defs/expiration"],
+		])
 
-		// The start date/time of the role assignment
+		// The start date/time of the Role Assignment.
 		start_date_time?: string
 	})
 
 	#ticket: close({
-		// User-supplied ticket number to be included with the request
+		// User-supplied ticket number to be included with the request.
 		number?: string
 
-		// User-supplied ticket system name to be included with the request
+		// User-supplied ticket system name to be included with the request.
 		system?: string
 	})
 
@@ -49,13 +52,13 @@ azurerm_pim_active_role_assignment: {
 	})
 
 	_#defs: "/$defs/schedule/$defs/expiration": close({
-		// The duration of the role assignment in days
+		// The duration of the Role Assignment in days.
 		duration_days?: number
 
-		// The duration of the role assignment in hours
+		// The duration of the Role Assignment in hours.
 		duration_hours?: number
 
-		// The end date/time of the role assignment
+		// The end date/time of the Role Assignment.
 		end_date_time?: string
 	})
 }

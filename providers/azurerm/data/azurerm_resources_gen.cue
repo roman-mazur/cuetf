@@ -20,7 +20,5 @@ azurerm_resources: {
 		type?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

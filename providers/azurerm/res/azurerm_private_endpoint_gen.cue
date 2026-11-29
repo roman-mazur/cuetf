@@ -6,12 +6,15 @@ azurerm_private_endpoint: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_private_endpoint")
 	close({
-		ip_configuration?: matchN(1, [#ip_configuration, [...#ip_configuration]])
+		ip_configuration?:       matchN(1, [#ip_configuration, [...#ip_configuration]])
 		private_dns_zone_group?: matchN(1, [#private_dns_zone_group, list.MaxItems(1) & [...#private_dns_zone_group]])
-		private_service_connection!: matchN(1, [#private_service_connection, list.MaxItems(1) & [_, ...] & [...#private_service_connection]])
+		private_service_connection!: matchN(1, [
+			#private_service_connection,
+			list.MaxItems(1) & list.MinItems(1) & [...#private_service_connection],
+		])
 		timeouts?: #timeouts
 		custom_dns_configs?: [...close({
-			fqdn?: string
+			fqdn?:         string
 			ip_addresses?: [...string]
 		})]
 		custom_network_interface_name?: string
@@ -29,11 +32,11 @@ azurerm_private_endpoint: {
 			name?:                string
 			private_dns_zone_id?: string
 			record_sets?: [...close({
-				fqdn?: string
+				fqdn?:         string
 				ip_addresses?: [...string]
-				name?: string
-				ttl?:  number
-				type?: string
+				name?:         string
+				ttl?:          number
+				type?:         string
 			})]
 		})]
 		resource_group_name!: string
@@ -49,8 +52,8 @@ azurerm_private_endpoint: {
 	})
 
 	#private_dns_zone_group: close({
-		id?:   string
-		name!: string
+		id?:                   string
+		name!:                 string
 		private_dns_zone_ids!: [...string]
 	})
 
@@ -64,7 +67,7 @@ azurerm_private_endpoint: {
 		private_ip_address?:                string
 		request_message?:                   string
 		status?:                            string
-		subresource_names?: [...string]
+		subresource_names?:                 [...string]
 	})
 
 	#timeouts: close({

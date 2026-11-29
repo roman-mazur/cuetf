@@ -6,7 +6,7 @@ azurerm_virtual_hub_connection: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_virtual_hub_connection")
 	close({
-		routing?: matchN(1, [#routing, list.MaxItems(1) & [...#routing]])
+		routing?:                   matchN(1, [#routing, list.MaxItems(1) & [...#routing]])
 		timeouts?:                  #timeouts
 		id?:                        string
 		internet_security_enabled?: bool
@@ -16,8 +16,14 @@ azurerm_virtual_hub_connection: {
 	})
 
 	#routing: close({
-		propagated_route_table?: matchN(1, [_#defs."/$defs/routing/$defs/propagated_route_table", list.MaxItems(1) & [..._#defs."/$defs/routing/$defs/propagated_route_table"]])
-		static_vnet_route?: matchN(1, [_#defs."/$defs/routing/$defs/static_vnet_route", [..._#defs."/$defs/routing/$defs/static_vnet_route"]])
+		propagated_route_table?: matchN(1, [
+			_#defs."/$defs/routing/$defs/propagated_route_table",
+			list.MaxItems(1) & [..._#defs."/$defs/routing/$defs/propagated_route_table"],
+		])
+		static_vnet_route?: matchN(1, [
+			_#defs."/$defs/routing/$defs/static_vnet_route",
+			[..._#defs."/$defs/routing/$defs/static_vnet_route"],
+		])
 		associated_route_table_id?:                   string
 		inbound_route_map_id?:                        string
 		outbound_route_map_id?:                       string
@@ -33,12 +39,12 @@ azurerm_virtual_hub_connection: {
 	})
 
 	_#defs: "/$defs/routing/$defs/propagated_route_table": close({
-		labels?: [...string]
+		labels?:          [...string]
 		route_table_ids?: [...string]
 	})
 
 	_#defs: "/$defs/routing/$defs/static_vnet_route": close({
-		address_prefixes?: [...string]
+		address_prefixes?:    [...string]
 		name?:                string
 		next_hop_ip_address?: string
 	})

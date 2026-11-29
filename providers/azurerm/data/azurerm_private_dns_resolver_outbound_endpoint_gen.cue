@@ -13,7 +13,5 @@ azurerm_private_dns_resolver_outbound_endpoint: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

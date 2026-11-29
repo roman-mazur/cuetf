@@ -6,9 +6,13 @@ azurerm_api_management_product_group: {
 	close({
 		timeouts?:            #timeouts
 		api_management_name!: string
-		group_name!:          string
-		id?:                  string
+
+		// The Name of the API Management Group within the API Management Service.
+		group_name!: string
+
+		// The ID of the API Management Product within the API Management Service.
 		product_id!:          string
+		id?:                  string
 		resource_group_name!: string
 	})
 

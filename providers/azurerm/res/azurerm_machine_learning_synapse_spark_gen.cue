@@ -6,7 +6,7 @@ azurerm_machine_learning_synapse_spark: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_machine_learning_synapse_spark")
 	close({
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		identity?:                      matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
 		timeouts?:                      #timeouts
 		description?:                   string
 		id?:                            string

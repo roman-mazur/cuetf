@@ -12,7 +12,5 @@ azurerm_storage_encryption_scope: {
 		storage_account_id!: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

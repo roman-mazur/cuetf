@@ -8,8 +8,8 @@ azurerm_kubernetes_cluster_trusted_access_role_binding: {
 		id?:                    string
 		kubernetes_cluster_id!: string
 		name!:                  string
-		roles!: [...string]
-		source_resource_id!: string
+		roles!:                 [...string]
+		source_resource_id!:    string
 	})
 
 	#timeouts: close({

@@ -6,7 +6,7 @@ azurerm_mssql_job_step: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_mssql_job_step")
 	close({
-		output_target?: matchN(1, [#output_target, list.MaxItems(1) & [...#output_target]])
+		output_target?:                     matchN(1, [#output_target, list.MaxItems(1) & [...#output_target]])
 		timeouts?:                          #timeouts
 		id?:                                string
 		initial_retry_interval_seconds?:    number

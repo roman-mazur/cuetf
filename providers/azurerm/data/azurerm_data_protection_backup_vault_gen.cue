@@ -20,7 +20,5 @@ azurerm_data_protection_backup_vault: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

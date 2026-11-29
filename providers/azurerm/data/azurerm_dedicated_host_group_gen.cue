@@ -15,7 +15,5 @@ azurerm_dedicated_host_group: {
 		zones?: [...string]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

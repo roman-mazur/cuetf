@@ -24,10 +24,10 @@ azurerm_cdn_frontdoor_batch_rule_set: {
 				})]
 				route_configuration_override?: [...close({
 					caching?: [...close({
-						behaviour?:              string
-						compression_enabled?:    bool
-						duration?:               string
-						query_string_behaviour?: string
+						behaviour?:               string
+						compression_enabled?:     bool
+						duration?:                string
+						query_string_behaviour?:  string
 						query_string_parameters?: [...string]
 					})]
 					origin_group?: [...close({
@@ -53,92 +53,92 @@ azurerm_cdn_frontdoor_batch_rule_set: {
 			conditions?: [...close({
 				client_port?: [...close({
 					operator?: string
-					values?: [...string]
+					values?:   [...string]
 				})]
 				device_type?: [...close({
 					operator?: string
-					values?: [...string]
+					values?:   [...string]
 				})]
 				host_name?: [...close({
-					operator?: string
+					operator?:   string
 					transforms?: [...string]
-					values?: [...string]
+					values?:     [...string]
 				})]
 				http_version?: [...close({
 					operator?: string
-					values?: [...string]
+					values?:   [...string]
 				})]
 				post_argument?: [...close({
-					name?:     string
-					operator?: string
+					name?:       string
+					operator?:   string
 					transforms?: [...string]
-					values?: [...string]
+					values?:     [...string]
 				})]
 				query_string?: [...close({
-					operator?: string
+					operator?:   string
 					transforms?: [...string]
-					values?: [...string]
+					values?:     [...string]
 				})]
 				remote_address?: [...close({
 					operator?: string
-					values?: [...string]
+					values?:   [...string]
 				})]
 				request_body?: [...close({
-					operator?: string
+					operator?:   string
 					transforms?: [...string]
-					values?: [...string]
+					values?:     [...string]
 				})]
 				request_cookies?: [...close({
-					name?:     string
-					operator?: string
+					name?:       string
+					operator?:   string
 					transforms?: [...string]
-					values?: [...string]
+					values?:     [...string]
 				})]
 				request_file_extension?: [...close({
-					operator?: string
+					operator?:   string
 					transforms?: [...string]
-					values?: [...string]
+					values?:     [...string]
 				})]
 				request_filename?: [...close({
-					operator?: string
+					operator?:   string
 					transforms?: [...string]
-					values?: [...string]
+					values?:     [...string]
 				})]
 				request_header?: [...close({
-					name?:     string
-					operator?: string
+					name?:       string
+					operator?:   string
 					transforms?: [...string]
-					values?: [...string]
+					values?:     [...string]
 				})]
 				request_method?: [...close({
 					operator?: string
-					values?: [...string]
+					values?:   [...string]
 				})]
 				request_path?: [...close({
-					operator?: string
+					operator?:   string
 					transforms?: [...string]
-					values?: [...string]
+					values?:     [...string]
 				})]
 				request_scheme?: [...close({
 					operator?: string
-					values?: [...string]
+					values?:   [...string]
 				})]
 				request_url?: [...close({
-					operator?: string
+					operator?:   string
 					transforms?: [...string]
-					values?: [...string]
+					values?:     [...string]
 				})]
 				server_port?: [...close({
 					operator?: string
-					values?: [...string]
+					values?:   [...string]
 				})]
 				socket_address?: [...close({
 					operator?: string
-					values?: [...string]
+					values?:   [...string]
 				})]
 				ssl_protocol?: [...close({
 					operator?: string
-					values?: [...string]
+					values?:   [...string]
 				})]
 			})]
 			name?:  string
@@ -146,7 +146,5 @@ azurerm_cdn_frontdoor_batch_rule_set: {
 		})]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

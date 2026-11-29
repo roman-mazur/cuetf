@@ -6,7 +6,7 @@ azurerm_data_factory_linked_service_azure_table_storage: {
 	close({
 		timeouts?: #timeouts
 		additional_properties?: [string]: string
-		annotations?: [...string]
+		annotations?:              [...string]
 		connection_string!:        string
 		data_factory_id!:          string
 		description?:              string

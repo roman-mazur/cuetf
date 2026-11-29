@@ -20,7 +20,5 @@ azurerm_arc_resource_bridge_appliance: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

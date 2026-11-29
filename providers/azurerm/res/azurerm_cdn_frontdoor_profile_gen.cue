@@ -6,8 +6,8 @@ azurerm_cdn_frontdoor_profile: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_cdn_frontdoor_profile")
 	close({
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
-		log_scrubbing_rule?: matchN(1, [#log_scrubbing_rule, list.MaxItems(3) & [...#log_scrubbing_rule]])
+		identity?:                 matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		log_scrubbing_rule?:       matchN(1, [#log_scrubbing_rule, list.MaxItems(3) & [...#log_scrubbing_rule]])
 		timeouts?:                 #timeouts
 		id?:                       string
 		name!:                     string
@@ -25,9 +25,7 @@ azurerm_cdn_frontdoor_profile: {
 		type!:         string
 	})
 
-	#log_scrubbing_rule: close({
-		match_variable!: string
-	})
+	#log_scrubbing_rule: close({match_variable!: string})
 
 	#timeouts: close({
 		create?: string

@@ -6,8 +6,11 @@ azurerm_mssql_elasticpool: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_mssql_elasticpool")
 	close({
-		per_database_settings!: matchN(1, [#per_database_settings, list.MaxItems(1) & [_, ...] & [...#per_database_settings]])
-		sku!: matchN(1, [#sku, list.MaxItems(1) & [_, ...] & [...#sku]])
+		per_database_settings!: matchN(1, [
+			#per_database_settings,
+			list.MaxItems(1) & list.MinItems(1) & [...#per_database_settings],
+		])
+		sku!:                             matchN(1, [#sku, list.MaxItems(1) & list.MinItems(1) & [...#sku]])
 		timeouts?:                        #timeouts
 		enclave_type?:                    string
 		high_availability_replica_count?: number

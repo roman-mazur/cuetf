@@ -6,12 +6,12 @@ azurerm_healthcare_dicom_service: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_healthcare_dicom_service")
 	close({
-		cors?: matchN(1, [#cors, list.MaxItems(1) & [...#cors]])
+		cors?:     matchN(1, [#cors, list.MaxItems(1) & [...#cors]])
 		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
-		storage?: matchN(1, [#storage, list.MaxItems(1) & [...#storage]])
+		storage?:  matchN(1, [#storage, list.MaxItems(1) & [...#storage]])
 		timeouts?: #timeouts
 		authentication?: [...close({
-			audience?: [...string]
+			audience?:  [...string]
 			authority?: string
 		})]
 		data_partitions_enabled?: bool
@@ -30,10 +30,10 @@ azurerm_healthcare_dicom_service: {
 	})
 
 	#cors: close({
-		allow_credentials?: bool
-		allowed_headers?: [...string]
-		allowed_methods?: [...string]
-		allowed_origins?: [...string]
+		allow_credentials?:  bool
+		allowed_headers?:    [...string]
+		allowed_methods?:    [...string]
+		allowed_origins?:    [...string]
 		max_age_in_seconds?: number
 	})
 

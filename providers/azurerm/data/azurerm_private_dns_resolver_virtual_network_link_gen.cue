@@ -12,7 +12,5 @@ azurerm_private_dns_resolver_virtual_network_link: {
 		virtual_network_id?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

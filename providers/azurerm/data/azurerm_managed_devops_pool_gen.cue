@@ -8,13 +8,13 @@ azurerm_managed_devops_pool: {
 		azure_devops_organization?: [...close({
 			organization?: [...close({
 				parallelism?: number
-				projects?: [...string]
-				url?: string
+				projects?:    [...string]
+				url?:         string
 			})]
 			permission?: [...close({
 				administrator_account?: [...close({
 					groups?: [...string]
-					users?: [...string]
+					users?:  [...string]
 				})]
 				kind?: string
 			})]
@@ -23,17 +23,15 @@ azurerm_managed_devops_pool: {
 		id?:                    string
 		identity?: [...close({
 			identity_ids?: [...string]
-			type?: string
+			type?:         string
 		})]
 		location?:            string
 		maximum_concurrency?: number
 		name!:                string
 		resource_group_name!: string
 		stateful_agent?: [...close({
-			automatic_resource_prediction?: [...close({
-				prediction_preference?: string
-			})]
-			grace_period_time_span?: string
+			automatic_resource_prediction?: [...close({prediction_preference?: string})]
+			grace_period_time_span?:        string
 			manual_resource_prediction?: [...close({
 				all_week_schedule?: number
 				friday_schedule?: [...close({
@@ -69,9 +67,7 @@ azurerm_managed_devops_pool: {
 			maximum_agent_lifetime?: string
 		})]
 		stateless_agent?: [...close({
-			automatic_resource_prediction?: [...close({
-				prediction_preference?: string
-			})]
+			automatic_resource_prediction?: [...close({prediction_preference?: string})]
 			manual_resource_prediction?: [...close({
 				all_week_schedule?: number
 				friday_schedule?: [...close({
@@ -108,7 +104,7 @@ azurerm_managed_devops_pool: {
 		tags?: [string]: string
 		virtual_machine_scale_set_fabric?: [...close({
 			image?: [...close({
-				aliases?: [...string]
+				aliases?:               [...string]
 				buffer?:                string
 				id?:                    string
 				well_known_image_name?: string
@@ -120,7 +116,7 @@ azurerm_managed_devops_pool: {
 					certificate_store_location?: string
 					certificate_store_name?:     string
 					key_export_enabled?:         bool
-					key_vault_certificate_ids?: [...string]
+					key_vault_certificate_ids?:  [...string]
 				})]
 			})]
 			sku_name?: string
@@ -135,7 +131,5 @@ azurerm_managed_devops_pool: {
 		work_folder?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

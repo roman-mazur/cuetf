@@ -20,7 +20,5 @@ azurerm_palo_alto_local_rulestack: {
 		vulnerability_profile?:        string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

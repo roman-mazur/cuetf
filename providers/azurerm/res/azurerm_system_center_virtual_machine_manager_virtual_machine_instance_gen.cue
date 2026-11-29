@@ -6,11 +6,11 @@ azurerm_system_center_virtual_machine_manager_virtual_machine_instance: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_system_center_virtual_machine_manager_virtual_machine_instance")
 	close({
-		hardware?: matchN(1, [#hardware, list.MaxItems(1) & [...#hardware]])
-		infrastructure!: matchN(1, [#infrastructure, list.MaxItems(1) & [_, ...] & [...#infrastructure]])
-		network_interface?: matchN(1, [#network_interface, [...#network_interface]])
-		operating_system?: matchN(1, [#operating_system, list.MaxItems(1) & [...#operating_system]])
-		storage_disk?: matchN(1, [#storage_disk, [...#storage_disk]])
+		hardware?:           matchN(1, [#hardware, list.MaxItems(1) & [...#hardware]])
+		infrastructure!:     matchN(1, [#infrastructure, list.MaxItems(1) & list.MinItems(1) & [...#infrastructure]])
+		network_interface?:  matchN(1, [#network_interface, [...#network_interface]])
+		operating_system?:   matchN(1, [#operating_system, list.MaxItems(1) & [...#operating_system]])
+		storage_disk?:       matchN(1, [#storage_disk, [...#storage_disk]])
 		timeouts?:           #timeouts
 		custom_location_id!: string
 		id?:                 string

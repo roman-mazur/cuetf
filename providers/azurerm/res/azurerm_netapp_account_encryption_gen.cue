@@ -6,14 +6,14 @@ azurerm_netapp_account_encryption: {
 	close({
 		timeouts?: #timeouts
 
-		// The full resource ID of the cross-tenant key vault. Required when using
+		// The full resource ID of the cross-tenant Key Vault. Required when using
 		// federated_client_id for cross-tenant scenarios.
 		cross_tenant_key_vault_resource_id?: string
 
-		// The versionless encryption key url.
+		// The versionless encryption key URL.
 		encryption_key!: string
 
-		// The Client ID of the multi-tenant Entra ID application used to access cross-tenant key vaults.
+		// The Client ID of the multi-tenant Entra ID application used to access cross-tenant Key Vaults.
 		federated_client_id?: string
 		id?:                  string
 

@@ -6,11 +6,11 @@ azurerm_data_factory_trigger_schedule: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_data_factory_trigger_schedule")
 	close({
-		pipeline?: matchN(1, [#pipeline, [...#pipeline]])
-		schedule?: matchN(1, [#schedule, list.MaxItems(1) & [...#schedule]])
-		timeouts?:  #timeouts
-		activated?: bool
-		annotations?: [...string]
+		pipeline?:        matchN(1, [#pipeline, [...#pipeline]])
+		schedule?:        matchN(1, [#schedule, list.MaxItems(1) & [...#schedule]])
+		timeouts?:        #timeouts
+		activated?:       bool
+		annotations?:     [...string]
 		data_factory_id!: string
 		description?:     string
 		end_time?:        string
@@ -30,11 +30,11 @@ azurerm_data_factory_trigger_schedule: {
 	})
 
 	#schedule: close({
-		monthly?: matchN(1, [_#defs."/$defs/schedule/$defs/monthly", [..._#defs."/$defs/schedule/$defs/monthly"]])
+		monthly?:       matchN(1, [_#defs."/$defs/schedule/$defs/monthly", [..._#defs."/$defs/schedule/$defs/monthly"]])
 		days_of_month?: [...number]
-		days_of_week?: [...string]
-		hours?: [...number]
-		minutes?: [...number]
+		days_of_week?:  [...string]
+		hours?:         [...number]
+		minutes?:       [...number]
 	})
 
 	#timeouts: close({

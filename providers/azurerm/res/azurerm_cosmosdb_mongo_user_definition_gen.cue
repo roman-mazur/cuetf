@@ -7,9 +7,9 @@ azurerm_cosmosdb_mongo_user_definition: {
 		timeouts?:                 #timeouts
 		cosmos_mongo_database_id!: string
 		id?:                       string
-		inherited_role_names?: [...string]
-		password!: string
-		username!: string
+		inherited_role_names?:     [...string]
+		password!:                 string
+		username!:                 string
 	})
 
 	#timeouts: close({

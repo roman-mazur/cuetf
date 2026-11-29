@@ -1,10 +1,12 @@
 package res
 
+import "list"
+
 azurerm_dns_caa_record: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_dns_caa_record")
 	close({
-		record!: matchN(1, [#record, [_, ...] & [...#record]])
+		record!:              matchN(1, [#record, list.MinItems(1) & [...#record]])
 		timeouts?:            #timeouts
 		fqdn?:                string
 		id?:                  string

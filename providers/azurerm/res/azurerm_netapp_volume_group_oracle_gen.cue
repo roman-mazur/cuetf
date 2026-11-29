@@ -6,8 +6,8 @@ azurerm_netapp_volume_group_oracle: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_netapp_volume_group_oracle")
 	close({
-		timeouts?: #timeouts
-		volume!: matchN(1, [#volume, list.MaxItems(12) & [_, _, ...] & [...#volume]])
+		timeouts?:               #timeouts
+		volume!:                 matchN(1, [#volume, list.MaxItems(12) & list.MinItems(2) & [...#volume]])
 		account_name!:           string
 		application_identifier!: string
 		group_description!:      string
@@ -25,23 +25,32 @@ azurerm_netapp_volume_group_oracle: {
 	})
 
 	#volume: close({
-		data_protection_replication?: matchN(1, [_#defs."/$defs/volume/$defs/data_protection_replication", list.MaxItems(1) & [..._#defs."/$defs/volume/$defs/data_protection_replication"]])
-		data_protection_snapshot_policy?: matchN(1, [_#defs."/$defs/volume/$defs/data_protection_snapshot_policy", list.MaxItems(1) & [..._#defs."/$defs/volume/$defs/data_protection_snapshot_policy"]])
-		export_policy_rule!: matchN(1, [_#defs."/$defs/volume/$defs/export_policy_rule", list.MaxItems(5) & [_, ...] & [..._#defs."/$defs/volume/$defs/export_policy_rule"]])
+		data_protection_replication?: matchN(1, [
+			_#defs."/$defs/volume/$defs/data_protection_replication",
+			list.MaxItems(1) & [..._#defs."/$defs/volume/$defs/data_protection_replication"],
+		])
+		data_protection_snapshot_policy?: matchN(1, [
+			_#defs."/$defs/volume/$defs/data_protection_snapshot_policy",
+			list.MaxItems(1) & [..._#defs."/$defs/volume/$defs/data_protection_snapshot_policy"],
+		])
+		export_policy_rule!: matchN(1, [
+			_#defs."/$defs/volume/$defs/export_policy_rule",
+			list.MaxItems(5) & list.MinItems(1) & [..._#defs."/$defs/volume/$defs/export_policy_rule"],
+		])
 		capacity_pool_id!:              string
 		encryption_key_source?:         string
 		id?:                            string
 		key_vault_private_endpoint_id?: string
-		mount_ip_addresses?: [...string]
-		name!:             string
-		network_features?: string
-		protocols!: [...string]
-		proximity_placement_group_id?: string
-		security_style!:               string
-		service_level!:                string
-		snapshot_directory_visible!:   bool
-		storage_quota_in_gb!:          number
-		subnet_id!:                    string
+		mount_ip_addresses?:            [...string]
+		name!:                          string
+		network_features?:              string
+		protocols!:                     [...string]
+		proximity_placement_group_id?:  string
+		security_style!:                string
+		service_level!:                 string
+		snapshot_directory_visible!:    bool
+		storage_quota_in_gb!:           number
+		subnet_id!:                     string
 		tags?: [string]: string
 		throughput_in_mibps!: number
 		volume_path!:         string
@@ -56,9 +65,7 @@ azurerm_netapp_volume_group_oracle: {
 		replication_frequency!:     string
 	})
 
-	_#defs: "/$defs/volume/$defs/data_protection_snapshot_policy": close({
-		snapshot_policy_id!: string
-	})
+	_#defs: "/$defs/volume/$defs/data_protection_snapshot_policy": close({snapshot_policy_id!: string})
 
 	_#defs: "/$defs/volume/$defs/export_policy_rule": close({
 		allowed_clients!:     string

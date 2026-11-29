@@ -6,9 +6,9 @@ azurerm_subscription_cost_management_view: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_subscription_cost_management_view")
 	close({
-		dataset!: matchN(1, [#dataset, list.MaxItems(1) & [_, ...] & [...#dataset]])
-		kpi?: matchN(1, [#kpi, [...#kpi]])
-		pivot?: matchN(1, [#pivot, [...#pivot]])
+		dataset!:         matchN(1, [#dataset, list.MaxItems(1) & list.MinItems(1) & [...#dataset]])
+		kpi?:             matchN(1, [#kpi, [...#kpi]])
+		pivot?:           matchN(1, [#pivot, [...#pivot]])
 		timeouts?:        #timeouts
 		accumulated!:     bool
 		chart_type!:      string
@@ -21,15 +21,16 @@ azurerm_subscription_cost_management_view: {
 	})
 
 	#dataset: close({
-		aggregation!: matchN(1, [_#defs."/$defs/dataset/$defs/aggregation", [_, ...] & [..._#defs."/$defs/dataset/$defs/aggregation"]])
-		grouping?: matchN(1, [_#defs."/$defs/dataset/$defs/grouping", [..._#defs."/$defs/dataset/$defs/grouping"]])
-		sorting?: matchN(1, [_#defs."/$defs/dataset/$defs/sorting", [..._#defs."/$defs/dataset/$defs/sorting"]])
+		aggregation!: matchN(1, [
+			_#defs."/$defs/dataset/$defs/aggregation",
+			list.MinItems(1) & [..._#defs."/$defs/dataset/$defs/aggregation"],
+		])
+		grouping?:    matchN(1, [_#defs."/$defs/dataset/$defs/grouping", [..._#defs."/$defs/dataset/$defs/grouping"]])
+		sorting?:     matchN(1, [_#defs."/$defs/dataset/$defs/sorting", [..._#defs."/$defs/dataset/$defs/sorting"]])
 		granularity!: string
 	})
 
-	#kpi: close({
-		type!: string
-	})
+	#kpi: close({type!: string})
 
 	#pivot: close({
 		name!: string

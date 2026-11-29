@@ -22,7 +22,5 @@ azurerm_cosmosdb_restorable_database_accounts: {
 		name!:     string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

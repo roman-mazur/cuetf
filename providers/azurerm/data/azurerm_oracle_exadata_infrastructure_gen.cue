@@ -11,11 +11,11 @@ azurerm_oracle_exadata_infrastructure: {
 		compute_count?:                 number
 		compute_model?:                 string
 		cpu_count?:                     number
-		customer_contacts?: [...string]
-		data_storage_size_in_tbs?:    number
-		database_server_type?:        string
-		db_node_storage_size_in_gbs?: number
-		db_server_version?:           string
+		customer_contacts?:             [...string]
+		data_storage_size_in_tbs?:      number
+		database_server_type?:          string
+		db_node_storage_size_in_gbs?:   number
+		db_server_version?:             string
 		defined_file_system_configuration?: [...close({
 			backup_partition_enabled?: bool
 			minimum_size_in_gb?:       number
@@ -37,14 +37,14 @@ azurerm_oracle_exadata_infrastructure: {
 		maintenance_window?: [...close({
 			custom_action_timeout_enabled?: bool
 			custom_action_timeout_in_mins?: number
-			days_of_week?: [...string]
-			hours_of_day?: [...number]
-			lead_time_in_weeks?:       number
-			monthly_patching_enabled?: bool
-			months?: [...string]
-			patching_mode?: string
-			preference?:    string
-			weeks_of_month?: [...number]
+			days_of_week?:                  [...string]
+			hours_of_day?:                  [...number]
+			lead_time_in_weeks?:            number
+			monthly_patching_enabled?:      bool
+			months?:                        [...string]
+			patching_mode?:                 string
+			preference?:                    string
+			weeks_of_month?:                [...number]
 		})]
 		max_cpu_count?:                   number
 		max_data_storage_in_tbs?:         number
@@ -65,10 +65,8 @@ azurerm_oracle_exadata_infrastructure: {
 		tags?: [string]: string
 		time_created?:              string
 		total_storage_size_in_gbs?: number
-		zones?: [...string]
+		zones?:                     [...string]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

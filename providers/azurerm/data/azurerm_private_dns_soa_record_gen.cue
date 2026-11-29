@@ -21,7 +21,5 @@ azurerm_private_dns_soa_record: {
 		zone_name!: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

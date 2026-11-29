@@ -5,9 +5,9 @@ azurerm_data_factory_dataset_snowflake: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_data_factory_dataset_snowflake")
 	close({
 		schema_column?: matchN(1, [#schema_column, [...#schema_column]])
-		timeouts?: #timeouts
+		timeouts?:      #timeouts
 		additional_properties?: [string]: string
-		annotations?: [...string]
+		annotations?:         [...string]
 		data_factory_id!:     string
 		description?:         string
 		folder?:              string

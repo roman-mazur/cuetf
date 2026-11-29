@@ -39,7 +39,5 @@ azurerm_web_pubsub: {
 		version?:                 string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

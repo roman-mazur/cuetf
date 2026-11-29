@@ -16,7 +16,5 @@ azurerm_servicebus_namespace_authorization_rule: {
 		secondary_key?:                     string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

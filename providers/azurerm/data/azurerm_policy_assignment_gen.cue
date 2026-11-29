@@ -22,13 +22,11 @@ azurerm_policy_assignment: {
 			content?:                        string
 			policy_definition_reference_id?: string
 		})]
-		not_scopes?: [...string]
+		not_scopes?:           [...string]
 		parameters?:           string
 		policy_definition_id?: string
 		scope_id!:             string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

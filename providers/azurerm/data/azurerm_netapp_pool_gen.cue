@@ -17,7 +17,5 @@ azurerm_netapp_pool: {
 		size_in_tb?:              number
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

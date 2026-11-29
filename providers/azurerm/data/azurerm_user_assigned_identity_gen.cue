@@ -16,7 +16,5 @@ azurerm_user_assigned_identity: {
 		tenant_id?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

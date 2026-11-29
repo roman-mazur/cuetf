@@ -6,12 +6,21 @@ azurerm_api_management_api_operation_policy: {
 	close({
 		timeouts?:            #timeouts
 		api_management_name!: string
-		api_name!:            string
-		id?:                  string
-		operation_id!:        string
-		resource_group_name!: string
-		xml_content?:         string
+
+		// The name of the API within the API Management Service where the Operation exists.
+		api_name!: string
+
+		// The operation identifier within an API. Must be unique in the current API
+		// Management service instance.
+		operation_id!: string
+		id?:           string
+
+		// The XML Content for this Policy.
+		xml_content?: string
+
+		// A link to a Policy XML Document, which must be publicly available.
 		xml_link?:            string
+		resource_group_name!: string
 	})
 
 	#timeouts: close({

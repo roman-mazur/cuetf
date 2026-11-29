@@ -5,10 +5,16 @@ azurerm_api_management_api_release: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_api_management_api_release")
 	close({
 		timeouts?: #timeouts
-		api_id!:   string
-		id?:       string
-		name!:     string
-		notes?:    string
+
+		// The ID of the API Management API.
+		api_id!: string
+		id?:     string
+
+		// The name which should be used for this API Management API Release.
+		name!: string
+
+		// The Release Notes.
+		notes?: string
 	})
 
 	#timeouts: close({

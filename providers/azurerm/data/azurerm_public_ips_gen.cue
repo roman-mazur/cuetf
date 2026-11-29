@@ -19,7 +19,5 @@ azurerm_public_ips: {
 		resource_group_name!: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

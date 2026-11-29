@@ -11,7 +11,5 @@ azurerm_dev_center_attached_network: {
 		network_connection_id?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

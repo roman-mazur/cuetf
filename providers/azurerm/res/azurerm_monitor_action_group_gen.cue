@@ -6,24 +6,24 @@ azurerm_monitor_action_group: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_monitor_action_group")
 	close({
-		arm_role_receiver?: matchN(1, [#arm_role_receiver, [...#arm_role_receiver]])
+		arm_role_receiver?:           matchN(1, [#arm_role_receiver, [...#arm_role_receiver]])
 		automation_runbook_receiver?: matchN(1, [#automation_runbook_receiver, [...#automation_runbook_receiver]])
-		azure_app_push_receiver?: matchN(1, [#azure_app_push_receiver, [...#azure_app_push_receiver]])
-		azure_function_receiver?: matchN(1, [#azure_function_receiver, [...#azure_function_receiver]])
-		email_receiver?: matchN(1, [#email_receiver, [...#email_receiver]])
-		event_hub_receiver?: matchN(1, [#event_hub_receiver, [...#event_hub_receiver]])
-		itsm_receiver?: matchN(1, [#itsm_receiver, [...#itsm_receiver]])
-		logic_app_receiver?: matchN(1, [#logic_app_receiver, [...#logic_app_receiver]])
-		sms_receiver?: matchN(1, [#sms_receiver, [...#sms_receiver]])
-		timeouts?: #timeouts
-		voice_receiver?: matchN(1, [#voice_receiver, [...#voice_receiver]])
-		webhook_receiver?: matchN(1, [#webhook_receiver, [...#webhook_receiver]])
-		enabled?:             bool
-		id?:                  string
-		location?:            string
-		name!:                string
-		resource_group_name!: string
-		short_name!:          string
+		azure_app_push_receiver?:     matchN(1, [#azure_app_push_receiver, [...#azure_app_push_receiver]])
+		azure_function_receiver?:     matchN(1, [#azure_function_receiver, [...#azure_function_receiver]])
+		email_receiver?:              matchN(1, [#email_receiver, [...#email_receiver]])
+		event_hub_receiver?:          matchN(1, [#event_hub_receiver, [...#event_hub_receiver]])
+		itsm_receiver?:               matchN(1, [#itsm_receiver, [...#itsm_receiver]])
+		logic_app_receiver?:          matchN(1, [#logic_app_receiver, [...#logic_app_receiver]])
+		sms_receiver?:                matchN(1, [#sms_receiver, [...#sms_receiver]])
+		timeouts?:                    #timeouts
+		voice_receiver?:              matchN(1, [#voice_receiver, [...#voice_receiver]])
+		webhook_receiver?:            matchN(1, [#webhook_receiver, [...#webhook_receiver]])
+		enabled?:                     bool
+		id?:                          string
+		location?:                    string
+		name!:                        string
+		resource_group_name!:         string
+		short_name!:                  string
 		tags?: [string]: string
 	})
 
@@ -106,7 +106,10 @@ azurerm_monitor_action_group: {
 	})
 
 	#webhook_receiver: close({
-		aad_auth?: matchN(1, [_#defs."/$defs/webhook_receiver/$defs/aad_auth", list.MaxItems(1) & [..._#defs."/$defs/webhook_receiver/$defs/aad_auth"]])
+		aad_auth?: matchN(1, [
+			_#defs."/$defs/webhook_receiver/$defs/aad_auth",
+			list.MaxItems(1) & [..._#defs."/$defs/webhook_receiver/$defs/aad_auth"],
+		])
 		name!:                    string
 		service_uri!:             string
 		use_common_alert_schema?: bool

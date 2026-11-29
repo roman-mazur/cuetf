@@ -21,7 +21,5 @@ azurerm_eventhub_authorization_rule: {
 		send?:                              bool
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

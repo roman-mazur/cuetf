@@ -9,7 +9,5 @@ azurerm_traffic_manager_geographical_location: {
 		name!:     string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

@@ -7,11 +7,11 @@ azurerm_function_app_active_slot: {
 		timeouts?: #timeouts
 		id?:       string
 
-		// The timestamp of the last successful swap with `Production`
+		// The timestamp of the last successful swap with `Production`.
 		last_successful_swap?: string
 
 		// The swap action should overwrite the Production slot's network configuration
-		// with the configuration from this slot. Defaults to `true`.
+		// with the configuration from this slot.
 		overwrite_network_config?: bool
 
 		// The ID of the Slot to swap with `Production`.

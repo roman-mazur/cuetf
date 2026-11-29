@@ -13,7 +13,5 @@ azurerm_oracle_resource_anchor: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

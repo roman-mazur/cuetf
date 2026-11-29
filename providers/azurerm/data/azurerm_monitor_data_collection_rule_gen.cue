@@ -8,10 +8,10 @@ azurerm_monitor_data_collection_rule: {
 		data_collection_endpoint_id?: string
 		data_flow?: [...close({
 			built_in_transform?: string
-			destinations?: [...string]
-			output_stream?: string
-			streams?: [...string]
-			transform_kql?: string
+			destinations?:       [...string]
+			output_stream?:      string
+			streams?:            [...string]
+			transform_kql?:      string
 		})]
 		data_sources?: [...close({
 			data_import?: [...close({
@@ -22,36 +22,32 @@ azurerm_monitor_data_collection_rule: {
 				})]
 			})]
 			extension?: [...close({
-				extension_json?: string
-				extension_name?: string
+				extension_json?:     string
+				extension_name?:     string
 				input_data_sources?: [...string]
-				name?: string
-				streams?: [...string]
+				name?:               string
+				streams?:            [...string]
 			})]
 			iis_log?: [...close({
 				log_directories?: [...string]
-				name?: string
-				streams?: [...string]
+				name?:            string
+				streams?:         [...string]
 			})]
 			log_file?: [...close({
 				file_patterns?: [...string]
-				format?: string
-				name?:   string
-				settings?: [...close({
-					text?: [...close({
-						record_start_timestamp_format?: string
-					})]
-				})]
-				streams?: [...string]
+				format?:        string
+				name?:          string
+				settings?:      [...close({text?: [...close({record_start_timestamp_format?: string})]})]
+				streams?:       [...string]
 			})]
 			performance_counter?: [...close({
-				counter_specifiers?: [...string]
+				counter_specifiers?:            [...string]
 				name?:                          string
 				sampling_frequency_in_seconds?: number
-				streams?: [...string]
+				streams?:                       [...string]
 			})]
 			platform_telemetry?: [...close({
-				name?: string
+				name?:    string
 				streams?: [...string]
 			})]
 			prometheus_forwarder?: [...close({
@@ -59,30 +55,28 @@ azurerm_monitor_data_collection_rule: {
 					label?: string
 					value?: string
 				})]
-				name?: string
+				name?:    string
 				streams?: [...string]
 			})]
 			syslog?: [...close({
 				facility_names?: [...string]
-				log_levels?: [...string]
-				name?: string
-				streams?: [...string]
+				log_levels?:     [...string]
+				name?:           string
+				streams?:        [...string]
 			})]
 			windows_event_log?: [...close({
-				name?: string
-				streams?: [...string]
+				name?:           string
+				streams?:        [...string]
 				x_path_queries?: [...string]
 			})]
 			windows_firewall_log?: [...close({
-				name?: string
+				name?:    string
 				streams?: [...string]
 			})]
 		})]
 		description?: string
 		destinations?: [...close({
-			azure_monitor_metrics?: [...close({
-				name?: string
-			})]
+			azure_monitor_metrics?: [...close({name?: string})]
 			event_hub?: [...close({
 				event_hub_id?: string
 				name?:         string
@@ -139,7 +133,5 @@ azurerm_monitor_data_collection_rule: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

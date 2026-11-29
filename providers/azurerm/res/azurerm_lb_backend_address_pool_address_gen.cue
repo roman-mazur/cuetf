@@ -7,7 +7,7 @@ azurerm_lb_backend_address_pool_address: {
 		timeouts?: #timeouts
 
 		// For global load balancer, user needs to specify the
-		// `backend_address_ip_configuration_id` of the added regional load balancers
+		// `backend_address_ip_configuration_id` of the added regional load balancers.
 		backend_address_ip_configuration_id?: string
 		backend_address_pool_id!:             string
 		id?:                                  string

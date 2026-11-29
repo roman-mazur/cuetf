@@ -6,16 +6,22 @@ azurerm_data_factory_integration_runtime_azure_ssis: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_data_factory_integration_runtime_azure_ssis")
 	close({
-		catalog_info?: matchN(1, [#catalog_info, list.MaxItems(1) & [...#catalog_info]])
-		copy_compute_scale?: matchN(1, [#copy_compute_scale, list.MaxItems(1) & [...#copy_compute_scale]])
-		custom_setup_script?: matchN(1, [#custom_setup_script, list.MaxItems(1) & [...#custom_setup_script]])
+		catalog_info?:         matchN(1, [#catalog_info, list.MaxItems(1) & [...#catalog_info]])
+		copy_compute_scale?:   matchN(1, [#copy_compute_scale, list.MaxItems(1) & [...#copy_compute_scale]])
+		custom_setup_script?:  matchN(1, [#custom_setup_script, list.MaxItems(1) & [...#custom_setup_script]])
 		express_custom_setup?: matchN(1, [#express_custom_setup, list.MaxItems(1) & [...#express_custom_setup]])
-		express_vnet_integration?: matchN(1, [#express_vnet_integration, list.MaxItems(1) & [...#express_vnet_integration]])
+		express_vnet_integration?: matchN(1, [
+			#express_vnet_integration,
+			list.MaxItems(1) & [...#express_vnet_integration],
+		])
 		package_store?: matchN(1, [#package_store, [...#package_store]])
-		pipeline_external_compute_scale?: matchN(1, [#pipeline_external_compute_scale, list.MaxItems(1) & [...#pipeline_external_compute_scale]])
-		proxy?: matchN(1, [#proxy, list.MaxItems(1) & [...#proxy]])
-		timeouts?: #timeouts
-		vnet_integration?: matchN(1, [#vnet_integration, list.MaxItems(1) & [...#vnet_integration]])
+		pipeline_external_compute_scale?: matchN(1, [
+			#pipeline_external_compute_scale,
+			list.MaxItems(1) & [...#pipeline_external_compute_scale],
+		])
+		proxy?:                            matchN(1, [#proxy, list.MaxItems(1) & [...#proxy]])
+		timeouts?:                         #timeouts
+		vnet_integration?:                 matchN(1, [#vnet_integration, list.MaxItems(1) & [...#vnet_integration]])
 		credential_name?:                  string
 		data_factory_id!:                  string
 		description?:                      string
@@ -49,15 +55,19 @@ azurerm_data_factory_integration_runtime_azure_ssis: {
 	})
 
 	#express_custom_setup: close({
-		command_key?: matchN(1, [_#defs."/$defs/express_custom_setup/$defs/command_key", [..._#defs."/$defs/express_custom_setup/$defs/command_key"]])
-		component?: matchN(1, [_#defs."/$defs/express_custom_setup/$defs/component", [..._#defs."/$defs/express_custom_setup/$defs/component"]])
+		command_key?: matchN(1, [
+			_#defs."/$defs/express_custom_setup/$defs/command_key",
+			[..._#defs."/$defs/express_custom_setup/$defs/command_key"],
+		])
+		component?: matchN(1, [
+			_#defs."/$defs/express_custom_setup/$defs/component",
+			[..._#defs."/$defs/express_custom_setup/$defs/component"],
+		])
 		environment?: [string]: string
 		powershell_version?: string
 	})
 
-	#express_vnet_integration: close({
-		subnet_id!: string
-	})
+	#express_vnet_integration: close({subnet_id!: string})
 
 	#package_store: close({
 		linked_service_name!: string
@@ -84,14 +94,17 @@ azurerm_data_factory_integration_runtime_azure_ssis: {
 	})
 
 	#vnet_integration: close({
-		public_ips?: [...string]
+		public_ips?:  [...string]
 		subnet_id?:   string
 		subnet_name?: string
 		vnet_id?:     string
 	})
 
 	_#defs: "/$defs/express_custom_setup/$defs/command_key": close({
-		key_vault_password?: matchN(1, [_#defs."/$defs/express_custom_setup/$defs/command_key/$defs/key_vault_password", list.MaxItems(1) & [..._#defs."/$defs/express_custom_setup/$defs/command_key/$defs/key_vault_password"]])
+		key_vault_password?: matchN(1, [
+			_#defs."/$defs/express_custom_setup/$defs/command_key/$defs/key_vault_password",
+			list.MaxItems(1) & [..._#defs."/$defs/express_custom_setup/$defs/command_key/$defs/key_vault_password"],
+		])
 		password?:    string
 		target_name!: string
 		user_name!:   string
@@ -105,7 +118,10 @@ azurerm_data_factory_integration_runtime_azure_ssis: {
 	})
 
 	_#defs: "/$defs/express_custom_setup/$defs/component": close({
-		key_vault_license?: matchN(1, [_#defs."/$defs/express_custom_setup/$defs/component/$defs/key_vault_license", list.MaxItems(1) & [..._#defs."/$defs/express_custom_setup/$defs/component/$defs/key_vault_license"]])
+		key_vault_license?: matchN(1, [
+			_#defs."/$defs/express_custom_setup/$defs/component/$defs/key_vault_license",
+			list.MaxItems(1) & [..._#defs."/$defs/express_custom_setup/$defs/component/$defs/key_vault_license"],
+		])
 		license?: string
 		name!:    string
 	})

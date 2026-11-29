@@ -6,8 +6,8 @@ azurerm_cognitive_deployment: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_cognitive_deployment")
 	close({
-		model!: matchN(1, [#model, list.MaxItems(1) & [_, ...] & [...#model]])
-		sku!: matchN(1, [#sku, list.MaxItems(1) & [_, ...] & [...#sku]])
+		model!:                      matchN(1, [#model, list.MaxItems(1) & list.MinItems(1) & [...#model]])
+		sku!:                        matchN(1, [#sku, list.MaxItems(1) & list.MinItems(1) & [...#sku]])
 		timeouts?:                   #timeouts
 		cognitive_account_id!:       string
 		dynamic_throttling_enabled?: bool

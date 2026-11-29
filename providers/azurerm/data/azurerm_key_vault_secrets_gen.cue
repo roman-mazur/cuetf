@@ -7,7 +7,7 @@ azurerm_key_vault_secrets: {
 		timeouts?:     #timeouts
 		id?:           string
 		key_vault_id!: string
-		names?: [...string]
+		names?:        [...string]
 		secrets?: [...close({
 			enabled?: bool
 			id?:      string
@@ -16,7 +16,5 @@ azurerm_key_vault_secrets: {
 		})]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

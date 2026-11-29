@@ -58,7 +58,5 @@ azurerm_automation_variables: {
 		})]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

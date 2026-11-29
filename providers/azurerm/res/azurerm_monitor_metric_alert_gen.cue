@@ -7,19 +7,22 @@ azurerm_monitor_metric_alert: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_monitor_metric_alert")
 	close({
 		action?: matchN(1, [#action, [...#action]])
-		application_insights_web_test_location_availability_criteria?: matchN(1, [#application_insights_web_test_location_availability_criteria, list.MaxItems(1) & [...#application_insights_web_test_location_availability_criteria]])
-		criteria?: matchN(1, [#criteria, [...#criteria]])
+		application_insights_web_test_location_availability_criteria?: matchN(1, [
+			#application_insights_web_test_location_availability_criteria,
+			list.MaxItems(1) & [...#application_insights_web_test_location_availability_criteria],
+		])
+		criteria?:         matchN(1, [#criteria, [...#criteria]])
 		dynamic_criteria?: matchN(1, [#dynamic_criteria, list.MaxItems(1) & [...#dynamic_criteria]])
-		timeouts?:      #timeouts
-		auto_mitigate?: bool
+		timeouts?:         #timeouts
+		auto_mitigate?:    bool
 
 		// The location of the target pluginsdk. Required when using subscription,
-		// resource group scope or multiple scopes.
+		// Resource Group scope or multiple scopes.
 		target_resource_location?: string
 		description?:              string
 
 		// The resource type (e.g. Microsoft.Compute/virtualMachines) of the target
-		// pluginsdk. Required when using subscription, resource group scope or
+		// pluginsdk. Required when using subscription, Resource Group scope or
 		// multiple scopes.
 		target_resource_type?: string
 		enabled?:              bool
@@ -27,8 +30,8 @@ azurerm_monitor_metric_alert: {
 		id?:                   string
 		name!:                 string
 		resource_group_name!:  string
-		scopes!: [...string]
-		severity?: number
+		scopes!:               [...string]
+		severity?:             number
 		tags?: [string]: string
 		window_size?: string
 	})
@@ -55,7 +58,10 @@ azurerm_monitor_metric_alert: {
 	})
 
 	#dynamic_criteria: close({
-		dimension?: matchN(1, [_#defs."/$defs/dynamic_criteria/$defs/dimension", [..._#defs."/$defs/dynamic_criteria/$defs/dimension"]])
+		dimension?: matchN(1, [
+			_#defs."/$defs/dynamic_criteria/$defs/dimension",
+			[..._#defs."/$defs/dynamic_criteria/$defs/dimension"],
+		])
 		aggregation!:              string
 		alert_sensitivity!:        string
 		evaluation_failure_count?: number
@@ -77,12 +83,12 @@ azurerm_monitor_metric_alert: {
 	_#defs: "/$defs/criteria/$defs/dimension": close({
 		name!:     string
 		operator!: string
-		values!: [...string]
+		values!:   [...string]
 	})
 
 	_#defs: "/$defs/dynamic_criteria/$defs/dimension": close({
 		name!:     string
 		operator!: string
-		values!: [...string]
+		values!:   [...string]
 	})
 }

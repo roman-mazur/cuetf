@@ -13,20 +13,20 @@ azurerm_express_route_circuit_peering: {
 		ipv6?: [...close({
 			enabled?: bool
 			microsoft_peering?: [...close({
-				advertised_communities?: [...string]
+				advertised_communities?:     [...string]
 				advertised_public_prefixes?: [...string]
-				customer_asn?:          number
-				routing_registry_name?: string
+				customer_asn?:               number
+				routing_registry_name?:      string
 			})]
 			primary_peer_address_prefix?:   string
 			route_filter_id?:               string
 			secondary_peer_address_prefix?: string
 		})]
 		microsoft_peering_config?: [...close({
-			advertised_communities?: [...string]
+			advertised_communities?:     [...string]
 			advertised_public_prefixes?: [...string]
-			customer_asn?:          number
-			routing_registry_name?: string
+			customer_asn?:               number
+			routing_registry_name?:      string
 		})]
 		peer_asn?:                      number
 		peering_type!:                  string
@@ -40,7 +40,5 @@ azurerm_express_route_circuit_peering: {
 		vlan_id?:                       number
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

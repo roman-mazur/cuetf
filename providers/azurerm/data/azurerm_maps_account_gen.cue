@@ -15,7 +15,5 @@ azurerm_maps_account: {
 		x_ms_client_id?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

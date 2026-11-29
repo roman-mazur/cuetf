@@ -6,8 +6,8 @@ azurerm_spring_cloud_connection: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_spring_cloud_connection")
 	close({
-		authentication!: matchN(1, [#authentication, list.MaxItems(1) & [_, ...] & [...#authentication]])
-		secret_store?: matchN(1, [#secret_store, list.MaxItems(1) & [...#secret_store]])
+		authentication!:     matchN(1, [#authentication, list.MaxItems(1) & list.MinItems(1) & [...#authentication]])
+		secret_store?:       matchN(1, [#secret_store, list.MaxItems(1) & [...#secret_store]])
 		timeouts?:           #timeouts
 		client_type?:        string
 		id?:                 string
@@ -27,9 +27,7 @@ azurerm_spring_cloud_connection: {
 		type!:            string
 	})
 
-	#secret_store: close({
-		key_vault_id!: string
-	})
+	#secret_store: close({key_vault_id!: string})
 
 	#timeouts: close({
 		create?: string

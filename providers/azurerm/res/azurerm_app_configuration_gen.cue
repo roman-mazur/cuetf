@@ -6,9 +6,9 @@ azurerm_app_configuration: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_app_configuration")
 	close({
-		encryption?: matchN(1, [#encryption, list.MaxItems(1) & [...#encryption]])
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
-		replica?: matchN(1, [#replica, [...#replica]])
+		encryption?:                                       matchN(1, [#encryption, list.MaxItems(1) & [...#encryption]])
+		identity?:                                         matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		replica?:                                          matchN(1, [#replica, [...#replica]])
 		timeouts?:                                         #timeouts
 		data_plane_proxy_authentication_mode?:             string
 		data_plane_proxy_private_link_delegation_enabled?: bool

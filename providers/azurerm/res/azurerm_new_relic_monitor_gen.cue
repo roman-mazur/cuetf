@@ -6,10 +6,10 @@ azurerm_new_relic_monitor: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_new_relic_monitor")
 	close({
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
-		plan!: matchN(1, [#plan, list.MaxItems(1) & [_, ...] & [...#plan]])
-		timeouts?: #timeouts
-		user!: matchN(1, [#user, list.MaxItems(1) & [_, ...] & [...#user]])
+		identity?:                matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		plan!:                    matchN(1, [#plan, list.MaxItems(1) & list.MinItems(1) & [...#plan]])
+		timeouts?:                #timeouts
+		user!:                    matchN(1, [#user, list.MaxItems(1) & list.MinItems(1) & [...#user]])
 		account_creation_source?: string
 		account_id?:              string
 		id?:                      string

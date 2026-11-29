@@ -13,7 +13,5 @@ azurerm_elastic_san_volume_snapshot: {
 		volume_name?:               string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

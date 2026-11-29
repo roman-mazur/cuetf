@@ -9,8 +9,8 @@ azurerm_network_manager_routing_rule_collection: {
 		description?:                   string
 		id?:                            string
 		name!:                          string
-		network_group_ids!: [...string]
-		routing_configuration_id!: string
+		network_group_ids!:             [...string]
+		routing_configuration_id!:      string
 	})
 
 	#timeouts: close({

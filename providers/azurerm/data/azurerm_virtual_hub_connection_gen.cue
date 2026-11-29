@@ -15,13 +15,13 @@ azurerm_virtual_hub_connection: {
 			inbound_route_map_id?:      string
 			outbound_route_map_id?:     string
 			propagated_route_table?: [...close({
-				labels?: [...string]
+				labels?:          [...string]
 				route_table_ids?: [...string]
 			})]
 			static_vnet_local_route_override_criteria?:   string
 			static_vnet_propagate_static_routes_enabled?: bool
 			static_vnet_route?: [...close({
-				address_prefixes?: [...string]
+				address_prefixes?:    [...string]
 				name?:                string
 				next_hop_ip_address?: string
 			})]
@@ -30,7 +30,5 @@ azurerm_virtual_hub_connection: {
 		virtual_hub_name!: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

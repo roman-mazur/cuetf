@@ -7,51 +7,78 @@ azurerm_kubernetes_cluster: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_kubernetes_cluster")
 	close({
 		aci_connector_linux?: matchN(1, [#aci_connector_linux, list.MaxItems(1) & [...#aci_connector_linux]])
-		api_server_access_profile?: matchN(1, [#api_server_access_profile, list.MaxItems(1) & [...#api_server_access_profile]])
+		api_server_access_profile?: matchN(1, [
+			#api_server_access_profile,
+			list.MaxItems(1) & [...#api_server_access_profile],
+		])
 		auto_scaler_profile?: matchN(1, [#auto_scaler_profile, list.MaxItems(1) & [...#auto_scaler_profile]])
-		azure_active_directory_role_based_access_control?: matchN(1, [#azure_active_directory_role_based_access_control, list.MaxItems(1) & [...#azure_active_directory_role_based_access_control]])
-		bootstrap_profile?: matchN(1, [#bootstrap_profile, list.MaxItems(1) & [...#bootstrap_profile]])
+		azure_active_directory_role_based_access_control?: matchN(1, [
+			#azure_active_directory_role_based_access_control,
+			list.MaxItems(1) & [...#azure_active_directory_role_based_access_control],
+		])
+		bootstrap_profile?:      matchN(1, [#bootstrap_profile, list.MaxItems(1) & [...#bootstrap_profile]])
 		confidential_computing?: matchN(1, [#confidential_computing, list.MaxItems(1) & [...#confidential_computing]])
-		default_node_pool!: matchN(1, [#default_node_pool, list.MaxItems(1) & [_, ...] & [...#default_node_pool]])
+		default_node_pool!: matchN(1, [
+			#default_node_pool,
+			list.MaxItems(1) & list.MinItems(1) & [...#default_node_pool],
+		])
 		http_proxy_config?: matchN(1, [#http_proxy_config, list.MaxItems(1) & [...#http_proxy_config]])
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
-		ingress_application_gateway?: matchN(1, [#ingress_application_gateway, list.MaxItems(1) & [...#ingress_application_gateway]])
+		identity?:          matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		ingress_application_gateway?: matchN(1, [
+			#ingress_application_gateway,
+			list.MaxItems(1) & [...#ingress_application_gateway],
+		])
 		key_management_service?: matchN(1, [#key_management_service, list.MaxItems(1) & [...#key_management_service]])
-		key_vault_secrets_provider?: matchN(1, [#key_vault_secrets_provider, list.MaxItems(1) & [...#key_vault_secrets_provider]])
-		kubelet_identity?: matchN(1, [#kubelet_identity, list.MaxItems(1) & [...#kubelet_identity]])
-		linux_profile?: matchN(1, [#linux_profile, list.MaxItems(1) & [...#linux_profile]])
+		key_vault_secrets_provider?: matchN(1, [
+			#key_vault_secrets_provider,
+			list.MaxItems(1) & [...#key_vault_secrets_provider],
+		])
+		kubelet_identity?:   matchN(1, [#kubelet_identity, list.MaxItems(1) & [...#kubelet_identity]])
+		linux_profile?:      matchN(1, [#linux_profile, list.MaxItems(1) & [...#linux_profile]])
 		maintenance_window?: matchN(1, [#maintenance_window, list.MaxItems(1) & [...#maintenance_window]])
-		maintenance_window_auto_upgrade?: matchN(1, [#maintenance_window_auto_upgrade, list.MaxItems(1) & [...#maintenance_window_auto_upgrade]])
-		maintenance_window_node_os?: matchN(1, [#maintenance_window_node_os, list.MaxItems(1) & [...#maintenance_window_node_os]])
+		maintenance_window_auto_upgrade?: matchN(1, [
+			#maintenance_window_auto_upgrade,
+			list.MaxItems(1) & [...#maintenance_window_auto_upgrade],
+		])
+		maintenance_window_node_os?: matchN(1, [
+			#maintenance_window_node_os,
+			list.MaxItems(1) & [...#maintenance_window_node_os],
+		])
 		microsoft_defender?: matchN(1, [#microsoft_defender, list.MaxItems(1) & [...#microsoft_defender]])
-		monitor_metrics?: matchN(1, [#monitor_metrics, list.MaxItems(1) & [...#monitor_metrics]])
-		network_profile?: matchN(1, [#network_profile, list.MaxItems(1) & [...#network_profile]])
-		node_provisioning_profile!: matchN(1, [#node_provisioning_profile, list.MaxItems(1) & [_, ...] & [...#node_provisioning_profile]])
-		oms_agent?: matchN(1, [#oms_agent, list.MaxItems(1) & [...#oms_agent]])
+		monitor_metrics?:    matchN(1, [#monitor_metrics, list.MaxItems(1) & [...#monitor_metrics]])
+		network_profile?:    matchN(1, [#network_profile, list.MaxItems(1) & [...#network_profile]])
+		node_provisioning_profile!: matchN(1, [
+			#node_provisioning_profile,
+			list.MaxItems(1) & list.MinItems(1) & [...#node_provisioning_profile],
+		])
+		oms_agent?:            matchN(1, [#oms_agent, list.MaxItems(1) & [...#oms_agent]])
 		service_mesh_profile?: matchN(1, [#service_mesh_profile, list.MaxItems(1) & [...#service_mesh_profile]])
-		service_principal?: matchN(1, [#service_principal, list.MaxItems(1) & [...#service_principal]])
-		storage_profile?: matchN(1, [#storage_profile, list.MaxItems(1) & [...#storage_profile]])
-		timeouts?: #timeouts
-		upgrade_override?: matchN(1, [#upgrade_override, list.MaxItems(1) & [...#upgrade_override]])
-		web_app_routing?: matchN(1, [#web_app_routing, list.MaxItems(1) & [...#web_app_routing]])
-		windows_profile?: matchN(1, [#windows_profile, list.MaxItems(1) & [...#windows_profile]])
-		workload_autoscaler_profile?: matchN(1, [#workload_autoscaler_profile, list.MaxItems(1) & [...#workload_autoscaler_profile]])
-		ai_toolchain_operator_enabled?: bool
-		automatic_upgrade_channel?:     string
-		azure_policy_enabled?:          bool
-		cost_analysis_enabled?:         bool
-		current_kubernetes_version?:    string
+		service_principal?:    matchN(1, [#service_principal, list.MaxItems(1) & [...#service_principal]])
+		storage_profile?:      matchN(1, [#storage_profile, list.MaxItems(1) & [...#storage_profile]])
+		timeouts?:             #timeouts
+		upgrade_override?:     matchN(1, [#upgrade_override, list.MaxItems(1) & [...#upgrade_override]])
+		web_app_routing?:      matchN(1, [#web_app_routing, list.MaxItems(1) & [...#web_app_routing]])
+		windows_profile?:      matchN(1, [#windows_profile, list.MaxItems(1) & [...#windows_profile]])
+		workload_autoscaler_profile?: matchN(1, [
+			#workload_autoscaler_profile,
+			list.MaxItems(1) & [...#workload_autoscaler_profile],
+		])
+		ai_toolchain_operator_enabled?:       bool
+		automatic_upgrade_channel?:           string
+		azure_policy_enabled?:                bool
+		cost_analysis_enabled?:               bool
+		current_kubernetes_version?:          string
 		custom_ca_trust_certificates_base64?: [...string]
-		disk_encryption_set_id?:             string
-		dns_prefix?:                         string
-		dns_prefix_private_cluster?:         string
-		edge_zone?:                          string
-		fqdn?:                               string
-		http_application_routing_enabled?:   bool
-		http_application_routing_zone_name?: string
-		id?:                                 string
-		image_cleaner_enabled?:              bool
-		image_cleaner_interval_hours?:       number
+		disk_encryption_set_id?:              string
+		dns_prefix?:                          string
+		dns_prefix_private_cluster?:          string
+		edge_zone?:                           string
+		fqdn?:                                string
+		http_application_routing_enabled?:    bool
+		http_application_routing_zone_name?:  string
+		id?:                                  string
+		image_cleaner_enabled?:               bool
+		image_cleaner_interval_hours?:        number
 		kube_admin_config?: [...close({
 			client_certificate?:     string
 			client_key?:             string
@@ -104,7 +131,7 @@ azurerm_kubernetes_cluster: {
 	})
 
 	#api_server_access_profile: close({
-		authorized_ip_ranges?: [...string]
+		authorized_ip_ranges?:                [...string]
 		subnet_id?:                           string
 		virtual_network_integration_enabled?: bool
 	})
@@ -134,8 +161,8 @@ azurerm_kubernetes_cluster: {
 
 	#azure_active_directory_role_based_access_control: close({
 		admin_group_object_ids?: [...string]
-		azure_rbac_enabled?: bool
-		tenant_id?:          string
+		azure_rbac_enabled?:     bool
+		tenant_id?:              string
 	})
 
 	#bootstrap_profile: close({
@@ -143,16 +170,29 @@ azurerm_kubernetes_cluster: {
 		container_registry_id?: string
 	})
 
-	#confidential_computing: close({
-		sgx_quote_helper_enabled!: bool
-	})
+	#confidential_computing: close({sgx_quote_helper_enabled!: bool})
 
 	#default_node_pool: close({
-		kubelet_config?: matchN(1, [_#defs."/$defs/default_node_pool/$defs/kubelet_config", list.MaxItems(1) & [..._#defs."/$defs/default_node_pool/$defs/kubelet_config"]])
-		linux_os_config?: matchN(1, [_#defs."/$defs/default_node_pool/$defs/linux_os_config", list.MaxItems(1) & [..._#defs."/$defs/default_node_pool/$defs/linux_os_config"]])
-		node_network_profile?: matchN(1, [_#defs."/$defs/default_node_pool/$defs/node_network_profile", list.MaxItems(1) & [..._#defs."/$defs/default_node_pool/$defs/node_network_profile"]])
-		security?: matchN(1, [_#defs."/$defs/default_node_pool/$defs/security", list.MaxItems(1) & [..._#defs."/$defs/default_node_pool/$defs/security"]])
-		upgrade_settings?: matchN(1, [_#defs."/$defs/default_node_pool/$defs/upgrade_settings", list.MaxItems(1) & [..._#defs."/$defs/default_node_pool/$defs/upgrade_settings"]])
+		kubelet_config?: matchN(1, [
+			_#defs."/$defs/default_node_pool/$defs/kubelet_config",
+			list.MaxItems(1) & [..._#defs."/$defs/default_node_pool/$defs/kubelet_config"],
+		])
+		linux_os_config?: matchN(1, [
+			_#defs."/$defs/default_node_pool/$defs/linux_os_config",
+			list.MaxItems(1) & [..._#defs."/$defs/default_node_pool/$defs/linux_os_config"],
+		])
+		node_network_profile?: matchN(1, [
+			_#defs."/$defs/default_node_pool/$defs/node_network_profile",
+			list.MaxItems(1) & [..._#defs."/$defs/default_node_pool/$defs/node_network_profile"],
+		])
+		security?: matchN(1, [
+			_#defs."/$defs/default_node_pool/$defs/security",
+			list.MaxItems(1) & [..._#defs."/$defs/default_node_pool/$defs/security"],
+		])
+		upgrade_settings?: matchN(1, [
+			_#defs."/$defs/default_node_pool/$defs/upgrade_settings",
+			list.MaxItems(1) & [..._#defs."/$defs/default_node_pool/$defs/upgrade_settings"],
+		])
 		auto_scaling_enabled?:          bool
 		capacity_reservation_group_id?: string
 		fips_enabled?:                  bool
@@ -185,14 +225,14 @@ azurerm_kubernetes_cluster: {
 		vm_size?:                     string
 		vnet_subnet_id?:              string
 		workload_runtime?:            string
-		zones?: [...string]
+		zones?:                       [...string]
 	})
 
 	#http_proxy_config: close({
 		http_proxy?:  string
 		https_proxy?: string
-		no_proxy?: [...string]
-		trusted_ca?: string
+		no_proxy?:    [...string]
+		trusted_ca?:  string
 	})
 
 	#identity: close({
@@ -238,17 +278,29 @@ azurerm_kubernetes_cluster: {
 	})
 
 	#linux_profile: close({
-		ssh_key!: matchN(1, [_#defs."/$defs/linux_profile/$defs/ssh_key", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/linux_profile/$defs/ssh_key"]])
+		ssh_key!: matchN(1, [
+			_#defs."/$defs/linux_profile/$defs/ssh_key",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/linux_profile/$defs/ssh_key"],
+		])
 		admin_username!: string
 	})
 
 	#maintenance_window: close({
-		allowed?: matchN(1, [_#defs."/$defs/maintenance_window/$defs/allowed", [..._#defs."/$defs/maintenance_window/$defs/allowed"]])
-		not_allowed?: matchN(1, [_#defs."/$defs/maintenance_window/$defs/not_allowed", [..._#defs."/$defs/maintenance_window/$defs/not_allowed"]])
+		allowed?: matchN(1, [
+			_#defs."/$defs/maintenance_window/$defs/allowed",
+			[..._#defs."/$defs/maintenance_window/$defs/allowed"],
+		])
+		not_allowed?: matchN(1, [
+			_#defs."/$defs/maintenance_window/$defs/not_allowed",
+			[..._#defs."/$defs/maintenance_window/$defs/not_allowed"],
+		])
 	})
 
 	#maintenance_window_auto_upgrade: close({
-		not_allowed?: matchN(1, [_#defs."/$defs/maintenance_window_auto_upgrade/$defs/not_allowed", [..._#defs."/$defs/maintenance_window_auto_upgrade/$defs/not_allowed"]])
+		not_allowed?: matchN(1, [
+			_#defs."/$defs/maintenance_window_auto_upgrade/$defs/not_allowed",
+			[..._#defs."/$defs/maintenance_window_auto_upgrade/$defs/not_allowed"],
+		])
 		day_of_month?: number
 		day_of_week?:  string
 		duration!:     number
@@ -261,7 +313,10 @@ azurerm_kubernetes_cluster: {
 	})
 
 	#maintenance_window_node_os: close({
-		not_allowed?: matchN(1, [_#defs."/$defs/maintenance_window_node_os/$defs/not_allowed", [..._#defs."/$defs/maintenance_window_node_os/$defs/not_allowed"]])
+		not_allowed?: matchN(1, [
+			_#defs."/$defs/maintenance_window_node_os/$defs/not_allowed",
+			[..._#defs."/$defs/maintenance_window_node_os/$defs/not_allowed"],
+		])
 		day_of_month?: number
 		day_of_week?:  string
 		duration!:     number
@@ -273,9 +328,7 @@ azurerm_kubernetes_cluster: {
 		week_index?:   string
 	})
 
-	#microsoft_defender: close({
-		log_analytics_workspace_id!: string
-	})
+	#microsoft_defender: close({log_analytics_workspace_id!: string})
 
 	#monitor_metrics: close({
 		annotations_allowed?: string
@@ -283,11 +336,20 @@ azurerm_kubernetes_cluster: {
 	})
 
 	#network_profile: close({
-		advanced_networking?: matchN(1, [_#defs."/$defs/network_profile/$defs/advanced_networking", list.MaxItems(1) & [..._#defs."/$defs/network_profile/$defs/advanced_networking"]])
-		load_balancer_profile?: matchN(1, [_#defs."/$defs/network_profile/$defs/load_balancer_profile", list.MaxItems(1) & [..._#defs."/$defs/network_profile/$defs/load_balancer_profile"]])
-		nat_gateway_profile?: matchN(1, [_#defs."/$defs/network_profile/$defs/nat_gateway_profile", list.MaxItems(1) & [..._#defs."/$defs/network_profile/$defs/nat_gateway_profile"]])
-		dns_service_ip?: string
-		ip_versions?: [...string]
+		advanced_networking?: matchN(1, [
+			_#defs."/$defs/network_profile/$defs/advanced_networking",
+			list.MaxItems(1) & [..._#defs."/$defs/network_profile/$defs/advanced_networking"],
+		])
+		load_balancer_profile?: matchN(1, [
+			_#defs."/$defs/network_profile/$defs/load_balancer_profile",
+			list.MaxItems(1) & [..._#defs."/$defs/network_profile/$defs/load_balancer_profile"],
+		])
+		nat_gateway_profile?: matchN(1, [
+			_#defs."/$defs/network_profile/$defs/nat_gateway_profile",
+			list.MaxItems(1) & [..._#defs."/$defs/network_profile/$defs/nat_gateway_profile"],
+		])
+		dns_service_ip?:      string
+		ip_versions?:         [...string]
 		load_balancer_sku?:   string
 		network_data_plane?:  string
 		network_mode?:        string
@@ -296,9 +358,9 @@ azurerm_kubernetes_cluster: {
 		network_policy?:      string
 		outbound_type?:       string
 		pod_cidr?:            string
-		pod_cidrs?: [...string]
-		service_cidr?: string
-		service_cidrs?: [...string]
+		pod_cidrs?:           [...string]
+		service_cidr?:        string
+		service_cidrs?:       [...string]
 	})
 
 	#node_provisioning_profile: close({
@@ -318,11 +380,14 @@ azurerm_kubernetes_cluster: {
 	})
 
 	#service_mesh_profile: close({
-		certificate_authority?: matchN(1, [_#defs."/$defs/service_mesh_profile/$defs/certificate_authority", list.MaxItems(1) & [..._#defs."/$defs/service_mesh_profile/$defs/certificate_authority"]])
+		certificate_authority?: matchN(1, [
+			_#defs."/$defs/service_mesh_profile/$defs/certificate_authority",
+			list.MaxItems(1) & [..._#defs."/$defs/service_mesh_profile/$defs/certificate_authority"],
+		])
 		external_ingress_gateway_enabled?: bool
 		internal_ingress_gateway_enabled?: bool
 		mode!:                             string
-		revisions!: [...string]
+		revisions!:                        [...string]
 	})
 
 	#service_principal: close({
@@ -351,7 +416,7 @@ azurerm_kubernetes_cluster: {
 
 	#web_app_routing: close({
 		default_nginx_controller?: string
-		dns_zone_ids!: [...string]
+		dns_zone_ids!:             [...string]
 		web_app_routing_identity?: [...close({
 			client_id?:                 string
 			object_id?:                 string
@@ -360,7 +425,10 @@ azurerm_kubernetes_cluster: {
 	})
 
 	#windows_profile: close({
-		gmsa?: matchN(1, [_#defs."/$defs/windows_profile/$defs/gmsa", list.MaxItems(1) & [..._#defs."/$defs/windows_profile/$defs/gmsa"]])
+		gmsa?: matchN(1, [
+			_#defs."/$defs/windows_profile/$defs/gmsa",
+			list.MaxItems(1) & [..._#defs."/$defs/windows_profile/$defs/gmsa"],
+		])
 		admin_password!: string
 		admin_username!: string
 		license?:        string
@@ -372,7 +440,7 @@ azurerm_kubernetes_cluster: {
 	})
 
 	_#defs: "/$defs/default_node_pool/$defs/kubelet_config": close({
-		allowed_unsafe_sysctls?: [...string]
+		allowed_unsafe_sysctls?:    [...string]
 		container_log_max_files?:   number
 		container_log_max_size_mb?: number
 		cpu_cfs_quota_enabled?:     bool
@@ -385,7 +453,10 @@ azurerm_kubernetes_cluster: {
 	})
 
 	_#defs: "/$defs/default_node_pool/$defs/linux_os_config": close({
-		sysctl_config?: matchN(1, [_#defs."/$defs/default_node_pool/$defs/linux_os_config/$defs/sysctl_config", list.MaxItems(1) & [..._#defs."/$defs/default_node_pool/$defs/linux_os_config/$defs/sysctl_config"]])
+		sysctl_config?: matchN(1, [
+			_#defs."/$defs/default_node_pool/$defs/linux_os_config/$defs/sysctl_config",
+			list.MaxItems(1) & [..._#defs."/$defs/default_node_pool/$defs/linux_os_config/$defs/sysctl_config"],
+		])
 		swap_file_size_mb?:            number
 		transparent_huge_page?:        string
 		transparent_huge_page_defrag?: string
@@ -424,7 +495,10 @@ azurerm_kubernetes_cluster: {
 	})
 
 	_#defs: "/$defs/default_node_pool/$defs/node_network_profile": close({
-		allowed_host_ports?: matchN(1, [_#defs."/$defs/default_node_pool/$defs/node_network_profile/$defs/allowed_host_ports", [..._#defs."/$defs/default_node_pool/$defs/node_network_profile/$defs/allowed_host_ports"]])
+		allowed_host_ports?: matchN(1, [
+			_#defs."/$defs/default_node_pool/$defs/node_network_profile/$defs/allowed_host_ports",
+			[..._#defs."/$defs/default_node_pool/$defs/node_network_profile/$defs/allowed_host_ports"],
+		])
 		application_security_group_ids?: [...string]
 		node_public_ip_tags?: [string]: string
 	})
@@ -447,12 +521,10 @@ azurerm_kubernetes_cluster: {
 		undrainable_node_behavior?:     string
 	})
 
-	_#defs: "/$defs/linux_profile/$defs/ssh_key": close({
-		key_data!: string
-	})
+	_#defs: "/$defs/linux_profile/$defs/ssh_key": close({key_data!: string})
 
 	_#defs: "/$defs/maintenance_window/$defs/allowed": close({
-		day!: string
+		day!:   string
 		hours!: [...number]
 	})
 
@@ -477,18 +549,18 @@ azurerm_kubernetes_cluster: {
 	})
 
 	_#defs: "/$defs/network_profile/$defs/load_balancer_profile": close({
-		backend_pool_type?: string
-		effective_outbound_ips?: [...string]
+		backend_pool_type?:           string
+		effective_outbound_ips?:      [...string]
 		idle_timeout_in_minutes?:     number
 		managed_outbound_ip_count?:   number
 		managed_outbound_ipv6_count?: number
-		outbound_ip_address_ids?: [...string]
-		outbound_ip_prefix_ids?: [...string]
-		outbound_ports_allocated?: number
+		outbound_ip_address_ids?:     [...string]
+		outbound_ip_prefix_ids?:      [...string]
+		outbound_ports_allocated?:    number
 	})
 
 	_#defs: "/$defs/network_profile/$defs/nat_gateway_profile": close({
-		effective_outbound_ips?: [...string]
+		effective_outbound_ips?:    [...string]
 		idle_timeout_in_minutes?:   number
 		managed_outbound_ip_count?: number
 	})

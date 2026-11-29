@@ -32,11 +32,11 @@ azurerm_container_app: {
 			client_certificate_mode?:    string
 			cors?: [...close({
 				allow_credentials_enabled?: bool
-				allowed_headers?: [...string]
-				allowed_methods?: [...string]
-				allowed_origins?: [...string]
-				exposed_headers?: [...string]
-				max_age_in_seconds?: number
+				allowed_headers?:           [...string]
+				allowed_methods?:           [...string]
+				allowed_origins?:           [...string]
+				exposed_headers?:           [...string]
+				max_age_in_seconds?:        number
 			})]
 			custom_domain?: [...close({
 				certificate_binding_type?: string
@@ -65,8 +65,8 @@ azurerm_container_app: {
 		location?:               string
 		max_inactive_revisions?: number
 		name!:                   string
-		outbound_ip_addresses?: [...string]
-		read_secrets?: bool
+		outbound_ip_addresses?:  [...string]
+		read_secrets?:           bool
 		registry?: [...close({
 			identity?:             string
 			password_secret_name?: string
@@ -93,9 +93,9 @@ azurerm_container_app: {
 				queue_name?:   string
 			})]
 			container?: [...close({
-				args?: [...string]
+				args?:    [...string]
 				command?: [...string]
-				cpu?: number
+				cpu?:     number
 				env?: [...close({
 					name?:        string
 					secret_name?: string
@@ -174,9 +174,9 @@ azurerm_container_app: {
 				name?:                string
 			})]
 			init_container?: [...close({
-				args?: [...string]
+				args?:    [...string]
 				command?: [...string]
-				cpu?: number
+				cpu?:     number
 				env?: [...close({
 					name?:        string
 					secret_name?: string
@@ -215,7 +215,5 @@ azurerm_container_app: {
 		workload_profile_name?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

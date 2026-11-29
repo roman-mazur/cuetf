@@ -11,7 +11,5 @@ azurerm_managed_redis_access_policy_assignment: {
 		resource_group_name!: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

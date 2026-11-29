@@ -8,7 +8,7 @@ azurerm_logic_app_standard: {
 		app_service_plan_id?: string
 
 		// The Key Vault Secret ID, optionally including version, that contains the
-		// connection string to the backend storage account for the Logic App.
+		// connection string to the backend Storage Account for the Logic App.
 		storage_key_vault_secret_id?: string
 		app_settings?: [string]: string
 		bundle_version?:          string
@@ -44,7 +44,7 @@ azurerm_logic_app_standard: {
 			app_scale_limit?:     number
 			auto_swap_slot_name?: string
 			cors?: [...close({
-				allowed_origins?: [...string]
+				allowed_origins?:     [...string]
 				support_credentials?: bool
 			})]
 			dotnet_framework_version?: string
@@ -55,10 +55,10 @@ azurerm_logic_app_standard: {
 			ip_restriction?: [...close({
 				action?: string
 				headers?: [...close({
-					x_azure_fdid?: [...string]
+					x_azure_fdid?:      [...string]
 					x_fd_health_probe?: [...string]
-					x_forwarded_for?: [...string]
-					x_forwarded_host?: [...string]
+					x_forwarded_for?:   [...string]
+					x_forwarded_host?:  [...string]
 				})]
 				ip_address?:                string
 				name?:                      string
@@ -74,10 +74,10 @@ azurerm_logic_app_standard: {
 			scm_ip_restriction?: [...close({
 				action?: string
 				headers?: [...close({
-					x_azure_fdid?: [...string]
+					x_azure_fdid?:      [...string]
 					x_fd_health_probe?: [...string]
-					x_forwarded_for?: [...string]
-					x_forwarded_host?: [...string]
+					x_forwarded_for?:   [...string]
+					x_forwarded_host?:  [...string]
 				})]
 				ip_address?:                string
 				name?:                      string
@@ -106,7 +106,5 @@ azurerm_logic_app_standard: {
 		virtual_network_subnet_id?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

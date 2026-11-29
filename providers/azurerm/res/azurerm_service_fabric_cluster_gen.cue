@@ -7,18 +7,30 @@ azurerm_service_fabric_cluster: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_service_fabric_cluster")
 	close({
 		azure_active_directory?: matchN(1, [#azure_active_directory, list.MaxItems(1) & [...#azure_active_directory]])
-		certificate?: matchN(1, [#certificate, list.MaxItems(1) & [...#certificate]])
-		certificate_common_names?: matchN(1, [#certificate_common_names, list.MaxItems(1) & [...#certificate_common_names]])
-		client_certificate_common_name?: matchN(1, [#client_certificate_common_name, [...#client_certificate_common_name]])
+		certificate?:            matchN(1, [#certificate, list.MaxItems(1) & [...#certificate]])
+		certificate_common_names?: matchN(1, [
+			#certificate_common_names,
+			list.MaxItems(1) & [...#certificate_common_names],
+		])
+		client_certificate_common_name?: matchN(1, [
+			#client_certificate_common_name,
+			[...#client_certificate_common_name],
+		])
 		client_certificate_thumbprint?: matchN(1, [#client_certificate_thumbprint, [...#client_certificate_thumbprint]])
-		diagnostics_config?: matchN(1, [#diagnostics_config, list.MaxItems(1) & [...#diagnostics_config]])
-		fabric_settings?: matchN(1, [#fabric_settings, [...#fabric_settings]])
-		node_type!: matchN(1, [#node_type, [_, ...] & [...#node_type]])
-		reverse_proxy_certificate?: matchN(1, [#reverse_proxy_certificate, list.MaxItems(1) & [...#reverse_proxy_certificate]])
-		reverse_proxy_certificate_common_names?: matchN(1, [#reverse_proxy_certificate_common_names, list.MaxItems(1) & [...#reverse_proxy_certificate_common_names]])
-		timeouts?: #timeouts
-		upgrade_policy?: matchN(1, [#upgrade_policy, list.MaxItems(1) & [...#upgrade_policy]])
-		add_on_features?: [...string]
+		diagnostics_config?:            matchN(1, [#diagnostics_config, list.MaxItems(1) & [...#diagnostics_config]])
+		fabric_settings?:               matchN(1, [#fabric_settings, [...#fabric_settings]])
+		node_type!:                     matchN(1, [#node_type, list.MinItems(1) & [...#node_type]])
+		reverse_proxy_certificate?: matchN(1, [
+			#reverse_proxy_certificate,
+			list.MaxItems(1) & [...#reverse_proxy_certificate],
+		])
+		reverse_proxy_certificate_common_names?: matchN(1, [
+			#reverse_proxy_certificate_common_names,
+			list.MaxItems(1) & [...#reverse_proxy_certificate_common_names],
+		])
+		timeouts?:                          #timeouts
+		upgrade_policy?:                    matchN(1, [#upgrade_policy, list.MaxItems(1) & [...#upgrade_policy]])
+		add_on_features?:                   [...string]
 		cluster_code_version?:              string
 		cluster_endpoint?:                  string
 		id?:                                string
@@ -47,7 +59,10 @@ azurerm_service_fabric_cluster: {
 	})
 
 	#certificate_common_names: close({
-		common_names!: matchN(1, [_#defs."/$defs/certificate_common_names/$defs/common_names", [_, ...] & [..._#defs."/$defs/certificate_common_names/$defs/common_names"]])
+		common_names!: matchN(1, [
+			_#defs."/$defs/certificate_common_names/$defs/common_names",
+			list.MinItems(1) & [..._#defs."/$defs/certificate_common_names/$defs/common_names"],
+		])
 		x509_store_name!: string
 	})
 
@@ -76,8 +91,14 @@ azurerm_service_fabric_cluster: {
 	})
 
 	#node_type: close({
-		application_ports?: matchN(1, [_#defs."/$defs/node_type/$defs/application_ports", list.MaxItems(1) & [..._#defs."/$defs/node_type/$defs/application_ports"]])
-		ephemeral_ports?: matchN(1, [_#defs."/$defs/node_type/$defs/ephemeral_ports", list.MaxItems(1) & [..._#defs."/$defs/node_type/$defs/ephemeral_ports"]])
+		application_ports?: matchN(1, [
+			_#defs."/$defs/node_type/$defs/application_ports",
+			list.MaxItems(1) & [..._#defs."/$defs/node_type/$defs/application_ports"],
+		])
+		ephemeral_ports?: matchN(1, [
+			_#defs."/$defs/node_type/$defs/ephemeral_ports",
+			list.MaxItems(1) & [..._#defs."/$defs/node_type/$defs/ephemeral_ports"],
+		])
 		capacities?: [string]: string
 		client_endpoint_port!:        number
 		durability_level?:            string
@@ -98,7 +119,10 @@ azurerm_service_fabric_cluster: {
 	})
 
 	#reverse_proxy_certificate_common_names: close({
-		common_names!: matchN(1, [_#defs."/$defs/reverse_proxy_certificate_common_names/$defs/common_names", [_, ...] & [..._#defs."/$defs/reverse_proxy_certificate_common_names/$defs/common_names"]])
+		common_names!: matchN(1, [
+			_#defs."/$defs/reverse_proxy_certificate_common_names/$defs/common_names",
+			list.MinItems(1) & [..._#defs."/$defs/reverse_proxy_certificate_common_names/$defs/common_names"],
+		])
 		x509_store_name!: string
 	})
 
@@ -110,8 +134,14 @@ azurerm_service_fabric_cluster: {
 	})
 
 	#upgrade_policy: close({
-		delta_health_policy?: matchN(1, [_#defs."/$defs/upgrade_policy/$defs/delta_health_policy", list.MaxItems(1) & [..._#defs."/$defs/upgrade_policy/$defs/delta_health_policy"]])
-		health_policy?: matchN(1, [_#defs."/$defs/upgrade_policy/$defs/health_policy", list.MaxItems(1) & [..._#defs."/$defs/upgrade_policy/$defs/health_policy"]])
+		delta_health_policy?: matchN(1, [
+			_#defs."/$defs/upgrade_policy/$defs/delta_health_policy",
+			list.MaxItems(1) & [..._#defs."/$defs/upgrade_policy/$defs/delta_health_policy"],
+		])
+		health_policy?: matchN(1, [
+			_#defs."/$defs/upgrade_policy/$defs/health_policy",
+			list.MaxItems(1) & [..._#defs."/$defs/upgrade_policy/$defs/health_policy"],
+		])
 		force_restart_enabled?:             bool
 		health_check_retry_timeout?:        string
 		health_check_stable_duration?:      string

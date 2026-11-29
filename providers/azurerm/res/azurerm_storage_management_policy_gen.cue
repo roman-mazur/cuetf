@@ -6,15 +6,21 @@ azurerm_storage_management_policy: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_storage_management_policy")
 	close({
-		rule?: matchN(1, [#rule, [...#rule]])
+		rule?:               matchN(1, [#rule, [...#rule]])
 		timeouts?:           #timeouts
 		id?:                 string
 		storage_account_id!: string
 	})
 
 	#rule: close({
-		actions!: matchN(1, [_#defs."/$defs/rule/$defs/actions", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/rule/$defs/actions"]])
-		filters!: matchN(1, [_#defs."/$defs/rule/$defs/filters", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/rule/$defs/filters"]])
+		actions!: matchN(1, [
+			_#defs."/$defs/rule/$defs/actions",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/rule/$defs/actions"],
+		])
+		filters!: matchN(1, [
+			_#defs."/$defs/rule/$defs/filters",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/rule/$defs/filters"],
+		])
 		enabled!: bool
 		name!:    string
 	})
@@ -27,9 +33,18 @@ azurerm_storage_management_policy: {
 	})
 
 	_#defs: "/$defs/rule/$defs/actions": close({
-		base_blob?: matchN(1, [_#defs."/$defs/rule/$defs/actions/$defs/base_blob", list.MaxItems(1) & [..._#defs."/$defs/rule/$defs/actions/$defs/base_blob"]])
-		snapshot?: matchN(1, [_#defs."/$defs/rule/$defs/actions/$defs/snapshot", list.MaxItems(1) & [..._#defs."/$defs/rule/$defs/actions/$defs/snapshot"]])
-		version?: matchN(1, [_#defs."/$defs/rule/$defs/actions/$defs/version", list.MaxItems(1) & [..._#defs."/$defs/rule/$defs/actions/$defs/version"]])
+		base_blob?: matchN(1, [
+			_#defs."/$defs/rule/$defs/actions/$defs/base_blob",
+			list.MaxItems(1) & [..._#defs."/$defs/rule/$defs/actions/$defs/base_blob"],
+		])
+		snapshot?: matchN(1, [
+			_#defs."/$defs/rule/$defs/actions/$defs/snapshot",
+			list.MaxItems(1) & [..._#defs."/$defs/rule/$defs/actions/$defs/snapshot"],
+		])
+		version?: matchN(1, [
+			_#defs."/$defs/rule/$defs/actions/$defs/version",
+			list.MaxItems(1) & [..._#defs."/$defs/rule/$defs/actions/$defs/version"],
+		])
 	})
 
 	_#defs: "/$defs/rule/$defs/actions/$defs/base_blob": close({
@@ -66,8 +81,11 @@ azurerm_storage_management_policy: {
 	})
 
 	_#defs: "/$defs/rule/$defs/filters": close({
-		match_blob_index_tag?: matchN(1, [_#defs."/$defs/rule/$defs/filters/$defs/match_blob_index_tag", [..._#defs."/$defs/rule/$defs/filters/$defs/match_blob_index_tag"]])
-		blob_types!: [...string]
+		match_blob_index_tag?: matchN(1, [
+			_#defs."/$defs/rule/$defs/filters/$defs/match_blob_index_tag",
+			[..._#defs."/$defs/rule/$defs/filters/$defs/match_blob_index_tag"],
+		])
+		blob_types!:   [...string]
 		prefix_match?: [...string]
 	})
 

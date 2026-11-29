@@ -6,14 +6,26 @@ azurerm_api_management_api_schema: {
 	close({
 		timeouts?:            #timeouts
 		api_management_name!: string
-		api_name!:            string
-		components?:          string
-		content_type!:        string
-		definitions?:         string
-		id?:                  string
-		resource_group_name!: string
-		schema_id!:           string
+
+		// The name of the API within the API Management Service where this API Schema should be created.
+		api_name!: string
+
+		// Types definitions. Used for Swagger/OpenAPI v2/v3 schemas only.
+		components?: string
+
+		// The content type of the API Schema.
+		content_type!: string
+
+		// Types definitions. Used for Swagger/OpenAPI v1 schemas only.
+		definitions?: string
+
+		// A unique identifier for this API Schema.
+		schema_id!: string
+		id?:        string
+
+		// The JSON escaped string defining the document representing the Schema.
 		value?:               string
+		resource_group_name!: string
 	})
 
 	#timeouts: close({

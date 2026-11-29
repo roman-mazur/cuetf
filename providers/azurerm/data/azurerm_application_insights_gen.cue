@@ -18,7 +18,5 @@ azurerm_application_insights: {
 		workspace_id?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

@@ -11,7 +11,5 @@ azurerm_storage_account_static_website: {
 		storage_account_id!: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

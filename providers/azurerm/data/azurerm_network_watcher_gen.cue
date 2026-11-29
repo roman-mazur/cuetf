@@ -12,7 +12,5 @@ azurerm_network_watcher: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

@@ -6,9 +6,13 @@ azurerm_api_management_workspace_policy: {
 	close({
 		timeouts?:                    #timeouts
 		api_management_workspace_id!: string
-		id?:                          string
-		xml_content?:                 string
-		xml_link?:                    string
+
+		// The API Management Workspace Policy as an XML string.
+		xml_content?: string
+		id?:          string
+
+		// A publicly accessible URL to a policy XML document.
+		xml_link?: string
 	})
 
 	#timeouts: close({

@@ -6,9 +6,9 @@ azurerm_network_manager_connectivity_configuration: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_network_manager_connectivity_configuration")
 	close({
-		applies_to_group!: matchN(1, [#applies_to_group, [_, ...] & [...#applies_to_group]])
-		hub?: matchN(1, [#hub, list.MaxItems(1) & [...#hub]])
-		timeouts?:                                #timeouts
+		applies_to_group!: matchN(1, [#applies_to_group, list.MinItems(1) & [...#applies_to_group]])
+		hub?:              matchN(1, [#hub, list.MaxItems(1) & [...#hub]])
+		timeouts?:         #timeouts
 		connected_group_address_overlap_enabled?: bool
 		connected_group_private_endpoints_scale?: string
 		connectivity_topology!:                   string

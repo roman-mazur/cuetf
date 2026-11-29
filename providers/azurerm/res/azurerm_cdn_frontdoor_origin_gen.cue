@@ -6,7 +6,7 @@ azurerm_cdn_frontdoor_origin: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_cdn_frontdoor_origin")
 	close({
-		private_link?: matchN(1, [#private_link, list.MaxItems(1) & [...#private_link]])
+		private_link?:                   matchN(1, [#private_link, list.MaxItems(1) & [...#private_link]])
 		timeouts?:                       #timeouts
 		cdn_frontdoor_origin_group_id!:  string
 		certificate_name_check_enabled!: bool

@@ -11,8 +11,8 @@ azurerm_log_analytics_data_export_rule: {
 		id?:                      string
 		name!:                    string
 		resource_group_name!:     string
-		table_names!: [...string]
-		workspace_resource_id!: string
+		table_names!:             [...string]
+		workspace_resource_id!:   string
 	})
 
 	#timeouts: close({

@@ -6,8 +6,8 @@ azurerm_purview_account: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_purview_account")
 	close({
-		identity!: matchN(1, [#identity, list.MaxItems(1) & [_, ...] & [...#identity]])
-		timeouts?:                                         #timeouts
+		identity!: matchN(1, [#identity, list.MaxItems(1) & list.MinItems(1) & [...#identity]])
+		timeouts?: #timeouts
 		atlas_kafka_endpoint_primary_connection_string?:   string
 		atlas_kafka_endpoint_secondary_connection_string?: string
 		aws_external_id?:                                  string

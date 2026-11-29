@@ -7,7 +7,7 @@ azurerm_synapse_linked_service: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_synapse_linked_service")
 	close({
 		integration_runtime?: matchN(1, [#integration_runtime, list.MaxItems(1) & [...#integration_runtime]])
-		timeouts?: #timeouts
+		timeouts?:            #timeouts
 		additional_properties?: [string]: string
 		annotations?: [...string]
 		description?: string

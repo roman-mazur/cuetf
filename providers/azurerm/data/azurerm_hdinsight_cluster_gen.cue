@@ -27,7 +27,5 @@ azurerm_hdinsight_cluster: {
 		tls_min_version?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

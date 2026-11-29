@@ -6,9 +6,9 @@ azurerm_notification_hub: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_notification_hub")
 	close({
-		apns_credential?: matchN(1, [#apns_credential, list.MaxItems(1) & [...#apns_credential]])
-		browser_credential?: matchN(1, [#browser_credential, list.MaxItems(1) & [...#browser_credential]])
-		gcm_credential?: matchN(1, [#gcm_credential, list.MaxItems(1) & [...#gcm_credential]])
+		apns_credential?:     matchN(1, [#apns_credential, list.MaxItems(1) & [...#apns_credential]])
+		browser_credential?:  matchN(1, [#browser_credential, list.MaxItems(1) & [...#browser_credential]])
+		gcm_credential?:      matchN(1, [#gcm_credential, list.MaxItems(1) & [...#gcm_credential]])
 		timeouts?:            #timeouts
 		id?:                  string
 		location!:            string
@@ -32,9 +32,7 @@ azurerm_notification_hub: {
 		vapid_public_key!:  string
 	})
 
-	#gcm_credential: close({
-		api_key!: string
-	})
+	#gcm_credential: close({api_key!: string})
 
 	#timeouts: close({
 		create?: string

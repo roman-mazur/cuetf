@@ -6,8 +6,8 @@ azurerm_machine_learning_inference_cluster: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_machine_learning_inference_cluster")
 	close({
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
-		ssl?: matchN(1, [#ssl, list.MaxItems(1) & [...#ssl]])
+		identity?:                      matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		ssl?:                           matchN(1, [#ssl, list.MaxItems(1) & [...#ssl]])
 		timeouts?:                      #timeouts
 		cluster_purpose?:               string
 		description?:                   string

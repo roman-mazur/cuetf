@@ -10,24 +10,24 @@ azurerm_consumption_budget_resource_group: {
 			dimension?: [...close({
 				name?:     string
 				operator?: string
-				values?: [...string]
+				values?:   [...string]
 			})]
 			not?: [...close({
 				dimension?: [...close({
 					name?:     string
 					operator?: string
-					values?: [...string]
+					values?:   [...string]
 				})]
 				tag?: [...close({
 					name?:     string
 					operator?: string
-					values?: [...string]
+					values?:   [...string]
 				})]
 			})]
 			tag?: [...close({
 				name?:     string
 				operator?: string
-				values?: [...string]
+				values?:   [...string]
 			})]
 		})]
 		id?:   string
@@ -35,7 +35,7 @@ azurerm_consumption_budget_resource_group: {
 		notification?: [...close({
 			contact_emails?: [...string]
 			contact_groups?: [...string]
-			contact_roles?: [...string]
+			contact_roles?:  [...string]
 			enabled?:        bool
 			operator?:       string
 			threshold?:      number
@@ -49,7 +49,5 @@ azurerm_consumption_budget_resource_group: {
 		})]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

@@ -13,7 +13,5 @@ azurerm_web_pubsub_private_link_resource: {
 		web_pubsub_id!: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

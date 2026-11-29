@@ -7,7 +7,10 @@ azurerm_mssql_virtual_machine_group: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_mssql_virtual_machine_group")
 	close({
 		timeouts?: #timeouts
-		wsfc_domain_profile!: matchN(1, [#wsfc_domain_profile, list.MaxItems(1) & [_, ...] & [...#wsfc_domain_profile]])
+		wsfc_domain_profile!: matchN(1, [
+			#wsfc_domain_profile,
+			list.MaxItems(1) & list.MinItems(1) & [...#wsfc_domain_profile],
+		])
 		id?:                  string
 		location!:            string
 		name!:                string

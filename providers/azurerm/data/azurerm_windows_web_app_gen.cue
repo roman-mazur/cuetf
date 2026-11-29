@@ -7,43 +7,43 @@ azurerm_windows_web_app: {
 		timeouts?: #timeouts
 		app_settings?: [string]: string
 
-		// Paths to exclude when using client certificates, separated by ;
+		// Paths to exclude when using client certificates, separated by `;`.
 		client_certificate_exclusion_paths?: string
 		auth_settings?: [...close({
 			active_directory?: [...close({
-				allowed_audiences?: [...string]
+				allowed_audiences?:          [...string]
 				client_id?:                  string
 				client_secret?:              string
 				client_secret_setting_name?: string
 			})]
 			additional_login_parameters?: [string]: string
 			allowed_external_redirect_urls?: [...string]
-			default_provider?: string
-			enabled?:          bool
+			default_provider?:               string
+			enabled?:                        bool
 			facebook?: [...close({
 				app_id?:                  string
 				app_secret?:              string
 				app_secret_setting_name?: string
-				oauth_scopes?: [...string]
+				oauth_scopes?:            [...string]
 			})]
 			github?: [...close({
 				client_id?:                  string
 				client_secret?:              string
 				client_secret_setting_name?: string
-				oauth_scopes?: [...string]
+				oauth_scopes?:               [...string]
 			})]
 			google?: [...close({
 				client_id?:                  string
 				client_secret?:              string
 				client_secret_setting_name?: string
-				oauth_scopes?: [...string]
+				oauth_scopes?:               [...string]
 			})]
 			issuer?: string
 			microsoft?: [...close({
 				client_id?:                  string
 				client_secret?:              string
 				client_secret_setting_name?: string
-				oauth_scopes?: [...string]
+				oauth_scopes?:               [...string]
 			})]
 			runtime_version?:               string
 			token_refresh_extension_hours?: number
@@ -57,15 +57,15 @@ azurerm_windows_web_app: {
 		})]
 		auth_settings_v2?: [...close({
 			active_directory_v2?: [...close({
-				allowed_applications?: [...string]
-				allowed_audiences?: [...string]
-				allowed_groups?: [...string]
-				allowed_identities?: [...string]
+				allowed_applications?:                 [...string]
+				allowed_audiences?:                    [...string]
+				allowed_groups?:                       [...string]
+				allowed_identities?:                   [...string]
 				client_id?:                            string
 				client_secret_certificate_thumbprint?: string
 				client_secret_setting_name?:           string
-				jwt_allowed_client_applications?: [...string]
-				jwt_allowed_groups?: [...string]
+				jwt_allowed_client_applications?:      [...string]
+				jwt_allowed_groups?:                   [...string]
 				login_parameters?: [string]: string
 				tenant_auth_endpoint?:        string
 				www_authentication_disabled?: bool
@@ -73,13 +73,11 @@ azurerm_windows_web_app: {
 			apple_v2?: [...close({
 				client_id?:                  string
 				client_secret_setting_name?: string
-				login_scopes?: [...string]
+				login_scopes?:               [...string]
 			})]
-			auth_enabled?: bool
-			azure_static_web_app_v2?: [...close({
-				client_id?: string
-			})]
-			config_file_path?: string
+			auth_enabled?:            bool
+			azure_static_web_app_v2?: [...close({client_id?: string})]
+			config_file_path?:        string
 			custom_oidc_v2?: [...close({
 				authorisation_endpoint?:        string
 				certification_uri?:             string
@@ -90,16 +88,16 @@ azurerm_windows_web_app: {
 				name?:                          string
 				name_claim_type?:               string
 				openid_configuration_endpoint?: string
-				scopes?: [...string]
-				token_endpoint?: string
+				scopes?:                        [...string]
+				token_endpoint?:                string
 			})]
 			default_provider?: string
-			excluded_paths?: [...string]
+			excluded_paths?:   [...string]
 			facebook_v2?: [...close({
 				app_id?:                  string
 				app_secret_setting_name?: string
 				graph_api_version?:       string
-				login_scopes?: [...string]
+				login_scopes?:            [...string]
 			})]
 			forward_proxy_convention?:                string
 			forward_proxy_custom_host_header_name?:   string
@@ -107,17 +105,17 @@ azurerm_windows_web_app: {
 			github_v2?: [...close({
 				client_id?:                  string
 				client_secret_setting_name?: string
-				login_scopes?: [...string]
+				login_scopes?:               [...string]
 			})]
 			google_v2?: [...close({
-				allowed_audiences?: [...string]
+				allowed_audiences?:          [...string]
 				client_id?:                  string
 				client_secret_setting_name?: string
-				login_scopes?: [...string]
+				login_scopes?:               [...string]
 			})]
 			http_route_api_prefix?: string
 			login?: [...close({
-				allowed_external_redirect_urls?: [...string]
+				allowed_external_redirect_urls?:    [...string]
 				cookie_expiration_convention?:      string
 				cookie_expiration_time?:            string
 				logout_endpoint?:                   string
@@ -130,10 +128,10 @@ azurerm_windows_web_app: {
 				validate_nonce?:                    bool
 			})]
 			microsoft_v2?: [...close({
-				allowed_audiences?: [...string]
+				allowed_audiences?:          [...string]
 				client_id?:                  string
 				client_secret_setting_name?: string
-				login_scopes?: [...string]
+				login_scopes?:               [...string]
 			})]
 			require_authentication?: bool
 			require_https?:          bool
@@ -202,14 +200,14 @@ azurerm_windows_web_app: {
 				})]
 			})]
 		})]
-		name!: string
-		outbound_ip_address_list?: [...string]
-		outbound_ip_addresses?: string
+		name!:                              string
+		outbound_ip_address_list?:          [...string]
+		outbound_ip_addresses?:             string
 		possible_outbound_ip_address_list?: [...string]
-		possible_outbound_ip_addresses?: string
-		public_network_access_enabled?:  bool
-		resource_group_name!:            string
-		service_plan_id?:                string
+		possible_outbound_ip_addresses?:    string
+		public_network_access_enabled?:     bool
+		resource_group_name!:               string
+		service_plan_id?:                   string
 		site_config?: [...close({
 			always_on?:             bool
 			api_definition_url?:    string
@@ -272,10 +270,10 @@ azurerm_windows_web_app: {
 			container_registry_managed_identity_client_id?: string
 			container_registry_use_managed_identity?:       bool
 			cors?: [...close({
-				allowed_origins?: [...string]
+				allowed_origins?:     [...string]
 				support_credentials?: bool
 			})]
-			default_documents?: [...string]
+			default_documents?:              [...string]
 			detailed_error_logging_enabled?: bool
 			ftps_state?:                     string
 			handler_mapping?: [...close({
@@ -290,10 +288,10 @@ azurerm_windows_web_app: {
 				action?:      string
 				description?: string
 				headers?: [...close({
-					x_azure_fdid?: [...string]
+					x_azure_fdid?:      [...string]
 					x_fd_health_probe?: [...string]
-					x_forwarded_for?: [...string]
-					x_forwarded_host?: [...string]
+					x_forwarded_for?:   [...string]
+					x_forwarded_host?:  [...string]
 				})]
 				ip_address?:                string
 				name?:                      string
@@ -313,10 +311,10 @@ azurerm_windows_web_app: {
 				action?:      string
 				description?: string
 				headers?: [...close({
-					x_azure_fdid?: [...string]
+					x_azure_fdid?:      [...string]
 					x_fd_health_probe?: [...string]
-					x_forwarded_for?: [...string]
-					x_forwarded_host?: [...string]
+					x_forwarded_for?:   [...string]
+					x_forwarded_host?:  [...string]
 				})]
 				ip_address?:                string
 				name?:                      string
@@ -348,7 +346,7 @@ azurerm_windows_web_app: {
 			password?: string
 		})]
 		sticky_settings?: [...close({
-			app_setting_names?: [...string]
+			app_setting_names?:       [...string]
 			connection_string_names?: [...string]
 		})]
 		storage_account?: [...close({
@@ -365,7 +363,5 @@ azurerm_windows_web_app: {
 		webdeploy_publish_basic_authentication_enabled?: bool
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

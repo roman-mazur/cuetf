@@ -21,7 +21,5 @@ azurerm_private_endpoint_connection: {
 		resource_group_name!: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

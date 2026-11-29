@@ -4,7 +4,7 @@ azurerm_monitor_aad_diagnostic_setting: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_monitor_aad_diagnostic_setting")
 	close({
-		enabled_log?: matchN(1, [#enabled_log, [...#enabled_log]])
+		enabled_log?:                    matchN(1, [#enabled_log, [...#enabled_log]])
 		timeouts?:                       #timeouts
 		eventhub_authorization_rule_id?: string
 		eventhub_name?:                  string
@@ -14,9 +14,7 @@ azurerm_monitor_aad_diagnostic_setting: {
 		storage_account_id?:             string
 	})
 
-	#enabled_log: close({
-		category!: string
-	})
+	#enabled_log: close({category!: string})
 
 	#timeouts: close({
 		create?: string

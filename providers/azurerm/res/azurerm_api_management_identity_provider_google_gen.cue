@@ -6,7 +6,11 @@ azurerm_api_management_identity_provider_google: {
 	close({
 		timeouts?:            #timeouts
 		api_management_name!: string
-		client_id!:           string
+
+		// Client ID for Google Sign-in.
+		client_id!: string
+
+		// Client secret for Google Sign-in.
 		client_secret!:       string
 		id?:                  string
 		resource_group_name!: string

@@ -6,9 +6,9 @@ azurerm_consumption_budget_management_group: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_consumption_budget_management_group")
 	close({
-		filter?: matchN(1, [#filter, list.MaxItems(1) & [...#filter]])
-		notification!: matchN(1, [#notification, [_, ...] & [...#notification]])
-		time_period!: matchN(1, [#time_period, list.MaxItems(1) & [_, ...] & [...#time_period]])
+		filter?:              matchN(1, [#filter, list.MaxItems(1) & [...#filter]])
+		notification!:        matchN(1, [#notification, list.MinItems(1) & [...#notification]])
+		time_period!:         matchN(1, [#time_period, list.MaxItems(1) & list.MinItems(1) & [...#time_period]])
 		timeouts?:            #timeouts
 		amount!:              number
 		etag?:                string
@@ -20,7 +20,7 @@ azurerm_consumption_budget_management_group: {
 
 	#filter: close({
 		dimension?: matchN(1, [_#defs."/$defs/filter/$defs/dimension", [..._#defs."/$defs/filter/$defs/dimension"]])
-		tag?: matchN(1, [_#defs."/$defs/filter/$defs/tag", [..._#defs."/$defs/filter/$defs/tag"]])
+		tag?:       matchN(1, [_#defs."/$defs/filter/$defs/tag", [..._#defs."/$defs/filter/$defs/tag"]])
 	})
 
 	#notification: close({
@@ -46,12 +46,12 @@ azurerm_consumption_budget_management_group: {
 	_#defs: "/$defs/filter/$defs/dimension": close({
 		name!:     string
 		operator?: string
-		values!: [...string]
+		values!:   [...string]
 	})
 
 	_#defs: "/$defs/filter/$defs/tag": close({
 		name!:     string
 		operator?: string
-		values!: [...string]
+		values!:   [...string]
 	})
 }

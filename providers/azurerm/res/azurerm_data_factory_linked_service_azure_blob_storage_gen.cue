@@ -6,11 +6,17 @@ azurerm_data_factory_linked_service_azure_blob_storage: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_data_factory_linked_service_azure_blob_storage")
 	close({
-		sas_token_linked_key_vault_key?: matchN(1, [#sas_token_linked_key_vault_key, list.MaxItems(1) & [...#sas_token_linked_key_vault_key]])
-		service_principal_linked_key_vault_key?: matchN(1, [#service_principal_linked_key_vault_key, list.MaxItems(1) & [...#service_principal_linked_key_vault_key]])
+		sas_token_linked_key_vault_key?: matchN(1, [
+			#sas_token_linked_key_vault_key,
+			list.MaxItems(1) & [...#sas_token_linked_key_vault_key],
+		])
+		service_principal_linked_key_vault_key?: matchN(1, [
+			#service_principal_linked_key_vault_key,
+			list.MaxItems(1) & [...#service_principal_linked_key_vault_key],
+		])
 		timeouts?: #timeouts
 		additional_properties?: [string]: string
-		annotations?: [...string]
+		annotations?:                [...string]
 		connection_string?:          string
 		connection_string_insecure?: string
 		data_factory_id!:            string

@@ -11,10 +11,8 @@ azurerm_kubernetes_service_versions: {
 		latest_version?:  string
 		location!:        string
 		version_prefix?:  string
-		versions?: [...string]
+		versions?:        [...string]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

@@ -6,12 +6,12 @@ azurerm_container_group: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_container_group")
 	close({
-		container!: matchN(1, [#container, [_, ...] & [...#container]])
-		diagnostics?: matchN(1, [#diagnostics, list.MaxItems(1) & [...#diagnostics]])
-		dns_config?: matchN(1, [#dns_config, list.MaxItems(1) & [...#dns_config]])
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
-		image_registry_credential?: matchN(1, [#image_registry_credential, [...#image_registry_credential]])
-		init_container?: matchN(1, [#init_container, [...#init_container]])
+		container!:                   matchN(1, [#container, list.MinItems(1) & [...#container]])
+		diagnostics?:                 matchN(1, [#diagnostics, list.MaxItems(1) & [...#diagnostics]])
+		dns_config?:                  matchN(1, [#dns_config, list.MaxItems(1) & [...#dns_config]])
+		identity?:                    matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		image_registry_credential?:   matchN(1, [#image_registry_credential, [...#image_registry_credential]])
+		init_container?:              matchN(1, [#init_container, [...#init_container]])
 		timeouts?:                    #timeouts
 		dns_name_label?:              string
 		dns_name_label_reuse_policy?: string
@@ -32,18 +32,24 @@ azurerm_container_group: {
 		resource_group_name!:                 string
 		restart_policy?:                      string
 		sku?:                                 string
-		subnet_ids?: [...string]
+		subnet_ids?:                          [...string]
 		tags?: [string]: string
 		zones?: [...string]
 	})
 
 	#container: close({
-		liveness_probe?: matchN(1, [_#defs."/$defs/container/$defs/liveness_probe", list.MaxItems(1) & [..._#defs."/$defs/container/$defs/liveness_probe"]])
+		liveness_probe?: matchN(1, [
+			_#defs."/$defs/container/$defs/liveness_probe",
+			list.MaxItems(1) & [..._#defs."/$defs/container/$defs/liveness_probe"],
+		])
 		ports?: matchN(1, [_#defs."/$defs/container/$defs/ports", [..._#defs."/$defs/container/$defs/ports"]])
-		readiness_probe?: matchN(1, [_#defs."/$defs/container/$defs/readiness_probe", list.MaxItems(1) & [..._#defs."/$defs/container/$defs/readiness_probe"]])
-		security?: matchN(1, [_#defs."/$defs/container/$defs/security", [..._#defs."/$defs/container/$defs/security"]])
-		volume?: matchN(1, [_#defs."/$defs/container/$defs/volume", [..._#defs."/$defs/container/$defs/volume"]])
-		commands?: [...string]
+		readiness_probe?: matchN(1, [
+			_#defs."/$defs/container/$defs/readiness_probe",
+			list.MaxItems(1) & [..._#defs."/$defs/container/$defs/readiness_probe"],
+		])
+		security?:  matchN(1, [_#defs."/$defs/container/$defs/security", [..._#defs."/$defs/container/$defs/security"]])
+		volume?:    matchN(1, [_#defs."/$defs/container/$defs/volume", [..._#defs."/$defs/container/$defs/volume"]])
+		commands?:  [...string]
 		cpu!:       number
 		cpu_limit?: number
 		environment_variables?: [string]: string
@@ -55,12 +61,15 @@ azurerm_container_group: {
 	})
 
 	#diagnostics: close({
-		log_analytics!: matchN(1, [_#defs."/$defs/diagnostics/$defs/log_analytics", list.MaxItems(1) & [_, ...] & [..._#defs."/$defs/diagnostics/$defs/log_analytics"]])
+		log_analytics!: matchN(1, [
+			_#defs."/$defs/diagnostics/$defs/log_analytics",
+			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/diagnostics/$defs/log_analytics"],
+		])
 	})
 
 	#dns_config: close({
-		nameservers!: [...string]
-		options?: [...string]
+		nameservers!:    [...string]
+		options?:        [...string]
 		search_domains?: [...string]
 	})
 
@@ -81,8 +90,14 @@ azurerm_container_group: {
 	})
 
 	#init_container: close({
-		security?: matchN(1, [_#defs."/$defs/init_container/$defs/security", [..._#defs."/$defs/init_container/$defs/security"]])
-		volume?: matchN(1, [_#defs."/$defs/init_container/$defs/volume", [..._#defs."/$defs/init_container/$defs/volume"]])
+		security?: matchN(1, [
+			_#defs."/$defs/init_container/$defs/security",
+			[..._#defs."/$defs/init_container/$defs/security"],
+		])
+		volume?: matchN(1, [
+			_#defs."/$defs/init_container/$defs/volume",
+			[..._#defs."/$defs/init_container/$defs/volume"],
+		])
 		commands?: [...string]
 		environment_variables?: [string]: string
 		image!: string
@@ -98,8 +113,11 @@ azurerm_container_group: {
 	})
 
 	_#defs: "/$defs/container/$defs/liveness_probe": close({
-		http_get?: matchN(1, [_#defs."/$defs/container/$defs/liveness_probe/$defs/http_get", [..._#defs."/$defs/container/$defs/liveness_probe/$defs/http_get"]])
-		exec?: [...string]
+		http_get?: matchN(1, [
+			_#defs."/$defs/container/$defs/liveness_probe/$defs/http_get",
+			[..._#defs."/$defs/container/$defs/liveness_probe/$defs/http_get"],
+		])
+		exec?:                  [...string]
 		failure_threshold?:     number
 		initial_delay_seconds?: number
 		period_seconds?:        number
@@ -120,8 +138,11 @@ azurerm_container_group: {
 	})
 
 	_#defs: "/$defs/container/$defs/readiness_probe": close({
-		http_get?: matchN(1, [_#defs."/$defs/container/$defs/readiness_probe/$defs/http_get", [..._#defs."/$defs/container/$defs/readiness_probe/$defs/http_get"]])
-		exec?: [...string]
+		http_get?: matchN(1, [
+			_#defs."/$defs/container/$defs/readiness_probe/$defs/http_get",
+			[..._#defs."/$defs/container/$defs/readiness_probe/$defs/http_get"],
+		])
+		exec?:                  [...string]
 		failure_threshold?:     number
 		initial_delay_seconds?: number
 		period_seconds?:        number
@@ -136,12 +157,13 @@ azurerm_container_group: {
 		scheme?: string
 	})
 
-	_#defs: "/$defs/container/$defs/security": close({
-		privilege_enabled!: bool
-	})
+	_#defs: "/$defs/container/$defs/security": close({privilege_enabled!: bool})
 
 	_#defs: "/$defs/container/$defs/volume": close({
-		git_repo?: matchN(1, [_#defs."/$defs/container/$defs/volume/$defs/git_repo", list.MaxItems(1) & [..._#defs."/$defs/container/$defs/volume/$defs/git_repo"]])
+		git_repo?: matchN(1, [
+			_#defs."/$defs/container/$defs/volume/$defs/git_repo",
+			list.MaxItems(1) & [..._#defs."/$defs/container/$defs/volume/$defs/git_repo"],
+		])
 		empty_dir?:  bool
 		mount_path!: string
 		name!:       string
@@ -165,12 +187,13 @@ azurerm_container_group: {
 		workspace_key!: string
 	})
 
-	_#defs: "/$defs/init_container/$defs/security": close({
-		privilege_enabled!: bool
-	})
+	_#defs: "/$defs/init_container/$defs/security": close({privilege_enabled!: bool})
 
 	_#defs: "/$defs/init_container/$defs/volume": close({
-		git_repo?: matchN(1, [_#defs."/$defs/init_container/$defs/volume/$defs/git_repo", list.MaxItems(1) & [..._#defs."/$defs/init_container/$defs/volume/$defs/git_repo"]])
+		git_repo?: matchN(1, [
+			_#defs."/$defs/init_container/$defs/volume/$defs/git_repo",
+			list.MaxItems(1) & [..._#defs."/$defs/init_container/$defs/volume/$defs/git_repo"],
+		])
 		empty_dir?:  bool
 		mount_path!: string
 		name!:       string

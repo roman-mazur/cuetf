@@ -10,14 +10,14 @@ azurerm_application_insights_web_test: {
 		description?:             string
 		enabled?:                 bool
 		frequency?:               number
-		geo_locations!: [...string]
-		id?:                   string
-		kind!:                 string
-		location!:             string
-		name!:                 string
-		resource_group_name!:  string
-		retry_enabled?:        bool
-		synthetic_monitor_id?: string
+		geo_locations!:           [...string]
+		id?:                      string
+		kind!:                    string
+		location!:                string
+		name!:                    string
+		resource_group_name!:     string
+		retry_enabled?:           bool
+		synthetic_monitor_id?:    string
 		tags?: [string]: string
 		timeout?: number
 	})

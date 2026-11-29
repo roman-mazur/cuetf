@@ -12,7 +12,5 @@ azurerm_storage_table_entity: {
 		storage_table_id!: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

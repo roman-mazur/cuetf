@@ -4,10 +4,8 @@ azurerm_kubernetes_cluster: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/azurerm_kubernetes_cluster")
 	close({
-		timeouts?: #timeouts
-		aci_connector_linux?: [...close({
-			subnet_name?: string
-		})]
+		timeouts?:            #timeouts
+		aci_connector_linux?: [...close({subnet_name?: string})]
 		agent_pool_profile?: [...close({
 			auto_scaling_enabled?: bool
 			count?:                number
@@ -18,10 +16,10 @@ azurerm_kubernetes_cluster: {
 			node_labels?: [string]: string
 			node_public_ip_enabled?:   bool
 			node_public_ip_prefix_id?: string
-			node_taints?: [...string]
-			orchestrator_version?: string
-			os_disk_size_gb?:      number
-			os_type?:              string
+			node_taints?:              [...string]
+			orchestrator_version?:     string
+			os_disk_size_gb?:          number
+			os_type?:                  string
 			tags?: [string]: string
 			type?: string
 			upgrade_settings?: [...close({
@@ -33,13 +31,13 @@ azurerm_kubernetes_cluster: {
 			})]
 			vm_size?:        string
 			vnet_subnet_id?: string
-			zones?: [...string]
+			zones?:          [...string]
 		})]
 		api_server_authorized_ip_ranges?: [...string]
 		azure_active_directory_role_based_access_control?: [...close({
 			admin_group_object_ids?: [...string]
-			azure_rbac_enabled?: bool
-			tenant_id?:          string
+			azure_rbac_enabled?:     bool
+			tenant_id?:              string
 		})]
 		azure_policy_enabled?: bool
 		bootstrap_profile?: [...close({
@@ -110,15 +108,11 @@ azurerm_kubernetes_cluster: {
 		kubernetes_version?: string
 		linux_profile?: [...close({
 			admin_username?: string
-			ssh_key?: [...close({
-				key_data?: string
-			})]
+			ssh_key?:        [...close({key_data?: string})]
 		})]
-		location?: string
-		microsoft_defender?: [...close({
-			log_analytics_workspace_id?: string
-		})]
-		name!: string
+		location?:           string
+		microsoft_defender?: [...close({log_analytics_workspace_id?: string})]
+		name!:               string
 		network_profile?: [...close({
 			dns_service_ip?:     string
 			docker_bridge_cidr?: string
@@ -159,11 +153,9 @@ azurerm_kubernetes_cluster: {
 			external_ingress_gateway_enabled?: bool
 			internal_ingress_gateway_enabled?: bool
 			mode?:                             string
-			revisions?: [...string]
+			revisions?:                        [...string]
 		})]
-		service_principal?: [...close({
-			client_id?: string
-		})]
+		service_principal?: [...close({client_id?: string})]
 		storage_profile?: [...close({
 			blob_driver_enabled?:         bool
 			disk_driver_enabled?:         bool
@@ -171,12 +163,8 @@ azurerm_kubernetes_cluster: {
 			snapshot_controller_enabled?: bool
 		})]
 		tags?: [string]: string
-		windows_profile?: [...close({
-			admin_username?: string
-		})]
+		windows_profile?: [...close({admin_username?: string})]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

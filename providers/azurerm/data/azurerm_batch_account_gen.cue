@@ -6,10 +6,8 @@ azurerm_batch_account: {
 	close({
 		timeouts?:         #timeouts
 		account_endpoint?: string
-		encryption?: [...close({
-			key_vault_key_id?: string
-		})]
-		id?: string
+		encryption?:       [...close({key_vault_key_id?: string})]
+		id?:               string
 		key_vault_reference?: [...close({
 			id?:  string
 			url?: string
@@ -24,7 +22,5 @@ azurerm_batch_account: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

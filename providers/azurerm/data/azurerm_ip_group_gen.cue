@@ -4,9 +4,9 @@ azurerm_ip_group: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/azurerm_ip_group")
 	close({
-		timeouts?: #timeouts
-		cidrs?: [...string]
-		firewall_ids?: [...string]
+		timeouts?:            #timeouts
+		cidrs?:               [...string]
+		firewall_ids?:        [...string]
 		firewall_policy_ids?: [...string]
 		id?:                  string
 		location?:            string
@@ -15,7 +15,5 @@ azurerm_ip_group: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

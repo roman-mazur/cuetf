@@ -22,7 +22,5 @@ azurerm_dev_center_project: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

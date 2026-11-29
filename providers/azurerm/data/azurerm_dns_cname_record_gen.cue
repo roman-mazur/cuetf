@@ -16,7 +16,5 @@ azurerm_dns_cname_record: {
 		zone_name!:          string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

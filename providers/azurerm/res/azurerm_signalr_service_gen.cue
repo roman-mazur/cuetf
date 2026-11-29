@@ -6,12 +6,12 @@ azurerm_signalr_service: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_signalr_service")
 	close({
-		cors?: matchN(1, [#cors, [...#cors]])
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
-		live_trace?: matchN(1, [#live_trace, list.MaxItems(1) & [...#live_trace]])
-		sku!: matchN(1, [#sku, list.MaxItems(1) & [_, ...] & [...#sku]])
-		timeouts?: #timeouts
-		upstream_endpoint?: matchN(1, [#upstream_endpoint, [...#upstream_endpoint]])
+		cors?:                                     matchN(1, [#cors, [...#cors]])
+		identity?:                                 matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		live_trace?:                               matchN(1, [#live_trace, list.MaxItems(1) & [...#live_trace]])
+		sku!:                                      matchN(1, [#sku, list.MaxItems(1) & list.MinItems(1) & [...#sku]])
+		timeouts?:                                 #timeouts
+		upstream_endpoint?:                        matchN(1, [#upstream_endpoint, [...#upstream_endpoint]])
 		aad_auth_enabled?:                         bool
 		connectivity_logs_enabled?:                bool
 		hostname?:                                 string
@@ -36,9 +36,7 @@ azurerm_signalr_service: {
 		tls_client_cert_enabled?: bool
 	})
 
-	#cors: close({
-		allowed_origins!: [...string]
-	})
+	#cors: close({allowed_origins!: [...string]})
 
 	#identity: close({
 		identity_ids?: [...string]
@@ -67,9 +65,9 @@ azurerm_signalr_service: {
 	})
 
 	#upstream_endpoint: close({
-		category_pattern!: [...string]
-		event_pattern!: [...string]
-		hub_pattern!: [...string]
+		category_pattern!:          [...string]
+		event_pattern!:             [...string]
+		hub_pattern!:               [...string]
 		url_template!:              string
 		user_assigned_identity_id?: string
 	})

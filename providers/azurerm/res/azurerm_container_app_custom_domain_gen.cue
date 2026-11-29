@@ -6,7 +6,7 @@ azurerm_container_app_custom_domain: {
 	close({
 		timeouts?: #timeouts
 
-		// The Binding type. Possible values include `Disabled` and `SniEnabled`.
+		// The Binding type.
 		certificate_binding_type?:                 string
 		container_app_environment_certificate_id?: string
 

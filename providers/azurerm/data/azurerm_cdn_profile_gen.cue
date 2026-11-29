@@ -13,7 +13,5 @@ azurerm_cdn_profile: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

@@ -17,7 +17,5 @@ azurerm_virtual_desktop_application_group: {
 		workspace_id?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

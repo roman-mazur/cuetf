@@ -11,7 +11,5 @@ azurerm_backup_policy_vm: {
 		resource_group_name!: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

@@ -11,7 +11,5 @@ azurerm_management_group_template_deployment: {
 		output_content?:      string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

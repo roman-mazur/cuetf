@@ -19,7 +19,5 @@ azurerm_lb_outbound_rule: {
 		tcp_reset_enabled?:       bool
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

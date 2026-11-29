@@ -15,7 +15,5 @@ azurerm_private_dns_zone: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

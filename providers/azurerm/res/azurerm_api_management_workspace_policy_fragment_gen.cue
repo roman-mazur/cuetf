@@ -6,11 +6,19 @@ azurerm_api_management_workspace_policy_fragment: {
 	close({
 		timeouts?:                    #timeouts
 		api_management_workspace_id!: string
-		description?:                 string
-		id?:                          string
-		name!:                        string
-		xml_content!:                 string
-		xml_format?:                  string
+
+		// The description for the API Management Workspace Policy Fragment.
+		description?: string
+
+		// Specifies the name of the API Management Workspace Policy Fragment.
+		name!: string
+		id?:   string
+
+		// The XML content of the API Management Workspace Policy Fragment.
+		xml_content!: string
+
+		// The XML format of the API Management Workspace Policy Fragment.
+		xml_format?: string
 	})
 
 	#timeouts: close({

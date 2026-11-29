@@ -4,7 +4,7 @@ azurerm_function_app_function: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_function_app_function")
 	close({
-		file?: matchN(1, [#file, [...#file]])
+		file?:     matchN(1, [#file, [...#file]])
 		timeouts?: #timeouts
 
 		// The config for this Function in JSON format.
@@ -13,7 +13,7 @@ azurerm_function_app_function: {
 		// The URL of the configuration JSON.
 		config_url?: string
 
-		// Should this function be enabled. Defaults to `true`.
+		// Should this function be enabled?
 		enabled?: bool
 
 		// The ID of the Function App in which this function should reside.

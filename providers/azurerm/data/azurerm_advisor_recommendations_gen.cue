@@ -5,11 +5,17 @@ azurerm_advisor_recommendations: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/azurerm_advisor_recommendations")
 	close({
 		timeouts?: #timeouts
+
+		// A list of categories in which the Advisor Recommendations will be listed.
 		filter_by_category?: [...string]
+
+		// A list of recommendation types about which the Advisor Recommendations will be listed.
 		filter_by_recommendation_type_guids?: [...string]
-		filter_by_resource_groups?: [...string]
+		filter_by_resource_groups?:           [...string]
+
+		// A list of resource about which the Advisor Recommendations will be listed.
 		filter_by_resource_ids?: [...string]
-		id?: string
+		id?:                     string
 		recommendations?: [...close({
 			category?:               string
 			description?:            string
@@ -19,12 +25,10 @@ azurerm_advisor_recommendations: {
 			recommendation_type_id?: string
 			resource_name?:          string
 			resource_type?:          string
-			suppression_names?: [...string]
-			updated_time?: string
+			suppression_names?:      [...string]
+			updated_time?:           string
 		})]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

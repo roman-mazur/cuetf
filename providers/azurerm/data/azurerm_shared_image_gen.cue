@@ -37,7 +37,5 @@ azurerm_shared_image: {
 		trusted_launch_supported?: bool
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

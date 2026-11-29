@@ -14,7 +14,5 @@ azurerm_playwright_workspace: {
 		uuid?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

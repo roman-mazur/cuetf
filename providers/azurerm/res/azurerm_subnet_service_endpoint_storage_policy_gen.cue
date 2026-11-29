@@ -6,7 +6,7 @@ azurerm_subnet_service_endpoint_storage_policy: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_subnet_service_endpoint_storage_policy")
 	close({
-		definition?: matchN(1, [#definition, list.MaxItems(2) & [...#definition]])
+		definition?:          matchN(1, [#definition, list.MaxItems(2) & [...#definition]])
 		timeouts?:            #timeouts
 		id?:                  string
 		location!:            string
@@ -16,9 +16,9 @@ azurerm_subnet_service_endpoint_storage_policy: {
 	})
 
 	#definition: close({
-		description?: string
-		name!:        string
-		service?:     string
+		description?:       string
+		name!:              string
+		service?:           string
 		service_resources!: [...string]
 	})
 

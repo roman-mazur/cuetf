@@ -22,7 +22,5 @@ azurerm_service_plan: {
 		zone_balancing_enabled?: bool
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

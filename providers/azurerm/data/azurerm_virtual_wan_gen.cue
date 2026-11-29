@@ -15,10 +15,8 @@ azurerm_virtual_wan: {
 		sku?:                               string
 		tags?: [string]: string
 		virtual_hub_ids?: [...string]
-		vpn_site_ids?: [...string]
+		vpn_site_ids?:    [...string]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

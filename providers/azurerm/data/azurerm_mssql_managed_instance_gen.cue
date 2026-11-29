@@ -35,7 +35,5 @@ azurerm_mssql_managed_instance: {
 		vcores?:      number
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

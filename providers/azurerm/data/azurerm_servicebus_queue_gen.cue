@@ -26,7 +26,5 @@ azurerm_servicebus_queue: {
 		status?:                                  string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

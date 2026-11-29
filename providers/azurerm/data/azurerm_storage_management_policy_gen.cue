@@ -54,7 +54,5 @@ azurerm_storage_management_policy: {
 		storage_account_id!: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

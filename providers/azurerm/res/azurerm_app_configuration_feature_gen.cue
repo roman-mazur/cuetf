@@ -4,10 +4,10 @@ azurerm_app_configuration_feature: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_app_configuration_feature")
 	close({
-		custom_filter?: matchN(1, [#custom_filter, [...#custom_filter]])
-		targeting_filter?: matchN(1, [#targeting_filter, [...#targeting_filter]])
-		timeouts?: #timeouts
-		timewindow_filter?: matchN(1, [#timewindow_filter, [...#timewindow_filter]])
+		custom_filter?:           matchN(1, [#custom_filter, [...#custom_filter]])
+		targeting_filter?:        matchN(1, [#targeting_filter, [...#targeting_filter]])
+		timeouts?:                #timeouts
+		timewindow_filter?:       matchN(1, [#timewindow_filter, [...#timewindow_filter]])
 		configuration_store_id!:  string
 		description?:             string
 		enabled?:                 bool
@@ -27,9 +27,12 @@ azurerm_app_configuration_feature: {
 	})
 
 	#targeting_filter: close({
-		groups?: matchN(1, [_#defs."/$defs/targeting_filter/$defs/groups", [..._#defs."/$defs/targeting_filter/$defs/groups"]])
+		groups?: matchN(1, [
+			_#defs."/$defs/targeting_filter/$defs/groups",
+			[..._#defs."/$defs/targeting_filter/$defs/groups"],
+		])
 		default_rollout_percentage!: number
-		users?: [...string]
+		users?:                      [...string]
 	})
 
 	#timeouts: close({

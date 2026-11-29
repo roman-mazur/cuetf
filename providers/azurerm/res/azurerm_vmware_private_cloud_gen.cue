@@ -6,7 +6,10 @@ azurerm_vmware_private_cloud: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_vmware_private_cloud")
 	close({
-		management_cluster!: matchN(1, [#management_cluster, list.MaxItems(1) & [_, ...] & [...#management_cluster]])
+		management_cluster!: matchN(1, [
+			#management_cluster,
+			list.MaxItems(1) & list.MinItems(1) & [...#management_cluster],
+		])
 		timeouts?: #timeouts
 		circuit?: [...close({
 			express_route_id?:                 string
@@ -36,8 +39,8 @@ azurerm_vmware_private_cloud: {
 
 	#management_cluster: close({
 		hosts?: [...string]
-		id?:   number
-		size!: number
+		id?:    number
+		size!:  number
 	})
 
 	#timeouts: close({

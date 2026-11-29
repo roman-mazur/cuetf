@@ -11,12 +11,21 @@ azurerm_api_management: {
 			location?:             string
 			private_ip_addresses?: [...string]
 			public_ip_address_id?: string
-			public_ip_addresses?: [...string]
-			zones?: [...string]
+			public_ip_addresses?:  [...string]
+			zones?:                [...string]
 		})]
+
+		// The URL for the Developer Portal associated with this API Management service.
 		developer_portal_url?: string
+
+		// The URL for the Gateway in the Default Region.
 		gateway_regional_url?: string
-		gateway_url?:          string
+
+		// The URL for the API Management Service's Gateway.
+		gateway_url?: string
+
+		// The URL for the Management API.
+		management_api_url?: string
 		hostname_configuration?: [...close({
 			developer_portal?: [...close({
 				host_name?:                    string
@@ -45,26 +54,45 @@ azurerm_api_management: {
 				negotiate_client_certificate?: bool
 			})]
 		})]
-		id?: string
+
+		// The email address from which the notification will be sent.
+		notification_sender_email?: string
+		id?:                        string
+
+		// The URL of the Publisher Portal.
+		portal_url?: string
 		identity?: [...close({
 			identity_ids?: [...string]
 			principal_id?: string
 			tenant_id?:    string
 			type?:         string
 		})]
-		location?:                  string
-		management_api_url?:        string
-		name!:                      string
-		notification_sender_email?: string
-		portal_url?:                string
+
+		// The Private IP addresses of the API Management Service.
 		private_ip_addresses?: [...string]
+		location?:             string
+
+		// ID of the standard SKU IPv4 Public IP. Available only for Premium and
+		// Developer SKU deployed in a Virtual Network.
 		public_ip_address_id?: string
+
+		// The Public IP addresses of the API Management Service.
 		public_ip_addresses?: [...string]
-		publisher_email?:     string
-		publisher_name?:      string
-		resource_group_name!: string
-		scm_url?:             string
+		name!:                string
+
+		// The email of Publisher/Company of the API Management Service.
+		publisher_email?: string
+
+		// The name of the Publisher/Company of the API Management Service.
+		publisher_name?: string
+
+		// The SCM (Source Code Management) endpoint.
+		scm_url?: string
+
+		// The SKU of the API Management Service consisting of the name and capacity,
+		// separated by an underscore.
 		sku_name?:            string
+		resource_group_name!: string
 		tags?: [string]: string
 		tenant_access?: [...close({
 			enabled?:       bool
@@ -74,7 +102,5 @@ azurerm_api_management: {
 		})]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

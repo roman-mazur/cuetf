@@ -4,13 +4,13 @@ azurerm_kusto_iothub_data_connection: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_kusto_iothub_data_connection")
 	close({
-		timeouts?:              #timeouts
-		cluster_name!:          string
-		consumer_group!:        string
-		data_format?:           string
-		database_name!:         string
-		database_routing_type?: string
-		event_system_properties?: [...string]
+		timeouts?:                  #timeouts
+		cluster_name!:              string
+		consumer_group!:            string
+		data_format?:               string
+		database_name!:             string
+		database_routing_type?:     string
+		event_system_properties?:   [...string]
 		id?:                        string
 		iothub_id!:                 string
 		location!:                  string

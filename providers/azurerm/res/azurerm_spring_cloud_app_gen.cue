@@ -6,10 +6,10 @@ azurerm_spring_cloud_app: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_spring_cloud_app")
 	close({
-		custom_persistent_disk?: matchN(1, [#custom_persistent_disk, [...#custom_persistent_disk]])
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
-		ingress_settings?: matchN(1, [#ingress_settings, list.MaxItems(1) & [...#ingress_settings]])
-		persistent_disk?: matchN(1, [#persistent_disk, list.MaxItems(1) & [...#persistent_disk]])
+		custom_persistent_disk?:  matchN(1, [#custom_persistent_disk, [...#custom_persistent_disk]])
+		identity?:                matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		ingress_settings?:        matchN(1, [#ingress_settings, list.MaxItems(1) & [...#ingress_settings]])
+		persistent_disk?:         matchN(1, [#persistent_disk, list.MaxItems(1) & [...#persistent_disk]])
 		timeouts?:                #timeouts
 		addon_json?:              string
 		fqdn?:                    string
@@ -25,7 +25,7 @@ azurerm_spring_cloud_app: {
 	})
 
 	#custom_persistent_disk: close({
-		mount_options?: [...string]
+		mount_options?:     [...string]
 		mount_path!:        string
 		read_only_enabled?: bool
 		share_name!:        string

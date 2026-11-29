@@ -6,9 +6,9 @@ azurerm_ai_foundry: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_ai_foundry")
 	close({
-		encryption?: matchN(1, [#encryption, list.MaxItems(1) & [...#encryption]])
-		identity!: matchN(1, [#identity, list.MaxItems(1) & [_, ...] & [...#identity]])
-		managed_network?: matchN(1, [#managed_network, list.MaxItems(1) & [...#managed_network]])
+		encryption?:                     matchN(1, [#encryption, list.MaxItems(1) & [...#encryption]])
+		identity!:                       matchN(1, [#identity, list.MaxItems(1) & list.MinItems(1) & [...#identity]])
+		managed_network?:                matchN(1, [#managed_network, list.MaxItems(1) & [...#managed_network]])
 		timeouts?:                       #timeouts
 		application_insights_id?:        string
 		container_registry_id?:          string
@@ -41,9 +41,7 @@ azurerm_ai_foundry: {
 		type!:         string
 	})
 
-	#managed_network: close({
-		isolation_mode?: string
-	})
+	#managed_network: close({isolation_mode?: string})
 
 	#timeouts: close({
 		create?: string

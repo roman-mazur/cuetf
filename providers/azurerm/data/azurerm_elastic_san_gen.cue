@@ -21,10 +21,8 @@ azurerm_elastic_san: {
 		total_size_in_tib?:        number
 		total_volume_size_in_gib?: number
 		volume_group_count?:       number
-		zones?: [...string]
+		zones?:                    [...string]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

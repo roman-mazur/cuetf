@@ -6,15 +6,15 @@ azurerm_mysql_flexible_server: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_mysql_flexible_server")
 	close({
-		customer_managed_key?: matchN(1, [#customer_managed_key, list.MaxItems(1) & [...#customer_managed_key]])
-		high_availability?: matchN(1, [#high_availability, list.MaxItems(1) & [...#high_availability]])
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
-		maintenance_window?: matchN(1, [#maintenance_window, list.MaxItems(1) & [...#maintenance_window]])
-		storage?: matchN(1, [#storage, list.MaxItems(1) & [...#storage]])
-		timeouts?:                          #timeouts
-		administrator_login?:               string
-		administrator_password?:            string
-		administrator_password_wo?:         string
+		customer_managed_key?:      matchN(1, [#customer_managed_key, list.MaxItems(1) & [...#customer_managed_key]])
+		high_availability?:         matchN(1, [#high_availability, list.MaxItems(1) & [...#high_availability]])
+		identity?:                  matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		maintenance_window?:        matchN(1, [#maintenance_window, list.MaxItems(1) & [...#maintenance_window]])
+		storage?:                   matchN(1, [#storage, list.MaxItems(1) & [...#storage]])
+		timeouts?:                  #timeouts
+		administrator_login?:       string
+		administrator_password?:    string
+		administrator_password_wo?: string
 		administrator_password_wo_version?: number
 		backup_retention_days?:             number
 		create_mode?:                       string
@@ -51,7 +51,7 @@ azurerm_mysql_flexible_server: {
 
 	#identity: close({
 		identity_ids!: [...string]
-		type!: string
+		type!:         string
 	})
 
 	#maintenance_window: close({

@@ -8,7 +8,7 @@ azurerm_key_vault_managed_hardware_security_module_key: {
 		curve?:           string
 		expiration_date?: string
 		id?:              string
-		key_opts!: [...string]
+		key_opts!:        [...string]
 		key_size?:        number
 		key_type!:        string
 		managed_hsm_id!:  string

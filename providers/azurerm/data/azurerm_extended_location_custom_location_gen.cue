@@ -10,17 +10,15 @@ azurerm_extended_location_custom_location: {
 			value?: string
 		})]
 		cluster_extension_ids?: [...string]
-		display_name?:        string
-		host_resource_id?:    string
-		host_type?:           string
-		id?:                  string
-		location?:            string
-		name!:                string
-		namespace?:           string
-		resource_group_name!: string
+		display_name?:          string
+		host_resource_id?:      string
+		host_type?:             string
+		id?:                    string
+		location?:              string
+		name!:                  string
+		namespace?:             string
+		resource_group_name!:   string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

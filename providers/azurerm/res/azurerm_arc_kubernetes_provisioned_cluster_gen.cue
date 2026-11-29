@@ -7,9 +7,9 @@ azurerm_arc_kubernetes_provisioned_cluster: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_arc_kubernetes_provisioned_cluster")
 	close({
 		azure_active_directory?: matchN(1, [#azure_active_directory, list.MaxItems(1) & [...#azure_active_directory]])
-		identity!: matchN(1, [#identity, list.MaxItems(1) & [_, ...] & [...#identity]])
-		timeouts?:                       #timeouts
-		agent_version?:                  string
+		identity!:               matchN(1, [#identity, list.MaxItems(1) & list.MinItems(1) & [...#identity]])
+		timeouts?:               #timeouts
+		agent_version?:          string
 		arc_agent_auto_upgrade_enabled?: bool
 		arc_agent_desired_version?:      string
 		distribution?:                   string
@@ -27,8 +27,8 @@ azurerm_arc_kubernetes_provisioned_cluster: {
 
 	#azure_active_directory: close({
 		admin_group_object_ids?: [...string]
-		azure_rbac_enabled?: bool
-		tenant_id?:          string
+		azure_rbac_enabled?:     bool
+		tenant_id?:              string
 	})
 
 	#identity: close({

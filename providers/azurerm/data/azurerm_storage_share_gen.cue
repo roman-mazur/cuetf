@@ -4,7 +4,7 @@ azurerm_storage_share: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/azurerm_storage_share")
 	close({
-		acl?: matchN(1, [#acl, [...#acl]])
+		acl?:      matchN(1, [#acl, [...#acl]])
 		timeouts?: #timeouts
 		id?:       string
 		metadata?: [string]: string
@@ -23,7 +23,5 @@ azurerm_storage_share: {
 		id?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

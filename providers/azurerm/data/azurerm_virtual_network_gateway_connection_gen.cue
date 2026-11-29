@@ -36,7 +36,7 @@ azurerm_virtual_network_gateway_connection: {
 		shared_key?:                      string
 		tags?: [string]: string
 		traffic_selector_policy?: [...close({
-			local_address_cidrs?: [...string]
+			local_address_cidrs?:  [...string]
 			remote_address_cidrs?: [...string]
 		})]
 		type?:                               string
@@ -44,7 +44,5 @@ azurerm_virtual_network_gateway_connection: {
 		virtual_network_gateway_id?:         string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

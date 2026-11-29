@@ -6,7 +6,7 @@ azurerm_elastic_san_volume: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_elastic_san_volume")
 	close({
-		create_source?: matchN(1, [#create_source, list.MaxItems(1) & [...#create_source]])
+		create_source?:          matchN(1, [#create_source, list.MaxItems(1) & [...#create_source]])
 		timeouts?:               #timeouts
 		id?:                     string
 		name!:                   string

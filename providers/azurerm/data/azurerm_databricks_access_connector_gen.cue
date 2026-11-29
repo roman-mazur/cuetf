@@ -18,7 +18,5 @@ azurerm_databricks_access_connector: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

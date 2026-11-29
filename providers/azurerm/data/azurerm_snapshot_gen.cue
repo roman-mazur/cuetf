@@ -29,7 +29,5 @@ azurerm_snapshot: {
 		trusted_launch_enabled?: bool
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

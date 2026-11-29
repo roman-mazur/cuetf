@@ -22,7 +22,5 @@ azurerm_dev_center_catalog: {
 		name!:          string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

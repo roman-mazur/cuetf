@@ -9,49 +9,109 @@ azurerm_eventgrid_system_topic_event_subscription: {
 		advanced_filter?: matchN(1, [#advanced_filter, list.MaxItems(1) & [...#advanced_filter]])
 		azure_function_endpoint?: matchN(1, [#azure_function_endpoint, list.MaxItems(1) & [...#azure_function_endpoint]])
 		dead_letter_identity?: matchN(1, [#dead_letter_identity, list.MaxItems(1) & [...#dead_letter_identity]])
-		delivery_identity?: matchN(1, [#delivery_identity, list.MaxItems(1) & [...#delivery_identity]])
-		delivery_property?: matchN(1, [#delivery_property, [...#delivery_property]])
-		retry_policy?: matchN(1, [#retry_policy, list.MaxItems(1) & [...#retry_policy]])
-		storage_blob_dead_letter_destination?: matchN(1, [#storage_blob_dead_letter_destination, list.MaxItems(1) & [...#storage_blob_dead_letter_destination]])
+		delivery_identity?:    matchN(1, [#delivery_identity, list.MaxItems(1) & [...#delivery_identity]])
+		delivery_property?:    matchN(1, [#delivery_property, [...#delivery_property]])
+		retry_policy?:         matchN(1, [#retry_policy, list.MaxItems(1) & [...#retry_policy]])
+		storage_blob_dead_letter_destination?: matchN(1, [
+			#storage_blob_dead_letter_destination,
+			list.MaxItems(1) & [...#storage_blob_dead_letter_destination],
+		])
 		storage_queue_endpoint?: matchN(1, [#storage_queue_endpoint, list.MaxItems(1) & [...#storage_queue_endpoint]])
-		subject_filter?: matchN(1, [#subject_filter, list.MaxItems(1) & [...#subject_filter]])
-		timeouts?: #timeouts
-		webhook_endpoint?: matchN(1, [#webhook_endpoint, list.MaxItems(1) & [...#webhook_endpoint]])
+		subject_filter?:         matchN(1, [#subject_filter, list.MaxItems(1) & [...#subject_filter]])
+		timeouts?:               #timeouts
+		webhook_endpoint?:       matchN(1, [#webhook_endpoint, list.MaxItems(1) & [...#webhook_endpoint]])
 		advanced_filtering_on_arrays_enabled?: bool
 		event_delivery_schema?:                string
 		eventhub_id?:                          string
 		expiration_time_utc?:                  string
 		hybrid_connection_id?:                 string
 		id?:                                   string
-		included_event_types?: [...string]
-		labels?: [...string]
-		name!:                 string
-		resource_group_name!:  string
-		service_bus_queue_id?: string
-		service_bus_topic_id?: string
-		system_topic!:         string
+		included_event_types?:                 [...string]
+		labels?:                               [...string]
+		name!:                                 string
+		resource_group_name!:                  string
+		service_bus_queue_id?:                 string
+		service_bus_topic_id?:                 string
+		system_topic!:                         string
 	})
 
 	#advanced_filter: close({
-		bool_equals?: matchN(1, [_#defs."/$defs/advanced_filter/$defs/bool_equals", [..._#defs."/$defs/advanced_filter/$defs/bool_equals"]])
-		is_not_null?: matchN(1, [_#defs."/$defs/advanced_filter/$defs/is_not_null", [..._#defs."/$defs/advanced_filter/$defs/is_not_null"]])
-		is_null_or_undefined?: matchN(1, [_#defs."/$defs/advanced_filter/$defs/is_null_or_undefined", [..._#defs."/$defs/advanced_filter/$defs/is_null_or_undefined"]])
-		number_greater_than?: matchN(1, [_#defs."/$defs/advanced_filter/$defs/number_greater_than", [..._#defs."/$defs/advanced_filter/$defs/number_greater_than"]])
-		number_greater_than_or_equals?: matchN(1, [_#defs."/$defs/advanced_filter/$defs/number_greater_than_or_equals", [..._#defs."/$defs/advanced_filter/$defs/number_greater_than_or_equals"]])
-		number_in?: matchN(1, [_#defs."/$defs/advanced_filter/$defs/number_in", [..._#defs."/$defs/advanced_filter/$defs/number_in"]])
-		number_in_range?: matchN(1, [_#defs."/$defs/advanced_filter/$defs/number_in_range", [..._#defs."/$defs/advanced_filter/$defs/number_in_range"]])
-		number_less_than?: matchN(1, [_#defs."/$defs/advanced_filter/$defs/number_less_than", [..._#defs."/$defs/advanced_filter/$defs/number_less_than"]])
-		number_less_than_or_equals?: matchN(1, [_#defs."/$defs/advanced_filter/$defs/number_less_than_or_equals", [..._#defs."/$defs/advanced_filter/$defs/number_less_than_or_equals"]])
-		number_not_in?: matchN(1, [_#defs."/$defs/advanced_filter/$defs/number_not_in", [..._#defs."/$defs/advanced_filter/$defs/number_not_in"]])
-		number_not_in_range?: matchN(1, [_#defs."/$defs/advanced_filter/$defs/number_not_in_range", [..._#defs."/$defs/advanced_filter/$defs/number_not_in_range"]])
-		string_begins_with?: matchN(1, [_#defs."/$defs/advanced_filter/$defs/string_begins_with", [..._#defs."/$defs/advanced_filter/$defs/string_begins_with"]])
-		string_contains?: matchN(1, [_#defs."/$defs/advanced_filter/$defs/string_contains", [..._#defs."/$defs/advanced_filter/$defs/string_contains"]])
-		string_ends_with?: matchN(1, [_#defs."/$defs/advanced_filter/$defs/string_ends_with", [..._#defs."/$defs/advanced_filter/$defs/string_ends_with"]])
-		string_in?: matchN(1, [_#defs."/$defs/advanced_filter/$defs/string_in", [..._#defs."/$defs/advanced_filter/$defs/string_in"]])
-		string_not_begins_with?: matchN(1, [_#defs."/$defs/advanced_filter/$defs/string_not_begins_with", [..._#defs."/$defs/advanced_filter/$defs/string_not_begins_with"]])
-		string_not_contains?: matchN(1, [_#defs."/$defs/advanced_filter/$defs/string_not_contains", [..._#defs."/$defs/advanced_filter/$defs/string_not_contains"]])
-		string_not_ends_with?: matchN(1, [_#defs."/$defs/advanced_filter/$defs/string_not_ends_with", [..._#defs."/$defs/advanced_filter/$defs/string_not_ends_with"]])
-		string_not_in?: matchN(1, [_#defs."/$defs/advanced_filter/$defs/string_not_in", [..._#defs."/$defs/advanced_filter/$defs/string_not_in"]])
+		bool_equals?: matchN(1, [
+			_#defs."/$defs/advanced_filter/$defs/bool_equals",
+			[..._#defs."/$defs/advanced_filter/$defs/bool_equals"],
+		])
+		is_not_null?: matchN(1, [
+			_#defs."/$defs/advanced_filter/$defs/is_not_null",
+			[..._#defs."/$defs/advanced_filter/$defs/is_not_null"],
+		])
+		is_null_or_undefined?: matchN(1, [
+			_#defs."/$defs/advanced_filter/$defs/is_null_or_undefined",
+			[..._#defs."/$defs/advanced_filter/$defs/is_null_or_undefined"],
+		])
+		number_greater_than?: matchN(1, [
+			_#defs."/$defs/advanced_filter/$defs/number_greater_than",
+			[..._#defs."/$defs/advanced_filter/$defs/number_greater_than"],
+		])
+		number_greater_than_or_equals?: matchN(1, [
+			_#defs."/$defs/advanced_filter/$defs/number_greater_than_or_equals",
+			[..._#defs."/$defs/advanced_filter/$defs/number_greater_than_or_equals"],
+		])
+		number_in?: matchN(1, [
+			_#defs."/$defs/advanced_filter/$defs/number_in",
+			[..._#defs."/$defs/advanced_filter/$defs/number_in"],
+		])
+		number_in_range?: matchN(1, [
+			_#defs."/$defs/advanced_filter/$defs/number_in_range",
+			[..._#defs."/$defs/advanced_filter/$defs/number_in_range"],
+		])
+		number_less_than?: matchN(1, [
+			_#defs."/$defs/advanced_filter/$defs/number_less_than",
+			[..._#defs."/$defs/advanced_filter/$defs/number_less_than"],
+		])
+		number_less_than_or_equals?: matchN(1, [
+			_#defs."/$defs/advanced_filter/$defs/number_less_than_or_equals",
+			[..._#defs."/$defs/advanced_filter/$defs/number_less_than_or_equals"],
+		])
+		number_not_in?: matchN(1, [
+			_#defs."/$defs/advanced_filter/$defs/number_not_in",
+			[..._#defs."/$defs/advanced_filter/$defs/number_not_in"],
+		])
+		number_not_in_range?: matchN(1, [
+			_#defs."/$defs/advanced_filter/$defs/number_not_in_range",
+			[..._#defs."/$defs/advanced_filter/$defs/number_not_in_range"],
+		])
+		string_begins_with?: matchN(1, [
+			_#defs."/$defs/advanced_filter/$defs/string_begins_with",
+			[..._#defs."/$defs/advanced_filter/$defs/string_begins_with"],
+		])
+		string_contains?: matchN(1, [
+			_#defs."/$defs/advanced_filter/$defs/string_contains",
+			[..._#defs."/$defs/advanced_filter/$defs/string_contains"],
+		])
+		string_ends_with?: matchN(1, [
+			_#defs."/$defs/advanced_filter/$defs/string_ends_with",
+			[..._#defs."/$defs/advanced_filter/$defs/string_ends_with"],
+		])
+		string_in?: matchN(1, [
+			_#defs."/$defs/advanced_filter/$defs/string_in",
+			[..._#defs."/$defs/advanced_filter/$defs/string_in"],
+		])
+		string_not_begins_with?: matchN(1, [
+			_#defs."/$defs/advanced_filter/$defs/string_not_begins_with",
+			[..._#defs."/$defs/advanced_filter/$defs/string_not_begins_with"],
+		])
+		string_not_contains?: matchN(1, [
+			_#defs."/$defs/advanced_filter/$defs/string_not_contains",
+			[..._#defs."/$defs/advanced_filter/$defs/string_not_contains"],
+		])
+		string_not_ends_with?: matchN(1, [
+			_#defs."/$defs/advanced_filter/$defs/string_not_ends_with",
+			[..._#defs."/$defs/advanced_filter/$defs/string_not_ends_with"],
+		])
+		string_not_in?: matchN(1, [
+			_#defs."/$defs/advanced_filter/$defs/string_not_in",
+			[..._#defs."/$defs/advanced_filter/$defs/string_not_in"],
+		])
 	})
 
 	#azure_function_endpoint: close({
@@ -121,13 +181,9 @@ azurerm_eventgrid_system_topic_event_subscription: {
 		value!: bool
 	})
 
-	_#defs: "/$defs/advanced_filter/$defs/is_not_null": close({
-		key!: string
-	})
+	_#defs: "/$defs/advanced_filter/$defs/is_not_null": close({key!: string})
 
-	_#defs: "/$defs/advanced_filter/$defs/is_null_or_undefined": close({
-		key!: string
-	})
+	_#defs: "/$defs/advanced_filter/$defs/is_null_or_undefined": close({key!: string})
 
 	_#defs: "/$defs/advanced_filter/$defs/number_greater_than": close({
 		key!:   string
@@ -140,12 +196,12 @@ azurerm_eventgrid_system_topic_event_subscription: {
 	})
 
 	_#defs: "/$defs/advanced_filter/$defs/number_in": close({
-		key!: string
+		key!:    string
 		values!: [...number]
 	})
 
 	_#defs: "/$defs/advanced_filter/$defs/number_in_range": close({
-		key!: string
+		key!:    string
 		values!: [...[...number]]
 	})
 
@@ -160,52 +216,52 @@ azurerm_eventgrid_system_topic_event_subscription: {
 	})
 
 	_#defs: "/$defs/advanced_filter/$defs/number_not_in": close({
-		key!: string
+		key!:    string
 		values!: [...number]
 	})
 
 	_#defs: "/$defs/advanced_filter/$defs/number_not_in_range": close({
-		key!: string
+		key!:    string
 		values!: [...[...number]]
 	})
 
 	_#defs: "/$defs/advanced_filter/$defs/string_begins_with": close({
-		key!: string
+		key!:    string
 		values!: [...string]
 	})
 
 	_#defs: "/$defs/advanced_filter/$defs/string_contains": close({
-		key!: string
+		key!:    string
 		values!: [...string]
 	})
 
 	_#defs: "/$defs/advanced_filter/$defs/string_ends_with": close({
-		key!: string
+		key!:    string
 		values!: [...string]
 	})
 
 	_#defs: "/$defs/advanced_filter/$defs/string_in": close({
-		key!: string
+		key!:    string
 		values!: [...string]
 	})
 
 	_#defs: "/$defs/advanced_filter/$defs/string_not_begins_with": close({
-		key!: string
+		key!:    string
 		values!: [...string]
 	})
 
 	_#defs: "/$defs/advanced_filter/$defs/string_not_contains": close({
-		key!: string
+		key!:    string
 		values!: [...string]
 	})
 
 	_#defs: "/$defs/advanced_filter/$defs/string_not_ends_with": close({
-		key!: string
+		key!:    string
 		values!: [...string]
 	})
 
 	_#defs: "/$defs/advanced_filter/$defs/string_not_in": close({
-		key!: string
+		key!:    string
 		values!: [...string]
 	})
 }

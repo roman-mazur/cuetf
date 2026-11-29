@@ -16,14 +16,14 @@ azurerm_orchestrated_virtual_machine_scale_set: {
 		name!:     string
 		network_interface?: [...close({
 			accelerated_networking_enabled?: bool
-			dns_servers?: [...string]
+			dns_servers?:                    [...string]
 			ip_configuration?: [...close({
 				application_gateway_backend_address_pool_ids?: [...string]
-				application_security_group_ids?: [...string]
-				load_balancer_backend_address_pool_ids?: [...string]
-				load_balancer_inbound_nat_rules_ids?: [...string]
-				name?:    string
-				primary?: bool
+				application_security_group_ids?:               [...string]
+				load_balancer_backend_address_pool_ids?:       [...string]
+				load_balancer_inbound_nat_rules_ids?:          [...string]
+				name?:                                         string
+				primary?:                                      bool
 				public_ip_address?: [...close({
 					domain_name_label?:       string
 					idle_timeout_in_minutes?: number
@@ -53,7 +53,5 @@ azurerm_orchestrated_virtual_machine_scale_set: {
 		})]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

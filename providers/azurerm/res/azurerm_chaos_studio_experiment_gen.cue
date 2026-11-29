@@ -6,9 +6,9 @@ azurerm_chaos_studio_experiment: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_chaos_studio_experiment")
 	close({
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
-		selectors!: matchN(1, [#selectors, [_, ...] & [...#selectors]])
-		steps!: matchN(1, [#steps, [_, ...] & [...#steps]])
+		identity?:            matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		selectors!:           matchN(1, [#selectors, list.MinItems(1) & [...#selectors]])
+		steps!:               matchN(1, [#steps, list.MinItems(1) & [...#steps]])
 		timeouts?:            #timeouts
 		id?:                  string
 		location!:            string
@@ -25,11 +25,14 @@ azurerm_chaos_studio_experiment: {
 
 	#selectors: close({
 		chaos_studio_target_ids!: [...string]
-		name!: string
+		name!:                    string
 	})
 
 	#steps: close({
-		branch!: matchN(1, [_#defs."/$defs/steps/$defs/branch", [_, ...] & [..._#defs."/$defs/steps/$defs/branch"]])
+		branch!: matchN(1, [
+			_#defs."/$defs/steps/$defs/branch",
+			list.MinItems(1) & [..._#defs."/$defs/steps/$defs/branch"],
+		])
 		name!: string
 	})
 
@@ -41,7 +44,10 @@ azurerm_chaos_studio_experiment: {
 	})
 
 	_#defs: "/$defs/steps/$defs/branch": close({
-		actions!: matchN(1, [_#defs."/$defs/steps/$defs/branch/$defs/actions", [_, ...] & [..._#defs."/$defs/steps/$defs/branch/$defs/actions"]])
+		actions!: matchN(1, [
+			_#defs."/$defs/steps/$defs/branch/$defs/actions",
+			list.MinItems(1) & [..._#defs."/$defs/steps/$defs/branch/$defs/actions"],
+		])
 		name!: string
 	})
 

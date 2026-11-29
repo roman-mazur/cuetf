@@ -24,7 +24,5 @@ azurerm_eventhub_namespace: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

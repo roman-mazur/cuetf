@@ -14,10 +14,8 @@ azurerm_key_vault_certificates: {
 		id?:              string
 		include_pending?: bool
 		key_vault_id!:    string
-		names?: [...string]
+		names?:           [...string]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

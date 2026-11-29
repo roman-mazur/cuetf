@@ -17,7 +17,5 @@ azurerm_private_dns_resolver_forwarding_rule: {
 		})]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

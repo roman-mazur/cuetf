@@ -15,7 +15,5 @@ azurerm_kusto_database: {
 		soft_delete_period?:  string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

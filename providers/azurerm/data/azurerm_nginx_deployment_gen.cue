@@ -19,22 +19,18 @@ azurerm_nginx_deployment: {
 			ip_address?:        string
 			subnet_id?:         string
 		})]
-		frontend_public?: [...close({
-			ip_address?: [...string]
-		})]
-		id?: string
+		frontend_public?: [...close({ip_address?: [...string]})]
+		id?:              string
 		identity?: [...close({
 			identity_ids?: [...string]
 			principal_id?: string
 			tenant_id?:    string
 			type?:         string
 		})]
-		ip_address?: string
-		location?:   string
-		name!:       string
-		network_interface?: [...close({
-			subnet_id?: string
-		})]
+		ip_address?:          string
+		location?:            string
+		name!:                string
+		network_interface?:   [...close({subnet_id?: string})]
 		nginx_version?:       string
 		resource_group_name!: string
 		sku?:                 string
@@ -62,7 +58,5 @@ azurerm_nginx_deployment: {
 		})]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

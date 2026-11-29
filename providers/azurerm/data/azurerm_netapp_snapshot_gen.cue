@@ -14,7 +14,5 @@ azurerm_netapp_snapshot: {
 		volume_name!:         string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

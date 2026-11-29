@@ -4,9 +4,9 @@ azurerm_subnet: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/azurerm_subnet")
 	close({
-		timeouts?:       #timeouts
-		address_prefix?: string
-		address_prefixes?: [...string]
+		timeouts?:                                      #timeouts
+		address_prefix?:                                string
+		address_prefixes?:                              [...string]
 		default_outbound_access_enabled?:               bool
 		id?:                                            string
 		name!:                                          string
@@ -22,7 +22,5 @@ azurerm_subnet: {
 		virtual_network_name!: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

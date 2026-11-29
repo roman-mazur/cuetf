@@ -13,10 +13,8 @@ azurerm_blueprint_definition: {
 		scope_id!:      string
 		target_scope?:  string
 		time_created?:  string
-		versions?: [...string]
+		versions?:      [...string]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

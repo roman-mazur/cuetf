@@ -14,7 +14,5 @@ azurerm_database_migration_service: {
 		tags?: [string]: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

@@ -6,7 +6,7 @@ azurerm_netapp_account: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/azurerm_netapp_account")
 	close({
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		identity?:            matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
 		timeouts?:            #timeouts
 		id?:                  string
 		location?:            string
@@ -22,7 +22,5 @@ azurerm_netapp_account: {
 		type!:         string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

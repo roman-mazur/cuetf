@@ -11,7 +11,5 @@ azurerm_managed_application_definition: {
 		resource_group_name!: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

@@ -8,17 +8,20 @@ azurerm_windows_virtual_machine: {
 	close({
 		additional_capabilities?: matchN(1, [#additional_capabilities, list.MaxItems(1) & [...#additional_capabilities]])
 		additional_unattend_content?: matchN(1, [#additional_unattend_content, [...#additional_unattend_content]])
-		boot_diagnostics?: matchN(1, [#boot_diagnostics, list.MaxItems(1) & [...#boot_diagnostics]])
-		gallery_application?: matchN(1, [#gallery_application, list.MaxItems(100) & [...#gallery_application]])
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
-		os_disk!: matchN(1, [#os_disk, list.MaxItems(1) & [_, ...] & [...#os_disk]])
-		os_image_notification?: matchN(1, [#os_image_notification, list.MaxItems(1) & [...#os_image_notification]])
-		plan?: matchN(1, [#plan, list.MaxItems(1) & [...#plan]])
-		secret?: matchN(1, [#secret, [...#secret]])
+		boot_diagnostics?:            matchN(1, [#boot_diagnostics, list.MaxItems(1) & [...#boot_diagnostics]])
+		gallery_application?:         matchN(1, [#gallery_application, list.MaxItems(100) & [...#gallery_application]])
+		identity?:                    matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		os_disk!:                     matchN(1, [#os_disk, list.MaxItems(1) & list.MinItems(1) & [...#os_disk]])
+		os_image_notification?:  matchN(1, [#os_image_notification, list.MaxItems(1) & [...#os_image_notification]])
+		plan?:                   matchN(1, [#plan, list.MaxItems(1) & [...#plan]])
+		secret?:                 matchN(1, [#secret, [...#secret]])
 		source_image_reference?: matchN(1, [#source_image_reference, list.MaxItems(1) & [...#source_image_reference]])
-		termination_notification?: matchN(1, [#termination_notification, list.MaxItems(1) & [...#termination_notification]])
-		timeouts?: #timeouts
-		winrm_listener?: matchN(1, [#winrm_listener, [...#winrm_listener]])
+		termination_notification?: matchN(1, [
+			#termination_notification,
+			list.MaxItems(1) & [...#termination_notification],
+		])
+		timeouts?:                                               #timeouts
+		winrm_listener?:                                         matchN(1, [#winrm_listener, [...#winrm_listener]])
 		admin_password?:                                         string
 		admin_username?:                                         string
 		allow_extension_operations?:                             bool
@@ -41,23 +44,23 @@ azurerm_windows_virtual_machine: {
 		location!:                                               string
 		max_bid_price?:                                          number
 		name!:                                                   string
-		network_interface_ids!: [...string]
-		os_managed_disk_id?:    string
-		patch_assessment_mode?: string
-		patch_mode?:            string
-		platform_fault_domain?: number
-		priority?:              string
-		private_ip_address?:    string
-		private_ip_addresses?: [...string]
-		provision_vm_agent?:           bool
-		proximity_placement_group_id?: string
-		public_ip_address?:            string
-		public_ip_addresses?: [...string]
-		reboot_setting?:      string
-		resource_group_name!: string
-		secure_boot_enabled?: bool
-		size!:                string
-		source_image_id?:     string
+		network_interface_ids!:                                  [...string]
+		os_managed_disk_id?:                                     string
+		patch_assessment_mode?:                                  string
+		patch_mode?:                                             string
+		platform_fault_domain?:                                  number
+		priority?:                                               string
+		private_ip_address?:                                     string
+		private_ip_addresses?:                                   [...string]
+		provision_vm_agent?:                                     bool
+		proximity_placement_group_id?:                           string
+		public_ip_address?:                                      string
+		public_ip_addresses?:                                    [...string]
+		reboot_setting?:                                         string
+		resource_group_name!:                                    string
+		secure_boot_enabled?:                                    bool
+		size!:                                                   string
+		source_image_id?:                                        string
 		tags?: [string]: string
 		timezone?:                          string
 		user_data?:                         string
@@ -78,9 +81,7 @@ azurerm_windows_virtual_machine: {
 		setting!: string
 	})
 
-	#boot_diagnostics: close({
-		storage_account_uri?: string
-	})
+	#boot_diagnostics: close({storage_account_uri?: string})
 
 	#gallery_application: close({
 		automatic_upgrade_enabled?:                   bool
@@ -99,7 +100,10 @@ azurerm_windows_virtual_machine: {
 	})
 
 	#os_disk: close({
-		diff_disk_settings?: matchN(1, [_#defs."/$defs/os_disk/$defs/diff_disk_settings", list.MaxItems(1) & [..._#defs."/$defs/os_disk/$defs/diff_disk_settings"]])
+		diff_disk_settings?: matchN(1, [
+			_#defs."/$defs/os_disk/$defs/diff_disk_settings",
+			list.MaxItems(1) & [..._#defs."/$defs/os_disk/$defs/diff_disk_settings"],
+		])
 		caching!:                          string
 		disk_encryption_set_id?:           string
 		disk_size_gb?:                     number
@@ -111,9 +115,7 @@ azurerm_windows_virtual_machine: {
 		write_accelerator_enabled?:        bool
 	})
 
-	#os_image_notification: close({
-		timeout?: string
-	})
+	#os_image_notification: close({timeout?: string})
 
 	#plan: close({
 		name!:      string
@@ -122,7 +124,10 @@ azurerm_windows_virtual_machine: {
 	})
 
 	#secret: close({
-		certificate!: matchN(1, [_#defs."/$defs/secret/$defs/certificate", [_, ...] & [..._#defs."/$defs/secret/$defs/certificate"]])
+		certificate!: matchN(1, [
+			_#defs."/$defs/secret/$defs/certificate",
+			list.MinItems(1) & [..._#defs."/$defs/secret/$defs/certificate"],
+		])
 		key_vault_id!: string
 	})
 

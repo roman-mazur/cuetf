@@ -26,7 +26,5 @@ azurerm_container_app_environment_storage: {
 		share_name?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

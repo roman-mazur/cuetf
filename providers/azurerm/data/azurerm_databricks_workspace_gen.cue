@@ -18,10 +18,10 @@ azurerm_databricks_workspace: {
 			vnet_address_prefix?:           string
 		})]
 		enhanced_security_compliance?: [...close({
-			automatic_cluster_update_enabled?:    bool
-			compliance_security_profile_enabled?: bool
+			automatic_cluster_update_enabled?:      bool
+			compliance_security_profile_enabled?:   bool
 			compliance_security_profile_standards?: [...string]
-			enhanced_security_monitoring_enabled?: bool
+			enhanced_security_monitoring_enabled?:  bool
 		})]
 		id?:       string
 		location?: string
@@ -43,7 +43,5 @@ azurerm_databricks_workspace: {
 		workspace_url?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

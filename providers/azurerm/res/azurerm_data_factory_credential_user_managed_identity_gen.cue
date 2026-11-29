@@ -6,20 +6,20 @@ azurerm_data_factory_credential_user_managed_identity: {
 	close({
 		timeouts?: #timeouts
 
-		// (Optional) List of string annotations.
+		// List of string annotations.
 		annotations?: [...string]
 
-		// The resource ID of the parent Data Factory
+		// The resource ID of the parent Data Factory.
 		data_factory_id!: string
 
-		// (Optional) Short text description
+		// Short text description.
 		description?: string
 		id?:          string
 
-		// The resource ID of the User Assigned Managed Identity
+		// The resource ID of the User Assigned Managed Identity.
 		identity_id!: string
 
-		// The desired name of the credential resource
+		// The desired name of the credential resource.
 		name!: string
 	})
 

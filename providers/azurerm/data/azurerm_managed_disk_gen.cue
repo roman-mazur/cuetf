@@ -37,7 +37,5 @@ azurerm_managed_disk: {
 		zones?: [...string]
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }

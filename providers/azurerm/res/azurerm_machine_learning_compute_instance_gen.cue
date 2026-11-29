@@ -6,9 +6,9 @@ azurerm_machine_learning_compute_instance: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_machine_learning_compute_instance")
 	close({
-		assign_to_user?: matchN(1, [#assign_to_user, list.MaxItems(1) & [...#assign_to_user]])
-		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
-		ssh?: matchN(1, [#ssh, list.MaxItems(1) & [...#ssh]])
+		assign_to_user?:                matchN(1, [#assign_to_user, list.MaxItems(1) & [...#assign_to_user]])
+		identity?:                      matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		ssh?:                           matchN(1, [#ssh, list.MaxItems(1) & [...#ssh]])
 		timeouts?:                      #timeouts
 		authorization_type?:            string
 		description?:                   string

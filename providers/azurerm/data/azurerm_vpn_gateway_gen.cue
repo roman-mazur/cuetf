@@ -9,16 +9,16 @@ azurerm_vpn_gateway: {
 			asn?:                 number
 			bgp_peering_address?: string
 			instance_0_bgp_peering_address?: [...close({
-				custom_ips?: [...string]
-				default_ips?: [...string]
+				custom_ips?:          [...string]
+				default_ips?:         [...string]
 				ip_configuration_id?: string
-				tunnel_ips?: [...string]
+				tunnel_ips?:          [...string]
 			})]
 			instance_1_bgp_peering_address?: [...close({
-				custom_ips?: [...string]
-				default_ips?: [...string]
+				custom_ips?:          [...string]
+				default_ips?:         [...string]
 				ip_configuration_id?: string
-				tunnel_ips?: [...string]
+				tunnel_ips?:          [...string]
 			})]
 			peer_weight?: number
 		})]
@@ -36,7 +36,5 @@ azurerm_vpn_gateway: {
 		virtual_hub_id?: string
 	})
 
-	#timeouts: close({
-		read?: string
-	})
+	#timeouts: close({read?: string})
 }
