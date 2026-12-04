@@ -32257,7 +32257,7 @@ InstanceTypes: [{
     InstanceType:                 "g6f.2xlarge"
     CurrentGeneration:            true
     FreeTierEligible:             false
-    SupportedUsageClasses:        ["on-demand", "spot"]
+    SupportedUsageClasses:        ["on-demand"]
     SupportedRootDeviceTypes:     ["ebs"]
     SupportedVirtualizationTypes: ["hvm"]
     BareMetal:                    false
@@ -32359,7 +32359,7 @@ InstanceTypes: [{
     InstanceType:                 "g6f.4xlarge"
     CurrentGeneration:            true
     FreeTierEligible:             false
-    SupportedUsageClasses:        ["on-demand", "spot"]
+    SupportedUsageClasses:        ["on-demand"]
     SupportedRootDeviceTypes:     ["ebs"]
     SupportedVirtualizationTypes: ["hvm"]
     BareMetal:                    false
@@ -32461,7 +32461,7 @@ InstanceTypes: [{
     InstanceType:                 "g6f.large"
     CurrentGeneration:            true
     FreeTierEligible:             false
-    SupportedUsageClasses:        ["on-demand", "spot"]
+    SupportedUsageClasses:        ["on-demand"]
     SupportedRootDeviceTypes:     ["ebs"]
     SupportedVirtualizationTypes: ["hvm"]
     BareMetal:                    false
@@ -32563,7 +32563,7 @@ InstanceTypes: [{
     InstanceType:                 "g6f.xlarge"
     CurrentGeneration:            true
     FreeTierEligible:             false
-    SupportedUsageClasses:        ["on-demand", "spot"]
+    SupportedUsageClasses:        ["on-demand"]
     SupportedRootDeviceTypes:     ["ebs"]
     SupportedVirtualizationTypes: ["hvm"]
     BareMetal:                    false
@@ -34553,7 +34553,7 @@ InstanceTypes: [{
     InstanceType:                 "gr6f.4xlarge"
     CurrentGeneration:            true
     FreeTierEligible:             false
-    SupportedUsageClasses:        ["on-demand", "spot"]
+    SupportedUsageClasses:        ["on-demand"]
     SupportedRootDeviceTypes:     ["ebs"]
     SupportedVirtualizationTypes: ["hvm"]
     BareMetal:                    false
