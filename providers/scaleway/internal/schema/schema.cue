@@ -1901,6 +1901,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description_kind: "markdown"
 						computed:         true
 					}
+					status: {
+						type:             "string"
+						description:      "The current status of the snapshot (available, in_use, error, ...)"
+						description_kind: "markdown"
+						computed:         true
+					}
 					tags: {
 						type:             ["list", "string"]
 						description:      "The tags associated with the snapshot"
@@ -2586,6 +2592,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 
 					"""
 				description_kind: "plain"
+				deprecated:       true
 			}
 		}
 		scaleway_container: {
@@ -9031,6 +9038,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 									description_kind: "plain"
 									optional:         true
 								}
+								position: {
+									type:             "number"
+									description:      "Position of the rule. Start at 1 (Rule with the highest priority)"
+									description_kind: "plain"
+									optional:         true
+								}
 								protocol: {
 									type:             "string"
 									description:      "Protocol for this rule (TCP, UDP, ICMP or ANY)"
@@ -9074,6 +9087,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 								port_range: {
 									type:             "string"
 									description:      "Computed port range for this rule (e.g: 1-1024, 22-22)"
+									description_kind: "plain"
+									optional:         true
+								}
+								position: {
+									type:             "number"
+									description:      "Position of the rule. Start at 1 (Rule with the highest priority)"
 									description_kind: "plain"
 									optional:         true
 								}
@@ -9160,6 +9179,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 									description_kind: "plain"
 									optional:         true
 								}
+								position: {
+									type:             "number"
+									description:      "Position of the rule. Start at 1 (Rule with the highest priority)"
+									description_kind: "plain"
+									optional:         true
+								}
 								protocol: {
 									type:             "string"
 									description:      "Protocol for this rule (TCP, UDP, ICMP or ANY)"
@@ -9203,6 +9228,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 								port_range: {
 									type:             "string"
 									description:      "Computed port range for this rule (e.g: 1-1024, 22-22)"
+									description_kind: "plain"
+									optional:         true
+								}
+								position: {
+									type:             "number"
+									description:      "Position of the rule. Start at 1 (Rule with the highest priority)"
 									description_kind: "plain"
 									optional:         true
 								}
@@ -11414,7 +11445,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 					}
 				}
 				description: """
-					Creates and manages a Scaleway Serverless Job Definition. For more information, see the [Go API documentation](https://pkg.go.dev/github.com/scaleway/scaleway-sdk-go@master/api/jobs/v1alpha1).
+					Creates and manages a Scaleway Serverless Job Definition. For more information, see the [Go API documentation](https://pkg.go.dev/github.com/scaleway/scaleway-sdk-go@master/api/jobs/v1alpha2).
 
 					"""
 				description_kind: "plain"
@@ -20440,7 +20471,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 							}
 							dst_port_high: {
 								type:             "number"
-								description:      "Ending port of the destination port range to which this rule applies (inclusive)"
+								description:      "Ending port of the destination port range to which this rule applies (inclusive). A 0-0 range matches all ports and is returned as 0-65535"
 								description_kind: "plain"
 								optional:         true
 							}
@@ -20464,7 +20495,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 							}
 							src_port_high: {
 								type:             "number"
-								description:      "Ending port of the source port range to which this rule applies (inclusive)"
+								description:      "Ending port of the source port range to which this rule applies (inclusive). A 0-0 range matches all ports and is returned as 0-65535"
 								description_kind: "plain"
 								optional:         true
 							}
@@ -23745,6 +23776,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description_kind: "markdown"
 						computed:         true
 					}
+					status: {
+						type:             "string"
+						description:      "The current status of the snapshot (available, in_use, error, ...)"
+						description_kind: "markdown"
+						computed:         true
+					}
 					tags: {
 						type:             ["list", "string"]
 						description:      "The tags associated with the snapshot"
@@ -23828,6 +23865,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 								srn: {
 									type:             "string"
 									description:      "The Scaleway Resource Name (SRN) of the snapshot"
+									description_kind: "markdown"
+									computed:         true
+								}
+								status: {
+									type:             "string"
+									description:      "The current status of the snapshot (available, in_use, error, ...)"
 									description_kind: "markdown"
 									computed:         true
 								}
@@ -28790,6 +28833,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 									ip_range:   "string"
 									port:       "number"
 									port_range: "string"
+									position:   "number"
 									protocol:   "string"
 								}
 							]
@@ -28827,6 +28871,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 									ip_range:   "string"
 									port:       "number"
 									port_range: "string"
+									position:   "number"
 									protocol:   "string"
 								}
 							]
@@ -39165,6 +39210,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 
 					"""
 				description_kind: "markdown"
+				deprecated:       true
 			}
 		}
 		scaleway_config: {

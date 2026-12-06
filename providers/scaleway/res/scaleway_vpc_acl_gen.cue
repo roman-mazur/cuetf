@@ -31,7 +31,8 @@ scaleway_vpc_acl: {
 		// Destination IP range to which this rule applies (CIDR notation with subnet mask)
 		destination?: string
 
-		// Ending port of the destination port range to which this rule applies (inclusive)
+		// Ending port of the destination port range to which this rule applies
+		// (inclusive). A 0-0 range matches all ports and is returned as 0-65535
 		dst_port_high?: number
 
 		// Starting port of the destination port range to which this rule applies (inclusive)
@@ -43,7 +44,8 @@ scaleway_vpc_acl: {
 		// Source IP range to which this rule applies (CIDR notation with subnet mask)
 		source?: string
 
-		// Ending port of the source port range to which this rule applies (inclusive)
+		// Ending port of the source port range to which this rule applies (inclusive).
+		// A 0-0 range matches all ports and is returned as 0-65535
 		src_port_high?: number
 
 		// Starting port of the source port range to which this rule applies (inclusive)

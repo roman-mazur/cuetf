@@ -22,6 +22,9 @@ scaleway_block_snapshot: {
 		// The Scaleway Resource Name (SRN) of the snapshot
 		srn?: string
 
+		// The current status of the snapshot (available, in_use, error, ...)
+		status?: string
+
 		// The tags associated with the snapshot
 		tags?: [...string]
 
