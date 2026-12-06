@@ -24,6 +24,7 @@ scaleway_instance_security_group: {
 			ip_range?:   string
 			port?:       number
 			port_range?: string
+			position?:   number
 			protocol?:   string
 		})]
 
@@ -43,6 +44,7 @@ scaleway_instance_security_group: {
 			ip_range?:   string
 			port?:       number
 			port_range?: string
+			position?:   number
 			protocol?:   string
 		})]
 

@@ -1,3 +1,3 @@
 package scaleway
 
-#Version: "2.93.0"
+#Version: "2.94.1"

@@ -59,6 +59,9 @@ scaleway_instance_security_group: {
 		// Computed port range for this rule (e.g: 1-1024, 22-22)
 		port_range?: string
 
+		// Position of the rule. Start at 1 (Rule with the highest priority)
+		position?: number
+
 		// Protocol for this rule (TCP, UDP, ICMP or ANY)
 		protocol?: string
 	})
@@ -75,6 +78,9 @@ scaleway_instance_security_group: {
 
 		// Computed port range for this rule (e.g: 1-1024, 22-22)
 		port_range?: string
+
+		// Position of the rule. Start at 1 (Rule with the highest priority)
+		position?: number
 
 		// Protocol for this rule (TCP, UDP, ICMP or ANY)
 		protocol?: string
