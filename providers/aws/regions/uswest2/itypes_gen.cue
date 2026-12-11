@@ -1685,7 +1685,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c5a.12xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -1764,7 +1764,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c5a.16xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -1843,7 +1843,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c5a.24xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -1922,7 +1922,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c5a.2xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -2001,7 +2001,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c5a.4xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -2080,7 +2080,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c5a.8xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -2159,7 +2159,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c5a.large"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -2238,7 +2238,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c5a.xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -4378,7 +4378,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c6a.12xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -4458,7 +4458,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c6a.16xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -4538,7 +4538,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c6a.24xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -4617,7 +4617,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c6a.2xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -4697,7 +4697,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c6a.32xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -4776,7 +4776,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c6a.48xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -4856,7 +4856,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c6a.4xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -4936,7 +4936,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c6a.8xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -5016,7 +5016,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c6a.large"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -5096,7 +5096,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c6a.metal"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -5172,7 +5172,7 @@ InstanceTypes: [{
     SupportedInRegion:             true
 }, {
     InstanceType:                 "c6a.xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -5252,7 +5252,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c6g.12xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -5380,7 +5380,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c6g.16xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -5524,7 +5524,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c6g.2xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -5603,7 +5603,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c6g.4xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -5682,7 +5682,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c6g.8xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -5794,7 +5794,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c6g.large"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -5873,7 +5873,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c6g.medium"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -5950,7 +5950,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c6g.metal"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -6025,7 +6025,7 @@ InstanceTypes: [{
     SupportedInRegion:             true
 }, {
     InstanceType:                 "c6g.xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -6104,7 +6104,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c6gd.12xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -6242,7 +6242,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c6gd.16xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -6396,7 +6396,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c6gd.2xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -6485,7 +6485,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c6gd.4xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -6574,7 +6574,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c6gd.8xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -6696,7 +6696,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c6gd.large"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -6785,7 +6785,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c6gd.medium"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -6872,7 +6872,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c6gd.metal"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -6957,7 +6957,7 @@ InstanceTypes: [{
     SupportedInRegion:             true
 }, {
     InstanceType:                 "c6gd.xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -7826,7 +7826,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c6i.12xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -7908,7 +7908,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c6i.16xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -7990,7 +7990,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c6i.24xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -8072,7 +8072,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c6i.2xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -8154,7 +8154,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c6i.32xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -8270,7 +8270,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c6i.4xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -8352,7 +8352,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c6i.8xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -8434,7 +8434,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c6i.large"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -8516,7 +8516,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c6i.metal"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -8593,7 +8593,7 @@ InstanceTypes: [{
     SupportedInRegion:             true
 }, {
     InstanceType:                 "c6i.xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -11489,7 +11489,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c7g.12xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -11618,7 +11618,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c7g.16xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -11764,7 +11764,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c7g.2xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -11844,7 +11844,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c7g.4xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -11924,7 +11924,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c7g.8xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -12037,7 +12037,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c7g.large"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -12117,7 +12117,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c7g.medium"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -12195,7 +12195,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c7g.metal"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -12272,7 +12272,7 @@ InstanceTypes: [{
     SupportedInRegion:             true
 }, {
     InstanceType:                 "c7g.xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -12352,7 +12352,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c7gd.12xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -12491,7 +12491,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c7gd.16xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -12647,7 +12647,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c7gd.2xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -12737,7 +12737,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c7gd.4xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -12827,7 +12827,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c7gd.8xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -12950,7 +12950,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c7gd.large"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -13040,7 +13040,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c7gd.medium"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -13128,7 +13128,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "c7gd.metal"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -13215,7 +13215,7 @@ InstanceTypes: [{
     SupportedInRegion:             true
 }, {
     InstanceType:                 "c7gd.xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -32427,7 +32427,7 @@ InstanceTypes: [{
             Count:            4
             LogicalGpuCount:  4
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 16384
         }]
         TotalGpuMemoryInMiB: 65536
@@ -32529,7 +32529,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 16384
         }]
         TotalGpuMemoryInMiB: 16384
@@ -32630,7 +32630,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 16384
         }]
         TotalGpuMemoryInMiB: 16384
@@ -32731,7 +32731,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 16384
         }]
         TotalGpuMemoryInMiB: 16384
@@ -32833,7 +32833,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 16384
         }]
         TotalGpuMemoryInMiB: 16384
@@ -32932,7 +32932,7 @@ InstanceTypes: [{
             Count:            8
             LogicalGpuCount:  8
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 16384
         }]
         TotalGpuMemoryInMiB: 131072
@@ -33032,7 +33032,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 16384
         }]
         TotalGpuMemoryInMiB: 16384
@@ -33132,7 +33132,7 @@ InstanceTypes: [{
             Count:            4
             LogicalGpuCount:  4
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 22888
         }]
         TotalGpuMemoryInMiB: 91552
@@ -33232,7 +33232,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 22888
         }]
         TotalGpuMemoryInMiB: 22888
@@ -33332,7 +33332,7 @@ InstanceTypes: [{
             Count:            4
             LogicalGpuCount:  4
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 22888
         }]
         TotalGpuMemoryInMiB: 91552
@@ -33431,7 +33431,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 22888
         }]
         TotalGpuMemoryInMiB: 22888
@@ -33531,7 +33531,7 @@ InstanceTypes: [{
             Count:            8
             LogicalGpuCount:  8
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 22888
         }]
         TotalGpuMemoryInMiB: 183104
@@ -33630,7 +33630,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 22888
         }]
         TotalGpuMemoryInMiB: 22888
@@ -33730,7 +33730,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 22888
         }]
         TotalGpuMemoryInMiB: 22888
@@ -33829,7 +33829,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 22888
         }]
         TotalGpuMemoryInMiB: 22888
@@ -33985,7 +33985,7 @@ InstanceTypes: [{
             Count:            2
             LogicalGpuCount:  2
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 16384
         }]
         TotalGpuMemoryInMiB: 32768
@@ -34076,7 +34076,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 16384
         }]
         TotalGpuMemoryInMiB: 16384
@@ -34167,7 +34167,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 16384
         }]
         TotalGpuMemoryInMiB: 16384
@@ -34291,7 +34291,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 16384
         }]
         TotalGpuMemoryInMiB: 16384
@@ -34379,7 +34379,7 @@ InstanceTypes: [{
             Count:            2
             LogicalGpuCount:  2
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 16384
         }]
         TotalGpuMemoryInMiB: 32768
@@ -34469,7 +34469,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 16384
         }]
         TotalGpuMemoryInMiB: 16384
@@ -34572,7 +34572,7 @@ InstanceTypes: [{
             Count:            4
             LogicalGpuCount:  4
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 22888
         }]
         TotalGpuMemoryInMiB: 91552
@@ -34675,7 +34675,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 22888
         }]
         TotalGpuMemoryInMiB: 22888
@@ -34778,7 +34778,7 @@ InstanceTypes: [{
             Count:            4
             LogicalGpuCount:  4
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 22888
         }]
         TotalGpuMemoryInMiB: 91552
@@ -34880,7 +34880,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 22888
         }]
         TotalGpuMemoryInMiB: 22888
@@ -34983,7 +34983,7 @@ InstanceTypes: [{
             Count:            8
             LogicalGpuCount:  8
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 22888
         }]
         TotalGpuMemoryInMiB: 183104
@@ -35085,7 +35085,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 22888
         }]
         TotalGpuMemoryInMiB: 22888
@@ -35188,7 +35188,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 22888
         }]
         TotalGpuMemoryInMiB: 22888
@@ -35290,7 +35290,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 22888
         }]
         TotalGpuMemoryInMiB: 22888
@@ -35393,7 +35393,7 @@ InstanceTypes: [{
             Count:            4
             LogicalGpuCount:  4
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 45776
         }]
         TotalGpuMemoryInMiB: 183104
@@ -35496,7 +35496,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 45776
         }]
         TotalGpuMemoryInMiB: 45776
@@ -35607,7 +35607,7 @@ InstanceTypes: [{
             Count:            4
             LogicalGpuCount:  4
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 45776
         }]
         TotalGpuMemoryInMiB: 183104
@@ -35709,7 +35709,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 45776
         }]
         TotalGpuMemoryInMiB: 45776
@@ -35836,7 +35836,7 @@ InstanceTypes: [{
             Count:            8
             LogicalGpuCount:  8
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 45776
         }]
         TotalGpuMemoryInMiB: 366208
@@ -35938,7 +35938,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 45776
         }]
         TotalGpuMemoryInMiB: 45776
@@ -36041,7 +36041,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 45776
         }]
         TotalGpuMemoryInMiB: 45776
@@ -36143,7 +36143,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 45776
         }]
         TotalGpuMemoryInMiB: 45776
@@ -36245,7 +36245,7 @@ InstanceTypes: [{
             Count:            0
             LogicalGpuCount:  1
             GpuPartitionSize: 0.25
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 5722
         }]
         TotalGpuMemoryInMiB: 5722
@@ -36347,7 +36347,7 @@ InstanceTypes: [{
             Count:            0
             LogicalGpuCount:  1
             GpuPartitionSize: 0.5
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 11444
         }]
         TotalGpuMemoryInMiB: 11444
@@ -36449,7 +36449,7 @@ InstanceTypes: [{
             Count:            0
             LogicalGpuCount:  1
             GpuPartitionSize: 0.125
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 2861
         }]
         TotalGpuMemoryInMiB: 2861
@@ -36551,7 +36551,7 @@ InstanceTypes: [{
             Count:            0
             LogicalGpuCount:  1
             GpuPartitionSize: 0.125
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 2861
         }]
         TotalGpuMemoryInMiB: 2861
@@ -36706,7 +36706,7 @@ InstanceTypes: [{
             Count:            2
             LogicalGpuCount:  2
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 32768
         }]
         TotalGpuMemoryInMiB: 65536
@@ -36909,7 +36909,7 @@ InstanceTypes: [{
             Count:            4
             LogicalGpuCount:  4
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 32768
         }]
         TotalGpuMemoryInMiB: 131072
@@ -37014,7 +37014,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 32768
         }]
         TotalGpuMemoryInMiB: 32768
@@ -37245,7 +37245,7 @@ InstanceTypes: [{
             Count:            8
             LogicalGpuCount:  8
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 32768
         }]
         TotalGpuMemoryInMiB: 262144
@@ -37350,7 +37350,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 32768
         }]
         TotalGpuMemoryInMiB: 32768
@@ -37489,7 +37489,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 32768
         }]
         TotalGpuMemoryInMiB: 32768
@@ -37592,7 +37592,7 @@ InstanceTypes: [{
             Count:            2
             LogicalGpuCount:  2
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 98304
         }]
         TotalGpuMemoryInMiB: 196608
@@ -37752,7 +37752,7 @@ InstanceTypes: [{
             Count:            4
             LogicalGpuCount:  4
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 98304
         }]
         TotalGpuMemoryInMiB: 393216
@@ -37854,7 +37854,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 98304
         }]
         TotalGpuMemoryInMiB: 98304
@@ -38029,7 +38029,7 @@ InstanceTypes: [{
             Count:            8
             LogicalGpuCount:  8
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 98304
         }]
         TotalGpuMemoryInMiB: 786432
@@ -38131,7 +38131,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 98304
         }]
         TotalGpuMemoryInMiB: 98304
@@ -38234,7 +38234,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 98304
         }]
         TotalGpuMemoryInMiB: 98304
@@ -38336,7 +38336,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 22888
         }]
         TotalGpuMemoryInMiB: 22888
@@ -38439,7 +38439,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 22888
         }]
         TotalGpuMemoryInMiB: 22888
@@ -38541,7 +38541,7 @@ InstanceTypes: [{
             Count:            0
             LogicalGpuCount:  1
             GpuPartitionSize: 0.5
-            Workloads:        ["ml-ai", "graphics"]
+            Workloads:        ["graphics", "ml-ai"]
             MemoryInfo: SizeInMiB: 11444
         }]
         TotalGpuMemoryInMiB: 11444
@@ -40495,7 +40495,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "i4g.16xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -40650,7 +40650,7 @@ InstanceTypes: [{
     SupportedInRegion:             true
 }, {
     InstanceType:                 "i4g.2xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -40739,7 +40739,7 @@ InstanceTypes: [{
     SupportedInRegion:             true
 }, {
     InstanceType:                 "i4g.4xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -40828,7 +40828,7 @@ InstanceTypes: [{
     SupportedInRegion:             true
 }, {
     InstanceType:                 "i4g.8xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -40950,7 +40950,7 @@ InstanceTypes: [{
     SupportedInRegion:             true
 }, {
     InstanceType:                 "i4g.large"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -41039,7 +41039,7 @@ InstanceTypes: [{
     SupportedInRegion:             true
 }, {
     InstanceType:                 "i4g.xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -53485,7 +53485,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m5a.12xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -53564,7 +53564,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m5a.16xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -53643,7 +53643,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m5a.24xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -53722,7 +53722,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m5a.2xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -53801,7 +53801,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m5a.4xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -53880,7 +53880,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m5a.8xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -53959,7 +53959,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m5a.large"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -54038,7 +54038,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m5a.xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -57685,7 +57685,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m6a.12xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -57764,7 +57764,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m6a.16xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -57843,7 +57843,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m6a.24xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -57922,7 +57922,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m6a.2xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -58002,7 +58002,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m6a.32xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -58081,7 +58081,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m6a.48xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -58161,7 +58161,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m6a.4xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -58241,7 +58241,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m6a.8xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -58321,7 +58321,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m6a.large"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -58401,7 +58401,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m6a.metal"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -58477,7 +58477,7 @@ InstanceTypes: [{
     SupportedInRegion:             true
 }, {
     InstanceType:                 "m6a.xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -58557,7 +58557,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m6g.12xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -58685,7 +58685,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m6g.16xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -58829,7 +58829,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m6g.2xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -58908,7 +58908,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m6g.4xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -58987,7 +58987,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m6g.8xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -59099,7 +59099,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m6g.large"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -59178,7 +59178,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m6g.medium"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -59255,7 +59255,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m6g.metal"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -59330,7 +59330,7 @@ InstanceTypes: [{
     SupportedInRegion:             true
 }, {
     InstanceType:                 "m6g.xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -59409,7 +59409,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m6gd.12xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -59547,7 +59547,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m6gd.16xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -59701,7 +59701,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m6gd.2xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -59790,7 +59790,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m6gd.4xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -59879,7 +59879,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m6gd.8xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -60001,7 +60001,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m6gd.large"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -60090,7 +60090,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m6gd.medium"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -60177,7 +60177,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m6gd.metal"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -60262,7 +60262,7 @@ InstanceTypes: [{
     SupportedInRegion:             true
 }, {
     InstanceType:                 "m6gd.xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -65023,7 +65023,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m7g.12xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -65152,7 +65152,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m7g.16xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -65298,7 +65298,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m7g.2xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -65378,7 +65378,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m7g.4xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -65458,7 +65458,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m7g.8xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -65571,7 +65571,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m7g.large"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -65651,7 +65651,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m7g.medium"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -65729,7 +65729,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m7g.metal"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -65806,7 +65806,7 @@ InstanceTypes: [{
     SupportedInRegion:             true
 }, {
     InstanceType:                 "m7g.xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -65886,7 +65886,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m7gd.12xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -66025,7 +66025,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m7gd.16xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -66181,7 +66181,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m7gd.2xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -66271,7 +66271,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m7gd.4xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -66361,7 +66361,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m7gd.8xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -66484,7 +66484,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m7gd.large"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -66574,7 +66574,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m7gd.medium"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -66662,7 +66662,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "m7gd.metal"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -66749,7 +66749,7 @@ InstanceTypes: [{
     SupportedInRegion:             true
 }, {
     InstanceType:                 "m7gd.xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -86440,7 +86440,7 @@ InstanceTypes: [{
             MaximumIops:              55000
         }
         NvmeSupport:           "required"
-        MaximumEbsAttachments: 31
+        MaximumEbsAttachments: 9
         AttachmentLimitType:   "shared"
     }
     NetworkInfo: {
@@ -86602,7 +86602,7 @@ InstanceTypes: [{
             MaximumIops:              55000
         }
         NvmeSupport:           "required"
-        MaximumEbsAttachments: 31
+        MaximumEbsAttachments: 9
         AttachmentLimitType:   "shared"
     }
     NetworkInfo: {
@@ -90927,7 +90927,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "r5a.12xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -91006,7 +91006,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "r5a.16xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -91085,7 +91085,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "r5a.24xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -91164,7 +91164,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "r5a.2xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -91243,7 +91243,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "r5a.4xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -91322,7 +91322,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "r5a.8xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -91401,7 +91401,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "r5a.large"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -91480,7 +91480,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "r5a.xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -95283,7 +95283,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "r6a.12xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -95362,7 +95362,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "r6a.16xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -95441,7 +95441,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "r6a.24xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -95520,7 +95520,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "r6a.2xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -95600,7 +95600,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "r6a.32xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -95679,7 +95679,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "r6a.48xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -95759,7 +95759,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "r6a.4xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -95839,7 +95839,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "r6a.8xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -95918,7 +95918,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "r6a.large"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -95998,7 +95998,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "r6a.metal"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -96074,7 +96074,7 @@ InstanceTypes: [{
     SupportedInRegion:             true
 }, {
     InstanceType:                 "r6a.xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -96154,7 +96154,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "r6g.12xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -96282,7 +96282,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "r6g.16xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -96426,7 +96426,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "r6g.2xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -96505,7 +96505,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "r6g.4xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -96584,7 +96584,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "r6g.8xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -96696,7 +96696,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "r6g.large"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -96775,7 +96775,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "r6g.medium"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -96852,7 +96852,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "r6g.metal"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -96927,7 +96927,7 @@ InstanceTypes: [{
     SupportedInRegion:             true
 }, {
     InstanceType:                 "r6g.xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -97006,7 +97006,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "r6gd.12xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -97144,7 +97144,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "r6gd.16xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -97298,7 +97298,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "r6gd.2xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -97387,7 +97387,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "r6gd.4xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -97476,7 +97476,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "r6gd.8xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -97598,7 +97598,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "r6gd.large"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -97687,7 +97687,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "r6gd.medium"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -97774,7 +97774,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "r6gd.metal"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -97859,7 +97859,7 @@ InstanceTypes: [{
     SupportedInRegion:             true
 }, {
     InstanceType:                 "r6gd.xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -125598,7 +125598,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "trn1.2xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -125698,7 +125698,7 @@ InstanceTypes: [{
     SupportedInRegion:      true
 }, {
     InstanceType:                 "trn1.32xlarge"
-    CurrentGeneration:            true
+    CurrentGeneration:            false
     FreeTierEligible:             false
     SupportedUsageClasses:        ["capacity-block", "on-demand", "spot"]
     SupportedRootDeviceTypes:     ["ebs"]
@@ -126377,7 +126377,7 @@ InstanceTypes: [{
         EfaSupported:              true
         EfaInfo: MaximumEfaInterfaces: 16
         EncryptionInTransitSupported: true
-        EnaSrdSupported:              false
+        EnaSrdSupported:              true
         FlexibleEnaQueuesSupport:     "unsupported"
         ConnectionTrackingConfiguration: {
             DefaultTcpEstablishedTimeout: 432000
