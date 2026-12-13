@@ -46,6 +46,9 @@ cloudflare_logpush_dataset_job: {
 		// be included.
 		destination_conf?: string
 
+		// Sanitized destination descriptor with credentials removed.
+		destination_name?: string
+
 		// Flag that indicates if the job is enabled.
 		enabled?: bool
 

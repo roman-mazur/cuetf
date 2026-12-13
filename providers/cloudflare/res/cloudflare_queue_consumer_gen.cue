@@ -13,6 +13,9 @@ cloudflare_queue_consumer: {
 		dead_letter_queue?: string
 
 		// A Resource identifier.
+		id?: string
+
+		// A Resource identifier.
 		queue_id!:   string
 		queue_name?: string
 

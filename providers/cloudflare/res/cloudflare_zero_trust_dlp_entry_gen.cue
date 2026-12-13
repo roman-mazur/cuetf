@@ -27,11 +27,9 @@ cloudflare_zero_trust_dlp_entry: {
 		enabled!:     bool
 		id?:          string
 		name!:        string
-		pattern!: close({
-			regex!: string
-		})
-		profile_id?: string
-		secret?:     bool
+		pattern!:     close({regex!: string})
+		profile_id?:  string
+		secret?:      bool
 
 		// Available values: "custom", "predefined", "integration".
 		type?: string

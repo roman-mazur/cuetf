@@ -34,9 +34,7 @@ cloudflare_zero_trust_dlp_predefined_entry: {
 		entry_id!:    string
 		id?:          string
 		name?:        string
-		pattern?: close({
-			regex?: string
-		})
+		pattern?:     close({regex?: string})
 
 		// This field is not used as the owning profile.
 		// For predefined entries it is already set to a predefined profile.

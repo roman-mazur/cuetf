@@ -122,7 +122,7 @@ cloudflare_magic_transit_site_lans: {
 
 					// A valid IPv4 address.
 					dhcp_pool_start?: string
-					dns_servers?: [...string]
+					dns_servers?:     [...string]
 
 					// Mapping of MAC addresses to IP addresses
 					reservations?: [string]: string
@@ -250,7 +250,7 @@ cloudflare_magic_transit_site_lans: {
 
 					// A valid IPv4 address.
 					dhcp_pool_start?: string
-					dns_servers?: [...string]
+					dns_servers?:     [...string]
 
 					// Mapping of MAC addresses to IP addresses
 					reservations?: [string]: string

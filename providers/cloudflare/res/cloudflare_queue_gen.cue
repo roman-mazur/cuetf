@@ -100,6 +100,8 @@ cloudflare_queue: {
 		producers_total_count?: number
 		queue_id?:              string
 		queue_name!:            string
+
+		// Optional delivery and message retention settings for the new queue.
 		settings?: close({
 			// Number of seconds to delay delivery of all messages to consumers.
 			delivery_delay?: number

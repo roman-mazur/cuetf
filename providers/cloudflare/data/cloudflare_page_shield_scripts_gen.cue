@@ -27,13 +27,13 @@ cloudflare_page_shield_scripts: {
 		last_seen_at?:       string
 
 		// The magecart score of the JavaScript content.
-		magecart_score?: number
+		magecart_score?:              number
 		malicious_domain_categories?: [...string]
-		malicious_url_categories?: [...string]
+		malicious_url_categories?:    [...string]
 
 		// The malware score of the JavaScript content.
 		malware_score?: number
-		page_urls?: [...string]
+		page_urls?:     [...string]
 
 		// Identifier
 		script_id!:                 string

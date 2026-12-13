@@ -47,9 +47,7 @@ cloudflare_pipeline_stream: {
 			authentication?: bool
 
 			// Specifies the CORS options for the HTTP endpoint.
-			cors?: close({
-				origins?: [...string]
-			})
+			cors?: close({origins?: [...string]})
 
 			// Indicates that the HTTP endpoint is enabled.
 			enabled?: bool

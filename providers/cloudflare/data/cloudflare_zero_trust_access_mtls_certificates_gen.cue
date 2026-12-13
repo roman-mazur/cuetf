@@ -14,7 +14,7 @@ cloudflare_zero_trust_access_mtls_certificates: {
 		result?: matchN(1, [close({
 			// The hostnames of the applications that will use this certificate.
 			associated_hostnames?: [...string]
-			expires_on?: string
+			expires_on?:           string
 
 			// The MD5 fingerprint of the certificate.
 			fingerprint?: string
@@ -27,7 +27,7 @@ cloudflare_zero_trust_access_mtls_certificates: {
 		}), [...close({
 			// The hostnames of the applications that will use this certificate.
 			associated_hostnames?: [...string]
-			expires_on?: string
+			expires_on?:           string
 
 			// The MD5 fingerprint of the certificate.
 			fingerprint?: string

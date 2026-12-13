@@ -23,7 +23,7 @@ cloudflare_dns_firewalls: {
 
 			// Whether to refuse to answer queries for the ANY type
 			deprecate_any_requests?: bool
-			dns_firewall_ips?: [...string]
+			dns_firewall_ips?:       [...string]
 
 			// Whether to forward client IP (resolver) subnet if no EDNS Client Subnet is sent
 			ecs_fallback?: bool
@@ -80,7 +80,7 @@ cloudflare_dns_firewalls: {
 
 			// Number of retries for fetching DNS responses from upstream nameservers (not
 			// counting the initial attempt)
-			retries?: number
+			retries?:      number
 			upstream_ips?: [...string]
 		}), [...close({
 			// Attack mitigation settings
@@ -94,7 +94,7 @@ cloudflare_dns_firewalls: {
 
 			// Whether to refuse to answer queries for the ANY type
 			deprecate_any_requests?: bool
-			dns_firewall_ips?: [...string]
+			dns_firewall_ips?:       [...string]
 
 			// Whether to forward client IP (resolver) subnet if no EDNS Client Subnet is sent
 			ecs_fallback?: bool
@@ -151,7 +151,7 @@ cloudflare_dns_firewalls: {
 
 			// Number of retries for fetching DNS responses from upstream nameservers (not
 			// counting the initial attempt)
-			retries?: number
+			retries?:      number
 			upstream_ips?: [...string]
 		})]])
 	})

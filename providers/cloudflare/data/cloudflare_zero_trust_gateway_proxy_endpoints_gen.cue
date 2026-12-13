@@ -48,7 +48,7 @@ cloudflare_zero_trust_gateway_proxy_endpoints: {
 
 			// For `kind: ip`: Specify the list of CIDRs to restrict ingress connections.
 			ips?: [...string]
-			id?: string
+			id?:  string
 
 			// The proxy endpoint kind
 			// Available values: "ip", "identity".
@@ -65,7 +65,7 @@ cloudflare_zero_trust_gateway_proxy_endpoints: {
 
 			// For `kind: ip`: Specify the list of CIDRs to restrict ingress connections.
 			ips?: [...string]
-			id?: string
+			id?:  string
 
 			// The proxy endpoint kind
 			// Available values: "ip", "identity".

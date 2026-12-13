@@ -31,16 +31,10 @@ cloudflare_workflow: {
 		// to keep the existing jurisdiction.
 		// Available values: "eu", "fedramp", "us".
 		jurisdiction?: string
-		limits?: close({
-			steps?: number
-		})
-		modified_on?: string
-		name?:        string
-		schedules?: matchN(1, [close({
-			cron!: string
-		}), [...close({
-			cron!: string
-		})]])
+		limits?:       close({steps?: number})
+		modified_on?:  string
+		name?:         string
+		schedules?:    matchN(1, [close({cron!: string}), [...close({cron!: string})]])
 
 		// Whether the bound Worker was deleted, leaving this Workflow inactive.
 		script_deleted?:     bool

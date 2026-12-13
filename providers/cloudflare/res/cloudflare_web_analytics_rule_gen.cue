@@ -17,8 +17,8 @@ cloudflare_web_analytics_rule: {
 
 		// Whether the rule is paused or not.
 		is_paused?: bool
-		paths?: [...string]
-		priority?: number
+		paths?:     [...string]
+		priority?:  number
 
 		// The Web Analytics ruleset identifier.
 		ruleset_id!: string

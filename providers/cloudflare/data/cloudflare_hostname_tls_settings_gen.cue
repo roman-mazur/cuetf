@@ -4,8 +4,16 @@ cloudflare_hostname_tls_settings: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/cloudflare_hostname_tls_settings")
 	close({
+		// Alias for per_page. Defaults to 50 when neither per_page nor limit is
+		// provided. Takes precedence over per_page. Values above 1000 are capped at
+		// 1000.
+		limit?: number
+
 		// Max items to fetch, default: 1000
 		max_items?: number
+
+		// Number of results to skip. Defaults to 0. Takes precedence over page, including when offset is 0.
+		offset?: number
 
 		// The items returned by the data source
 		result?: matchN(1, [close({

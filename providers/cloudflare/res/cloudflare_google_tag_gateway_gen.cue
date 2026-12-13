@@ -12,9 +12,6 @@ cloudflare_google_tag_gateway: {
 		// characters only (e.g. /metrics).
 		endpoint!: string
 
-		// Hides the original client IP address from Google when enabled.
-		hide_original_ip!: bool
-
 		// Identifier.
 		id?: string
 

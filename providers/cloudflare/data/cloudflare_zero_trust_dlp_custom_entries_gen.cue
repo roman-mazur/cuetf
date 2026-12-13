@@ -28,9 +28,7 @@ cloudflare_zero_trust_dlp_custom_entries: {
 			// computed from the static catalog and
 			// emitted only when true.
 			deprecated?: bool
-			pattern?: close({
-				regex?: string
-			})
+			pattern?:    close({regex?: string})
 
 			// For `type: custom_prompt_topic`: The optional description of the custom prompt topic entry.
 			//
@@ -70,11 +68,11 @@ cloudflare_zero_trust_dlp_custom_entries: {
 			// Returned by the entry endpoints. Not returned on entries embedded in other responses, such
 			// as profiles.
 			validator_ids?: [...string]
-			name?:       string
-			profile_id?: string
-			secret?:     bool
-			updated_at?: string
-			word_list?: [...string]
+			name?:          string
+			profile_id?:    string
+			secret?:        bool
+			updated_at?:    string
+			word_list?:     [...string]
 		}), [...close({
 			// For `type: exact_data`: Only applies to custom word lists.
 			// Determines if the words should be matched in a case-sensitive manner
@@ -93,9 +91,7 @@ cloudflare_zero_trust_dlp_custom_entries: {
 			// computed from the static catalog and
 			// emitted only when true.
 			deprecated?: bool
-			pattern?: close({
-				regex?: string
-			})
+			pattern?:    close({regex?: string})
 
 			// For `type: custom_prompt_topic`: The optional description of the custom prompt topic entry.
 			//
@@ -135,11 +131,11 @@ cloudflare_zero_trust_dlp_custom_entries: {
 			// Returned by the entry endpoints. Not returned on entries embedded in other responses, such
 			// as profiles.
 			validator_ids?: [...string]
-			name?:       string
-			profile_id?: string
-			secret?:     bool
-			updated_at?: string
-			word_list?: [...string]
+			name?:          string
+			profile_id?:    string
+			secret?:        bool
+			updated_at?:    string
+			word_list?:     [...string]
 		})]])
 	})
 }

@@ -18,6 +18,11 @@ cloudflare_pipeline: {
 		// Indicates the name of the Pipeline.
 		name?: string
 
+		// Indicates that a stream or sink has a newer version than the one this
+		// pipeline uses. Update Pipeline Tables moves the pipeline to the latest
+		// versions.
+		outdated?: bool
+
 		// Specifies the public ID of the pipeline.
 		pipeline_id!: string
 

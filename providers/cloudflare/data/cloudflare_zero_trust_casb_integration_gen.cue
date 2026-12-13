@@ -57,9 +57,7 @@ cloudflare_zero_trust_casb_integration: {
 		})
 
 		// Health details with remediation hints.
-		health_details?: [...{
-			[string]: string
-		}]
+		health_details?: [...{[string]: string}]
 
 		// Integration ID to look up. Exactly one of `id` or `filter` must be configured.
 		id?: string
@@ -80,8 +78,6 @@ cloudflare_zero_trust_casb_integration: {
 		updated?: string
 
 		// Use cases enabled for the integration.
-		use_cases?: [...{
-			[string]: string
-		}]
+		use_cases?: [...{[string]: string}]
 	})
 }

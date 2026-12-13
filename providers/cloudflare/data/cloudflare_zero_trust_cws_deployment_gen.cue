@@ -9,7 +9,7 @@ cloudflare_zero_trust_cws_deployment: {
 
 		// IDs of basic-auth credentials attached to this deployment
 		basic_auth_credential_ids?: [...string]
-		created_at?: string
+		created_at?:                string
 
 		// Default traffic decision when no policy set matches
 		// Available values: "ALLOW", "BLOCK".

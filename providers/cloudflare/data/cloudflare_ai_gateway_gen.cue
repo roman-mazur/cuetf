@@ -21,20 +21,20 @@ cloudflare_ai_gateway: {
 			action?: string
 			policies?: matchN(1, [close({
 				// Available values: "FLAG", "BLOCK".
-				action?: string
-				check?: [...string]
-				enabled?: bool
-				id?:      string
+				action?:   string
+				check?:    [...string]
+				enabled?:  bool
+				id?:       string
 				profiles?: [...string]
 			}), [...close({
 				// Available values: "FLAG", "BLOCK".
-				action?: string
-				check?: [...string]
-				enabled?: bool
-				id?:      string
+				action?:   string
+				check?:    [...string]
+				enabled?:  bool
+				id?:       string
 				profiles?: [...string]
 			})]])
-			enabled?: bool
+			enabled?:  bool
 			profiles?: [...string]
 		})
 
@@ -146,7 +146,12 @@ cloudflare_ai_gateway: {
 		})
 
 		// Unique identifier of the AI Gateway within the account.
-		id?:                 string
+		id?: string
+
+		// Identifier of the AI Gateway that never changes and is never reused, even
+		// after the gateway is deleted. Accepted in place of the gateway ID in any
+		// gateway path.
+		internal_id?:        string
 		is_default?:         bool
 		log_classification?: bool
 		log_management?:     number
@@ -156,6 +161,13 @@ cloudflare_ai_gateway: {
 		logpush?:                 bool
 		logpush_public_key?:      string
 		modified_at?:             string
+
+		// Lets requests to a model use every provider that serves it. When off, a model
+		// uses only the providers it launched with, so a provider added later receives
+		// none of its traffic. A request that names providers (the
+		// cf-aig-allowed-providers header or routing.allowedProviders) can still use
+		// any of them. Model aliases (custom/) are not restricted.
+		multiprovider_enabled?: bool
 		otel?: matchN(1, [close({
 			authorization?: string
 
@@ -191,7 +203,7 @@ cloudflare_ai_gateway: {
 			rules?: matchN(1, [close({
 				ai_gateway_provider?: close({
 					// Available values: "filter".
-					mode?: string
+					mode?:   string
 					values?: [...string]
 				})
 				enabled?: bool
@@ -200,7 +212,7 @@ cloudflare_ai_gateway: {
 				limit_type?: string
 				metadata?: [string]: close({
 					// Available values: "partition", "filter".
-					mode?: string
+					mode?:   string
 					values?: [...string]
 				})
 				id?: string
@@ -209,7 +221,7 @@ cloudflare_ai_gateway: {
 				technique?: string
 				model?: close({
 					// Available values: "filter".
-					mode?: string
+					mode?:   string
 					values?: [...string]
 				})
 				limit?:  number
@@ -217,7 +229,7 @@ cloudflare_ai_gateway: {
 			}), [...close({
 				ai_gateway_provider?: close({
 					// Available values: "filter".
-					mode?: string
+					mode?:   string
 					values?: [...string]
 				})
 				enabled?: bool
@@ -226,7 +238,7 @@ cloudflare_ai_gateway: {
 				limit_type?: string
 				metadata?: [string]: close({
 					// Available values: "partition", "filter".
-					mode?: string
+					mode?:   string
 					values?: [...string]
 				})
 				id?: string
@@ -235,7 +247,7 @@ cloudflare_ai_gateway: {
 				technique?: string
 				model?: close({
 					// Available values: "filter".
-					mode?: string
+					mode?:   string
 					values?: [...string]
 				})
 				limit?:  number
@@ -248,11 +260,7 @@ cloudflare_ai_gateway: {
 		store_id?: string
 		stripe?: close({
 			authorization?: string
-			usage_events?: matchN(1, [close({
-				payload?: string
-			}), [...close({
-				payload?: string
-			})]])
+			usage_events?:  matchN(1, [close({payload?: string}), [...close({payload?: string})]])
 		})
 
 		// Controls how Workers AI inference calls routed through this gateway are

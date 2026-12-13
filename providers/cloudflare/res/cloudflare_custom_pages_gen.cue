@@ -19,9 +19,9 @@ cloudflare_custom_pages: {
 		// Available values: "1000_errors", "500_errors", "basic_challenge",
 		// "country_challenge", "ip_block", "managed_challenge", "ratelimit_block",
 		// "under_attack", "waf_block", "waf_challenge".
-		identifier!:     string
-		modified_on?:    string
-		preview_target?: string
+		identifier!:      string
+		modified_on?:     string
+		preview_target?:  string
 		required_tokens?: [...string]
 
 		// The custom page state.

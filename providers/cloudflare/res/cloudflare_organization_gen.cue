@@ -33,10 +33,8 @@ cloudflare_organization: {
 		})
 
 		// The Organization name, limited to 65 UTF-8 bytes.
-		name!: string
-		parent?: close({
-			id!: string
-		})
+		name!:   string
+		parent?: close({id!: string})
 
 		// The current parent Organization ID. A different value is rejected; this
 		// endpoint cannot move an Organization.

@@ -67,7 +67,7 @@ cloudflare_magic_transit_site_acls: {
 			id?: string
 
 			// The name of the ACL.
-			name?: string
+			name?:      string
 			protocols?: [...string]
 
 			// The desired traffic direction for this ACL policy. If set to "false", the
@@ -131,7 +131,7 @@ cloudflare_magic_transit_site_acls: {
 			id?: string
 
 			// The name of the ACL.
-			name?: string
+			name?:      string
 			protocols?: [...string]
 
 			// The desired traffic direction for this ACL policy. If set to "false", the

@@ -25,7 +25,7 @@ cloudflare_zero_trust_cws_deployments: {
 		result?: matchN(1, [close({
 			// IDs of basic-auth credentials attached to this deployment
 			basic_auth_credential_ids?: [...string]
-			created_at?: string
+			created_at?:                string
 
 			// Default traffic decision when no policy set matches
 			// Available values: "ALLOW", "BLOCK".
@@ -59,7 +59,7 @@ cloudflare_zero_trust_cws_deployments: {
 		}), [...close({
 			// IDs of basic-auth credentials attached to this deployment
 			basic_auth_credential_ids?: [...string]
-			created_at?: string
+			created_at?:                string
 
 			// Default traffic decision when no policy set matches
 			// Available values: "ALLOW", "BLOCK".

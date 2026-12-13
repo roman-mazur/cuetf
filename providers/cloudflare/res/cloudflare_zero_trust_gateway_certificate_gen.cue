@@ -43,8 +43,11 @@ cloudflare_zero_trust_gateway_certificate: {
 		// Provide the entire issuer field of the certificate (read-only).
 		issuer_raw?: string
 
-		// Indicate the read-only region the certificate authority's key material is
-		// pinned to. Omitted for certificates that were created without a region.
+		// Pin the generated certificate authority's key material to one of the
+		// account's selected Data Localization Suite regions. **Important**: This
+		// field is only settable during certificate creation. Certificates become
+		// immutable after creation - use the `/activate` and `/deactivate` endpoints
+		// to manage certificate lifecycle.
 		region?: string
 
 		// Indicate the read-only certificate type, BYO-PKI (custom) or Gateway-managed.

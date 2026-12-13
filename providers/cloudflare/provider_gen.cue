@@ -32,6 +32,39 @@ provider: {
 		// Conflicts with `api_token`.
 		email?: string
 
+		// Maximum retry delay in whole seconds. Defaults to 30. Must be at least
+		// min_backoff. A `Retry-After` or `Retry-After-Ms` header from the API takes
+		// precedence and is not capped. Alternatively, can be configured using the
+		// `CLOUDFLARE_V5_MAX_BACKOFF` environment variable. Explicit configuration
+		// takes precedence. Legacy v4 request-policy environment variables are
+		// ignored.
+		max_backoff?: number
+
+		// Initial retry delay in whole seconds. Defaults to 1. The delay doubles on
+		// each retry up to max_backoff, less up to a quarter of it as jitter. A
+		// `Retry-After` or `Retry-After-Ms` header from the API takes precedence. Set
+		// both min_backoff and max_backoff to 0 for immediate retries. Alternatively,
+		// can be configured using the `CLOUDFLARE_V5_MIN_BACKOFF` environment
+		// variable. Explicit configuration takes precedence. Legacy v4 request-policy
+		// environment variables are ignored.
+		min_backoff?: number
+
+		// Maximum retries after the initial attempt (0 through 35) for connection
+		// errors and 408, 409, 429 and 5xx responses. Defaults to 4. Set to 0 to turn
+		// retries off. The upper bound prevents duration overflow in the current SDK's
+		// connection-error backoff. Alternatively, can be configured using the
+		// `CLOUDFLARE_V5_RETRIES` environment variable. Explicit configuration takes
+		// precedence. Legacy v4 request-policy environment variables are ignored.
+		retries?: number
+
+		// Requests per second, shared by every resource, data source and retry in this
+		// provider instance, with a burst of one. Defaults to 4, which matches the API
+		// limit of 1200 requests per 5 minutes per user. Set to 0 to turn pacing off.
+		// Alternatively, can be configured using the `CLOUDFLARE_V5_RPS` environment
+		// variable. Explicit configuration takes precedence. Legacy v4 request-policy
+		// environment variables are ignored.
+		rps?: number
+
 		// A value to append to the HTTP User Agent for all API calls. This value is not
 		// something most users need to modify however, if you are using a non-standard
 		// provider or operator configuration, this is recommended to assist in

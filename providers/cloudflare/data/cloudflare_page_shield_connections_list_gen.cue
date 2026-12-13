@@ -59,34 +59,34 @@ cloudflare_page_shield_connections_list: {
 			added_at?: string
 
 			// Identifier
-			id?:                        string
-			domain_reported_malicious?: bool
-			first_page_url?:            string
-			first_seen_at?:             string
-			host?:                      string
-			last_seen_at?:              string
+			id?:                          string
+			domain_reported_malicious?:   bool
+			first_page_url?:              string
+			first_seen_at?:               string
+			host?:                        string
+			last_seen_at?:                string
 			malicious_domain_categories?: [...string]
-			malicious_url_categories?: [...string]
-			page_urls?: [...string]
-			url?:                       string
-			url_contains_cdn_cgi_path?: bool
-			url_reported_malicious?:    bool
+			malicious_url_categories?:    [...string]
+			page_urls?:                   [...string]
+			url?:                         string
+			url_contains_cdn_cgi_path?:   bool
+			url_reported_malicious?:      bool
 		}), [...close({
 			added_at?: string
 
 			// Identifier
-			id?:                        string
-			domain_reported_malicious?: bool
-			first_page_url?:            string
-			first_seen_at?:             string
-			host?:                      string
-			last_seen_at?:              string
+			id?:                          string
+			domain_reported_malicious?:   bool
+			first_page_url?:              string
+			first_seen_at?:               string
+			host?:                        string
+			last_seen_at?:                string
 			malicious_domain_categories?: [...string]
-			malicious_url_categories?: [...string]
-			page_urls?: [...string]
-			url?:                       string
-			url_contains_cdn_cgi_path?: bool
-			url_reported_malicious?:    bool
+			malicious_url_categories?:    [...string]
+			page_urls?:                   [...string]
+			url?:                         string
+			url_contains_cdn_cgi_path?:   bool
+			url_reported_malicious?:      bool
 		})]])
 
 		// Filters the returned connections using a comma-separated list of connection

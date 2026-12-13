@@ -104,10 +104,8 @@ cloudflare_streams: {
 				state?: string
 			})
 
-			// The duration of the video in seconds. A value of `-1` means the duration is
-			// unknown. The duration becomes available after the upload and before the
-			// video is ready.
-			duration?: number
+			// The account's unique customer code.
+			customer_code?: string
 			watermark?: close({
 				// The date and a time a watermark profile was created.
 				created?: string
@@ -154,6 +152,17 @@ cloudflare_streams: {
 				width?: number
 			})
 
+			// The duration of the video in seconds. A value of `-1` means the duration is
+			// unknown. The duration becomes available after the upload and before the
+			// video is ready.
+			duration?: number
+
+			// Specifies whether to generate a preview rendition before the standard
+			// encoding ladder. `default` generates only the standard encoding ladder.
+			// `previewFirst` generates a preview rendition first.
+			// Available values: "default", "previewFirst".
+			encoding_mode?: string
+
 			// The live input ID used to upload a video with Stream Live.
 			live_input?: string
 
@@ -174,6 +183,14 @@ cloudflare_streams: {
 
 			// The video's preview page URI. This field is omitted until encoding is complete.
 			preview?: string
+
+			// Reports the current status of preview generation. This value is `null` when
+			// `encodingMode` is `default`.
+			// Available values: "pending", "ready", "error", "not-eligible-container",
+			// "not-eligible-video-codec", "not-eligible-audio-codec",
+			// "not-eligible-resolution", "not-eligible-bitrate", "not-eligible-gop",
+			// "not-eligible-pixel-format", "not-eligible-edit-list".
+			preview_status?: string
 
 			// Indicates whether the video is playable. The field is empty if the video is
 			// not ready for viewing or the live stream is still in progress.
@@ -277,10 +294,8 @@ cloudflare_streams: {
 				state?: string
 			})
 
-			// The duration of the video in seconds. A value of `-1` means the duration is
-			// unknown. The duration becomes available after the upload and before the
-			// video is ready.
-			duration?: number
+			// The account's unique customer code.
+			customer_code?: string
 			watermark?: close({
 				// The date and a time a watermark profile was created.
 				created?: string
@@ -327,6 +342,17 @@ cloudflare_streams: {
 				width?: number
 			})
 
+			// The duration of the video in seconds. A value of `-1` means the duration is
+			// unknown. The duration becomes available after the upload and before the
+			// video is ready.
+			duration?: number
+
+			// Specifies whether to generate a preview rendition before the standard
+			// encoding ladder. `default` generates only the standard encoding ladder.
+			// `previewFirst` generates a preview rendition first.
+			// Available values: "default", "previewFirst".
+			encoding_mode?: string
+
 			// The live input ID used to upload a video with Stream Live.
 			live_input?: string
 
@@ -347,6 +373,14 @@ cloudflare_streams: {
 
 			// The video's preview page URI. This field is omitted until encoding is complete.
 			preview?: string
+
+			// Reports the current status of preview generation. This value is `null` when
+			// `encodingMode` is `default`.
+			// Available values: "pending", "ready", "error", "not-eligible-container",
+			// "not-eligible-video-codec", "not-eligible-audio-codec",
+			// "not-eligible-resolution", "not-eligible-bitrate", "not-eligible-gop",
+			// "not-eligible-pixel-format", "not-eligible-edit-list".
+			preview_status?: string
 
 			// Indicates whether the video is playable. The field is empty if the video is
 			// not ready for viewing or the live stream is still in progress.

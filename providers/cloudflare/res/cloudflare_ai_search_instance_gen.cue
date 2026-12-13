@@ -54,11 +54,21 @@ cloudflare_ai_search_instance: {
 			vector?: bool
 		})
 		indexing_options?: close({
+			// Generates a per-file summary, topics, and keywords during indexing for text
+			// files and media transcripts of at least three chunks. The summary and
+			// keywords are stored as the item's context metadata (a context you set is
+			// kept), and the topics are added to chunk context headers where they fit.
+			// Best effort: a file whose summary fails is indexed without one. The model
+			// calls are billed to your account through the instance's AI Gateway. Changing
+			// this triggers a full re-index. Defaults to false.
+			file_summary?: bool
+
 			// Tokenizer used for keyword search indexing. porter provides word-level
 			// tokenization with Porter stemming (good for natural language queries).
 			// trigram enables character-level substring matching (good for partial
-			// matches, code, identifiers). Changing this triggers a full re-index.
-			// Defaults to porter.
+			// matches, code, identifiers). Changing this rebuilds the keyword index and
+			// triggers a full re-index. Defaults to porter on create; on update, omitting
+			// it keeps the current tokenizer.
 			// Available values: "porter", "trigram".
 			keyword_tokenizer?: string
 
@@ -172,13 +182,43 @@ cloudflare_ai_search_instance: {
 
 		// Minimum similarity score a chunk must reach to be returned. Defaults to 0.4.
 		score_threshold?: number
-		source?:          string
+
+		// The R2 bucket name for r2, the website URL for web-crawler, or the D1
+		// database ID (UUID) for d1. A d1 instance also requires token_id, and the
+		// token needs D1 Read permission. The d1 database cannot be changed after
+		// creation.
+		source?: string
 		source_params?: close({
+			// D1 source configuration. Required when creating a d1 instance and ignored for
+			// other types. For d1, include_items and exclude_items match each row's item
+			// key, `<id>.md`; a submitted source_params replaces both lists (an omitted
+			// list is cleared), so omit source_params to keep them.
+			d1?: close({
+				// Read-only SELECT query run against the D1 database. It must return an `id`
+				// column that uniquely identifies each row. Columns named `title` and
+				// `content` set the document title and body, and up to 5 `meta_*` columns
+				// become filterable custom metadata; any other column is indexed as a labelled
+				// field. Every sync reads the full result, up to 100,000 rows, with the
+				// instance's token, and those reads count against your D1 usage. Leading and
+				// trailing whitespace is trimmed before the query is stored.
+				query!: string
+
+				// How each row is rendered into the indexed document: labelled renders the
+				// title, the labelled fields, then the content; content_only renders the title
+				// and content (labelled fields only when there is no content); key_value
+				// renders every column as name: value; json renders every column as a JSON
+				// object.
+				// Available values: "labelled", "content_only", "key_value", "json".
+				template?: string
+			})
+
 			// List of path patterns to exclude. Uses micromatch glob syntax: * matches
 			// within a path segment, ** matches across path segments (e.g., /admin/**
 			// matches /admin/users and /admin/settings/advanced). Most accounts have a
 			// limit of 10 rules; contact support to raise it.
-			exclude_items?: [...string]
+			exclude_items?:   [...string]
+			prefix?:          string
+			r2_jurisdiction?: string
 			web_crawler?: close({
 				// Options for parse_type 'discover', where Browser Run discovers URLs through
 				// link following and sitemaps. Ignored for 'sitemap'.
@@ -211,6 +251,13 @@ cloudflare_ai_search_instance: {
 				// Available values: "sitemap", "discover".
 				parse_type?: string
 				parse_options?: close({
+					// Page load event Browser Rendering waits for before capturing content.
+					// Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded`
+					// for pages that keep network connections open and never reach network idle.
+					// Ignored when `use_browser_rendering` is false.
+					// Available values: "load", "domcontentloaded", "networkidle0", "networkidle2".
+					browser_rendering_wait_until?: string
+
 					// List of path-to-selector mappings for extracting specific content from
 					// crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The
 					// first matching path wins. The crawler stores and indexes only the matched
@@ -245,7 +292,7 @@ cloudflare_ai_search_instance: {
 					include_images?: bool
 
 					// List of specific sitemap URLs to use for crawling. Only valid when parse_type is 'sitemap'.
-					specific_sitemaps?: [...string]
+					specific_sitemaps?:     [...string]
 					use_browser_rendering?: bool
 				})
 			})
@@ -255,27 +302,23 @@ cloudflare_ai_search_instance: {
 			// matches /blog/post and /blog/2024/post). Most accounts have a limit of 10
 			// rules; contact support to raise it.
 			include_items?: [...string]
-			prefix?:          string
-			r2_jurisdiction?: string
 		})
-		status?:              string
-		summarization?:       bool
-		summarization_model?: string
+		status?: string
 
 		// Interval between automatic syncs, in seconds. Allowed values: 900 (15min),
 		// 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h),
 		// 86400 (24h). Defaults to 86400 (24h).
 		// Available values: 900, 1800, 3600, 7200, 14400, 21600, 43200, 86400.
-		sync_interval?:                     number
-		system_prompt_aisearch?:            string
-		system_prompt_index_summarization?: string
-		system_prompt_rewrite_query?:       string
-		token_id?:                          string
+		sync_interval?:               number
+		system_prompt_aisearch?:      string
+		system_prompt_rewrite_query?: string
+		token_id?:                    string
 
 		// Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer
 		// web-crawler and existing R2 bucket names infer r2. A missing or blank source
-		// without a type uses managed upload-only storage.
-		// Available values: "r2", "web-crawler".
+		// without a type uses managed upload-only storage. d1 is never inferred; it
+		// indexes the rows returned by source_params.d1.query.
+		// Available values: "r2", "web-crawler", "d1".
 		type?: string
 	})
 }

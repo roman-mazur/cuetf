@@ -62,7 +62,7 @@ cloudflare_magic_transit_site_acl: {
 		})
 
 		// The name of the ACL.
-		name!: string
+		name!:      string
 		protocols?: [...string]
 
 		// Identifier

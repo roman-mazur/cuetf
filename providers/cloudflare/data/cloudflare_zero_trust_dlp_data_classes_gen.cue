@@ -19,7 +19,7 @@ cloudflare_zero_trust_dlp_data_classes: {
 				group_id?: string
 				level_id?: string
 			})]])
-			data_tags?: [...string]
+			data_tags?:   [...string]
 			description?: string
 			expression?:  string
 			id?:          string
@@ -34,7 +34,7 @@ cloudflare_zero_trust_dlp_data_classes: {
 				group_id?: string
 				level_id?: string
 			})]])
-			data_tags?: [...string]
+			data_tags?:   [...string]
 			description?: string
 			expression?:  string
 			id?:          string

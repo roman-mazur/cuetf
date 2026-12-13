@@ -40,13 +40,11 @@ cloudflare_connectivity_directory_service: {
 		})
 		host?: close({
 			hostname?: string
-			network?: close({
-				tunnel_id?: string
-			})
-			ipv4?: string
+			network?:  close({tunnel_id?: string})
+			ipv4?:     string
 			resolver_network?: close({
 				resolver_ips?: [...string]
-				tunnel_id?: string
+				tunnel_id?:    string
 			})
 			ipv6?: string
 		})

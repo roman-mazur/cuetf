@@ -36,7 +36,7 @@ cloudflare_web_analytics_sites: {
 				is_paused?: bool
 
 				// The paths the rule will be applied to.
-				paths?: [...string]
+				paths?:    [...string]
 				priority?: number
 			}), [...close({
 				created?: string
@@ -54,7 +54,7 @@ cloudflare_web_analytics_sites: {
 				is_paused?: bool
 
 				// The paths the rule will be applied to.
-				paths?: [...string]
+				paths?:    [...string]
 				priority?: number
 			})]])
 			created?: string
@@ -102,7 +102,7 @@ cloudflare_web_analytics_sites: {
 				is_paused?: bool
 
 				// The paths the rule will be applied to.
-				paths?: [...string]
+				paths?:    [...string]
 				priority?: number
 			}), [...close({
 				created?: string
@@ -120,7 +120,7 @@ cloudflare_web_analytics_sites: {
 				is_paused?: bool
 
 				// The paths the rule will be applied to.
-				paths?: [...string]
+				paths?:    [...string]
 				priority?: number
 			})]])
 			created?: string

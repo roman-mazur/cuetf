@@ -83,9 +83,9 @@ cloudflare_token_validation_config: {
 		description!: string
 
 		// UUID.
-		id?:           string
-		last_updated?: string
-		title!:        string
+		id?:            string
+		last_updated?:  string
+		title!:         string
 		token_sources!: [...string]
 
 		// Available values: "JWT".

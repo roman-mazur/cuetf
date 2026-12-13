@@ -86,6 +86,31 @@ cloudflare_zero_trust_access_application: {
 			// The CIDR range of the destination. Single IPs will be computed as /32.
 			cidr?: string
 
+			// Rules that override how Access handles requests to this destination. Each
+			// rule can make a matching path public, bypassing Access authentication.
+			// Overrides are supported for public destinations and Worker destinations.
+			overrides?: matchN(1, [close({
+				// The behavior to apply to matching requests.
+				// Available value: "public".
+				behavior?: string
+
+				// The request path pattern to match. Wildcards (`*`) are supported, but each
+				// path segment may have at most one wildcard. Unlike the `uri` in public
+				// destinations, override path patterns do not implicitly cover subpaths; to do
+				// that, use a wildcard.
+				path_pattern?: string
+			}), [...close({
+				// The behavior to apply to matching requests.
+				// Available value: "public".
+				behavior?: string
+
+				// The request path pattern to match. Wildcards (`*`) are supported, but each
+				// path segment may have at most one wildcard. Unlike the `uri` in public
+				// destinations, override path patterns do not implicitly cover subpaths; to do
+				// that, use a wildcard.
+				path_pattern?: string
+			})]])
+
 			// The hostname of the destination. Matches a valid SNI served by an HTTPS origin.
 			hostname?: string
 
@@ -119,6 +144,31 @@ cloudflare_zero_trust_access_application: {
 		}), [...close({
 			// The CIDR range of the destination. Single IPs will be computed as /32.
 			cidr?: string
+
+			// Rules that override how Access handles requests to this destination. Each
+			// rule can make a matching path public, bypassing Access authentication.
+			// Overrides are supported for public destinations and Worker destinations.
+			overrides?: matchN(1, [close({
+				// The behavior to apply to matching requests.
+				// Available value: "public".
+				behavior?: string
+
+				// The request path pattern to match. Wildcards (`*`) are supported, but each
+				// path segment may have at most one wildcard. Unlike the `uri` in public
+				// destinations, override path patterns do not implicitly cover subpaths; to do
+				// that, use a wildcard.
+				path_pattern?: string
+			}), [...close({
+				// The behavior to apply to matching requests.
+				// Available value: "public".
+				behavior?: string
+
+				// The request path pattern to match. Wildcards (`*`) are supported, but each
+				// path segment may have at most one wildcard. Unlike the `uri` in public
+				// destinations, override path patterns do not implicitly cover subpaths; to do
+				// that, use a wildcard.
+				path_pattern?: string
+			})]])
 
 			// The hostname of the destination. Matches a valid SNI served by an HTTPS origin.
 			hostname?: string
@@ -2329,9 +2379,7 @@ cloudflare_zero_trust_access_application: {
 				tags?: [string]: [...string]
 
 				// Hostname selector map. Only the hostname key is supported.
-				target_attributes?: close({
-					hostname?: [...string]
-				})
+				target_attributes?: close({hostname?: [...string]})
 			})
 
 			// The port that the targets use for the chosen communication protocol. A port
@@ -2344,9 +2392,7 @@ cloudflare_zero_trust_access_application: {
 				tags?: [string]: [...string]
 
 				// Hostname selector map. Only the hostname key is supported.
-				target_attributes?: close({
-					hostname?: [...string]
-				})
+				target_attributes?: close({hostname?: [...string]})
 			})
 
 			// The communication protocol your application secures.
@@ -2359,9 +2405,7 @@ cloudflare_zero_trust_access_application: {
 				tags?: [string]: [...string]
 
 				// Hostname selector map. Only the hostname key is supported.
-				target_attributes?: close({
-					hostname?: [...string]
-				})
+				target_attributes?: close({hostname?: [...string]})
 			})
 
 			// Deprecated: use include.target_attributes for hostname selectors and rule
@@ -2376,9 +2420,7 @@ cloudflare_zero_trust_access_application: {
 				tags?: [string]: [...string]
 
 				// Hostname selector map. Only the hostname key is supported.
-				target_attributes?: close({
-					hostname?: [...string]
-				})
+				target_attributes?: close({hostname?: [...string]})
 			})
 
 			// The port that the targets use for the chosen communication protocol. A port
@@ -2391,9 +2433,7 @@ cloudflare_zero_trust_access_application: {
 				tags?: [string]: [...string]
 
 				// Hostname selector map. Only the hostname key is supported.
-				target_attributes?: close({
-					hostname?: [...string]
-				})
+				target_attributes?: close({hostname?: [...string]})
 			})
 
 			// The communication protocol your application secures.
@@ -2406,9 +2446,7 @@ cloudflare_zero_trust_access_application: {
 				tags?: [string]: [...string]
 
 				// Hostname selector map. Only the hostname key is supported.
-				target_attributes?: close({
-					hostname?: [...string]
-				})
+				target_attributes?: close({hostname?: [...string]})
 			})
 
 			// Deprecated: use include.target_attributes for hostname selectors and rule

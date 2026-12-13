@@ -35,7 +35,7 @@ cloudflare_zero_trust_device_custom_profile: {
 		// Whether the policy is the account default. WARP group profiles cannot set this field.
 		default?: bool
 
-		// A description of the policy.
+		// A description of the profile.
 		description?: string
 
 		// If the `dns_server` field of a fallback domain is not present, the client
@@ -63,6 +63,11 @@ cloudflare_zero_trust_device_custom_profile: {
 		// device credentials (Microsoft Entra) instead of prompting for browser-based
 		// reauthentication.
 		enable_device_credential_authentication?: bool
+
+		// Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel
+		// interface. (Windows only). NetBT is disabled by default for security
+		// reasons.
+		enable_netbt?: bool
 
 		// Whether the policy will be applied to matching devices.
 		enabled?: bool
@@ -168,7 +173,8 @@ cloudflare_zero_trust_device_custom_profile: {
 		precedence?: number
 
 		// The client type to which the device settings profile applies. This field is
-		// set when the profile is created and cannot be changed.
+		// set when the profile is created, cannot be changed, and is ignored on
+		// updates.
 		// Available values: "warp", "browser_extension".
 		profile_type?: string
 

@@ -245,9 +245,7 @@ cloudflare_pages_project: {
 			// Configs for preview deploys.
 			preview?: close({
 				// Constellation bindings used for Pages Functions.
-				ai_bindings?: [string]: close({
-					project_id!: string
-				})
+				ai_bindings?: [string]: close({project_id!: string})
 
 				// Whether to always use the latest compatibility date for Pages Functions.
 				always_use_latest_compatibility_date?: bool
@@ -302,9 +300,7 @@ cloudflare_pages_project: {
 				wrangler_config_hash?: string
 
 				// Hyperdrive bindings used for Pages Functions.
-				hyperdrive_bindings?: [string]: close({
-					id!: string
-				})
+				hyperdrive_bindings?: [string]: close({id!: string})
 
 				// KV namespaces used for Pages Functions.
 				kv_namespaces?: [string]: close({
@@ -319,9 +315,7 @@ cloudflare_pages_project: {
 				})
 
 				// mTLS bindings used for Pages Functions.
-				mtls_certificates?: [string]: close({
-					certificate_id!: string
-				})
+				mtls_certificates?: [string]: close({certificate_id!: string})
 
 				// Placement setting used for Pages Functions.
 				placement?: close({
@@ -357,17 +351,13 @@ cloudflare_pages_project: {
 				})
 
 				// Vectorize bindings used for Pages Functions.
-				vectorize_bindings?: [string]: close({
-					index_name!: string
-				})
+				vectorize_bindings?: [string]: close({index_name!: string})
 			})
 
 			// Configs for production deploys.
 			production?: close({
 				// Constellation bindings used for Pages Functions.
-				ai_bindings?: [string]: close({
-					project_id!: string
-				})
+				ai_bindings?: [string]: close({project_id!: string})
 
 				// Whether to always use the latest compatibility date for Pages Functions.
 				always_use_latest_compatibility_date?: bool
@@ -422,9 +412,7 @@ cloudflare_pages_project: {
 				wrangler_config_hash?: string
 
 				// Hyperdrive bindings used for Pages Functions.
-				hyperdrive_bindings?: [string]: close({
-					id!: string
-				})
+				hyperdrive_bindings?: [string]: close({id!: string})
 
 				// KV namespaces used for Pages Functions.
 				kv_namespaces?: [string]: close({
@@ -439,9 +427,7 @@ cloudflare_pages_project: {
 				})
 
 				// mTLS bindings used for Pages Functions.
-				mtls_certificates?: [string]: close({
-					certificate_id!: string
-				})
+				mtls_certificates?: [string]: close({certificate_id!: string})
 
 				// Placement setting used for Pages Functions.
 				placement?: close({
@@ -477,9 +463,7 @@ cloudflare_pages_project: {
 				})
 
 				// Vectorize bindings used for Pages Functions.
-				vectorize_bindings?: [string]: close({
-					index_name!: string
-				})
+				vectorize_bindings?: [string]: close({index_name!: string})
 			})
 		})
 

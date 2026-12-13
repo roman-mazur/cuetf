@@ -20,10 +20,10 @@ cloudflare_custom_pages_list: {
 			description?: string
 
 			// The URL associated with the custom page.
-			url?:            string
-			id?:             string
-			modified_on?:    string
-			preview_target?: string
+			url?:             string
+			id?:              string
+			modified_on?:     string
+			preview_target?:  string
 			required_tokens?: [...string]
 		}), [...close({
 			created_on?: string
@@ -34,10 +34,10 @@ cloudflare_custom_pages_list: {
 			description?: string
 
 			// The URL associated with the custom page.
-			url?:            string
-			id?:             string
-			modified_on?:    string
-			preview_target?: string
+			url?:             string
+			id?:              string
+			modified_on?:     string
+			preview_target?:  string
 			required_tokens?: [...string]
 		})]])
 

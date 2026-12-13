@@ -58,7 +58,7 @@ cloudflare_load_balancer: {
 		load_balancer_id!: string
 
 		// List of networks where Load Balancer or Pool is enabled.
-		networks?: [...string]
+		networks?:    [...string]
 		modified_on?: string
 
 		// Enterprise only: A mapping of Cloudflare PoP identifiers to a list of pool

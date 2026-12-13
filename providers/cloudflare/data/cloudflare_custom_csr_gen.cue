@@ -27,7 +27,7 @@ cloudflare_custom_csr: {
 
 		// Optional description for the CSR.
 		description?: string
-		filter?: close({})
+		filter?:      close({})
 
 		// Custom CSR identifier tag.
 		id?: string

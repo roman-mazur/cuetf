@@ -86,15 +86,15 @@ cloudflare_page_shield_scripts_list: {
 			magecart_score?: number
 
 			// The malware score of the JavaScript content.
-			malware_score?: number
-			host?:          string
-			last_seen_at?:  string
+			malware_score?:               number
+			host?:                        string
+			last_seen_at?:                string
 			malicious_domain_categories?: [...string]
-			malicious_url_categories?: [...string]
-			page_urls?: [...string]
-			url?:                       string
-			url_contains_cdn_cgi_path?: bool
-			url_reported_malicious?:    bool
+			malicious_url_categories?:    [...string]
+			page_urls?:                   [...string]
+			url?:                         string
+			url_contains_cdn_cgi_path?:   bool
+			url_reported_malicious?:      bool
 		}), [...close({
 			added_at?: string
 
@@ -120,15 +120,15 @@ cloudflare_page_shield_scripts_list: {
 			magecart_score?: number
 
 			// The malware score of the JavaScript content.
-			malware_score?: number
-			host?:          string
-			last_seen_at?:  string
+			malware_score?:               number
+			host?:                        string
+			last_seen_at?:                string
 			malicious_domain_categories?: [...string]
-			malicious_url_categories?: [...string]
-			page_urls?: [...string]
-			url?:                       string
-			url_contains_cdn_cgi_path?: bool
-			url_reported_malicious?:    bool
+			malicious_url_categories?:    [...string]
+			page_urls?:                   [...string]
+			url?:                         string
+			url_contains_cdn_cgi_path?:   bool
+			url_reported_malicious?:      bool
 		})]])
 
 		// Filters the returned scripts using a comma-separated list of scripts

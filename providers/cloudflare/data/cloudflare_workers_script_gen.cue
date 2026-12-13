@@ -13,7 +13,9 @@ cloudflare_workers_script: {
 		})
 
 		// Name of the script.
-		id?:     string
+		id?: string
+
+		// The script of a Worker in service worker syntax.
 		script?: string
 
 		// Name of the script.

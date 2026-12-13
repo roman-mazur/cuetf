@@ -34,10 +34,8 @@ cloudflare_zero_trust_dlp_custom_entry: {
 		entry_id!:    string
 		id?:          string
 		name?:        string
-		pattern?: close({
-			regex?: string
-		})
-		profile_id?: string
+		pattern?:     close({regex?: string})
+		profile_id?:  string
 		profiles?: matchN(1, [close({
 			id?:   string
 			name?: string

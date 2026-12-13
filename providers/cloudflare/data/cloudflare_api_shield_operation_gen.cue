@@ -160,9 +160,7 @@ cloudflare_api_shield_operation: {
 			// and a component schema extension.
 			learned?: close({
 				// OpenAPI parameter objects describing path, query, header, or cookie parameters.
-				parameters?: [...{
-					[string]: string
-				}]
+				parameters?: [...{[string]: string}]
 
 				// OpenAPI request body object describing the expected request payload.
 				request_body?: [string]: string
@@ -173,9 +171,7 @@ cloudflare_api_shield_operation: {
 			// and a component schema extension.
 			uploaded?: close({
 				// OpenAPI parameter objects describing path, query, header, or cookie parameters.
-				parameters?: [...{
-					[string]: string
-				}]
+				parameters?: [...{[string]: string}]
 
 				// OpenAPI request body object describing the expected request payload.
 				request_body?: [string]: string

@@ -13,7 +13,9 @@ cloudflare_stream_key: {
 		// Identifier.
 		id?: string
 
-		// The unique identifier for the signing key.
+		// The unique identifier for the signing key. Set it to select a key of the
+		// account. When it is not set, the account's only key is used. It is required
+		// when the account has several keys, since none is preferred.
 		key_id?: string
 	})
 }

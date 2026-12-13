@@ -24,6 +24,16 @@ cloudflare_spectrum_application: {
 			type?: string
 		})
 
+		// ALPN protocol IDs the edge offers on client TLS connections, in preference
+		// order, for example `["h2"]` for gRPC or `["postgresql"]` for PostgreSQL
+		// direct TLS. When set, clients that offer none of these protocols, or no ALPN
+		// at all, are disconnected. Empty means no ALPN.
+		// Notes: Requires tls "flexible", "full" or "strict", and is not available with
+		// traffic_type "ftp". IDs are case-sensitive and unique, each 1 to 255 bytes;
+		// the list encodes to at most 65535 bytes, counting each ID plus one length
+		// byte.
+		edge_alpn_protocols?: [...string]
+
 		// The anycast edge IP configuration for the hostname of this application.
 		edge_ips?: close({
 			// For `type: dynamic`: The IP versions supported for inbound connections on Spectrum anycast IPs.
@@ -90,9 +100,10 @@ cloudflare_spectrum_application: {
 		origin_port?: _
 
 		// Optional Worker script tag (worker ID) to use as the application's origin.
-		// Only supported for TCP applications with traffic_type "worker"; mutually
-		// exclusive with origin_direct, origin_dns, origin_port, proxy_protocol, and
-		// argo_smart_routing. tls may only be "off" or "flexible".
+		// Requires traffic_type "worker"; mutually exclusive with origin_direct,
+		// origin_dns, origin_port, proxy_protocol, and argo_smart_routing. For TCP
+		// applications, tls may be "off" or "flexible"; UDP applications require tls
+		// "off".
 		origin_worker_id?: string
 
 		// Name of the Worker origin. Omitted when the Worker is not found or its name cannot be resolved.
@@ -125,6 +136,15 @@ cloudflare_spectrum_application: {
 		// traffic to your origin, and the application type matches this property
 		// exactly. When set to "worker", traffic is sent to the Worker specified by
 		// `origin_worker_id`.
+		//
+		// Determines how traffic is sent to the origin. If absent, defaults to
+		// "direct". Direct mode uses origin_direct. Worker mode requires
+		// origin_worker_id, TCP or UDP with a single port, and CNAME DNS;
+		// origin_worker_id and origin_direct are mutually exclusive. A PAYG zone may
+		// have at most one Worker application per transport (one TCP and one UDP);
+		// creating another for the same transport, or converting another application
+		// to Worker while that quota is full, is rejected with error code 11034 and
+		// HTTP status 400.
 		// Available values: "direct", "http", "https", "worker".
 		traffic_type?: string
 

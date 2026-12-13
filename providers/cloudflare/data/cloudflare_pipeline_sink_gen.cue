@@ -97,6 +97,9 @@ cloudflare_pipeline_sink: {
 			type?:         string
 			unstructured?: bool
 		})
+
+		// Indicates the latest version of this sink.
+		latest?:      number
 		modified_at?: string
 
 		// Defines the name of the Sink.
@@ -138,5 +141,31 @@ cloudflare_pipeline_sink: {
 		// Specifies the type of sink.
 		// Available values: "r2", "r2_data_catalog", "basin_catalog".
 		type?: string
+
+		// Lists the pipelines that use this sink. Omitted when no pipeline uses it.
+		used_by?: matchN(1, [close({
+			// Indicates the API URL of the pipeline.
+			href?: string
+
+			// Indicates the unique identifier of the pipeline.
+			id?: string
+
+			// Indicates the type of resource using this sink.
+			// Available values: "pipeline".
+			type?: string
+		}), [...close({
+			// Indicates the API URL of the pipeline.
+			href?: string
+
+			// Indicates the unique identifier of the pipeline.
+			id?: string
+
+			// Indicates the type of resource using this sink.
+			// Available values: "pipeline".
+			type?: string
+		})]])
+
+		// Indicates the version of this sink.
+		version?: number
 	})
 }

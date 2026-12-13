@@ -10,6 +10,17 @@ cloudflare_r2_bucket: {
 		// Creation timestamp.
 		creation_date?: string
 
+		// Whether destroying the bucket first deletes every object in it. Without it,
+		// destroying a bucket that still has objects fails. The objects are deleted
+		// permanently, by an R2 job that empties the bucket. The setting is read from
+		// state, so set it to `true` and apply before you destroy the bucket. A bucket
+		// with event notification rules can't be emptied. Objects protected by bucket
+		// lock rules can't be deleted, and in-progress multipart uploads aren't
+		// aborted, so a bucket that has any of these still can't be deleted. This
+		// setting exists only in Terraform and isn't sent to the Cloudflare API.
+		// Defaults to `false`.
+		force_destroy?: bool
+
 		// Name of the bucket.
 		id?: string
 

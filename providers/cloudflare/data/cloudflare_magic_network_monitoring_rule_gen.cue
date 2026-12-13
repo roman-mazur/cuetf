@@ -38,7 +38,7 @@ cloudflare_magic_network_monitoring_rule: {
 		// Prefix match type to be applied for a prefix auto advertisement when using an advanced_ddos rule.
 		// Available values: "exact", "subnet", "supernet".
 		prefix_match?: string
-		prefixes?: [...string]
+		prefixes?:     [...string]
 
 		// The id of the rule. Must be unique.
 		rule_id!: string

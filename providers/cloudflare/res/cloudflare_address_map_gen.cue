@@ -31,7 +31,7 @@ cloudflare_address_map: {
 		enabled?: bool
 
 		// Identifier of an Address Map.
-		id?: string
+		id?:  string
 		ips?: [...string]
 
 		// Zones and Accounts which will be assigned IPs on this Address Map. A zone

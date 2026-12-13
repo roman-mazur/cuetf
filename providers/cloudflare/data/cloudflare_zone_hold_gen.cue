@@ -9,7 +9,7 @@ cloudflare_zone_hold: {
 
 		// Identifier.
 		id?:                 string
-		include_subdomains?: string
+		include_subdomains?: bool
 
 		// Identifier.
 		zone_id?: string

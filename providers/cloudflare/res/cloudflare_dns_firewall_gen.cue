@@ -22,7 +22,7 @@ cloudflare_dns_firewall: {
 		// Number of IPv4 addresses to assign to the DNS Firewall cluster. Only used
 		// during cluster creation and cannot be changed later.
 		dns_firewall_ip_count?: number
-		dns_firewall_ips?: [...string]
+		dns_firewall_ips?:      [...string]
 
 		// Whether to forward client IP (resolver) subnet if no EDNS Client Subnet is sent
 		ecs_fallback?: bool
@@ -79,7 +79,7 @@ cloudflare_dns_firewall: {
 
 		// Number of retries for fetching DNS responses from upstream nameservers (not
 		// counting the initial attempt)
-		retries?: number
+		retries?:      number
 		upstream_ips!: [...string]
 	})
 }

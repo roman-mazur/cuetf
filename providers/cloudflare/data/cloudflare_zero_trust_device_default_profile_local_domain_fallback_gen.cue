@@ -11,7 +11,7 @@ cloudflare_zero_trust_device_default_profile_local_domain_fallback: {
 
 		// A list of IP addresses to handle domain resolution.
 		dns_server?: [...string]
-		id?: string
+		id?:         string
 
 		// The domain suffix to match when resolving locally.
 		suffix?: string

@@ -25,7 +25,7 @@ cloudflare_turnstile_widget: {
 		// before this field existed.
 		// Available values: "wrangler", "dashboard", "spin", "api", "unknown".
 		deployed_via?: string
-		domains?: [...string]
+		domains?:      [...string]
 
 		// Return the Ephemeral ID in /siteverify (ENT only).
 		ephemeral_id?: bool

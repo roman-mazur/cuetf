@@ -9,7 +9,7 @@ cloudflare_load_balancer_pool: {
 
 		// A list of regions from which to run health checks. Null means every Cloudflare data center.
 		check_regions?: [...string]
-		created_on?: string
+		created_on?:    string
 
 		// A human-readable description of the pool.
 		description?: string
@@ -36,7 +36,7 @@ cloudflare_load_balancer_pool: {
 		// falling back to the global decision when a region has no fresh data. Setting
 		// regional requires at least one region in check_regions.
 		health_sources?: [...string]
-		id?: string
+		id?:             string
 
 		// The latitude of the data center containing the origins used in this pool in
 		// decimal degrees. If this is set, longitude must also be set.

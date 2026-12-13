@@ -11,7 +11,7 @@ cloudflare_zero_trust_dlp_predefined_profile: {
 
 		// Entries to enable for this predefined profile. Any entries not provided will be disabled.
 		enabled_entries?: [...string]
-		id?: string
+		id?:              string
 
 		// The name of the predefined profile.
 		name?:        string

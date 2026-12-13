@@ -21,6 +21,9 @@ cloudflare_stream: {
 		// A user-defined identifier for the media creator.
 		creator?: string
 
+		// The account's unique customer code.
+		customer_code?: string
+
 		// Provisions a URL to let your end users upload videos directly to Cloudflare
 		// Stream without exposing your API token to clients.
 		direct_user?: bool
@@ -29,6 +32,12 @@ cloudflare_stream: {
 		// unknown. The duration becomes available after the upload and before the
 		// video is ready.
 		duration?: number
+
+		// Specifies whether to generate a preview rendition before the standard
+		// encoding ladder. `default` generates only the standard encoding ladder.
+		// `previewFirst` generates a preview rendition first.
+		// Available values: "default", "previewFirst".
+		encoding_mode?: string
 
 		// A Cloudflare-generated unique identifier for a media item.
 		identifier?: string
@@ -69,6 +78,14 @@ cloudflare_stream: {
 
 		// The video's preview page URI. This field is omitted until encoding is complete.
 		preview?: string
+
+		// Reports the current status of preview generation. This value is `null` when
+		// `encodingMode` is `default`.
+		// Available values: "pending", "ready", "error", "not-eligible-container",
+		// "not-eligible-video-codec", "not-eligible-audio-codec",
+		// "not-eligible-resolution", "not-eligible-bitrate", "not-eligible-gop",
+		// "not-eligible-pixel-format", "not-eligible-edit-list".
+		preview_status?: string
 
 		// Public details for the video including title, share link, channel link, and logo.
 		public_details?: close({
