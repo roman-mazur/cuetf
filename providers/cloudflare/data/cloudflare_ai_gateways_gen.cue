@@ -19,20 +19,20 @@ cloudflare_ai_gateways: {
 				action?: string
 				policies?: matchN(1, [close({
 					// Available values: "FLAG", "BLOCK".
-					action?: string
-					check?: [...string]
-					enabled?: bool
-					id?:      string
+					action?:   string
+					check?:    [...string]
+					enabled?:  bool
+					id?:       string
 					profiles?: [...string]
 				}), [...close({
 					// Available values: "FLAG", "BLOCK".
-					action?: string
-					check?: [...string]
-					enabled?: bool
-					id?:      string
+					action?:   string
+					check?:    [...string]
+					enabled?:  bool
+					id?:       string
 					profiles?: [...string]
 				})]])
-				enabled?: bool
+				enabled?:  bool
 				profiles?: [...string]
 			})
 
@@ -163,7 +163,7 @@ cloudflare_ai_gateways: {
 				rules?: matchN(1, [close({
 					ai_gateway_provider?: close({
 						// Available values: "filter".
-						mode?: string
+						mode?:   string
 						values?: [...string]
 					})
 					enabled?: bool
@@ -172,7 +172,7 @@ cloudflare_ai_gateways: {
 					limit_type?: string
 					metadata?: [string]: close({
 						// Available values: "partition", "filter".
-						mode?: string
+						mode?:   string
 						values?: [...string]
 					})
 					id?: string
@@ -181,7 +181,7 @@ cloudflare_ai_gateways: {
 					technique?: string
 					model?: close({
 						// Available values: "filter".
-						mode?: string
+						mode?:   string
 						values?: [...string]
 					})
 					limit?:  number
@@ -189,7 +189,7 @@ cloudflare_ai_gateways: {
 				}), [...close({
 					ai_gateway_provider?: close({
 						// Available values: "filter".
-						mode?: string
+						mode?:   string
 						values?: [...string]
 					})
 					enabled?: bool
@@ -198,7 +198,7 @@ cloudflare_ai_gateways: {
 					limit_type?: string
 					metadata?: [string]: close({
 						// Available values: "partition", "filter".
-						mode?: string
+						mode?:   string
 						values?: [...string]
 					})
 					id?: string
@@ -207,7 +207,7 @@ cloudflare_ai_gateways: {
 					technique?: string
 					model?: close({
 						// Available values: "filter".
-						mode?: string
+						mode?:   string
 						values?: [...string]
 					})
 					limit?:  number
@@ -220,16 +220,24 @@ cloudflare_ai_gateways: {
 			id?: string
 			stripe?: close({
 				authorization?: string
-				usage_events?: matchN(1, [close({
-					payload?: string
-				}), [...close({
-					payload?: string
-				})]])
+				usage_events?:  matchN(1, [close({payload?: string}), [...close({payload?: string})]])
 			})
 			created_at?: string
 
+			// Identifier of the AI Gateway that never changes and is never reused, even
+			// after the gateway is deleted. Accepted in place of the gateway ID in any
+			// gateway path.
+			internal_id?: string
+
 			// Available values: "STOP_INSERTING", "DELETE_OLDEST".
 			log_management_strategy?: string
+
+			// Lets requests to a model use every provider that serves it. When off, a model
+			// uses only the providers it launched with, so a provider added later receives
+			// none of its traffic. A request that names providers (the
+			// cf-aig-allowed-providers header or routing.allowedProviders) can still use
+			// any of them. Model aliases (custom/) are not restricted.
+			multiprovider_enabled?: bool
 
 			// Available values: "fixed", "sliding".
 			rate_limiting_technique?: string
@@ -237,19 +245,19 @@ cloudflare_ai_gateways: {
 			// Backoff strategy for retry delays
 			// Available values: "constant", "linear", "exponential".
 			retry_backoff?: string
+			is_default?:    bool
 
 			// Delay between retry attempts in milliseconds (0-60000)
-			retry_delay?: number
-			is_default?:  bool
+			retry_delay?:        number
+			log_classification?: bool
 
 			// Maximum number of retry attempts for failed requests (1-5)
 			retry_max_attempts?: number
-			log_classification?: bool
+			log_management?:     number
 
 			// Secrets Store used by this gateway. Omit on update to keep the current store.
 			// Cannot be cleared while stored keys or secret references depend on it.
-			store_id?:       string
-			log_management?: number
+			store_id?: string
 
 			// Controls how Workers AI inference calls routed through this gateway are
 			// billed. 'postpaid' bills the account directly through Workers AI; 'unified'
@@ -272,20 +280,20 @@ cloudflare_ai_gateways: {
 				action?: string
 				policies?: matchN(1, [close({
 					// Available values: "FLAG", "BLOCK".
-					action?: string
-					check?: [...string]
-					enabled?: bool
-					id?:      string
+					action?:   string
+					check?:    [...string]
+					enabled?:  bool
+					id?:       string
 					profiles?: [...string]
 				}), [...close({
 					// Available values: "FLAG", "BLOCK".
-					action?: string
-					check?: [...string]
-					enabled?: bool
-					id?:      string
+					action?:   string
+					check?:    [...string]
+					enabled?:  bool
+					id?:       string
 					profiles?: [...string]
 				})]])
-				enabled?: bool
+				enabled?:  bool
 				profiles?: [...string]
 			})
 
@@ -416,7 +424,7 @@ cloudflare_ai_gateways: {
 				rules?: matchN(1, [close({
 					ai_gateway_provider?: close({
 						// Available values: "filter".
-						mode?: string
+						mode?:   string
 						values?: [...string]
 					})
 					enabled?: bool
@@ -425,7 +433,7 @@ cloudflare_ai_gateways: {
 					limit_type?: string
 					metadata?: [string]: close({
 						// Available values: "partition", "filter".
-						mode?: string
+						mode?:   string
 						values?: [...string]
 					})
 					id?: string
@@ -434,7 +442,7 @@ cloudflare_ai_gateways: {
 					technique?: string
 					model?: close({
 						// Available values: "filter".
-						mode?: string
+						mode?:   string
 						values?: [...string]
 					})
 					limit?:  number
@@ -442,7 +450,7 @@ cloudflare_ai_gateways: {
 				}), [...close({
 					ai_gateway_provider?: close({
 						// Available values: "filter".
-						mode?: string
+						mode?:   string
 						values?: [...string]
 					})
 					enabled?: bool
@@ -451,7 +459,7 @@ cloudflare_ai_gateways: {
 					limit_type?: string
 					metadata?: [string]: close({
 						// Available values: "partition", "filter".
-						mode?: string
+						mode?:   string
 						values?: [...string]
 					})
 					id?: string
@@ -460,7 +468,7 @@ cloudflare_ai_gateways: {
 					technique?: string
 					model?: close({
 						// Available values: "filter".
-						mode?: string
+						mode?:   string
 						values?: [...string]
 					})
 					limit?:  number
@@ -473,16 +481,24 @@ cloudflare_ai_gateways: {
 			id?: string
 			stripe?: close({
 				authorization?: string
-				usage_events?: matchN(1, [close({
-					payload?: string
-				}), [...close({
-					payload?: string
-				})]])
+				usage_events?:  matchN(1, [close({payload?: string}), [...close({payload?: string})]])
 			})
 			created_at?: string
 
+			// Identifier of the AI Gateway that never changes and is never reused, even
+			// after the gateway is deleted. Accepted in place of the gateway ID in any
+			// gateway path.
+			internal_id?: string
+
 			// Available values: "STOP_INSERTING", "DELETE_OLDEST".
 			log_management_strategy?: string
+
+			// Lets requests to a model use every provider that serves it. When off, a model
+			// uses only the providers it launched with, so a provider added later receives
+			// none of its traffic. A request that names providers (the
+			// cf-aig-allowed-providers header or routing.allowedProviders) can still use
+			// any of them. Model aliases (custom/) are not restricted.
+			multiprovider_enabled?: bool
 
 			// Available values: "fixed", "sliding".
 			rate_limiting_technique?: string
@@ -490,19 +506,19 @@ cloudflare_ai_gateways: {
 			// Backoff strategy for retry delays
 			// Available values: "constant", "linear", "exponential".
 			retry_backoff?: string
+			is_default?:    bool
 
 			// Delay between retry attempts in milliseconds (0-60000)
-			retry_delay?: number
-			is_default?:  bool
+			retry_delay?:        number
+			log_classification?: bool
 
 			// Maximum number of retry attempts for failed requests (1-5)
 			retry_max_attempts?: number
-			log_classification?: bool
+			log_management?:     number
 
 			// Secrets Store used by this gateway. Omit on update to keep the current store.
 			// Cannot be cleared while stored keys or secret references depend on it.
-			store_id?:       string
-			log_management?: number
+			store_id?: string
 
 			// Controls how Workers AI inference calls routed through this gateway are
 			// billed. 'postpaid' bills the account directly through Workers AI; 'unified'

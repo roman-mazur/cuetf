@@ -38,8 +38,11 @@ cloudflare_zero_trust_gateway_certificate: {
 		// Provide the entire issuer field of the certificate (read-only).
 		issuer_raw?: string
 
-		// Indicate the read-only region the certificate authority's key material is
-		// pinned to. Omitted for certificates that were created without a region.
+		// Indicate the read-only Data Localization Suite region the certificate
+		// authority's key material is pinned to. This corresponds to one of the
+		// regions selected for the account via the account region setting (`GET`/`PUT
+		// /accounts/{account_id}/zerotrust/region`). Omitted for certificates that
+		// were created without a region.
 		region?: string
 
 		// Indicate the read-only certificate type, BYO-PKI (custom) or Gateway-managed.

@@ -8,8 +8,8 @@ cloudflare_zero_trust_dlp_predefined_profile: {
 		ai_context_enabled?:   bool
 		allowed_match_count?:  number
 		confidence_threshold?: string
-		enabled_entries?: [...string]
-		id?: string
+		enabled_entries?:      [...string]
+		id?:                   string
 
 		// The name of the predefined profile.
 		name?:        string

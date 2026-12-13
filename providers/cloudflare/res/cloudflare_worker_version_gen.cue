@@ -69,9 +69,10 @@ cloudflare_worker_version: {
 		// Identifier of the user who created the version.
 		author_id?: string
 
-		// List of bindings attached to a Worker. You can find more about bindings on
-		// our docs:
-		// https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
+		// Bindings attached to the version, as an array of objects that
+		// each name themselves. A create or patch request can send
+		// `bindings` or `env`, and a read returns both. A request that
+		// sends both fails with error 10021.
 		bindings?: matchN(1, [close({
 			// For `type: secret_key`: Algorithm-specific key parameters. [Learn
 			// more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#algorithm).

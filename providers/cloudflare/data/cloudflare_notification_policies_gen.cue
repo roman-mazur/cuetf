@@ -38,8 +38,35 @@ cloudflare_notification_policies: {
 				// Usage depends on specific alert type
 				alert_trigger_preferences?: [...string]
 
+				// Usage depends on specific alert type. Takes at most one value, a duration
+				// such as `4h`. custom_analytics requires it when alert_trigger_preferences is
+				// slo, zscore_spike, zscore_drop or zscore_spike_and_drop. There it must be at
+				// most 24h, and for the z-score types at least six times
+				// alert_trigger_preferences_short_window.
+				alert_trigger_preferences_long_window?: [...string]
+
+				// Usage depends on specific alert type. Takes at most one value, a number as a string.
+				alert_trigger_preferences_minimum_threshold?: [...string]
+
+				// Used for configuring custom_analytics, which requires it. Takes exactly one
+				// value, the operator that compares the result with
+				// alert_trigger_preferences_value. It must be `<` unless
+				// alert_trigger_preferences is threshold.
+				alert_trigger_preferences_operator?: [...string]
+
+				// Usage depends on specific alert type. Takes at most one value, a duration
+				// such as `5m`. custom_analytics requires it, and it must be at least 1m
+				// there. queues_lag_alert requires it, at least 5m.
+				alert_trigger_preferences_short_window?: [...string]
+
 				// Usage depends on specific alert type
 				alert_trigger_preferences_value?: [...string]
+
+				// Used for configuring magic_endpoint_healthcheck_alert. Takes one or more
+				// health check IDs, each a UUID. That alert type requires check_id together
+				// with alert_trigger_preferences set to slo, a numeric
+				// alert_trigger_preferences_value, and selectors set to failures.
+				check_id?: [...string]
 
 				// Used for configuring load_balancing_pool_enablement_alert
 				enabled?: [...string]
@@ -55,6 +82,13 @@ cloudflare_notification_policies: {
 
 				// Usage depends on specific alert type
 				event_type?: [...string]
+
+				// Used for configuring custom_analytics when source is sql_api. Other sources
+				// reject it. Takes at most one value, how often the query runs, as a duration
+				// in whole seconds such as `5m`. It can't be shorter than the minimum for the
+				// query, which is 1m, or 10m for Log Explorer datasets. If it's omitted, the
+				// API sets it to that minimum.
+				execution_interval?: [...string]
 
 				// Usage depends on specific alert type
 				group_by?: [...string]
@@ -104,6 +138,11 @@ cloudflare_notification_policies: {
 				// Used for configuring advanced_ddos_attack_l4_alert
 				protocol?: [...string]
 
+				// Used for configuring stakeout_saved_query_daily_digest_alert and
+				// stakeout_saved_query_immediate_alert, which require it. Takes exactly one
+				// value, the saved query ID.
+				query_id?: [...string]
+
 				// Usage depends on specific alert type
 				query_tag?: [...string]
 
@@ -118,6 +157,10 @@ cloudflare_notification_policies: {
 
 				// Usage depends on specific alert type
 				slo?: [...string]
+
+				// Used for configuring custom_analytics, which requires it. Takes exactly one
+				// value, the dataset the alert queries.
+				source?: [...string]
 
 				// Used for configuring health_check_status_notification
 				status?: [...string]
@@ -134,6 +177,10 @@ cloudflare_notification_policies: {
 				// Access service token IDs to include for expiring_service_token_alert. Omit
 				// this property to include all current and future service tokens.
 				token_id?: [...string]
+
+				// Used for configuring billing_budget_alert. Takes exactly one value, the
+				// budget threshold in US dollars, as a string greater than zero.
+				total_spend_dollars?: [...string]
 
 				// Used for configuring traffic_anomalies_alert
 				traffic_exclusions?: [...string]
@@ -156,32 +203,41 @@ cloudflare_notification_policies: {
 
 			// Refers to which event will trigger a Notification dispatch. You can use the
 			// endpoint to get available alert types which then will give you a list of
-			// possible values.
+			// possible values. This enum lists every alert type, not the ones a given
+			// account can create, since some types depend on entitlements or account type.
+			// To get the alert types an account can create, call `GET
+			// /accounts/{account_id}/alerting/v3/available_alerts`.
 			// Available values: "abuse_report_alert",
 			// "access_custom_certificate_expiration_type",
 			// "advanced_ddos_attack_l4_alert", "advanced_ddos_attack_l7_alert",
-			// "advanced_http_alert_error", "bgp_hijack_notification",
-			// "billing_usage_alert", "block_notification_block_removed",
-			// "block_notification_new_block", "block_notification_review_rejected",
-			// "bot_traffic_basic_alert", "brand_protection_alert",
-			// "brand_protection_digest", "clickhouse_alert_fw_anomaly",
-			// "clickhouse_alert_fw_ent_anomaly", "cloudforce_one_request_notification",
-			// "cni_maintenance_notification", "custom_analytics",
+			// "advanced_http_alert_error", "attack_lifecycle", "bgp_advertisement_change",
+			// "bgp_hijack_notification", "billing_budget_alert", "billing_usage_alert",
+			// "block_notification_block_removed", "block_notification_new_block",
+			// "block_notification_review_rejected", "bot_traffic_basic_alert",
+			// "brand_protection_alert", "brand_protection_digest", "casb_weekly_digest",
+			// "clickhouse_alert_fw_anomaly", "clickhouse_alert_fw_ent_anomaly",
+			// "closed_port_scan_alert", "cloudforce_one_request_notification",
+			// "cmd_managed_defense_notification", "cni_maintenance_notification",
+			// "containers_security_alert", "custom_analytics",
 			// "custom_bot_detection_alert", "custom_ssl_certificate_event_type",
 			// "dedicated_ssl_certificate_event_type", "device_connectivity_anomaly_alert",
-			// "dos_attack_l4", "dos_attack_l7", "expiring_service_token_alert",
+			// "dex_device_connectivity_alert", "dex_synthetic_test_availability_alert",
+			// "dex_synthetic_test_latency_alert", "dos_attack_l4", "dos_attack_l7",
+			// "executive_communications", "expiring_service_token_alert",
 			// "failing_logpush_job_disabled_alert", "fbm_auto_advertisement",
 			// "fbm_dosd_attack", "fbm_volumetric_attack",
 			// "health_check_status_notification",
 			// "hostname_aop_custom_certificate_expiration_type", "http_alert_edge_error",
 			// "http_alert_origin_error", "image_notification",
 			// "image_resizing_notification", "incident_alert",
-			// "load_balancing_health_alert", "load_balancing_pool_enablement_alert",
-			// "logo_match_alert", "magic_tunnel_health_check_event",
+			// "leaked_service_token_alert", "load_balancing_health_alert",
+			// "load_balancing_pool_enablement_alert", "log_explorer_ingest_rate_limit",
+			// "log_explorer_scheduled_query_results_alert", "logo_match_alert",
+			// "magic_endpoint_healthcheck_alert", "magic_tunnel_health_check_event",
 			// "magic_wan_tunnel_health", "maintenance_event_notification",
-			// "mtls_certificate_store_certificate_expiration_type", "pages_event_alert",
-			// "radar_notification", "real_origin_monitoring",
-			// "scriptmonitor_alert_new_code_change_detections",
+			// "mtls_certificate_store_certificate_expiration_type",
+			// "open_port_scan_alert", "pages_event_alert", "radar_notification",
+			// "real_origin_monitoring", "scriptmonitor_alert_new_code_change_detections",
 			// "scriptmonitor_alert_new_hosts", "scriptmonitor_alert_new_malicious_hosts",
 			// "scriptmonitor_alert_new_malicious_scripts",
 			// "scriptmonitor_alert_new_malicious_url",
@@ -190,10 +246,14 @@ cloudflare_notification_policies: {
 			// "secondary_dns_primaries_failing", "secondary_dns_warning",
 			// "secondary_dns_zone_successfully_updated",
 			// "secondary_dns_zone_validation_warning", "security_insights_alert",
-			// "sentinel_alert", "stream_live_notifications",
+			// "sentinel_alert", "stakeout_credential_leak_alert",
+			// "stakeout_saved_query_daily_digest_alert",
+			// "stakeout_saved_query_immediate_alert", "stream_live_notifications",
 			// "synthetic_test_latency_alert", "synthetic_test_low_availability_alert",
 			// "traffic_anomalies_alert", "tunnel_health_event", "tunnel_update_event",
 			// "universal_ssl_event_type", "web_analytics_metrics_update",
+			// "workers_for_platforms_security_alert", "workers_observability_alert",
+			// "workers_observability_real_time_issue",
 			// "zone_aop_custom_certificate_expiration_type".
 			alert_type?: string
 
@@ -263,8 +323,35 @@ cloudflare_notification_policies: {
 				// Usage depends on specific alert type
 				alert_trigger_preferences?: [...string]
 
+				// Usage depends on specific alert type. Takes at most one value, a duration
+				// such as `4h`. custom_analytics requires it when alert_trigger_preferences is
+				// slo, zscore_spike, zscore_drop or zscore_spike_and_drop. There it must be at
+				// most 24h, and for the z-score types at least six times
+				// alert_trigger_preferences_short_window.
+				alert_trigger_preferences_long_window?: [...string]
+
+				// Usage depends on specific alert type. Takes at most one value, a number as a string.
+				alert_trigger_preferences_minimum_threshold?: [...string]
+
+				// Used for configuring custom_analytics, which requires it. Takes exactly one
+				// value, the operator that compares the result with
+				// alert_trigger_preferences_value. It must be `<` unless
+				// alert_trigger_preferences is threshold.
+				alert_trigger_preferences_operator?: [...string]
+
+				// Usage depends on specific alert type. Takes at most one value, a duration
+				// such as `5m`. custom_analytics requires it, and it must be at least 1m
+				// there. queues_lag_alert requires it, at least 5m.
+				alert_trigger_preferences_short_window?: [...string]
+
 				// Usage depends on specific alert type
 				alert_trigger_preferences_value?: [...string]
+
+				// Used for configuring magic_endpoint_healthcheck_alert. Takes one or more
+				// health check IDs, each a UUID. That alert type requires check_id together
+				// with alert_trigger_preferences set to slo, a numeric
+				// alert_trigger_preferences_value, and selectors set to failures.
+				check_id?: [...string]
 
 				// Used for configuring load_balancing_pool_enablement_alert
 				enabled?: [...string]
@@ -280,6 +367,13 @@ cloudflare_notification_policies: {
 
 				// Usage depends on specific alert type
 				event_type?: [...string]
+
+				// Used for configuring custom_analytics when source is sql_api. Other sources
+				// reject it. Takes at most one value, how often the query runs, as a duration
+				// in whole seconds such as `5m`. It can't be shorter than the minimum for the
+				// query, which is 1m, or 10m for Log Explorer datasets. If it's omitted, the
+				// API sets it to that minimum.
+				execution_interval?: [...string]
 
 				// Usage depends on specific alert type
 				group_by?: [...string]
@@ -329,6 +423,11 @@ cloudflare_notification_policies: {
 				// Used for configuring advanced_ddos_attack_l4_alert
 				protocol?: [...string]
 
+				// Used for configuring stakeout_saved_query_daily_digest_alert and
+				// stakeout_saved_query_immediate_alert, which require it. Takes exactly one
+				// value, the saved query ID.
+				query_id?: [...string]
+
 				// Usage depends on specific alert type
 				query_tag?: [...string]
 
@@ -343,6 +442,10 @@ cloudflare_notification_policies: {
 
 				// Usage depends on specific alert type
 				slo?: [...string]
+
+				// Used for configuring custom_analytics, which requires it. Takes exactly one
+				// value, the dataset the alert queries.
+				source?: [...string]
 
 				// Used for configuring health_check_status_notification
 				status?: [...string]
@@ -359,6 +462,10 @@ cloudflare_notification_policies: {
 				// Access service token IDs to include for expiring_service_token_alert. Omit
 				// this property to include all current and future service tokens.
 				token_id?: [...string]
+
+				// Used for configuring billing_budget_alert. Takes exactly one value, the
+				// budget threshold in US dollars, as a string greater than zero.
+				total_spend_dollars?: [...string]
 
 				// Used for configuring traffic_anomalies_alert
 				traffic_exclusions?: [...string]
@@ -381,32 +488,41 @@ cloudflare_notification_policies: {
 
 			// Refers to which event will trigger a Notification dispatch. You can use the
 			// endpoint to get available alert types which then will give you a list of
-			// possible values.
+			// possible values. This enum lists every alert type, not the ones a given
+			// account can create, since some types depend on entitlements or account type.
+			// To get the alert types an account can create, call `GET
+			// /accounts/{account_id}/alerting/v3/available_alerts`.
 			// Available values: "abuse_report_alert",
 			// "access_custom_certificate_expiration_type",
 			// "advanced_ddos_attack_l4_alert", "advanced_ddos_attack_l7_alert",
-			// "advanced_http_alert_error", "bgp_hijack_notification",
-			// "billing_usage_alert", "block_notification_block_removed",
-			// "block_notification_new_block", "block_notification_review_rejected",
-			// "bot_traffic_basic_alert", "brand_protection_alert",
-			// "brand_protection_digest", "clickhouse_alert_fw_anomaly",
-			// "clickhouse_alert_fw_ent_anomaly", "cloudforce_one_request_notification",
-			// "cni_maintenance_notification", "custom_analytics",
+			// "advanced_http_alert_error", "attack_lifecycle", "bgp_advertisement_change",
+			// "bgp_hijack_notification", "billing_budget_alert", "billing_usage_alert",
+			// "block_notification_block_removed", "block_notification_new_block",
+			// "block_notification_review_rejected", "bot_traffic_basic_alert",
+			// "brand_protection_alert", "brand_protection_digest", "casb_weekly_digest",
+			// "clickhouse_alert_fw_anomaly", "clickhouse_alert_fw_ent_anomaly",
+			// "closed_port_scan_alert", "cloudforce_one_request_notification",
+			// "cmd_managed_defense_notification", "cni_maintenance_notification",
+			// "containers_security_alert", "custom_analytics",
 			// "custom_bot_detection_alert", "custom_ssl_certificate_event_type",
 			// "dedicated_ssl_certificate_event_type", "device_connectivity_anomaly_alert",
-			// "dos_attack_l4", "dos_attack_l7", "expiring_service_token_alert",
+			// "dex_device_connectivity_alert", "dex_synthetic_test_availability_alert",
+			// "dex_synthetic_test_latency_alert", "dos_attack_l4", "dos_attack_l7",
+			// "executive_communications", "expiring_service_token_alert",
 			// "failing_logpush_job_disabled_alert", "fbm_auto_advertisement",
 			// "fbm_dosd_attack", "fbm_volumetric_attack",
 			// "health_check_status_notification",
 			// "hostname_aop_custom_certificate_expiration_type", "http_alert_edge_error",
 			// "http_alert_origin_error", "image_notification",
 			// "image_resizing_notification", "incident_alert",
-			// "load_balancing_health_alert", "load_balancing_pool_enablement_alert",
-			// "logo_match_alert", "magic_tunnel_health_check_event",
+			// "leaked_service_token_alert", "load_balancing_health_alert",
+			// "load_balancing_pool_enablement_alert", "log_explorer_ingest_rate_limit",
+			// "log_explorer_scheduled_query_results_alert", "logo_match_alert",
+			// "magic_endpoint_healthcheck_alert", "magic_tunnel_health_check_event",
 			// "magic_wan_tunnel_health", "maintenance_event_notification",
-			// "mtls_certificate_store_certificate_expiration_type", "pages_event_alert",
-			// "radar_notification", "real_origin_monitoring",
-			// "scriptmonitor_alert_new_code_change_detections",
+			// "mtls_certificate_store_certificate_expiration_type",
+			// "open_port_scan_alert", "pages_event_alert", "radar_notification",
+			// "real_origin_monitoring", "scriptmonitor_alert_new_code_change_detections",
 			// "scriptmonitor_alert_new_hosts", "scriptmonitor_alert_new_malicious_hosts",
 			// "scriptmonitor_alert_new_malicious_scripts",
 			// "scriptmonitor_alert_new_malicious_url",
@@ -415,10 +531,14 @@ cloudflare_notification_policies: {
 			// "secondary_dns_primaries_failing", "secondary_dns_warning",
 			// "secondary_dns_zone_successfully_updated",
 			// "secondary_dns_zone_validation_warning", "security_insights_alert",
-			// "sentinel_alert", "stream_live_notifications",
+			// "sentinel_alert", "stakeout_credential_leak_alert",
+			// "stakeout_saved_query_daily_digest_alert",
+			// "stakeout_saved_query_immediate_alert", "stream_live_notifications",
 			// "synthetic_test_latency_alert", "synthetic_test_low_availability_alert",
 			// "traffic_anomalies_alert", "tunnel_health_event", "tunnel_update_event",
 			// "universal_ssl_event_type", "web_analytics_metrics_update",
+			// "workers_for_platforms_security_alert", "workers_observability_alert",
+			// "workers_observability_real_time_issue",
 			// "zone_aop_custom_certificate_expiration_type".
 			alert_type?: string
 

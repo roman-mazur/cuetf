@@ -33,6 +33,7 @@ cloudflare_zero_trust_device_settings: {
 
 		// Enable gateway proxy filtering on UDP.
 		gateway_udp_proxy_enabled?: bool
+		id?:                        string
 
 		// Enable installation of cloudflare managed root certificate.
 		root_certificate_installation_enabled?: bool

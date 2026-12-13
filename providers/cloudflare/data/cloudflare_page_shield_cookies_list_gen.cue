@@ -77,9 +77,9 @@ cloudflare_page_shield_cookies_list: {
 			last_seen_at?:        string
 			max_age_attribute?:   number
 			name?:                string
-			page_urls?: [...string]
-			path_attribute?:   string
-			secure_attribute?: bool
+			page_urls?:           [...string]
+			path_attribute?:      string
+			secure_attribute?:    bool
 		}), [...close({
 			domain_attribute?: string
 
@@ -98,9 +98,9 @@ cloudflare_page_shield_cookies_list: {
 			last_seen_at?:        string
 			max_age_attribute?:   number
 			name?:                string
-			page_urls?: [...string]
-			path_attribute?:   string
-			secure_attribute?: bool
+			page_urls?:           [...string]
+			path_attribute?:      string
+			secure_attribute?:    bool
 		})]])
 
 		// Filters the returned cookies that match the specified same_site attribute

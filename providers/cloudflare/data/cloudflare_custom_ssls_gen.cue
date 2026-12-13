@@ -75,7 +75,7 @@ cloudflare_custom_ssls: {
 
 			// When the certificate from the authority expires.
 			expires_on?: string
-			hosts?: [...string]
+			hosts?:      [...string]
 
 			// Custom certificate identifier tag.
 			id?: string
@@ -176,7 +176,7 @@ cloudflare_custom_ssls: {
 
 			// When the certificate from the authority expires.
 			expires_on?: string
-			hosts?: [...string]
+			hosts?:      [...string]
 
 			// Custom certificate identifier tag.
 			id?: string

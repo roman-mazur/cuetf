@@ -60,9 +60,10 @@ cloudflare_worker_version: {
 		// Identifier of the user who created the version.
 		author_id?: string
 
-		// List of bindings attached to a Worker. You can find more about bindings on
-		// our docs:
-		// https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
+		// Bindings attached to the version, as an array of objects that
+		// each name themselves. A create or patch request can send
+		// `bindings` or `env`, and a read returns both. A request that
+		// sends both fails with error 10021.
 		bindings?: matchN(1, [close({
 			// Algorithm-specific key parameters. [Learn
 			// more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#algorithm).
@@ -243,7 +244,7 @@ cloudflare_worker_version: {
 			// "pipelines", "k2", "queue", "ratelimit", "r2_bucket", "secret_text",
 			// "send_email", "service", "text_blob", "vectorize", "version_metadata",
 			// "secrets_store_secret", "flagship", "secret_key", "workflow", "wasm_module",
-			// "vpc_service", "vpc_network".
+			// "vpc_service", "vpc_network", "worker_loader".
 			type?: string
 
 			// Allowed operations with the key. [Learn
@@ -441,7 +442,7 @@ cloudflare_worker_version: {
 			// "pipelines", "k2", "queue", "ratelimit", "r2_bucket", "secret_text",
 			// "send_email", "service", "text_blob", "vectorize", "version_metadata",
 			// "secrets_store_secret", "flagship", "secret_key", "workflow", "wasm_module",
-			// "vpc_service", "vpc_network".
+			// "vpc_service", "vpc_network", "worker_loader".
 			type?: string
 
 			// Allowed operations with the key. [Learn

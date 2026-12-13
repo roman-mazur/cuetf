@@ -53,7 +53,7 @@ cloudflare_account: {
 			should_display_parent_orgs?: bool
 		})
 
-		// Account name
+		// Account name. When creating or updating an account, the name is limited to 65 UTF-8 bytes.
 		name?: string
 
 		// Account settings

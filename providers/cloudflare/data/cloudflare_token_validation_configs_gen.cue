@@ -79,9 +79,9 @@ cloudflare_token_validation_configs: {
 			description?: string
 
 			// Available values: "JWT".
-			token_type?:   string
-			last_updated?: string
-			title?:        string
+			token_type?:    string
+			last_updated?:  string
+			title?:         string
 			token_sources?: [...string]
 		}), [...close({
 			created_at?: string
@@ -154,9 +154,9 @@ cloudflare_token_validation_configs: {
 			description?: string
 
 			// Available values: "JWT".
-			token_type?:   string
-			last_updated?: string
-			title?:        string
+			token_type?:    string
+			last_updated?:  string
+			title?:         string
 			token_sources?: [...string]
 		})]])
 

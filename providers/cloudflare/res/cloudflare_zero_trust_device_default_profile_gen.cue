@@ -24,6 +24,9 @@ cloudflare_zero_trust_device_default_profile: {
 		// Whether the policy will be applied to matching devices.
 		default?: bool
 
+		// A description of the profile. Set to null to unset.
+		description?: string
+
 		// If the `dns_server` field of a fallback domain is not present, the client
 		// will fall back to a best guess of the default/system DNS resolvers unless
 		// this policy option is set to `true`.
@@ -49,6 +52,11 @@ cloudflare_zero_trust_device_default_profile: {
 		// device credentials (Microsoft Entra) instead of prompting for browser-based
 		// reauthentication.
 		enable_device_credential_authentication?: bool
+
+		// Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel
+		// interface. (Windows only). NetBT is disabled by default for security
+		// reasons.
+		enable_netbt?: bool
 
 		// Whether the policy will be applied to matching devices.
 		enabled?: bool
@@ -156,17 +164,16 @@ cloudflare_zero_trust_device_default_profile: {
 
 		// The amount of time in minutes a user is allowed access to their LAN. A value
 		// of 0 will allow LAN access until the next WARP reconnection, such as a
-		// reboot or a laptop waking from sleep. Note that this field is omitted from
-		// the response if null or unset.
+		// reboot or a laptop waking from sleep. Set to null to unset.
 		lan_allow_minutes?: number
 
-		// The size of the subnet for the local access network. Note that this field is
-		// omitted from the response if null or unset.
+		// The size of the subnet for the local access network. Set to null to unset.
 		lan_allow_subnet_size?: number
 		policy_id?:             string
 
 		// The client type to which the device settings profile applies. This field is
-		// set when the profile is created and cannot be changed.
+		// set when the profile is created, cannot be changed, and is ignored on
+		// updates.
 		// Available values: "warp", "browser_extension".
 		profile_type?: string
 
@@ -197,14 +204,16 @@ cloudflare_zero_trust_device_default_profile: {
 		// Determines whether uninstalling the WARP client requires an override code. (Windows only).
 		uninstall_protection?: bool
 
-		// Virtual network access settings for the device.
+		// Virtual network access settings for the device. Both `allowed` and `default`
+		// are required when configuring `virtual_networks` for the first time; either
+		// may be omitted when updating an existing configuration.
 		virtual_networks?: close({
 			// List of virtual network IDs the device is allowed to access. When
 			// virtual_networks is set, at least one entry is required.
-			allowed!: [...string]
+			allowed?: [...string]
 
 			// The default virtual network ID. Must be included in the `allowed` list.
-			default!: string
+			default?: string
 		})
 	})
 }

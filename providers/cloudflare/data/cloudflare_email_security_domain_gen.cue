@@ -5,7 +5,7 @@ cloudflare_email_security_domain: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/cloudflare_email_security_domain")
 	close({
 		// Identifier.
-		account_id!: string
+		account_id!:             string
 		allowed_delivery_modes?: [...string]
 		authorization?: close({
 			authorized?:     bool
@@ -19,7 +19,7 @@ cloudflare_email_security_domain: {
 		domain?:       string
 
 		// Domain identifier.
-		domain_id?: string
+		domain_id?:         string
 		drop_dispositions?: [...string]
 		emails_processed?: close({
 			timestamp?:                       string
@@ -65,13 +65,13 @@ cloudflare_email_security_domain: {
 		id?: string
 
 		// Available values: "Microsoft", "Google".
-		inbox_provider?: string
-		integration_id?: string
-		ip_restrictions?: [...string]
-		lookback_hops?:  number
-		modified_at?:    string
-		o365_tenant_id?: string
-		regions?: [...string]
+		inbox_provider?:       string
+		integration_id?:       string
+		ip_restrictions?:      [...string]
+		lookback_hops?:        number
+		modified_at?:          string
+		o365_tenant_id?:       string
+		regions?:              [...string]
 		require_tls_inbound?:  bool
 		require_tls_outbound?: bool
 

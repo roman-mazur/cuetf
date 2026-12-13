@@ -17,8 +17,8 @@ cloudflare_page_shield_cookies: {
 		last_seen_at?:      string
 		max_age_attribute?: number
 		name?:              string
-		page_urls?: [...string]
-		path_attribute?: string
+		page_urls?:         [...string]
+		path_attribute?:    string
 
 		// Available values: "lax", "strict", "none".
 		same_site_attribute?: string

@@ -7,11 +7,11 @@ cloudflare_zero_trust_dlp_data_class: {
 		account_id!:    string
 		created_at?:    string
 		data_class_id!: string
-		data_tags?: [...string]
-		description?: string
-		expression?:  string
-		id?:          string
-		name?:        string
+		data_tags?:     [...string]
+		description?:   string
+		expression?:    string
+		id?:            string
+		name?:          string
 		sensitivity_levels?: matchN(1, [close({
 			group_id?: string
 			level_id?: string

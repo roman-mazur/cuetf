@@ -27,11 +27,9 @@ cloudflare_zero_trust_dlp_custom_entry: {
 		enabled!:     bool
 		id?:          string
 		name!:        string
-		pattern!: close({
-			regex!: string
-		})
-		profile_id?: string
-		secret?:     bool
+		pattern!:     close({regex!: string})
+		profile_id?:  string
+		secret?:      bool
 
 		// Available values: "custom", "custom_prompt_topic", "predefined",
 		// "integration", "exact_data", "document_fingerprint", "word_list".

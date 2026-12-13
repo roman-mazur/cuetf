@@ -87,10 +87,19 @@ cloudflare_workers_script: {
 			// Outbound worker.
 			outbound?: close({
 				// Pass information from the Dispatch Worker to the Outbound Worker through the parameters.
-				params?: [...string]
+				params?: matchN(1, [close({
+					// Name of the parameter.
+					name!: string
+				}), [...close({
+					// Name of the parameter.
+					name!: string
+				})]])
 
 				// Outbound worker.
 				worker?: close({
+					// Entrypoint to invoke on the outbound worker.
+					entrypoint?: string
+
 					// Environment of the outbound worker.
 					environment?: string
 
@@ -258,7 +267,7 @@ cloudflare_workers_script: {
 			// "pipelines", "k2", "queue", "ratelimit", "r2_bucket", "secret_text",
 			// "send_email", "service", "text_blob", "vectorize", "version_metadata",
 			// "secrets_store_secret", "flagship", "secret_key", "workflow", "wasm_module",
-			// "vpc_service", "vpc_network".
+			// "vpc_service", "vpc_network", "worker_loader".
 			type!: string
 
 			// Allowed operations with the key. [Learn
@@ -284,10 +293,19 @@ cloudflare_workers_script: {
 			// Outbound worker.
 			outbound?: close({
 				// Pass information from the Dispatch Worker to the Outbound Worker through the parameters.
-				params?: [...string]
+				params?: matchN(1, [close({
+					// Name of the parameter.
+					name!: string
+				}), [...close({
+					// Name of the parameter.
+					name!: string
+				})]])
 
 				// Outbound worker.
 				worker?: close({
+					// Entrypoint to invoke on the outbound worker.
+					entrypoint?: string
+
 					// Environment of the outbound worker.
 					environment?: string
 
@@ -455,7 +473,7 @@ cloudflare_workers_script: {
 			// "pipelines", "k2", "queue", "ratelimit", "r2_bucket", "secret_text",
 			// "send_email", "service", "text_blob", "vectorize", "version_metadata",
 			// "secrets_store_secret", "flagship", "secret_key", "workflow", "wasm_module",
-			// "vpc_service", "vpc_network".
+			// "vpc_service", "vpc_network", "worker_loader".
 			type!: string
 
 			// Allowed operations with the key. [Learn
@@ -736,6 +754,19 @@ cloudflare_workers_script: {
 
 		// Observability settings for the Worker.
 		observability?: close({
+			// Agents observability settings for the Worker.
+			agents?: close({
+				// Whether Agents observability is enabled for the Worker.
+				enabled?: bool
+
+				// The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 =
+				// 10%). Defaults to the root head_sampling_rate.
+				head_sampling_rate?: number
+
+				// Whether Agents observability data is persisted for the Worker.
+				persist?: bool
+			})
+
 			// Whether observability is enabled for the Worker.
 			enabled!: bool
 
@@ -767,6 +798,9 @@ cloudflare_workers_script: {
 				// Whether log persistence is enabled for the Worker.
 				persist?: bool
 			})
+
+			// Whether query strings are removed from request URLs in logs and traces.
+			redact_query_string?: bool
 
 			// Trace settings for the Worker.
 			traces?: close({
@@ -815,12 +849,15 @@ cloudflare_workers_script: {
 
 		// Configuration for [Smart
 		// Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
-		// Specify mode='smart' for Smart Placement, or one of region/hostname/host.
+		// Specify mode='smart' for Smart Placement, or mode='targeted' with one target
+		// for targeted placement. The top-level region, hostname and host are not
+		// supported.
 		placement?: close({
-			// TCP host and port for targeted placement.
+			// Not supported: setting it fails validation. Use mode='targeted' and target =
+			// [{ host = "db.example.com:5432" }] instead.
 			host?: string
 
-			// Array of placement targets (currently limited to single target).
+			// Array of placement targets (currently limited to single target). Requires mode='targeted'.
 			target?: matchN(1, [close({
 				// TCP host:port for targeted placement.
 				host?: string
@@ -841,21 +878,22 @@ cloudflare_workers_script: {
 				region?: string
 			})]])
 
-			// HTTP hostname for targeted placement.
+			// Not supported: setting it fails validation. Use mode='targeted' and target =
+			// [{ hostname = "api.example.com" }] instead.
 			hostname?: string
 
 			// The last time the script was analyzed for [Smart
 			// Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
 			last_analyzed_at?: string
 
-			// Enables [Smart
+			// Placement mode. "smart" enables [Smart
 			// Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
-			//
-			// Targeted placement mode.
+			// "targeted" runs the Worker near the one entry in target, which is required.
 			// Available values: "smart", "targeted".
 			mode?: string
 
-			// Cloud region for targeted placement in format 'provider:region'.
+			// Not supported: setting it fails validation. Use mode='targeted' and target =
+			// [{ region = "aws:us-east-1" }] instead.
 			region?: string
 
 			// Status of [Smart

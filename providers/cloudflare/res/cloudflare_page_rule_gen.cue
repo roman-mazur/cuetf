@@ -9,16 +9,14 @@ cloudflare_page_rule: {
 			cache_key_fields?: close({
 				cookie?: close({
 					check_presence?: [...string]
-					include?: [...string]
+					include?:        [...string]
 				})
 				header?: close({
 					check_presence?: [...string]
-					exclude?: [...string]
-					include?: [...string]
+					exclude?:        [...string]
+					include?:        [...string]
 				})
-				host?: close({
-					resolved?: bool
-				})
+				host?: close({resolved?: bool})
 				query_string?: close({
 					exclude?: [...string]
 					include?: [...string]

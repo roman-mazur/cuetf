@@ -59,20 +59,20 @@ cloudflare_email_security_domains: {
 			domain?: string
 
 			// Available values: "Microsoft", "Google".
-			inbox_provider?: string
+			inbox_provider?:    string
 			drop_dispositions?: [...string]
 
 			// Available values: "none", "good", "neutral", "open", "invalid".
 			spf_status?: string
 
 			// Available values: "PENDING", "ACTIVE", "FAILED", "TIMEOUT".
-			status?:         string
-			integration_id?: string
-			ip_restrictions?: [...string]
-			lookback_hops?:  number
-			modified_at?:    string
-			o365_tenant_id?: string
-			regions?: [...string]
+			status?:               string
+			integration_id?:       string
+			ip_restrictions?:      [...string]
+			lookback_hops?:        number
+			modified_at?:          string
+			o365_tenant_id?:       string
+			regions?:              [...string]
 			require_tls_inbound?:  bool
 			require_tls_outbound?: bool
 			transport?:            string
@@ -102,20 +102,20 @@ cloudflare_email_security_domains: {
 			domain?: string
 
 			// Available values: "Microsoft", "Google".
-			inbox_provider?: string
+			inbox_provider?:    string
 			drop_dispositions?: [...string]
 
 			// Available values: "none", "good", "neutral", "open", "invalid".
 			spf_status?: string
 
 			// Available values: "PENDING", "ACTIVE", "FAILED", "TIMEOUT".
-			status?:         string
-			integration_id?: string
-			ip_restrictions?: [...string]
-			lookback_hops?:  number
-			modified_at?:    string
-			o365_tenant_id?: string
-			regions?: [...string]
+			status?:               string
+			integration_id?:       string
+			ip_restrictions?:      [...string]
+			lookback_hops?:        number
+			modified_at?:          string
+			o365_tenant_id?:       string
+			regions?:              [...string]
 			require_tls_inbound?:  bool
 			require_tls_outbound?: bool
 			transport?:            string

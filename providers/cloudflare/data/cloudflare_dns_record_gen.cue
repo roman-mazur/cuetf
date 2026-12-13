@@ -227,9 +227,10 @@ cloudflare_dns_record: {
 				startswith?: string
 			})
 
-			// Direction to order DNS records in.
-			// Available values: "asc", "desc".
-			direction?: string
+			// Opaque token for cursor pagination, obtained from `result_info.cursor` of the
+			// previous response. An empty value starts cursor pagination. Mutually
+			// exclusive with `page` and `prev_cursor`.
+			cursor?: string
 			content?: close({
 				// Substring of the DNS record content. Content filters are case-insensitive.
 				contains?: string
@@ -244,12 +245,9 @@ cloudflare_dns_record: {
 				startswith?: string
 			})
 
-			// Whether to match all search requirements or at least one (any). If set to
-			// `all`, acts like a logical AND between filters. If set to `any`, acts like a
-			// logical OR instead. Note that the interaction between tag filters is
-			// controlled by the `tag-match` parameter instead.
-			// Available values: "any", "all".
-			match?: string
+			// Direction to order DNS records in.
+			// Available values: "asc", "desc".
+			direction?: string
 			name?: close({
 				// Substring of the DNS record name. Name filters are case-insensitive.
 				contains?: string
@@ -264,9 +262,20 @@ cloudflare_dns_record: {
 				startswith?: string
 			})
 
-			// Field to order DNS records by.
-			// Available values: "type", "name", "content", "ttl", "proxied".
-			order?: string
+			// Whether to match all search requirements or at least one (any). If set to
+			// `all`, acts like a logical AND between filters. If set to `any`, acts like a
+			// logical OR instead. Note that the interaction between tag filters is
+			// controlled by the `tag-match` parameter instead.
+			// Available values: "any", "all".
+			match?: string
+
+			// Opaque token for requesting the previous page in cursor pagination, obtained
+			// from `result_info.prev_cursor` of the previous response. Mutually exclusive
+			// with `page` and `cursor`.
+			prev_cursor?: string
+
+			// Whether the record is receiving the performance and security benefits of Cloudflare.
+			proxied?: bool
 
 			// Allows searching in multiple properties of a DNS record simultaneously. This
 			// parameter is intended for human users, not automation. Its exact behavior is
@@ -317,14 +326,16 @@ cloudflare_dns_record: {
 				startswith?: string
 			})
 
-			// Whether the record is receiving the performance and security benefits of Cloudflare.
-			proxied?: bool
+			// Field to order DNS records by.
+			// Available values: "type", "name", "content", "ttl", "proxied", "created_on", "modified_on".
+			order?: string
 
 			// Whether to match all tag search requirements or at least one (any). If set to
 			// `all`, acts like a logical AND between tag filters. If set to `any`, acts
 			// like a logical OR instead. Note that the regular `match` parameter is still
 			// used to combine the resulting condition with other filters that aren't
-			// related to tags.
+			// related to tags. The legacy `tag-match` parameter is an alias for this
+			// parameter.
 			// Available values: "any", "all".
 			tag_match?: string
 

@@ -180,6 +180,28 @@ cloudflare_zero_trust_gateway_settings: {
 				enabled?: bool
 			})
 
+			// Specify per-region TLS interception and certificate settings for Gateway,
+			// keyed by Data Localization Suite region key. Relies on the Zero Trust
+			// account region setting (`GET`/`PUT /accounts/{account_id}/zerotrust/region`)
+			// - the account must select a region before Gateway applies these settings for
+			// it.
+			regions?: [string]: close({
+				// Specify certificate settings for Gateway TLS interception. If unset, the
+				// Cloudflare Root CA handles interception.
+				certificate?: close({
+					// Specify the UUID of the certificate used for interception. Ensure the
+					// certificate is available at the edge(previously called 'active'). A nil UUID
+					// directs Cloudflare to use the Root CA.
+					id?: string
+				})
+
+				// Specify whether to inspect encrypted HTTP traffic.
+				tls_decrypt?: close({
+					// Specify whether to inspect encrypted HTTP traffic.
+					enabled?: bool
+				})
+			})
+
 			// Specify whether to enable the sandbox.
 			sandbox?: close({
 				// Specify whether to enable the sandbox.

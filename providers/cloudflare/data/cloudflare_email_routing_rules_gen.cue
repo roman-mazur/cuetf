@@ -32,9 +32,10 @@ cloudflare_email_routing_rules: {
 			// Routing rule status.
 			enabled?: bool
 
-			// Matching patterns to forward to your actions.
+			// Matching patterns to forward to your actions. Creating or updating a rule
+			// requires exactly one matcher.
 			matchers?: matchN(1, [close({
-				// Field for type matcher.
+				// Field for type matcher. Required for `literal` matchers, and must be `to`.
 				// Available values: "to".
 				field?: string
 
@@ -45,7 +46,7 @@ cloudflare_email_routing_rules: {
 				// Value for matcher.
 				value?: string
 			}), [...close({
-				// Field for type matcher.
+				// Field for type matcher. Required for `literal` matchers, and must be `to`.
 				// Available values: "to".
 				field?: string
 
@@ -86,9 +87,10 @@ cloudflare_email_routing_rules: {
 			// Routing rule status.
 			enabled?: bool
 
-			// Matching patterns to forward to your actions.
+			// Matching patterns to forward to your actions. Creating or updating a rule
+			// requires exactly one matcher.
 			matchers?: matchN(1, [close({
-				// Field for type matcher.
+				// Field for type matcher. Required for `literal` matchers, and must be `to`.
 				// Available values: "to".
 				field?: string
 
@@ -99,7 +101,7 @@ cloudflare_email_routing_rules: {
 				// Value for matcher.
 				value?: string
 			}), [...close({
-				// Field for type matcher.
+				// Field for type matcher. Required for `literal` matchers, and must be `to`.
 				// Available values: "to".
 				field?: string
 

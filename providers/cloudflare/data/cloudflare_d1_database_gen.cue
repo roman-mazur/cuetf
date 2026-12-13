@@ -20,6 +20,10 @@ cloudflare_d1_database: {
 		// The D1 database's size, in bytes.
 		file_size?: number
 		filter?: close({
+			// Comma-separated list of fields to include for each database. When omitted,
+			// every field except `recommendation_count` is returned.
+			fields?: [...string]
+
 			// a database name to search for.
 			name?: string
 		})

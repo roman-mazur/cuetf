@@ -14,14 +14,14 @@ cloudflare_page_shield_connections: {
 		host?:                      string
 
 		// Identifier
-		id?:           string
-		last_seen_at?: string
+		id?:                          string
+		last_seen_at?:                string
 		malicious_domain_categories?: [...string]
-		malicious_url_categories?: [...string]
-		page_urls?: [...string]
-		url?:                       string
-		url_contains_cdn_cgi_path?: bool
-		url_reported_malicious?:    bool
+		malicious_url_categories?:    [...string]
+		page_urls?:                   [...string]
+		url?:                         string
+		url_contains_cdn_cgi_path?:   bool
+		url_reported_malicious?:      bool
 
 		// Identifier
 		zone_id?: string

@@ -11,7 +11,7 @@ cloudflare_magic_network_monitoring_configuration: {
 		default_sampling?: number
 
 		// The account name.
-		name?: string
+		name?:       string
 		router_ips?: [...string]
 		warp_devices?: matchN(1, [close({
 			// Unique identifier for the warp device.

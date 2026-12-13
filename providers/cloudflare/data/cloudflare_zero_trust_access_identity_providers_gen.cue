@@ -93,7 +93,8 @@ cloudflare_zero_trust_access_identity_providers: {
 				// Asks the IdP to reauthenticate the user for each SAML authentication request.
 				force_authn?: bool
 
-				// X509 certificate to verify the signature in the SAML authentication response
+				// X509 certificate to verify the signature in the SAML authentication response.
+				// Mutually exclusive with `metadata_url`.
 				idp_public_certs?: [...string]
 
 				// The issuer URL from the Duo Generic OIDC Relying Party metadata.
@@ -110,6 +111,11 @@ cloudflare_zero_trust_access_identity_providers: {
 				// is stored server-side and a short nonce is passed to the IdP instead.
 				// Set this if your IdP enforces a URL length limit.
 				max_sso_url_length?: number
+
+				// HTTPS URL of the IdP's SAML metadata document from which Access reads the
+				// signing certificates used to verify SAML authentication responses. Mutually
+				// exclusive with `idp_public_certs`.
+				metadata_url?: string
 
 				// Your okta account url
 				okta_account?: string
@@ -338,7 +344,8 @@ cloudflare_zero_trust_access_identity_providers: {
 				// Asks the IdP to reauthenticate the user for each SAML authentication request.
 				force_authn?: bool
 
-				// X509 certificate to verify the signature in the SAML authentication response
+				// X509 certificate to verify the signature in the SAML authentication response.
+				// Mutually exclusive with `metadata_url`.
 				idp_public_certs?: [...string]
 
 				// The issuer URL from the Duo Generic OIDC Relying Party metadata.
@@ -355,6 +362,11 @@ cloudflare_zero_trust_access_identity_providers: {
 				// is stored server-side and a short nonce is passed to the IdP instead.
 				// Set this if your IdP enforces a URL length limit.
 				max_sso_url_length?: number
+
+				// HTTPS URL of the IdP's SAML metadata document from which Access reads the
+				// signing certificates used to verify SAML authentication responses. Mutually
+				// exclusive with `idp_public_certs`.
+				metadata_url?: string
 
 				// Your okta account url
 				okta_account?: string

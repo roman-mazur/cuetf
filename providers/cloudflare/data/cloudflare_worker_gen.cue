@@ -23,8 +23,14 @@ cloudflare_worker: {
 			order_by?: string
 		})
 
-		// Identifier for the Worker, which can be ID or name.
+		// Lookup identifier for the Worker, which can be ID or name. Use immutable_id
+		// for the immutable Worker ID returned by the API.
 		id?: string
+
+		// Immutable ID of the Worker returned by the API, independent of whether
+		// worker_id is an ID or name. Use this ID when scoping account API tokens to
+		// the Worker.
+		immutable_id?: string
 
 		// Whether logpush is enabled for the Worker.
 		logpush?: bool
@@ -34,6 +40,18 @@ cloudflare_worker: {
 
 		// Observability settings for the Worker.
 		observability?: close({
+			// Agents observability settings for the Worker.
+			agents?: close({
+				// Whether Agents observability is enabled for the Worker.
+				enabled?: bool
+
+				// The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+				head_sampling_rate?: number
+
+				// Whether Agents observability data is persisted for the Worker.
+				persist?: bool
+			})
+
 			// Whether observability is enabled for the Worker.
 			enabled?: bool
 
@@ -128,6 +146,18 @@ cloudflare_worker: {
 
 			// Observability settings used when creating new Previews.
 			observability?: close({
+				// Agents observability settings for the Worker.
+				agents?: close({
+					// Whether Agents observability is enabled for the Worker.
+					enabled?: bool
+
+					// The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+					head_sampling_rate?: number
+
+					// Whether Agents observability data is persisted for the Worker.
+					persist?: bool
+				})
+
 				// Whether observability is enabled for the Worker.
 				enabled?: bool
 

@@ -26,10 +26,10 @@ cloudflare_magic_transit_connectors: {
 
 			// Allowed days of the week for upgrades. Default is all days.
 			interrupt_window_days_of_week?: [...string]
-			id?: string
+			id?:                            string
 
 			// List of dates (YYYY-MM-DD) when upgrades are blocked.
-			interrupt_window_embargo_dates?: [...string]
+			interrupt_window_embargo_dates?:  [...string]
 			interrupt_window_duration_hours?: number
 			interrupt_window_hour_of_day?:    number
 			last_heartbeat?:                  string
@@ -50,10 +50,10 @@ cloudflare_magic_transit_connectors: {
 
 			// Allowed days of the week for upgrades. Default is all days.
 			interrupt_window_days_of_week?: [...string]
-			id?: string
+			id?:                            string
 
 			// List of dates (YYYY-MM-DD) when upgrades are blocked.
-			interrupt_window_embargo_dates?: [...string]
+			interrupt_window_embargo_dates?:  [...string]
 			interrupt_window_duration_hours?: number
 			interrupt_window_hour_of_day?:    number
 			last_heartbeat?:                  string

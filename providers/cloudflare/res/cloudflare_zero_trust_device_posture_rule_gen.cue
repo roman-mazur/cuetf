@@ -56,7 +56,7 @@ cloudflare_zero_trust_device_posture_rule: {
 
 			// Compliance Status.
 			// Available values: "compliant", "noncompliant", "unknown", "notapplicable",
-			// "ingraceperiod", "error".
+			// "ingraceperiod", "error", "conflict", "configmanager".
 			compliance_status?: string
 
 			// Posture Integration ID.

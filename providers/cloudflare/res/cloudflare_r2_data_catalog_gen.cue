@@ -13,6 +13,9 @@ cloudflare_r2_data_catalog: {
 		// Specifies the R2 bucket name.
 		bucket_name!: string
 
+		// Specifies the Iceberg REST catalog URI that clients use to connect to the catalog.
+		catalog_uri?: string
+
 		// Contains request to store catalog credentials.
 		credential?: close({
 			// Provides the Cloudflare API token for accessing R2.

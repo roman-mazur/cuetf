@@ -25,6 +25,18 @@ cloudflare_workers: {
 
 			// Observability settings for the Worker.
 			observability?: close({
+				// Agents observability settings for the Worker.
+				agents?: close({
+					// Whether Agents observability is enabled for the Worker.
+					enabled?: bool
+
+					// The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+					head_sampling_rate?: number
+
+					// Whether Agents observability data is persisted for the Worker.
+					persist?: bool
+				})
+
 				// Whether observability is enabled for the Worker.
 				enabled?: bool
 
@@ -123,6 +135,18 @@ cloudflare_workers: {
 
 				// Observability settings used when creating new Previews.
 				observability?: close({
+					// Agents observability settings for the Worker.
+					agents?: close({
+						// Whether Agents observability is enabled for the Worker.
+						enabled?: bool
+
+						// The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+						head_sampling_rate?: number
+
+						// Whether Agents observability data is persisted for the Worker.
+						persist?: bool
+					})
+
 					// Whether observability is enabled for the Worker.
 					enabled?: bool
 
@@ -417,6 +441,18 @@ cloudflare_workers: {
 
 			// Observability settings for the Worker.
 			observability?: close({
+				// Agents observability settings for the Worker.
+				agents?: close({
+					// Whether Agents observability is enabled for the Worker.
+					enabled?: bool
+
+					// The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+					head_sampling_rate?: number
+
+					// Whether Agents observability data is persisted for the Worker.
+					persist?: bool
+				})
+
 				// Whether observability is enabled for the Worker.
 				enabled?: bool
 
@@ -515,6 +551,18 @@ cloudflare_workers: {
 
 				// Observability settings used when creating new Previews.
 				observability?: close({
+					// Agents observability settings for the Worker.
+					agents?: close({
+						// Whether Agents observability is enabled for the Worker.
+						enabled?: bool
+
+						// The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
+						head_sampling_rate?: number
+
+						// Whether Agents observability data is persisted for the Worker.
+						persist?: bool
+					})
+
 					// Whether observability is enabled for the Worker.
 					enabled?: bool
 

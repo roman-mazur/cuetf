@@ -93,6 +93,9 @@ cloudflare_logpush_jobs: {
 			// be included.
 			destination_conf?: string
 
+			// Sanitized destination descriptor with credentials removed.
+			destination_name?: string
+
 			// Flag that indicates if the job is enabled.
 			enabled?: bool
 
@@ -230,6 +233,9 @@ cloudflare_logpush_jobs: {
 			// pushed. Additional configuration parameters supported by the destination may
 			// be included.
 			destination_conf?: string
+
+			// Sanitized destination descriptor with credentials removed.
+			destination_name?: string
 
 			// Flag that indicates if the job is enabled.
 			enabled?: bool

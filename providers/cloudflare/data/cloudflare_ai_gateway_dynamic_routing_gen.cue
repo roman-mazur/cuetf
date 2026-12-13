@@ -15,21 +15,11 @@ cloudflare_ai_gateway_dynamic_routing: {
 			id?: string
 			outputs?: close({
 				element_id?: string
-				fallback?: close({
-					element_id?: string
-				})
-				false?: close({
-					element_id?: string
-				})
-				next?: close({
-					element_id?: string
-				})
-				success?: close({
-					element_id?: string
-				})
-				true?: close({
-					element_id?: string
-				})
+				fallback?:   close({element_id?: string})
+				false?:      close({element_id?: string})
+				next?:       close({element_id?: string})
+				success?:    close({element_id?: string})
+				true?:       close({element_id?: string})
 			})
 
 			// Available values: "start", "conditional", "percentage", "rate", "model", "end".
@@ -51,21 +41,11 @@ cloudflare_ai_gateway_dynamic_routing: {
 			id?: string
 			outputs?: close({
 				element_id?: string
-				fallback?: close({
-					element_id?: string
-				})
-				false?: close({
-					element_id?: string
-				})
-				next?: close({
-					element_id?: string
-				})
-				success?: close({
-					element_id?: string
-				})
-				true?: close({
-					element_id?: string
-				})
+				fallback?:   close({element_id?: string})
+				false?:      close({element_id?: string})
+				next?:       close({element_id?: string})
+				success?:    close({element_id?: string})
+				true?:       close({element_id?: string})
 			})
 
 			// Available values: "start", "conditional", "percentage", "rate", "model", "end".

@@ -3594,9 +3594,9 @@ cloudflare_flagship_flag: {
 		updated_at?: string
 		updated_by?: string
 
-		// Map of variation name to value. All values must be the same type (boolean,
-		// string, number, or JSON object/array). Each serialized value must be 10KB or
-		// smaller.
-		variations!: [string]: string
+		// Map of variation name to value. All values share the same type (boolean,
+		// string, number, or JSON object/array), and each serialized value stays
+		// within 10KB.
+		variations!: _
 	})
 }

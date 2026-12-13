@@ -8,11 +8,14 @@ cloudflare_queue_consumer: {
 		account_id!: string
 
 		// A Resource identifier.
-		consumer_id?: string
+		consumer_id!: string
 		created_on?:  string
 
 		// Name of the dead letter queue, or empty string if not configured
 		dead_letter_queue?: string
+
+		// A Resource identifier.
+		id?: string
 
 		// A Resource identifier.
 		queue_id!:   string

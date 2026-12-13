@@ -36,8 +36,8 @@ cloudflare_zero_trust_access_ai_controls_mcp_portals: {
 					})
 					client_secret_version?: number
 					registration_info?: close({
-						client_id?: string
-						redirect_uris?: [...string]
+						client_id?:                  string
+						redirect_uris?:              [...string]
 						scope?:                      string
 						token_endpoint_auth_method?: string
 					})
@@ -93,9 +93,7 @@ cloudflare_zero_trust_access_ai_controls_mcp_portals: {
 				// Display name for the MCP server.
 				name?:      string
 				on_behalf?: bool
-				prompts?: [...{
-					[string]: string
-				}]
+				prompts?:   [...{[string]: string}]
 
 				// Timestamp of the most recent successful admin OAuth registration.
 				registered_at?: string
@@ -109,36 +107,66 @@ cloudflare_zero_trust_access_ai_controls_mcp_portals: {
 				// Current sync state of the server
 				// Available values: "waiting", "ready", "stale", "error".
 				status?: string
-				tools?: [...{
-					[string]: string
-				}]
+				tools?:  [...{[string]: string}]
 				updated_prompts?: matchN(1, [close({
-					enabled?:            bool
-					name?:               string
-					portal_alias?:       string
+					// Effective availability of the capability: the portal-level value when set,
+					// otherwise the server-level value.
+					enabled?: bool
+					name?:    string
+
+					// Availability set on this portal. Absent when the portal does not set it.
+					portal_enabled?: bool
+					portal_alias?:   string
+
+					// Availability set on the MCP server. Absent when the server does not set it.
+					server_enabled?:     bool
 					portal_description?: string
 					server_alias?:       string
 					server_description?: string
 				}), [...close({
-					enabled?:            bool
-					name?:               string
-					portal_alias?:       string
+					// Effective availability of the capability: the portal-level value when set,
+					// otherwise the server-level value.
+					enabled?: bool
+					name?:    string
+
+					// Availability set on this portal. Absent when the portal does not set it.
+					portal_enabled?: bool
+					portal_alias?:   string
+
+					// Availability set on the MCP server. Absent when the server does not set it.
+					server_enabled?:     bool
 					portal_description?: string
 					server_alias?:       string
 					server_description?: string
 				})]])
 				created_at?: string
 				updated_tools?: matchN(1, [close({
-					enabled?:            bool
-					name?:               string
-					portal_alias?:       string
+					// Effective availability of the capability: the portal-level value when set,
+					// otherwise the server-level value.
+					enabled?: bool
+					name?:    string
+
+					// Availability set on this portal. Absent when the portal does not set it.
+					portal_enabled?: bool
+					portal_alias?:   string
+
+					// Availability set on the MCP server. Absent when the server does not set it.
+					server_enabled?:     bool
 					portal_description?: string
 					server_alias?:       string
 					server_description?: string
 				}), [...close({
-					enabled?:            bool
-					name?:               string
-					portal_alias?:       string
+					// Effective availability of the capability: the portal-level value when set,
+					// otherwise the server-level value.
+					enabled?: bool
+					name?:    string
+
+					// Availability set on this portal. Absent when the portal does not set it.
+					portal_enabled?: bool
+					portal_alias?:   string
+
+					// Availability set on the MCP server. Absent when the server does not set it.
+					server_enabled?:     bool
 					portal_description?: string
 					server_alias?:       string
 					server_description?: string
@@ -165,8 +193,8 @@ cloudflare_zero_trust_access_ai_controls_mcp_portals: {
 					})
 					client_secret_version?: number
 					registration_info?: close({
-						client_id?: string
-						redirect_uris?: [...string]
+						client_id?:                  string
+						redirect_uris?:              [...string]
 						scope?:                      string
 						token_endpoint_auth_method?: string
 					})
@@ -222,9 +250,7 @@ cloudflare_zero_trust_access_ai_controls_mcp_portals: {
 				// Display name for the MCP server.
 				name?:      string
 				on_behalf?: bool
-				prompts?: [...{
-					[string]: string
-				}]
+				prompts?:   [...{[string]: string}]
 
 				// Timestamp of the most recent successful admin OAuth registration.
 				registered_at?: string
@@ -238,36 +264,66 @@ cloudflare_zero_trust_access_ai_controls_mcp_portals: {
 				// Current sync state of the server
 				// Available values: "waiting", "ready", "stale", "error".
 				status?: string
-				tools?: [...{
-					[string]: string
-				}]
+				tools?:  [...{[string]: string}]
 				updated_prompts?: matchN(1, [close({
-					enabled?:            bool
-					name?:               string
-					portal_alias?:       string
+					// Effective availability of the capability: the portal-level value when set,
+					// otherwise the server-level value.
+					enabled?: bool
+					name?:    string
+
+					// Availability set on this portal. Absent when the portal does not set it.
+					portal_enabled?: bool
+					portal_alias?:   string
+
+					// Availability set on the MCP server. Absent when the server does not set it.
+					server_enabled?:     bool
 					portal_description?: string
 					server_alias?:       string
 					server_description?: string
 				}), [...close({
-					enabled?:            bool
-					name?:               string
-					portal_alias?:       string
+					// Effective availability of the capability: the portal-level value when set,
+					// otherwise the server-level value.
+					enabled?: bool
+					name?:    string
+
+					// Availability set on this portal. Absent when the portal does not set it.
+					portal_enabled?: bool
+					portal_alias?:   string
+
+					// Availability set on the MCP server. Absent when the server does not set it.
+					server_enabled?:     bool
 					portal_description?: string
 					server_alias?:       string
 					server_description?: string
 				})]])
 				created_at?: string
 				updated_tools?: matchN(1, [close({
-					enabled?:            bool
-					name?:               string
-					portal_alias?:       string
+					// Effective availability of the capability: the portal-level value when set,
+					// otherwise the server-level value.
+					enabled?: bool
+					name?:    string
+
+					// Availability set on this portal. Absent when the portal does not set it.
+					portal_enabled?: bool
+					portal_alias?:   string
+
+					// Availability set on the MCP server. Absent when the server does not set it.
+					server_enabled?:     bool
 					portal_description?: string
 					server_alias?:       string
 					server_description?: string
 				}), [...close({
-					enabled?:            bool
-					name?:               string
-					portal_alias?:       string
+					// Effective availability of the capability: the portal-level value when set,
+					// otherwise the server-level value.
+					enabled?: bool
+					name?:    string
+
+					// Availability set on this portal. Absent when the portal does not set it.
+					portal_enabled?: bool
+					portal_alias?:   string
+
+					// Availability set on the MCP server. Absent when the server does not set it.
+					server_enabled?:     bool
 					portal_description?: string
 					server_alias?:       string
 					server_description?: string
@@ -324,8 +380,8 @@ cloudflare_zero_trust_access_ai_controls_mcp_portals: {
 					})
 					client_secret_version?: number
 					registration_info?: close({
-						client_id?: string
-						redirect_uris?: [...string]
+						client_id?:                  string
+						redirect_uris?:              [...string]
 						scope?:                      string
 						token_endpoint_auth_method?: string
 					})
@@ -381,9 +437,7 @@ cloudflare_zero_trust_access_ai_controls_mcp_portals: {
 				// Display name for the MCP server.
 				name?:      string
 				on_behalf?: bool
-				prompts?: [...{
-					[string]: string
-				}]
+				prompts?:   [...{[string]: string}]
 
 				// Timestamp of the most recent successful admin OAuth registration.
 				registered_at?: string
@@ -397,36 +451,66 @@ cloudflare_zero_trust_access_ai_controls_mcp_portals: {
 				// Current sync state of the server
 				// Available values: "waiting", "ready", "stale", "error".
 				status?: string
-				tools?: [...{
-					[string]: string
-				}]
+				tools?:  [...{[string]: string}]
 				updated_prompts?: matchN(1, [close({
-					enabled?:            bool
-					name?:               string
-					portal_alias?:       string
+					// Effective availability of the capability: the portal-level value when set,
+					// otherwise the server-level value.
+					enabled?: bool
+					name?:    string
+
+					// Availability set on this portal. Absent when the portal does not set it.
+					portal_enabled?: bool
+					portal_alias?:   string
+
+					// Availability set on the MCP server. Absent when the server does not set it.
+					server_enabled?:     bool
 					portal_description?: string
 					server_alias?:       string
 					server_description?: string
 				}), [...close({
-					enabled?:            bool
-					name?:               string
-					portal_alias?:       string
+					// Effective availability of the capability: the portal-level value when set,
+					// otherwise the server-level value.
+					enabled?: bool
+					name?:    string
+
+					// Availability set on this portal. Absent when the portal does not set it.
+					portal_enabled?: bool
+					portal_alias?:   string
+
+					// Availability set on the MCP server. Absent when the server does not set it.
+					server_enabled?:     bool
 					portal_description?: string
 					server_alias?:       string
 					server_description?: string
 				})]])
 				created_at?: string
 				updated_tools?: matchN(1, [close({
-					enabled?:            bool
-					name?:               string
-					portal_alias?:       string
+					// Effective availability of the capability: the portal-level value when set,
+					// otherwise the server-level value.
+					enabled?: bool
+					name?:    string
+
+					// Availability set on this portal. Absent when the portal does not set it.
+					portal_enabled?: bool
+					portal_alias?:   string
+
+					// Availability set on the MCP server. Absent when the server does not set it.
+					server_enabled?:     bool
 					portal_description?: string
 					server_alias?:       string
 					server_description?: string
 				}), [...close({
-					enabled?:            bool
-					name?:               string
-					portal_alias?:       string
+					// Effective availability of the capability: the portal-level value when set,
+					// otherwise the server-level value.
+					enabled?: bool
+					name?:    string
+
+					// Availability set on this portal. Absent when the portal does not set it.
+					portal_enabled?: bool
+					portal_alias?:   string
+
+					// Availability set on the MCP server. Absent when the server does not set it.
+					server_enabled?:     bool
 					portal_description?: string
 					server_alias?:       string
 					server_description?: string
@@ -453,8 +537,8 @@ cloudflare_zero_trust_access_ai_controls_mcp_portals: {
 					})
 					client_secret_version?: number
 					registration_info?: close({
-						client_id?: string
-						redirect_uris?: [...string]
+						client_id?:                  string
+						redirect_uris?:              [...string]
 						scope?:                      string
 						token_endpoint_auth_method?: string
 					})
@@ -510,9 +594,7 @@ cloudflare_zero_trust_access_ai_controls_mcp_portals: {
 				// Display name for the MCP server.
 				name?:      string
 				on_behalf?: bool
-				prompts?: [...{
-					[string]: string
-				}]
+				prompts?:   [...{[string]: string}]
 
 				// Timestamp of the most recent successful admin OAuth registration.
 				registered_at?: string
@@ -526,36 +608,66 @@ cloudflare_zero_trust_access_ai_controls_mcp_portals: {
 				// Current sync state of the server
 				// Available values: "waiting", "ready", "stale", "error".
 				status?: string
-				tools?: [...{
-					[string]: string
-				}]
+				tools?:  [...{[string]: string}]
 				updated_prompts?: matchN(1, [close({
-					enabled?:            bool
-					name?:               string
-					portal_alias?:       string
+					// Effective availability of the capability: the portal-level value when set,
+					// otherwise the server-level value.
+					enabled?: bool
+					name?:    string
+
+					// Availability set on this portal. Absent when the portal does not set it.
+					portal_enabled?: bool
+					portal_alias?:   string
+
+					// Availability set on the MCP server. Absent when the server does not set it.
+					server_enabled?:     bool
 					portal_description?: string
 					server_alias?:       string
 					server_description?: string
 				}), [...close({
-					enabled?:            bool
-					name?:               string
-					portal_alias?:       string
+					// Effective availability of the capability: the portal-level value when set,
+					// otherwise the server-level value.
+					enabled?: bool
+					name?:    string
+
+					// Availability set on this portal. Absent when the portal does not set it.
+					portal_enabled?: bool
+					portal_alias?:   string
+
+					// Availability set on the MCP server. Absent when the server does not set it.
+					server_enabled?:     bool
 					portal_description?: string
 					server_alias?:       string
 					server_description?: string
 				})]])
 				created_at?: string
 				updated_tools?: matchN(1, [close({
-					enabled?:            bool
-					name?:               string
-					portal_alias?:       string
+					// Effective availability of the capability: the portal-level value when set,
+					// otherwise the server-level value.
+					enabled?: bool
+					name?:    string
+
+					// Availability set on this portal. Absent when the portal does not set it.
+					portal_enabled?: bool
+					portal_alias?:   string
+
+					// Availability set on the MCP server. Absent when the server does not set it.
+					server_enabled?:     bool
 					portal_description?: string
 					server_alias?:       string
 					server_description?: string
 				}), [...close({
-					enabled?:            bool
-					name?:               string
-					portal_alias?:       string
+					// Effective availability of the capability: the portal-level value when set,
+					// otherwise the server-level value.
+					enabled?: bool
+					name?:    string
+
+					// Availability set on this portal. Absent when the portal does not set it.
+					portal_enabled?: bool
+					portal_alias?:   string
+
+					// Availability set on the MCP server. Absent when the server does not set it.
+					server_enabled?:     bool
 					portal_description?: string
 					server_alias?:       string
 					server_description?: string

@@ -55,7 +55,7 @@ cloudflare_ai_search_namespace: {
 			// namespace, and the list must stay within the account's multi-instance search
 			// limit.
 			instances_allowed?: [...string]
-			enabled?: bool
+			enabled?:           bool
 			search_endpoint?: close({
 				// Disable search endpoint for this public endpoint.
 				disabled?: bool

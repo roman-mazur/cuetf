@@ -49,6 +49,15 @@ cloudflare_ai_search_instances: {
 			// Available values: "max", "rrf".
 			fusion_method?: string
 			indexing_options?: close({
+				// Generates a per-file summary, topics, and keywords during indexing for text
+				// files and media transcripts of at least three chunks. The summary and
+				// keywords are stored as the item's context metadata (a context you set is
+				// kept), and the topics are added to chunk context headers where they fit.
+				// Best effort: a file whose summary fails is indexed without one. The model
+				// calls are billed to your account through the instance's AI Gateway. Changing
+				// this triggers a full re-index. Defaults to false.
+				file_summary?: bool
+
 				// Available values: "porter", "trigram".
 				keyword_tokenizer?: string
 				use_ocr?:           bool
@@ -66,14 +75,12 @@ cloudflare_ai_search_instances: {
 				worker_domain?: string
 			})
 
-			// Available values: "r2", "web-crawler".
+			// Available values: "r2", "web-crawler", "d1".
 			type?: string
 			public_endpoint_params?: close({
-				authorized_hosts?: [...string]
-				chat_completions_endpoint?: close({
-					disabled?: bool
-				})
-				custom_domains?: [...string]
+				authorized_hosts?:          [...string]
+				chat_completions_endpoint?: close({disabled?: bool})
+				custom_domains?:            [...string]
 				mcp?: close({
 					description?: string
 					disabled?:    bool
@@ -86,10 +93,8 @@ cloudflare_ai_search_instances: {
 					technique?: string
 					requests?:  number
 				})
-				enabled?: bool
-				search_endpoint?: close({
-					disabled?: bool
-				})
+				enabled?:         bool
+				search_endpoint?: close({disabled?: bool})
 			})
 			chunk?: bool
 			retrieval_options?: close({
@@ -114,7 +119,27 @@ cloudflare_ai_search_instances: {
 			})
 			chunk_overlap?: number
 			source_params?: close({
-				exclude_items?: [...string]
+				// D1 source configuration of a d1 instance.
+				d1?: close({
+					// Read-only SELECT query run against the D1 database. It must return an `id`
+					// column that uniquely identifies each row. Columns named `title` and
+					// `content` set the document title and body, and up to 5 `meta_*` columns
+					// become filterable custom metadata; any other column is indexed as a labelled
+					// field. Every sync reads the full result, up to 100,000 rows, with the
+					// instance's token, and those reads count against your D1 usage. Leading and
+					// trailing whitespace is trimmed before the query is stored.
+					query?: string
+
+					// How each row is rendered into the indexed document: labelled renders the
+					// title, the labelled fields, then the content; content_only renders the title
+					// and content (labelled fields only when there is no content); key_value
+					// renders every column as name: value; json renders every column as a JSON
+					// object.
+					template?: string
+				})
+				exclude_items?:   [...string]
+				prefix?:          string
+				r2_jurisdiction?: string
 				web_crawler?: close({
 					discover_options?: close({
 						depth?: number
@@ -134,6 +159,8 @@ cloudflare_ai_search_instances: {
 					// Available values: "sitemap", "discover".
 					parse_type?: string
 					parse_options?: close({
+						// Available values: "load", "domcontentloaded", "networkidle0", "networkidle2".
+						browser_rendering_wait_until?: string
 						content_selector?: matchN(1, [close({
 							path?:     string
 							selector?: string
@@ -142,43 +169,38 @@ cloudflare_ai_search_instances: {
 							selector?: string
 						})]])
 						include_headers?: [string]: string
-						include_images?: bool
-						specific_sitemaps?: [...string]
+						include_images?:        bool
+						specific_sitemaps?:     [...string]
 						use_browser_rendering?: bool
 					})
 				})
 				include_items?: [...string]
-				prefix?:          string
-				r2_jurisdiction?: string
 			})
-			chunk_size?:                        number
-			created_at?:                        string
-			created_by?:                        string
-			embedding_model?:                   string
-			enable?:                            bool
-			engine_version?:                    number
-			hybrid_search_enabled?:             bool
-			id?:                                string
-			last_activity?:                     string
-			max_num_results?:                   number
-			modified_at?:                       string
-			modified_by?:                       string
-			namespace?:                         string
-			paused?:                            bool
-			public_endpoint_id?:                string
-			reranking?:                         bool
-			reranking_model?:                   string
-			rewrite_model?:                     string
-			rewrite_query?:                     bool
-			score_threshold?:                   number
-			source?:                            string
-			status?:                            string
-			summarization?:                     bool
-			summarization_model?:               string
-			system_prompt_aisearch?:            string
-			system_prompt_index_summarization?: string
-			system_prompt_rewrite_query?:       string
-			token_id?:                          string
+			chunk_size?:                  number
+			created_at?:                  string
+			created_by?:                  string
+			embedding_model?:             string
+			enable?:                      bool
+			engine_version?:              number
+			hybrid_search_enabled?:       bool
+			id?:                          string
+			last_activity?:               string
+			max_num_results?:             number
+			modified_at?:                 string
+			modified_by?:                 string
+			namespace?:                   string
+			paused?:                      bool
+			public_endpoint_id?:          string
+			reranking?:                   bool
+			reranking_model?:             string
+			rewrite_model?:               string
+			rewrite_query?:               bool
+			score_threshold?:             number
+			source?:                      string
+			status?:                      string
+			system_prompt_aisearch?:      string
+			system_prompt_rewrite_query?: string
+			token_id?:                    string
 		}), [...close({
 			ai_gateway_id?: string
 
@@ -206,6 +228,15 @@ cloudflare_ai_search_instances: {
 			// Available values: "max", "rrf".
 			fusion_method?: string
 			indexing_options?: close({
+				// Generates a per-file summary, topics, and keywords during indexing for text
+				// files and media transcripts of at least three chunks. The summary and
+				// keywords are stored as the item's context metadata (a context you set is
+				// kept), and the topics are added to chunk context headers where they fit.
+				// Best effort: a file whose summary fails is indexed without one. The model
+				// calls are billed to your account through the instance's AI Gateway. Changing
+				// this triggers a full re-index. Defaults to false.
+				file_summary?: bool
+
 				// Available values: "porter", "trigram".
 				keyword_tokenizer?: string
 				use_ocr?:           bool
@@ -223,14 +254,12 @@ cloudflare_ai_search_instances: {
 				worker_domain?: string
 			})
 
-			// Available values: "r2", "web-crawler".
+			// Available values: "r2", "web-crawler", "d1".
 			type?: string
 			public_endpoint_params?: close({
-				authorized_hosts?: [...string]
-				chat_completions_endpoint?: close({
-					disabled?: bool
-				})
-				custom_domains?: [...string]
+				authorized_hosts?:          [...string]
+				chat_completions_endpoint?: close({disabled?: bool})
+				custom_domains?:            [...string]
 				mcp?: close({
 					description?: string
 					disabled?:    bool
@@ -243,10 +272,8 @@ cloudflare_ai_search_instances: {
 					technique?: string
 					requests?:  number
 				})
-				enabled?: bool
-				search_endpoint?: close({
-					disabled?: bool
-				})
+				enabled?:         bool
+				search_endpoint?: close({disabled?: bool})
 			})
 			chunk?: bool
 			retrieval_options?: close({
@@ -271,7 +298,27 @@ cloudflare_ai_search_instances: {
 			})
 			chunk_overlap?: number
 			source_params?: close({
-				exclude_items?: [...string]
+				// D1 source configuration of a d1 instance.
+				d1?: close({
+					// Read-only SELECT query run against the D1 database. It must return an `id`
+					// column that uniquely identifies each row. Columns named `title` and
+					// `content` set the document title and body, and up to 5 `meta_*` columns
+					// become filterable custom metadata; any other column is indexed as a labelled
+					// field. Every sync reads the full result, up to 100,000 rows, with the
+					// instance's token, and those reads count against your D1 usage. Leading and
+					// trailing whitespace is trimmed before the query is stored.
+					query?: string
+
+					// How each row is rendered into the indexed document: labelled renders the
+					// title, the labelled fields, then the content; content_only renders the title
+					// and content (labelled fields only when there is no content); key_value
+					// renders every column as name: value; json renders every column as a JSON
+					// object.
+					template?: string
+				})
+				exclude_items?:   [...string]
+				prefix?:          string
+				r2_jurisdiction?: string
 				web_crawler?: close({
 					discover_options?: close({
 						depth?: number
@@ -291,6 +338,8 @@ cloudflare_ai_search_instances: {
 					// Available values: "sitemap", "discover".
 					parse_type?: string
 					parse_options?: close({
+						// Available values: "load", "domcontentloaded", "networkidle0", "networkidle2".
+						browser_rendering_wait_until?: string
 						content_selector?: matchN(1, [close({
 							path?:     string
 							selector?: string
@@ -299,43 +348,38 @@ cloudflare_ai_search_instances: {
 							selector?: string
 						})]])
 						include_headers?: [string]: string
-						include_images?: bool
-						specific_sitemaps?: [...string]
+						include_images?:        bool
+						specific_sitemaps?:     [...string]
 						use_browser_rendering?: bool
 					})
 				})
 				include_items?: [...string]
-				prefix?:          string
-				r2_jurisdiction?: string
 			})
-			chunk_size?:                        number
-			created_at?:                        string
-			created_by?:                        string
-			embedding_model?:                   string
-			enable?:                            bool
-			engine_version?:                    number
-			hybrid_search_enabled?:             bool
-			id?:                                string
-			last_activity?:                     string
-			max_num_results?:                   number
-			modified_at?:                       string
-			modified_by?:                       string
-			namespace?:                         string
-			paused?:                            bool
-			public_endpoint_id?:                string
-			reranking?:                         bool
-			reranking_model?:                   string
-			rewrite_model?:                     string
-			rewrite_query?:                     bool
-			score_threshold?:                   number
-			source?:                            string
-			status?:                            string
-			summarization?:                     bool
-			summarization_model?:               string
-			system_prompt_aisearch?:            string
-			system_prompt_index_summarization?: string
-			system_prompt_rewrite_query?:       string
-			token_id?:                          string
+			chunk_size?:                  number
+			created_at?:                  string
+			created_by?:                  string
+			embedding_model?:             string
+			enable?:                      bool
+			engine_version?:              number
+			hybrid_search_enabled?:       bool
+			id?:                          string
+			last_activity?:               string
+			max_num_results?:             number
+			modified_at?:                 string
+			modified_by?:                 string
+			namespace?:                   string
+			paused?:                      bool
+			public_endpoint_id?:          string
+			reranking?:                   bool
+			reranking_model?:             string
+			rewrite_model?:               string
+			rewrite_query?:               bool
+			score_threshold?:             number
+			source?:                      string
+			status?:                      string
+			system_prompt_aisearch?:      string
+			system_prompt_rewrite_query?: string
+			token_id?:                    string
 		})]])
 
 		// Filter instances whose id contains this string (case-insensitive).

@@ -109,7 +109,7 @@ cloudflare_zone_setting: {
 		//
 		// For `id: origin_max_http_version`: Value of the Origin Max HTTP Version Setting.
 		//
-		// For `id: proxy_read_timeout`: Value of the zone setting.
+		// For `id: proxy_read_timeout`: Value of the zone setting, in seconds.
 		// Notes: Value must be between 1 and 6000
 		//
 		// For `id: transformations_allowed_origins`: Comma-separated list of allowed origins.
@@ -129,7 +129,7 @@ cloudflare_zone_setting: {
 		// zone (for example, "c2pa,mcp-server-client"), surfaced to the injected
 		// bridge as the data-packs attribute. An empty value clears the override
 		// so the bridge uses its built-in default pack set.
-		value?: string
+		value?: _
 
 		// Identifier
 		zone_id?: string

@@ -13,6 +13,12 @@ cloudflare_ruleset: {
 		// The unique ID of the ruleset.
 		id?: string
 
+		// Whether to store the ruleset's rules in `rules`. Defaults to `true`. Set to
+		// `false` when you only need the ruleset's other attributes, such as its ID. A
+		// managed ruleset can have thousands of rules, which makes the state large and
+		// plans slow.
+		include_rules?: bool
+
 		// The kind of the ruleset.
 		// Available values: "managed", "custom", "root", "zone".
 		kind?: string

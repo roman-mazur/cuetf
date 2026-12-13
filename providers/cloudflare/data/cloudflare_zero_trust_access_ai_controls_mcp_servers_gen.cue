@@ -26,8 +26,8 @@ cloudflare_zero_trust_access_ai_controls_mcp_servers: {
 				})
 				client_secret_version?: number
 				registration_info?: close({
-					client_id?: string
-					redirect_uris?: [...string]
+					client_id?:                  string
+					redirect_uris?:              [...string]
 					scope?:                      string
 					token_endpoint_auth_method?: string
 				})
@@ -78,10 +78,8 @@ cloudflare_zero_trust_access_ai_controls_mcp_servers: {
 			modified_by?:                      string
 
 			// Display name for the MCP server.
-			name?: string
-			prompts?: [...{
-				[string]: string
-			}]
+			name?:    string
+			prompts?: [...{[string]: string}]
 
 			// Timestamp of the most recent successful admin OAuth registration.
 			registered_at?: string
@@ -92,9 +90,7 @@ cloudflare_zero_trust_access_ai_controls_mcp_servers: {
 			// Current sync state of the server
 			// Available values: "waiting", "ready", "stale", "error".
 			status?: string
-			tools?: [...{
-				[string]: string
-			}]
+			tools?:  [...{[string]: string}]
 
 			// Server-wide prompt capability overrides.
 			updated_prompts?: matchN(1, [close({
@@ -170,8 +166,8 @@ cloudflare_zero_trust_access_ai_controls_mcp_servers: {
 				})
 				client_secret_version?: number
 				registration_info?: close({
-					client_id?: string
-					redirect_uris?: [...string]
+					client_id?:                  string
+					redirect_uris?:              [...string]
 					scope?:                      string
 					token_endpoint_auth_method?: string
 				})
@@ -222,10 +218,8 @@ cloudflare_zero_trust_access_ai_controls_mcp_servers: {
 			modified_by?:                      string
 
 			// Display name for the MCP server.
-			name?: string
-			prompts?: [...{
-				[string]: string
-			}]
+			name?:    string
+			prompts?: [...{[string]: string}]
 
 			// Timestamp of the most recent successful admin OAuth registration.
 			registered_at?: string
@@ -236,9 +230,7 @@ cloudflare_zero_trust_access_ai_controls_mcp_servers: {
 			// Current sync state of the server
 			// Available values: "waiting", "ready", "stale", "error".
 			status?: string
-			tools?: [...{
-				[string]: string
-			}]
+			tools?:  [...{[string]: string}]
 
 			// Server-wide prompt capability overrides.
 			updated_prompts?: matchN(1, [close({
