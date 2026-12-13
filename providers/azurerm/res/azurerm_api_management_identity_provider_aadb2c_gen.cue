@@ -29,13 +29,15 @@ azurerm_api_management_identity_provider_aadb2c: {
 		// Profile editing Policy Name.
 		profile_editing_policy?: string
 
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
 		// Signin Policy Name.
 		signin_policy!: string
 
 		// The tenant to use instead of Common when logging into Active Directory,
 		// usually your B2C tenant domain.
-		signin_tenant!:       string
-		resource_group_name!: string
+		signin_tenant!: string
 
 		// Signup Policy Name.
 		signup_policy!: string

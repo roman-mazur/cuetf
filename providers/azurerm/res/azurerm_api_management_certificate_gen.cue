@@ -27,12 +27,14 @@ azurerm_api_management_certificate: {
 		// The password used for this certificate.
 		password?: string
 
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
 		// The Subject of this Certificate.
 		subject?: string
 
 		// The Thumbprint of this Certificate.
-		thumbprint?:          string
-		resource_group_name!: string
+		thumbprint?: string
 	})
 
 	#timeouts: close({

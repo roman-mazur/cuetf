@@ -18,11 +18,25 @@ azurerm_databox_edge_device: {
 			time_zone?:             string
 			type?:                  string
 		})]
-		id?:                  string
-		location?:            string
-		name!:                string
+
+		// The Azure Region in which the resource exists.
+		location?: string
+		id?:       string
+
+		// The name which should be used for this Databox Edge Device.
+		name!: string
+
+		// The name of the resource group in which to create the resource.
 		resource_group_name!: string
-		sku_name?:            string
+
+		// The `sku_name` is comprised of two segments separated by a hyphen (e.g.
+		// `TEA_1Node_UPS_Heater-Standard`). The first segment of the `sku_name`
+		// defines the `name` of the SKU. The second segment defines the `tier` of the
+		// `sku_name`. For more information see the [product
+		// documentation](https://learn.microsoft.com/azure/templates/microsoft.databoxedge/databoxedgedevices).
+		sku_name?: string
+
+		// A mapping of tags assigned to the resource.
 		tags?: [string]: string
 	})
 

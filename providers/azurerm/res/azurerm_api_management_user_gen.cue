@@ -26,12 +26,14 @@ azurerm_api_management_user: {
 		// The password associated with this user.
 		password?: string
 
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
 		// The state of this user.
 		state?: string
 
 		// The Identifier for this User, which must be unique within the API Management Service.
-		user_id!:             string
-		resource_group_name!: string
+		user_id!: string
 	})
 
 	#timeouts: close({

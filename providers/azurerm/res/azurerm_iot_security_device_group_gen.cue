@@ -10,22 +10,40 @@ azurerm_iot_security_device_group: {
 		range_rule?: matchN(1, [#range_rule, [...#range_rule]])
 		timeouts?:   #timeouts
 		id?:         string
-		iothub_id!:  string
-		name!:       string
+
+		// The ID of the IoT Hub which to link the Security Device Group to.
+		iothub_id!: string
+
+		// The name of the Device Security Group.
+		name!: string
 	})
 
 	#allow_rule: close({
+		// Which IP is not allowed to be connected to in current device group for inbound connection.
 		connection_from_ips_not_allowed?: [...string]
-		connection_to_ips_not_allowed?:   [...string]
-		local_users_not_allowed?:         [...string]
-		processes_not_allowed?:           [...string]
+
+		// Which IP is not allowed to be connected to in current device group for outbound connection.
+		connection_to_ips_not_allowed?: [...string]
+
+		// Which local user is not allowed to login in current device group.
+		local_users_not_allowed?: [...string]
+
+		// Which process is not allowed to be executed in current device group.
+		processes_not_allowed?: [...string]
 	})
 
 	#range_rule: close({
+		// The time range. Represented in ISO 8601 duration format.
 		duration!: string
-		max!:      number
-		min!:      number
-		type!:     string
+
+		// The maximum threshold in the given time window.
+		max!: number
+
+		// The minimum threshold in the given time window.
+		min!: number
+
+		// The type of supported rule type.
+		type!: string
 	})
 
 	#timeouts: close({

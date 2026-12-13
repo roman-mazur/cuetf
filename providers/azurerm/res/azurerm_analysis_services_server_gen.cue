@@ -14,12 +14,14 @@ azurerm_analysis_services_server: {
 		backup_blob_container_uri?: string
 		id?:                        string
 
-		// The name of the Analysis Services Server. Only lowercase Alphanumeric
-		// characters allowed, starting with a letter.
-		name!:     string
+		// The Azure Region in which to provision the resource.
 		location!: string
 
-		// Whether the Power BI service is allowed to access or not.
+		// The name of the Analysis Services Server. Only lowercase Alphanumeric
+		// characters allowed, starting with a letter.
+		name!: string
+
+		// Whether the Power BI service is allowed to access.
 		power_bi_service_enabled?: bool
 
 		// Controls how the read-write server is used in the query pool. If this value
@@ -27,12 +29,16 @@ azurerm_analysis_services_server: {
 		// with `ReadOnly` these servers do not participate in query operations.
 		querypool_connection_mode?: string
 
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
 		// The full name of the Analysis Services Server.
 		server_full_name?: string
 
 		// SKU for the Analysis Services Server.
-		sku!:                 string
-		resource_group_name!: string
+		sku!: string
+
+		// A mapping of tags which should be assigned to the resource.
 		tags?: [string]: string
 	})
 

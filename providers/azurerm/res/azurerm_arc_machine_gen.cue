@@ -6,20 +6,35 @@ azurerm_arc_machine: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_arc_machine")
 	close({
-		identity?:            matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
-		timeouts?:            #timeouts
-		id?:                  string
-		kind!:                string
-		location!:            string
-		name!:                string
+		identity?: matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		timeouts?: #timeouts
+		id?:       string
+
+		// The kind of the Arc Machine.
+		kind!: string
+
+		// The Azure Region in which to provision the resource.
+		location!: string
+
+		// The name of the Arc machine.
+		name!: string
+
+		// The name of the resource group in which to create the resource.
 		resource_group_name!: string
+
+		// A mapping of tags which should be assigned to the resource.
 		tags?: [string]: string
 	})
 
 	#identity: close({
+		// The Principal ID associated with this Managed Service Identity.
 		principal_id?: string
-		tenant_id?:    string
-		type!:         string
+
+		// The Tenant ID associated with this Managed Service Identity.
+		tenant_id?: string
+
+		// The type of Managed Service Identity to configure on this resource.
+		type!: string
 	})
 
 	#timeouts: close({

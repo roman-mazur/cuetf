@@ -4,20 +4,22 @@ azurerm_container_registry_cache_rule: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_container_registry_cache_rule")
 	close({
-		timeouts?:              #timeouts
+		timeouts?: #timeouts
+
+		// The ID of the Container Registry where the Cache Rule should apply.
 		container_registry_id!: string
 
-		// The ARM resource ID of the credential store which is associated with the cache rule.
+		// The ARM resource ID of the Credential Store which is associated with the Cache Rule.
 		credential_set_id?: string
+		id?:                string
 
-		// The name of the cache rule.
+		// The name of the Container Registry Cache Rule. Only Alphanumeric characters allowed.
 		name!: string
-		id?:   string
 
-		// The full source repository path such as 'docker.io/library/ubuntu'.
+		// The name of the source repository path.
 		source_repo!: string
 
-		// The target repository namespace such as 'ubuntu'.
+		// The name of the new repository path to store artifacts.
 		target_repo!: string
 	})
 

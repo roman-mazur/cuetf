@@ -10,15 +10,27 @@ azurerm_vpn_server_configuration: {
 			issuer?:   string
 			tenant?:   string
 		})]
+
+		// The Azure Region in which the resource exists.
+		location?: string
 		client_revoked_certificate?: [...close({
 			name?:       string
 			thumbprint?: string
 		})]
+
+		// The Name of the VPN Server Configuration.
+		name!: string
 		client_root_certificate?: [...close({
 			name?:             string
 			public_cert_data?: string
 		})]
-		id?: string
+
+		// The name of the resource group in which the resource is located.
+		resource_group_name!: string
+		id?:                  string
+
+		// A mapping of tags assigned to the resource.
+		tags?: [string]: string
 		ipsec_policy?: [...close({
 			dh_group?:               string
 			ike_encryption?:         string
@@ -29,8 +41,12 @@ azurerm_vpn_server_configuration: {
 			sa_data_size_kilobytes?: number
 			sa_lifetime_seconds?:    number
 		})]
-		location?: string
-		name!:     string
+
+		// The list of Authentication Types applicable for the VPN Server Configuration.
+		vpn_authentication_types?: [...string]
+
+		// The list of VPN Protocols to use for the VPN Server Configuration.
+		vpn_protocols?: [...string]
 		radius?: [...close({
 			client_root_certificate?: [...close({
 				name?:       string
@@ -46,10 +62,6 @@ azurerm_vpn_server_configuration: {
 				public_cert_data?: string
 			})]
 		})]
-		resource_group_name!: string
-		tags?: [string]: string
-		vpn_authentication_types?: [...string]
-		vpn_protocols?:            [...string]
 	})
 
 	#timeouts: close({read?: string})

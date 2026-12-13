@@ -6,8 +6,10 @@ azurerm_oracle_adbs_character_sets: {
 	close({
 		timeouts?:       #timeouts
 		character_sets?: [...close({character_set?: string})]
-		id?:             string
-		location!:       string
+
+		// The Azure Region in which to provision the resource.
+		location!: string
+		id?:       string
 	})
 
 	#timeouts: close({read?: string})

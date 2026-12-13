@@ -29,10 +29,12 @@ azurerm_api_management_api_operation: {
 		// A unique identifier for this API Operation.
 		operation_id!: string
 
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
 		// The relative URL Template identifying the target resource for this operation,
 		// which may include parameters.
-		url_template!:        string
-		resource_group_name!: string
+		url_template!: string
 	})
 
 	#request: close({

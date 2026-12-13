@@ -10,6 +10,10 @@ azurerm_api_management_api_policy: {
 		// The ID of the API Management API within the API Management Service.
 		api_name!: string
 
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+		id?:                  string
+
 		// The XML Content for this Policy as a string. An XML file can be used here
 		// with Terraform's [file
 		// function](https://developer.hashicorp.com/terraform/language/functions/file)
@@ -17,11 +21,9 @@ azurerm_api_management_api_policy: {
 		// variables into your XML file, use Terraform's [templatefile
 		// function](https://developer.hashicorp.com/terraform/language/functions/templatefile).
 		xml_content?: string
-		id?:          string
 
 		// A link to a Policy XML Document, which must be publicly available.
-		xml_link?:            string
-		resource_group_name!: string
+		xml_link?: string
 	})
 
 	#timeouts: close({

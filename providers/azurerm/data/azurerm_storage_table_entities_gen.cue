@@ -5,14 +5,20 @@ azurerm_storage_table_entities: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/azurerm_storage_table_entities")
 	close({
 		timeouts?: #timeouts
-		filter!:   string
-		id?:       string
+
+		// The filter used to retrieve the entities.
+		filter!: string
+		id?:     string
+
+		// A list of properties to select from the returned Storage Table Entities.
+		select?: [...string]
 		items?: [...close({
 			partition_key?: string
 			properties?: [string]: string
 			row_key?: string
 		})]
-		select?:           [...string]
+
+		// The Storage Table ID where the entities exist.
 		storage_table_id!: string
 	})
 

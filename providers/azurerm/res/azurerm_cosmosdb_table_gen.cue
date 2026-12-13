@@ -6,16 +6,29 @@ azurerm_cosmosdb_table: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_cosmosdb_table")
 	close({
-		autoscale_settings?:  matchN(1, [#autoscale_settings, list.MaxItems(1) & [...#autoscale_settings]])
-		timeouts?:            #timeouts
-		account_name!:        string
-		id?:                  string
-		name!:                string
+		autoscale_settings?: matchN(1, [#autoscale_settings, list.MaxItems(1) & [...#autoscale_settings]])
+		timeouts?:           #timeouts
+
+		// The name of the Cosmos DB Table to create the table within.
+		account_name!: string
+		id?:           string
+
+		// The name of the Cosmos DB Table.
+		name!: string
+
+		// The name of the resource group in which to create the resource.
 		resource_group_name!: string
-		throughput?:          number
+
+		// The throughput of Table (RU/s). The minimum value is `400`. This must be set
+		// upon database creation otherwise it cannot be updated without a manual
+		// terraform destroy-apply.
+		throughput?: number
 	})
 
-	#autoscale_settings: close({max_throughput?: number})
+	#autoscale_settings: close({
+		// The maximum throughput (RU/s).
+		max_throughput?: number
+	})
 
 	#timeouts: close({
 		create?: string

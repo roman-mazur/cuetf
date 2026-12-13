@@ -10,16 +10,36 @@ azurerm_point_to_site_vpn_gateway: {
 			#connection_configuration,
 			list.MinItems(1) & [...#connection_configuration],
 		])
-		timeouts?:                            #timeouts
-		dns_servers?:                         [...string]
-		id?:                                  string
-		location!:                            string
-		name!:                                string
-		resource_group_name!:                 string
+		timeouts?: #timeouts
+
+		// A list of IP Addresses of DNS Servers for the Point-to-Site VPN Gateway.
+		dns_servers?: [...string]
+		id?:          string
+
+		// The Azure Region in which to provision the resource.
+		location!: string
+
+		// The name of the Point-to-Site VPN Gateway.
+		name!: string
+
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
+		// Whether the Routing Preference for the Public IP Interface of the VPN Gateway is enabled.
 		routing_preference_internet_enabled?: bool
-		scale_unit!:                          number
+
+		// The [Scale
+		// Unit](https://learn.microsoft.com/azure/virtual-wan/virtual-wan-faq#what-is-a-virtual-wan-gateway-scale-unit)
+		// for this Point-to-Site VPN Gateway.
+		scale_unit!: number
+
+		// A mapping of tags which should be assigned to the resource.
 		tags?: [string]: string
-		virtual_hub_id!:              string
+
+		// The ID of the Virtual Hub where this Point-to-Site VPN Gateway should exist.
+		virtual_hub_id!: string
+
+		// The ID of the VPN Server Configuration which this Point-to-Site VPN Gateway should use.
 		vpn_server_configuration_id!: string
 	})
 
@@ -34,8 +54,12 @@ azurerm_point_to_site_vpn_gateway: {
 				..._#defs."/$defs/connection_configuration/$defs/vpn_client_address_pool"
 			],
 		])
+
+		// Whether Internet Security should be enabled to secure internet traffic.
 		internet_security_enabled?: bool
-		name!:                      string
+
+		// The name which should be used for this Connection Configuration.
+		name!: string
 	})
 
 	#timeouts: close({
@@ -50,15 +74,30 @@ azurerm_point_to_site_vpn_gateway: {
 			_#defs."/$defs/connection_configuration/$defs/route/$defs/propagated_route_table",
 			list.MaxItems(1) & [..._#defs."/$defs/connection_configuration/$defs/route/$defs/propagated_route_table"],
 		])
+
+		// The Virtual Hub Route Table resource ID associated with this Routing Configuration.
 		associated_route_table_id!: string
-		inbound_route_map_id?:      string
-		outbound_route_map_id?:     string
+
+		// The resource ID of the Route Map associated with this Routing Configuration
+		// for inbound learned routes.
+		inbound_route_map_id?: string
+
+		// The resource ID of the Route Map associated with this Routing Configuration
+		// for outbound advertised routes.
+		outbound_route_map_id?: string
 	})
 
 	_#defs: "/$defs/connection_configuration/$defs/route/$defs/propagated_route_table": close({
-		ids!:    [...string]
+		// The list of Virtual Hub Route Table resource ID which the routes will be propagated to.
+		ids!: [...string]
+
+		// The list of labels to logically group Virtual Hub Route Tables which the
+		// routes will be propagated to.
 		labels?: [...string]
 	})
 
-	_#defs: "/$defs/connection_configuration/$defs/vpn_client_address_pool": close({address_prefixes!: [...string]})
+	_#defs: "/$defs/connection_configuration/$defs/vpn_client_address_pool": close({
+		// A list of CIDR Ranges which should be used as Address Prefixes.
+		address_prefixes!: [...string]
+	})
 }

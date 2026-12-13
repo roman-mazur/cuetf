@@ -11,8 +11,10 @@ azurerm_api_management_product_group: {
 		group_name!: string
 
 		// The ID of the API Management Product within the API Management Service.
-		product_id!:          string
-		id?:                  string
+		product_id!: string
+		id?:         string
+
+		// The name of the resource group in which to create the resource.
 		resource_group_name!: string
 	})
 

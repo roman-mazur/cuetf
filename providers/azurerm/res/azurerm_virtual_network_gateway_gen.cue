@@ -15,27 +15,78 @@ azurerm_virtual_network_gateway: {
 			#vpn_client_configuration,
 			list.MaxItems(1) & [...#vpn_client_configuration],
 		])
-		active_active?:                         bool
-		bgp_enabled?:                           bool
+
+		// If `true`, an active-active Virtual Network Gateway will be created. An
+		// active-active gateway requires a `HighPerformance` or an `UltraPerformance`
+		// SKU. If `false`, an active-standby gateway will be created.
+		active_active?: bool
+
+		// If `true`, BGP (Border Gateway Protocol) will be enabled for this Virtual Network Gateway.
+		bgp_enabled?: bool
+
+		// Whether BGP Route Translation for NAT is enabled.
 		bgp_route_translation_for_nat_enabled?: bool
-		default_local_network_gateway_id?:      string
-		dns_forwarding_enabled?:                bool
-		edge_zone?:                             string
-		generation?:                            string
-		id?:                                    string
-		ip_sec_replay_protection_enabled?:      bool
-		location!:                              string
-		maximum_scale_unit?:                    number
-		minimum_scale_unit?:                    number
-		name!:                                  string
-		private_ip_address_enabled?:            bool
-		remote_vnet_traffic_enabled?:           bool
-		resource_group_name!:                   string
-		sku!:                                   string
+
+		// The ID of the Local Network Gateway through which outbound Internet traffic
+		// from the Virtual Network in which the gateway is created will be routed
+		// (*forced tunnelling*). Refer to the [Azure documentation on forced
+		// tunnelling](https://learn.microsoft.com/azure/vpn-gateway/vpn-gateway-forced-tunneling-rm).
+		// If not specified, forced tunnelling is disabled.
+		default_local_network_gateway_id?: string
+
+		// Whether DNS forwarding is enabled.
+		dns_forwarding_enabled?: bool
+
+		// The Edge Zone within the Azure Region to deploy to.
+		edge_zone?: string
+
+		// The Generation of the Virtual Network Gateway.
+		generation?: string
+		id?:         string
+
+		// Whether IP Sec Replay Protection is enabled.
+		ip_sec_replay_protection_enabled?: bool
+
+		// The Azure Region in which to provision the resource.
+		location!: string
+
+		// The maximum scale unit for the Virtual Network Gateway.
+		maximum_scale_unit?: number
+
+		// The minimum scale unit for the Virtual Network Gateway.
+		minimum_scale_unit?: number
+
+		// The name of the Virtual Network Gateway.
+		name!: string
+
+		// Whether private IP should be enabled on this gateway for connections.
+		private_ip_address_enabled?: bool
+
+		// Whether remote VNet traffic that is used to configure this gateway to accept
+		// traffic from other Azure Virtual Networks is enabled.
+		remote_vnet_traffic_enabled?: bool
+
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
+		// Configuration of the size and capacity of the Virtual Network Gateway. A
+		// `PolicyBased` gateway only supports the `Basic` SKU. Further, the
+		// `UltraPerformance` and `ErGwScale` SKU is only supported by an
+		// `ExpressRoute` gateway.
+		sku!: string
+
+		// A mapping of tags which should be assigned to the resource.
 		tags?: [string]: string
-		type!:                        string
+
+		// The type of the Virtual Network Gateway.
+		type!: string
+
+		// Whether remote VNet traffic that is used to configure this gateway to accept
+		// traffic from remote Virtual WAN networks is enabled.
 		virtual_wan_traffic_enabled?: bool
-		vpn_type?:                    string
+
+		// The routing type of the Virtual Network Gateway.
+		vpn_type?: string
 	})
 
 	#bgp_settings: close({
@@ -43,17 +94,34 @@ azurerm_virtual_network_gateway: {
 			_#defs."/$defs/bgp_settings/$defs/peering_addresses",
 			list.MaxItems(2) & [..._#defs."/$defs/bgp_settings/$defs/peering_addresses"],
 		])
-		asn?:         number
+
+		// The Autonomous System Number (ASN) to use as part of the BGP.
+		asn?: number
+
+		// The weight added to routes which have been learned through BGP peering.
 		peer_weight?: number
 	})
 
-	#custom_route: close({address_prefixes?: [...string]})
+	#custom_route: close({
+		// A list of address blocks reserved for this Virtual Network in CIDR notation.
+		address_prefixes?: [...string]
+	})
 
 	#ip_configuration: close({
-		name?:                          string
+		// A user-defined name of the IP configuration.
+		name?: string
+
+		// How the private IP address of the gateway's virtual interface is assigned.
 		private_ip_address_allocation?: string
-		public_ip_address_id?:          string
-		subnet_id!:                     string
+
+		// The ID of the public IP address to associate with the Virtual Network Gateway.
+		public_ip_address_id?: string
+
+		// The ID of the gateway subnet of a Virtual Network in which the Virtual
+		// Network Gateway will be created. It is mandatory that the associated subnet
+		// is named `GatewaySubnet`. Therefore, each Virtual Network can contain at
+		// most a single Virtual Network Gateway.
+		subnet_id!: string
 	})
 
 	#policy_group: close({
@@ -61,9 +129,15 @@ azurerm_virtual_network_gateway: {
 			_#defs."/$defs/policy_group/$defs/policy_member",
 			list.MinItems(1) & [..._#defs."/$defs/policy_group/$defs/policy_member"],
 		])
+
+		// Whether this is a Default Virtual Network Gateway Policy Group.
 		is_default?: bool
-		name!:       string
-		priority?:   number
+
+		// The name of the Virtual Network Gateway Policy Group.
+		name!: string
+
+		// The priority for the Virtual Network Gateway Policy Group.
+		priority?: number
 	})
 
 	#timeouts: close({
@@ -94,59 +168,129 @@ azurerm_virtual_network_gateway: {
 			_#defs."/$defs/vpn_client_configuration/$defs/virtual_network_gateway_client_connection",
 			[..._#defs."/$defs/vpn_client_configuration/$defs/virtual_network_gateway_client_connection"],
 		])
-		aad_audience?:          string
-		aad_issuer?:            string
-		aad_tenant?:            string
-		address_space!:         [...string]
+
+		// The client ID of the Azure VPN application. See [Create an Active Directory
+		// (AD) tenant for P2S OpenVPN protocol
+		// connections](https://learn.microsoft.com/azure/vpn-gateway/openvpn-azure-ad-tenant-multi-app)
+		// for values.
+		aad_audience?: string
+
+		// The STS URL for your tenant.
+		aad_issuer?: string
+
+		// AzureAD Tenant URL.
+		aad_tenant?: string
+
+		// The address space out of which IP addresses for VPN clients will be taken.
+		// You can provide more than one address space, e.g. in CIDR notation.
+		address_space!: [...string]
+
+		// The address of the Radius server.
 		radius_server_address?: string
-		radius_server_secret?:  string
-		vpn_auth_types?:        [...string]
-		vpn_client_protocols?:  [...string]
+
+		// The secret used by the Radius server.
+		radius_server_secret?: string
+
+		// List of the VPN authentication types for the Virtual Network Gateway.
+		vpn_auth_types?: [...string]
+
+		// List of the protocols supported by the VPN client. Values `SSTP` and `IkeV2`
+		// are incompatible with the use of `aad_tenant`, `aad_audience` and
+		// `aad_issuer`.
+		vpn_client_protocols?: [...string]
 	})
 
 	_#defs: "/$defs/bgp_settings/$defs/peering_addresses": close({
-		apipa_addresses?:       [...string]
-		default_addresses?:     [...string]
+		// A list of Azure custom APIPA addresses assigned to the BGP peer of the Virtual Network Gateway.
+		apipa_addresses?: [...string]
+
+		// A list of peering address assigned to the BGP peer of the Virtual Network Gateway.
+		default_addresses?: [...string]
+
+		// The name of the IP configuration of this Virtual Network Gateway. In case
+		// there are multiple `ip_configuration` blocks defined, this property is
+		// **required** to specify.
 		ip_configuration_name?: string
-		tunnel_ip_addresses?:   [...string]
+
+		// A list of tunnel IP addresses assigned to the BGP peer of the Virtual Network Gateway.
+		tunnel_ip_addresses?: [...string]
 	})
 
 	_#defs: "/$defs/policy_group/$defs/policy_member": close({
-		name!:  string
-		type!:  string
+		// The name of the Virtual Network Gateway Policy Group Member.
+		name!: string
+
+		// The VPN Policy Member attribute type.
+		type!: string
+
+		// The value of attribute that is used for this Virtual Network Gateway Policy Group Member.
 		value!: string
 	})
 
 	_#defs: "/$defs/vpn_client_configuration/$defs/ipsec_policy": close({
-		dh_group!:                  string
-		ike_encryption!:            string
-		ike_integrity!:             string
-		ipsec_encryption!:          string
-		ipsec_integrity!:           string
-		pfs_group!:                 string
+		// The DH Group, used in IKE Phase 1.
+		dh_group!: string
+
+		// The IKE encryption algorithm, used for IKE Phase 2.
+		ike_encryption!: string
+
+		// The IKE encryption integrity algorithm, used for IKE Phase 2.
+		ike_integrity!: string
+
+		// The IPSec encryption algorithm, used for IKE phase 1.
+		ipsec_encryption!: string
+
+		// The IPSec integrity algorithm, used for IKE phase 1.
+		ipsec_integrity!: string
+
+		// The Pfs Group, used in IKE Phase 2.
+		pfs_group!: string
+
+		// The IPSec Security Association payload size in KB for a Site-to-Site VPN tunnel.
 		sa_data_size_in_kilobytes!: number
-		sa_lifetime_in_seconds!:    number
+
+		// The IPSec Security Association lifetime in seconds for a Site-to-Site VPN tunnel.
+		sa_lifetime_in_seconds!: number
 	})
 
 	_#defs: "/$defs/vpn_client_configuration/$defs/radius_server": close({
+		// The address of the Radius Server.
 		address!: string
-		score!:   number
-		secret!:  string
+
+		// The score of the Radius Server determines the priority of the server.
+		score!: number
+
+		// The secret that is used to communicate with the Radius Server.
+		secret!: string
 	})
 
 	_#defs: "/$defs/vpn_client_configuration/$defs/revoked_certificate": close({
-		name!:       string
+		// The name of the certificate resource.
+		name!: string
+
+		// The public data of the certificate.
 		thumbprint!: string
 	})
 
 	_#defs: "/$defs/vpn_client_configuration/$defs/root_certificate": close({
-		name!:             string
+		// A user-defined name of the root certificate.
+		name!: string
+
+		// The public certificate of the root certificate authority. The certificate
+		// must be provided in Base-64 encoded X.509 format (PEM). In particular, this
+		// argument *must not* include the `-----BEGIN CERTIFICATE-----` or `-----END
+		// CERTIFICATE-----` markers, nor any newlines.
 		public_cert_data!: string
 	})
 
 	_#defs: "/$defs/vpn_client_configuration/$defs/virtual_network_gateway_client_connection": close({
-		address_prefixes!:   [...string]
-		name!:               string
+		// A list of address prefixes for P2S VPN Client.
+		address_prefixes!: [...string]
+
+		// The name of the Virtual Network Gateway Client Connection.
+		name!: string
+
+		// A list of names of Virtual Network Gateway Policy Groups.
 		policy_group_names!: [...string]
 	})
 }

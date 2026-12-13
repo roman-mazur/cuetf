@@ -11,9 +11,20 @@ azurerm_site_recovery_replication_recovery_plan: {
 			recovery_edge_zone?: string
 			recovery_zone?:      string
 		})]
-		failover_deployment_model?: string
-		id?:                        string
+
+		// The name of the Replication Plan.
 		name!:                      string
+		failover_deployment_model?: string
+
+		// The ID of the vault that should be updated.
+		recovery_vault_id!: string
+		id?:                string
+
+		// The ID of source fabric to be recovered from.
+		source_recovery_fabric_id?: string
+
+		// The ID of target fabric to recover.
+		target_recovery_fabric_id?: string
 		recovery_group?: [...close({
 			post_action?: [...[...close({
 				fabric_location?:           string
@@ -38,9 +49,6 @@ azurerm_site_recovery_replication_recovery_plan: {
 			replicated_protected_items?: [...string]
 			type?:                       string
 		})]
-		recovery_vault_id!:         string
-		source_recovery_fabric_id?: string
-		target_recovery_fabric_id?: string
 	})
 
 	#timeouts: close({read?: string})

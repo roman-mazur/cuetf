@@ -13,11 +13,11 @@ azurerm_api_management_api: {
 		// The display name of the API.
 		display_name?: string
 
-		// Is this the current API Revision?
+		// Whether this is the current API Revision.
 		is_current?: bool
 		id?:         string
 
-		// Is this API Revision online/accessible via the Gateway?
+		// Whether this API Revision is online/accessible via the Gateway.
 		is_online?: bool
 
 		// The name of the API Management API.
@@ -29,28 +29,30 @@ azurerm_api_management_api: {
 		// A list of protocols the operations in this API can be invoked.
 		protocols?: [...string]
 
+		// The name of the resource group in which the resource is located.
+		resource_group_name!: string
+
 		// The Revision of the API Management API.
 		revision!: string
 
 		// Absolute URL of the backend service implementing this API.
-		service_url?:         string
-		resource_group_name!: string
+		service_url?: string
 
-		// Should this API expose a SOAP frontend, rather than an HTTP frontend?
+		// Whether this API exposes a SOAP frontend, rather than an HTTP frontend.
 		soap_pass_through?: bool
 
-		// Should this API require a subscription key?
+		// Whether this API requires a subscription key.
 		subscription_required?: bool
 
 		// The Version number of this API, if this API is versioned.
 		version?: string
-
-		// The ID of the Version Set which this API is associated with.
-		version_set_id?: string
 		subscription_key_parameter_names?: [...close({
 			header?: string
 			query?:  string
 		})]
+
+		// The ID of the Version Set which this API is associated with.
+		version_set_id?: string
 	})
 
 	#timeouts: close({read?: string})

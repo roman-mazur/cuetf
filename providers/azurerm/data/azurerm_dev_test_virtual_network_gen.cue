@@ -10,10 +10,19 @@ azurerm_dev_test_virtual_network: {
 			lab_subnet_name?: string
 			resource_id?:     string
 		})]
-		id?:                  string
-		lab_name!:            string
-		name!:                string
+
+		// The name of the Dev Test Lab.
+		lab_name!: string
+		id?:       string
+
+		// The name of the Virtual Network.
+		name!: string
+
+		// The name of the resource group in which the resource is located.
 		resource_group_name!: string
+
+		// The unique immutable identifier of the Virtual Network.
+		unique_identifier?: string
 		subnet_overrides?: [...close({
 			lab_subnet_name?:                  string
 			resource_id?:                      string
@@ -21,7 +30,6 @@ azurerm_dev_test_virtual_network: {
 			use_public_ip_address_permission?: string
 			virtual_network_pool_name?:        string
 		})]
-		unique_identifier?: string
 	})
 
 	#timeouts: close({read?: string})

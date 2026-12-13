@@ -6,26 +6,57 @@ azurerm_stream_analytics_output_eventhub: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_stream_analytics_output_eventhub")
 	close({
-		serialization!:        matchN(1, [#serialization, list.MaxItems(1) & list.MinItems(1) & [...#serialization]])
-		timeouts?:             #timeouts
-		authentication_mode?:  string
-		eventhub_name!:        string
-		id?:                   string
-		name!:                 string
-		partition_key?:        string
-		property_columns?:     [...string]
-		resource_group_name!:  string
+		serialization!: matchN(1, [#serialization, list.MaxItems(1) & list.MinItems(1) & [...#serialization]])
+		timeouts?:      #timeouts
+
+		// The authentication mode for the Stream Output.
+		authentication_mode?: string
+
+		// The name of the Event Hub.
+		eventhub_name!: string
+		id?:            string
+
+		// The name of the Stream Output.
+		name!: string
+
+		// The column that is used for the Event Hub partition key.
+		partition_key?: string
+
+		// A list of property columns to add to the Event Hub output.
+		property_columns?: [...string]
+
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
+		// The namespace that is associated with the desired Event Hub, Service Bus
+		// Queue, Service Bus Topic, etc.
 		servicebus_namespace!: string
-		shared_access_policy_key?:  string
+
+		// The shared access policy key for the specified shared access policy.
+		shared_access_policy_key?: string
+
+		// The shared access policy name for the Event Hub, Service Bus Queue, Service
+		// Bus Topic, etc. Required when `authentication_mode` is set to
+		// `ConnectionString`.
 		shared_access_policy_name?: string
+
+		// The name of the Stream Analytics Job.
 		stream_analytics_job_name!: string
 	})
 
 	#serialization: close({
-		encoding?:        string
+		// The encoding of the incoming data in the case of input and the encoding of
+		// outgoing data in the case of output. It currently can only be set to `UTF8`.
+		encoding?: string
+
+		// The delimiter that will be used to separate comma-separated value (CSV) records.
 		field_delimiter?: string
-		format?:          string
-		type!:            string
+
+		// The format of the JSON the output will be written in.
+		format?: string
+
+		// The serialization format used for outgoing data streams.
+		type!: string
 	})
 
 	#timeouts: close({

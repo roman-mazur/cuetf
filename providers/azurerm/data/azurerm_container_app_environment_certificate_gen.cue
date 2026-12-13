@@ -6,7 +6,7 @@ azurerm_container_app_environment_certificate: {
 	close({
 		timeouts?: #timeouts
 
-		// The Container App Managed Environment ID to configure this Certificate on.
+		// The ID of the Container App Environment to configure this Certificate on.
 		container_app_environment_id!: string
 
 		// The expiration date for the Certificate.
@@ -25,9 +25,11 @@ azurerm_container_app_environment_certificate: {
 		// The Subject Name for the Certificate.
 		subject_name?: string
 
+		// A mapping of tags assigned to the resource.
+		tags?: [string]: string
+
 		// The Thumbprint of the Certificate.
 		thumbprint?: string
-		tags?: [string]: string
 	})
 
 	#timeouts: close({read?: string})

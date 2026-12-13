@@ -10,25 +10,37 @@ azurerm_container_registry_credential_set: {
 			#authentication_credentials,
 			list.MaxItems(1) & list.MinItems(1) & [...#authentication_credentials],
 		])
-		identity!:              matchN(1, [#identity, list.MaxItems(1) & list.MinItems(1) & [...#identity]])
-		timeouts?:              #timeouts
-		container_registry_id!: string
+		identity!: matchN(1, [#identity, list.MaxItems(1) & list.MinItems(1) & [...#identity]])
+		timeouts?: #timeouts
 
-		// The name of the credential set.
-		name!:         string
-		id?:           string
+		// The ID of the Container Registry.
+		container_registry_id!: string
+		id?:                    string
+
+		// The login server for the Credential Set.
 		login_server!: string
+
+		// The name which should be used for this Container Registry Credential Set.
+		name!: string
 	})
 
 	#authentication_credentials: close({
+		// The URI of the secret containing the password in a Key Vault.
 		password_secret_id!: string
+
+		// The URI of the secret containing the username in a Key Vault.
 		username_secret_id!: string
 	})
 
 	#identity: close({
+		// The Principal ID associated with this Managed Service Identity.
 		principal_id?: string
-		tenant_id?:    string
-		type!:         string
+
+		// The Tenant ID associated with this Managed Service Identity.
+		tenant_id?: string
+
+		// The type of Managed Service Identity to configure on this resource.
+		type!: string
 	})
 
 	#timeouts: close({

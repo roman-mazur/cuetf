@@ -13,18 +13,33 @@ azurerm_network_manager: {
 			subscriptions?:     [...string]
 			tenant_id?:         string
 		})]
-		description?:         string
-		id?:                  string
-		location!:            string
-		name!:                string
+
+		// A description of the Network Manager.
+		description?: string
+
+		// The Azure Region in which to provision the resource.
+		location!: string
+		id?:       string
+
+		// The name which should be used for this Network Manager.
+		name!: string
+
+		// The name of the resource group in which to create the resource.
 		resource_group_name!: string
-		scope_accesses?:      [...string]
+
+		// A list of configuration deployment types.
+		scope_accesses?: [...string]
+
+		// A mapping of tags which should be assigned to the resource.
 		tags?: [string]: string
 	})
 
 	#scope: close({
+		// A list of Management Group IDs.
 		management_group_ids?: [...string]
-		subscription_ids?:     [...string]
+
+		// A list of subscription IDs.
+		subscription_ids?: [...string]
 	})
 
 	#timeouts: close({

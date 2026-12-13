@@ -6,18 +6,36 @@ azurerm_logic_app_action_http: {
 	close({
 		run_after?: matchN(1, [#run_after, [...#run_after]])
 		timeouts?:  #timeouts
-		body?:      string
+
+		// The HTTP Body that should be sent to the `uri` when this HTTP Action is triggered.
+		body?: string
+
+		// A Map of Key-Value Pairs that should be sent to the `uri` when this HTTP Action is triggered.
 		headers?: [string]: string
-		id?:           string
+		id?: string
+
+		// The ID of the Logic App Workflow.
 		logic_app_id!: string
-		method!:       string
-		name!:         string
+
+		// The HTTP Method which should be used for this HTTP Action.
+		method!: string
+
+		// The name of the HTTP Action to be created within the Logic App Workflow.
+		name!: string
+
+		// A Map of Key-Value Pairs that should be sent to the `uri` when this HTTP Action is triggered.
 		queries?: [string]: string
+
+		// The URI which will be called when this HTTP Action is triggered.
 		uri!: string
 	})
 
 	#run_after: close({
-		action_name!:   string
+		// The name of the precedent HTTP Action.
+		action_name!: string
+
+		// The expected result of the precedent HTTP Action, only after which the
+		// current HTTP Action will be triggered.
 		action_result!: string
 	})
 

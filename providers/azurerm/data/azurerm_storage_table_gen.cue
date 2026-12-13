@@ -5,6 +5,8 @@ azurerm_storage_table: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/azurerm_storage_table")
 	close({
 		timeouts?: #timeouts
+
+		// A mapping of ACLs for this Table.
 		acl?: [...close({
 			access_policy?: [...close({
 				expiry?:      string
@@ -13,10 +15,18 @@ azurerm_storage_table: {
 			})]
 			id?: string
 		})]
-		id?:                  string
-		name!:                string
+
+		// The ID of the Storage Table.
+		id?: string
+
+		// The name of the Table.
+		name!: string
+
+		// The Resource Manager ID of this Storage Table.
 		resource_manager_id?: string
-		storage_account_id!:  string
+
+		// The ID of the Storage Account where the Table exists.
+		storage_account_id!: string
 	})
 
 	#timeouts: close({read?: string})

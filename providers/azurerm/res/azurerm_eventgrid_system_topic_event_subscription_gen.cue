@@ -20,19 +20,44 @@ azurerm_eventgrid_system_topic_event_subscription: {
 		subject_filter?:         matchN(1, [#subject_filter, list.MaxItems(1) & [...#subject_filter]])
 		timeouts?:               #timeouts
 		webhook_endpoint?:       matchN(1, [#webhook_endpoint, list.MaxItems(1) & [...#webhook_endpoint]])
+
+		// Whether advanced filters should be evaluated against an array of values
+		// instead of expecting a singular value.
 		advanced_filtering_on_arrays_enabled?: bool
-		event_delivery_schema?:                string
-		eventhub_id?:                          string
-		expiration_time_utc?:                  string
-		hybrid_connection_id?:                 string
-		id?:                                   string
-		included_event_types?:                 [...string]
-		labels?:                               [...string]
-		name!:                                 string
-		resource_group_name!:                  string
-		service_bus_queue_id?:                 string
-		service_bus_topic_id?:                 string
-		system_topic!:                         string
+
+		// The event delivery schema for the event subscription.
+		event_delivery_schema?: string
+
+		// The ID where the Event Hub is located.
+		eventhub_id?: string
+
+		// The expiration time of the event subscription (Datetime Format `RFC 3339`).
+		expiration_time_utc?: string
+
+		// The ID where the Hybrid Connection is located.
+		hybrid_connection_id?: string
+		id?:                   string
+
+		// A list of applicable event types that need to be part of the event subscription.
+		included_event_types?: [...string]
+
+		// A list of labels to assign to the event subscription.
+		labels?: [...string]
+
+		// The name of the Event Subscription.
+		name!: string
+
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
+		// The ID where the Service Bus Queue is located.
+		service_bus_queue_id?: string
+
+		// The ID where the Service Bus Topic is located.
+		service_bus_topic_id?: string
+
+		// The System Topic where the Event Subscription should be created in.
+		system_topic!: string
 	})
 
 	#advanced_filter: close({
@@ -115,49 +140,90 @@ azurerm_eventgrid_system_topic_event_subscription: {
 	})
 
 	#azure_function_endpoint: close({
-		function_id!:                       string
-		max_events_per_batch?:              number
+		// The ID of the Function where the Event Subscription will receive events. This
+		// must be the functions ID in format {function_app.id}/functions/{name}.
+		function_id!: string
+
+		// Maximum number of events per batch.
+		max_events_per_batch?: number
+
+		// Preferred batch size in Kilobytes.
 		preferred_batch_size_in_kilobytes?: number
 	})
 
 	#dead_letter_identity: close({
-		type!:                   string
+		// The type of Managed Service Identity to configure on this resource.
+		type!: string
+
+		// The user identity associated with the resource.
 		user_assigned_identity?: string
 	})
 
 	#delivery_identity: close({
-		type!:                   string
+		// The type of Managed Service Identity to configure on this resource.
+		type!: string
+
+		// The user identity associated with the resource.
 		user_assigned_identity?: string
 	})
 
 	#delivery_property: close({
-		header_name!:  string
-		secret?:       bool
+		// The name of the header to forward to the destination.
+		header_name!: string
+
+		// Whether the value is secret and should be protected. When `true`, this value
+		// won't be returned via Azure API requests.
+		secret?: bool
+
+		// If the `type` is `Dynamic`, then provide the payload field to be used as the
+		// value. Valid source fields differ by subscription type.
 		source_field?: string
-		type!:         string
-		value?:        string
+
+		// The type of header value.
+		type!: string
+
+		// The header value. Must be provided when the `type` is `Static`.
+		value?: string
 	})
 
 	#retry_policy: close({
-		event_time_to_live!:    number
+		// The time to live (in minutes) for events. See [official
+		// documentation](https://learn.microsoft.com/azure/event-grid/manage-event-delivery#set-retry-policy)
+		// for more details.
+		event_time_to_live!: number
+
+		// The maximum number of delivery retry attempts for events.
 		max_delivery_attempts!: number
 	})
 
 	#storage_blob_dead_letter_destination: close({
-		storage_account_id!:          string
+		// The ID of the Storage Account ID where the storage blob is located.
+		storage_account_id!: string
+
+		// The name of the Storage blob container that is the destination of the deadletter events.
 		storage_blob_container_name!: string
 	})
 
 	#storage_queue_endpoint: close({
+		// Storage Queue message time to live in seconds.
 		queue_message_time_to_live_in_seconds?: number
-		queue_name!:                            string
-		storage_account_id!:                    string
+
+		// The name of the Storage Queue where the Event Subscription will receive events.
+		queue_name!: string
+
+		// The ID of the Storage Account ID where the Storage Queue is located.
+		storage_account_id!: string
 	})
 
 	#subject_filter: close({
-		case_sensitive?:      bool
+		// Whether `subject_begins_with` and `subject_ends_with` are case sensitive.
+		case_sensitive?: bool
+
+		// A string to filter events for an event subscription based on a resource path prefix.
 		subject_begins_with?: string
-		subject_ends_with?:   string
+
+		// A string to filter events for an event subscription based on a resource path suffix.
+		subject_ends_with?: string
 	})
 
 	#timeouts: close({
@@ -168,12 +234,25 @@ azurerm_eventgrid_system_topic_event_subscription: {
 	})
 
 	#webhook_endpoint: close({
-		active_directory_app_id_or_uri?:    string
-		active_directory_tenant_id?:        string
-		base_url?:                          string
-		max_events_per_batch?:              number
+		// The Azure Active Directory Application ID or URI to get the access token that
+		// will be included as the bearer token in delivery requests.
+		active_directory_app_id_or_uri?: string
+
+		// The Azure Active Directory Tenant ID to get the access token that will be
+		// included as the bearer token in delivery requests.
+		active_directory_tenant_id?: string
+
+		// The base URL of the webhook where the Event Subscription will receive events.
+		base_url?: string
+
+		// Maximum number of events per batch.
+		max_events_per_batch?: number
+
+		// Preferred batch size in Kilobytes.
 		preferred_batch_size_in_kilobytes?: number
-		url!:                               string
+
+		// The URL of the webhook where the Event Subscription will receive events.
+		url!: string
 	})
 
 	_#defs: "/$defs/advanced_filter/$defs/bool_equals": close({

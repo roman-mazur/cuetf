@@ -11,12 +11,24 @@ azurerm_virtual_machine_scale_set_packet_capture: {
 		storage_location!: matchN(1, [#storage_location, list.MaxItems(1) & list.MinItems(1) & [...#storage_location]])
 		timeouts?:         #timeouts
 		id?:               string
-		maximum_bytes_per_packet?:            number
-		maximum_bytes_per_session?:           number
+
+		// The number of bytes captured per packet. The remaining bytes are truncated.
+		maximum_bytes_per_packet?: number
+
+		// Maximum size of the capture in Bytes.
+		maximum_bytes_per_session?: number
+
+		// The maximum duration of the capture session in seconds.
 		maximum_capture_duration_in_seconds?: number
-		name!:                                string
-		network_watcher_id!:                  string
-		virtual_machine_scale_set_id!:        string
+
+		// The name to use for this Network Packet Capture.
+		name!: string
+
+		// The resource ID of the Network Watcher.
+		network_watcher_id!: string
+
+		// The resource ID of the Virtual Machine Scale Set to capture packets from.
+		virtual_machine_scale_set_id!: string
 	})
 
 	#filter: close({

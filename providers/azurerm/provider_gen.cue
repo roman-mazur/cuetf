@@ -86,8 +86,8 @@ provider: {
 		// property.
 		resource_providers_to_register?: [...string]
 
-		// Should the AzureRM Provider use Azure AD Authentication when accessing the
-		// Storage Data Plane APIs?
+		// Whether the AzureRM Provider should use Azure AD Authentication when
+		// accessing the Storage Data Plane APIs.
 		storage_use_azuread?: bool
 
 		// The Subscription ID which should be used.
@@ -216,15 +216,15 @@ provider: {
 	})
 
 	_#defs: "/$defs/features/$defs/enhanced_validation": close({
-		// Should the AzureRM Provider validate location arguments against the list of
-		// supported Azure Locations? When enabled, invalid locations are caught at
-		// plan time; when disabled, they are caught at apply time.
+		// Whether the AzureRM Provider should validate location arguments against the
+		// list of supported Azure Locations. When enabled, invalid locations are
+		// caught at plan time; when disabled, they are caught at apply time.
 		locations?: bool
 
-		// Should the AzureRM Provider call the Azure Preflight Validation API at plan
-		// time to check the request payload for each Preflight-supported resource is
-		// valid? Note: requires valid credentials and external Azure API access at
-		// plan-time.
+		// Whether the AzureRM Provider should call the Azure Preflight Validation API
+		// at plan time to check the request payload for each Preflight-supported
+		// resource is valid. Note: requires valid credentials and external Azure API
+		// access at plan-time.
 		preflight_enabled?: bool
 
 		// The Azure location to use as a fallback when Preflight Validation is enabled
@@ -233,10 +233,10 @@ provider: {
 		// created.
 		preflight_location_fallback?: string
 
-		// Should the AzureRM Provider validate Resource Provider arguments against the
-		// list of supported Resource Providers? When enabled, invalid Resource
-		// Providers are caught at plan time; when disabled, they are caught at apply
-		// time.
+		// Whether the AzureRM Provider should validate Resource Provider arguments
+		// against the list of supported Resource Providers. When enabled, invalid
+		// Resource Providers are caught at plan time; when disabled, they are caught
+		// at apply time.
 		resource_providers?: bool
 	})
 

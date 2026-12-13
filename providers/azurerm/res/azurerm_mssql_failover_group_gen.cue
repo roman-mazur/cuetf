@@ -11,24 +11,43 @@ azurerm_mssql_failover_group: {
 			#read_write_endpoint_failover_policy,
 			list.MaxItems(1) & list.MinItems(1) & [...#read_write_endpoint_failover_policy],
 		])
-		timeouts?:                                  #timeouts
-		databases?:                                 [...string]
-		id?:                                        string
-		name!:                                      string
+		timeouts?: #timeouts
+
+		// A set of database names to include in the failover group.
+		databases?: [...string]
+		id?:        string
+
+		// The name of the Failover Group.
+		name!: string
+
+		// Whether failover is enabled for the readonly endpoint.
 		readonly_endpoint_failover_policy_enabled?: bool
-		server_id!:                                 string
+
+		// The ID of the primary SQL Server on which to create the failover group.
+		server_id!: string
+
+		// A mapping of tags which should be assigned to the resource.
 		tags?: [string]: string
 	})
 
 	#partner_server: close({
-		id!:       string
+		// The ID of a partner SQL server to include in the failover group.
+		id!: string
+
+		// The Azure Region in which the resource exists.
 		location?: string
-		role?:     string
+
+		// The replication role of the partner server.
+		role?: string
 	})
 
 	#read_write_endpoint_failover_policy: close({
+		// The grace period in minutes, before failover with data loss is attempted for
+		// the read-write endpoint.
 		grace_minutes?: number
-		mode!:          string
+
+		// The failover policy of the read-write endpoint for the failover group.
+		mode!: string
 	})
 
 	#timeouts: close({

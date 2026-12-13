@@ -11,10 +11,16 @@ azurerm_key_vault_certificates: {
 			name?:    string
 			tags?: [string]: string
 		})]
-		id?:              string
+
+		// Whether to include certificates which are not completely provisioned.
 		include_pending?: bool
-		key_vault_id!:    string
-		names?:           [...string]
+		id?:              string
+
+		// The ID of the Key Vault.
+		key_vault_id!: string
+
+		// List containing names of certificates that exist in this Key Vault.
+		names?: [...string]
 	})
 
 	#timeouts: close({read?: string})

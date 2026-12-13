@@ -6,22 +6,47 @@ azurerm_data_factory_dataset_mysql: {
 	close({
 		schema_column?: matchN(1, [#schema_column, [...#schema_column]])
 		timeouts?:      #timeouts
+
+		// A map of additional properties to associate with the Data Factory Dataset MySQL.
 		additional_properties?: [string]: string
-		annotations?:         [...string]
-		data_factory_id!:     string
-		description?:         string
-		folder?:              string
-		id?:                  string
+
+		// List of tags that can be used for describing the Data Factory Dataset MySQL.
+		annotations?: [...string]
+
+		// The Data Factory ID in which to associate the Linked Service with.
+		data_factory_id!: string
+
+		// The description for the Data Factory Dataset MySQL.
+		description?: string
+
+		// The folder that this Dataset is in. If not specified, the Dataset will appear at the root level.
+		folder?: string
+		id?:     string
+
+		// The Data Factory Linked Service name in which to associate the Dataset with.
 		linked_service_name!: string
-		name!:                string
+
+		// The name of the Data Factory Dataset MySQL. See the [Microsoft
+		// documentation](https://learn.microsoft.com/azure/data-factory/naming-rules)
+		// for all restrictions.
+		name!: string
+
+		// A map of parameters to associate with the Data Factory Dataset MySQL.
 		parameters?: [string]: string
+
+		// The table name of the Data Factory Dataset MySQL.
 		table_name?: string
 	})
 
 	#schema_column: close({
+		// The description of the column.
 		description?: string
-		name!:        string
-		type?:        string
+
+		// The name of the column.
+		name!: string
+
+		// Type of the column. These values are case sensitive.
+		type?: string
 	})
 
 	#timeouts: close({

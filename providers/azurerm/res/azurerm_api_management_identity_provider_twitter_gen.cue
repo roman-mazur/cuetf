@@ -11,9 +11,11 @@ azurerm_api_management_identity_provider_twitter: {
 		api_management_name!: string
 
 		// App Consumer API secret key for Twitter.
-		api_secret_key!:      string
-		id?:                  string
+		api_secret_key!: string
+
+		// The name of the resource group in which to create the resource.
 		resource_group_name!: string
+		id?:                  string
 	})
 
 	#timeouts: close({

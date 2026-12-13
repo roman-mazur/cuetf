@@ -14,25 +14,52 @@ azurerm_key_vault: {
 			storage_permissions?:     [...string]
 			tenant_id?:               string
 		})]
-		enabled_for_deployment?:          bool
-		enabled_for_disk_encryption?:     bool
+
+		// Whether Azure Virtual Machines can retrieve certificates stored as secrets from the Key Vault.
+		enabled_for_deployment?: bool
+
+		// Whether Azure Disk Encryption can retrieve secrets from the Key Vault.
+		enabled_for_disk_encryption?: bool
+
+		// Whether Azure Resource Manager can retrieve secrets from the Key Vault.
 		enabled_for_template_deployment?: bool
-		id?:                              string
-		location?:                        string
-		name!:                            string
+
+		// The Azure Region in which the resource exists.
+		location?: string
+		id?:       string
+
+		// The name of the Key Vault.
+		name!: string
+
+		// Whether public network access is enabled on this Key Vault.
+		public_network_access_enabled?: bool
+
+		// Whether purge protection is enabled on this Key Vault.
+		purge_protection_enabled?: bool
 		network_acls?: [...close({
 			bypass?:                     string
 			default_action?:             string
 			ip_rules?:                   [...string]
 			virtual_network_subnet_ids?: [...string]
 		})]
-		public_network_access_enabled?: bool
-		purge_protection_enabled?:      bool
-		rbac_authorization_enabled?:    bool
-		resource_group_name!:           string
-		sku_name?:                      string
+
+		// Whether Role Based Access Control (RBAC) for authorization of data actions is
+		// enabled on this Key Vault.
+		rbac_authorization_enabled?: bool
+
+		// The name of the resource group in which the resource is located.
+		resource_group_name!: string
+
+		// The Name of the SKU used for this Key Vault.
+		sku_name?: string
+
+		// A mapping of tags assigned to the resource.
 		tags?: [string]: string
+
+		// The Azure Active Directory Tenant ID used for authenticating requests to the Key Vault.
 		tenant_id?: string
+
+		// The URI of the vault for performing operations on keys and secrets.
 		vault_uri?: string
 	})
 

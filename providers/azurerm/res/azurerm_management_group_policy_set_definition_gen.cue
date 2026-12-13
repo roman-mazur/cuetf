@@ -11,31 +11,64 @@ azurerm_management_group_policy_set_definition: {
 			#policy_definition_reference,
 			list.MinItems(1) & [...#policy_definition_reference],
 		])
-		timeouts?:            #timeouts
-		description?:         string
-		display_name!:        string
-		id?:                  string
+		timeouts?: #timeouts
+
+		// The description of this Policy Set Definition.
+		description?: string
+
+		// The display name of this Policy Set Definition.
+		display_name!: string
+		id?:           string
+
+		// The ID of the Management Group where this Policy Set Definition should be created.
 		management_group_id!: string
-		metadata?:            string
-		name!:                string
-		parameters?:          string
-		policy_type!:         string
+
+		// The metadata for the Policy Set Definition in JSON format.
+		metadata?: string
+
+		// The name which should be used for this Policy Set Definition.
+		name!: string
+
+		// The parameters for the Policy Set Definition in JSON format. Reducing the
+		// number of parameters forces a new resource to be created.
+		parameters?: string
+
+		// The Policy Set Definition type.
+		policy_type!: string
 	})
 
 	#policy_definition_group: close({
+		// The ID of a resource that contains additional metadata for this Policy Definition Group.
 		additional_metadata_resource_id?: string
-		category?:                        string
-		description?:                     string
-		display_name?:                    string
-		name!:                            string
+
+		// The category of this Policy Definition Group.
+		category?: string
+
+		// The description of this Policy Definition Group.
+		description?: string
+
+		// The display name of this Policy Definition Group.
+		display_name?: string
+
+		// The name which should be used for this Policy Definition Group.
+		name!: string
 	})
 
 	#policy_definition_reference: close({
-		parameter_values?:     string
+		// Parameter values for the references Policy Definition in JSON format.
+		parameter_values?: string
+
+		// The ID of the Policy Definition to include in this Policy Set Definition.
 		policy_definition_id!: string
-		policy_group_names?:   [...string]
-		reference_id?:         string
-		version?:              string
+
+		// A list of Policy Definition Groups names that this Policy Definition Reference belongs to.
+		policy_group_names?: [...string]
+
+		// A unique ID within this Policy Set Definition for this Policy Definition Reference.
+		reference_id?: string
+
+		// The version of the Policy Definition to use.
+		version?: string
 	})
 
 	#timeouts: close({

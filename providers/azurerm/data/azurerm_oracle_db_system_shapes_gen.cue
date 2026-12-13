@@ -31,10 +31,13 @@ azurerm_oracle_db_system_shapes: {
 			shape_family?:                             string
 		})]
 
-		// Filter the versions by zone.
-		zone?:     string
-		id?:       string
+		// The Azure Region in which to provision the resource.
 		location!: string
+		id?:       string
+
+		// The Cloud Exadata Infrastructure Azure zone, used to filter out the available
+		// DB System Shapes in the specific zone.
+		zone?: string
 	})
 
 	#timeouts: close({read?: string})

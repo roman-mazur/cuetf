@@ -5,10 +5,11 @@ azurerm_linux_function_app: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/azurerm_linux_function_app")
 	close({
 		timeouts?: #timeouts
-		app_settings?: [string]: string
 
-		// Paths to exclude when using client certificates, separated by `;`.
-		client_certificate_exclusion_paths?: string
+		// A map of key-value pairs for [App
+		// Settings](https://learn.microsoft.com/azure/azure-functions/functions-app-settings)
+		// and custom values.
+		app_settings?: [string]: string
 		auth_settings?: [...close({
 			active_directory?: [...close({
 				allowed_audiences?:          [...string]
@@ -56,9 +57,8 @@ azurerm_linux_function_app: {
 			unauthenticated_client_action?: string
 		})]
 
-		// The Key Vault Secret ID, including version, that contains the Connection
-		// String used to connect to the Storage Account for this Function App.
-		storage_key_vault_secret_id?: string
+		// The current availability state.
+		availability?: string
 		auth_settings_v2?: [...close({
 			active_directory_v2?: [...close({
 				allowed_applications?:                 [...string]
@@ -146,7 +146,12 @@ azurerm_linux_function_app: {
 			})]
 			unauthenticated_action?: string
 		})]
-		availability?: string
+
+		// Whether built in logging is enabled.
+		builtin_logging_enabled?: bool
+
+		// Whether Client Certificates are enabled.
+		client_certificate_enabled?: bool
 		backup?: [...close({
 			enabled?: bool
 			name?:    string
@@ -160,40 +165,106 @@ azurerm_linux_function_app: {
 			})]
 			storage_account_url?: string
 		})]
-		builtin_logging_enabled?:    bool
-		client_certificate_enabled?: bool
-		client_certificate_mode?:    string
+
+		// Paths to exclude when using client certificates, separated by `;`.
+		client_certificate_exclusion_paths?: string
+
+		// The mode of the Function App's client certificates requirement for incoming requests.
+		client_certificate_mode?: string
+
+		// Whether the settings for linking the Function App to storage are suppressed.
+		content_share_force_disabled?: bool
+
+		// The identifier used by App Service to perform domain ownership verification via DNS TXT record.
+		custom_domain_verification_id?: string
+
+		// The amount of memory in gigabyte-seconds that your application is allowed to consume per day.
+		daily_memory_time_quota?: number
 		connection_string?: [...close({
 			name?:  string
 			type?:  string
 			value?: string
 		})]
-		content_share_force_disabled?:             bool
-		custom_domain_verification_id?:            string
-		daily_memory_time_quota?:                  number
-		default_hostname?:                         string
-		enabled?:                                  bool
+
+		// Whether the Function App is enabled.
+		enabled?: bool
+
+		// Whether the default FTP Basic Authentication publishing credentials are enabled.
 		ftp_publish_basic_authentication_enabled?: bool
-		functions_extension_version?:              string
-		hosting_environment_id?:                   string
-		https_only?:                               bool
-		id?:                                       string
+
+		// The runtime version associated with the Function App.
+		functions_extension_version?: string
+
+		// The ID of the App Service Environment used by Function App.
+		hosting_environment_id?: string
+		default_hostname?:       string
+
+		// Whether the Function App can only be accessed via HTTPS.
+		https_only?: bool
+
+		// The Kind value for this Linux Function App.
+		kind?: string
+
+		// The Azure Region in which the resource exists.
+		location?: string
+
+		// The name which should be used for this Linux Function App.
+		name!: string
+
+		// A list of outbound IP addresses. For example `["52.23.25.3", "52.143.43.12"]`.
+		outbound_ip_address_list?: [...string]
+
+		// A comma separated list of outbound IP addresses as a string. For example
+		// `52.23.25.3,52.143.43.12`.
+		outbound_ip_addresses?: string
+		id?:                    string
+
+		// A list of possible outbound IP addresses, not all of which are necessarily in
+		// use. This is a superset of `outbound_ip_address_list`. For example
+		// `["52.23.25.3", "52.143.43.12"]`.
+		possible_outbound_ip_address_list?: [...string]
 		identity?: [...close({
 			identity_ids?: [...string]
 			principal_id?: string
 			tenant_id?:    string
 			type?:         string
 		})]
-		kind?:                              string
-		location?:                          string
-		name!:                              string
-		outbound_ip_address_list?:          [...string]
-		outbound_ip_addresses?:             string
-		possible_outbound_ip_address_list?: [...string]
-		possible_outbound_ip_addresses?:    string
-		public_network_access_enabled?:     bool
-		resource_group_name!:               string
-		service_plan_id?:                   string
+
+		// A comma separated list of possible outbound IP addresses as a string. For
+		// example `52.23.25.3,52.143.43.12,52.143.43.17`. This is a superset of
+		// `outbound_ip_addresses`.
+		possible_outbound_ip_addresses?: string
+
+		// Whether Public Network Access is enabled for this Linux Function App.
+		public_network_access_enabled?: bool
+
+		// The name of the resource group in which the resource is located.
+		resource_group_name!: string
+
+		// The ID of the App Service Plan within which this Function App has been created.
+		service_plan_id?: string
+
+		// The access key used to access the backend Storage Account for the Function App.
+		storage_account_access_key?: string
+
+		// The backend Storage Account name used by this Function App.
+		storage_account_name?: string
+
+		// The Key Vault Secret ID, including version, that contains the Connection
+		// String to connect to the Storage Account for this Function App.
+		storage_key_vault_secret_id?: string
+
+		// Whether the Function App uses Managed Identity to access the Storage Account.
+		storage_uses_managed_identity?: bool
+
+		// A mapping of tags assigned to the resource.
+		tags?: [string]: string
+
+		// The current usage state.
+		usage?: string
+
+		// Whether backup and restore operations over the linked Virtual Network are enabled.
+		virtual_network_backup_restore_enabled?: bool
 		site_config?: [...close({
 			always_on?:             bool
 			api_definition_url?:    string
@@ -284,22 +355,20 @@ azurerm_linux_function_app: {
 			websockets_enabled?:                bool
 			worker_count?:                      number
 		})]
+
+		// The subnet ID which the Linux Function App is VNet Integrated with.
+		virtual_network_subnet_id?: string
 		site_credential?: [...close({
 			name?:     string
 			password?: string
 		})]
+
+		// Whether the default WebDeploy Basic Authentication publishing credentials are enabled.
+		webdeploy_publish_basic_authentication_enabled?: bool
 		sticky_settings?: [...close({
 			app_setting_names?:       [...string]
 			connection_string_names?: [...string]
 		})]
-		storage_account_access_key?:    string
-		storage_account_name?:          string
-		storage_uses_managed_identity?: bool
-		tags?: [string]: string
-		usage?:                                          string
-		virtual_network_backup_restore_enabled?:         bool
-		virtual_network_subnet_id?:                      string
-		webdeploy_publish_basic_authentication_enabled?: bool
 	})
 
 	#timeouts: close({read?: string})

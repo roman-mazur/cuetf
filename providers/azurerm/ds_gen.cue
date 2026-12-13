@@ -208,6 +208,7 @@ import (
 	_#ds: "\(#azurermPrefix)_logic_app_integration_account": close({data.azurerm_logic_app_integration_account & cuetf.MetaArgs})
 	_#ds: "\(#azurermPrefix)_logic_app_standard": close({data.azurerm_logic_app_standard & cuetf.MetaArgs})
 	_#ds: "\(#azurermPrefix)_logic_app_workflow": close({data.azurerm_logic_app_workflow & cuetf.MetaArgs})
+	_#ds: "\(#azurermPrefix)_machine_learning_registry": close({data.azurerm_machine_learning_registry & cuetf.MetaArgs})
 	_#ds: "\(#azurermPrefix)_machine_learning_workspace": close({data.azurerm_machine_learning_workspace & cuetf.MetaArgs})
 	_#ds: "\(#azurermPrefix)_maintenance_configuration": close({data.azurerm_maintenance_configuration & cuetf.MetaArgs})
 	_#ds: "\(#azurermPrefix)_managed_api": close({data.azurerm_managed_api & cuetf.MetaArgs})

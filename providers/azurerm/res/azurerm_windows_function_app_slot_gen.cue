@@ -20,11 +20,11 @@ azurerm_windows_function_app_slot: {
 		// and custom values.
 		app_settings?: [string]: string
 
-		// Should built in logging be enabled? Configures `AzureWebJobsDashboard` app
-		// setting based on the configured storage setting.
+		// Whether built in logging should be enabled. Configures
+		// `AzureWebJobsDashboard` app setting based on the configured storage setting.
 		builtin_logging_enabled?: bool
 
-		// Should the Function App Slot use Client Certificates?
+		// Whether the Function App Slot should use Client Certificates.
 		client_certificate_enabled?: bool
 
 		// Paths to exclude when using client certificates, separated by `;`.
@@ -47,30 +47,39 @@ azurerm_windows_function_app_slot: {
 		// The default hostname of the Windows Function App Slot.
 		default_hostname?: string
 
-		// Is the Windows Function App Slot enabled?
-		enabled?:                           bool
+		// Whether the Windows Function App Slot is enabled.
+		enabled?: bool
+
+		// Whether to enable end-to-end TLS encryption.
 		end_to_end_tls_encryption_enabled?: bool
 
-		// The ID of the Windows Function App this Slot is a member of.
-		function_app_id!:                          string
+		// Whether the default FTP Basic Authentication publishing profile should be enabled.
 		ftp_publish_basic_authentication_enabled?: bool
+
+		// The name of the Windows Function App this Slot is a member of.
+		function_app_id!: string
 
 		// The runtime version associated with the Function App Slot.
 		functions_extension_version?: string
 
-		// Can the Function App Slot only be accessed via HTTPS?
-		https_only?: bool
+		// The ID of the App Service Environment used by Function App Slot.
+		hosting_environment_id?: string
 
-		// The User Assigned Identity to use for Key Vault access.
+		// Whether the Function App Slot can only be accessed via HTTPS.
+		https_only?: bool
+		id?:         string
+
+		// The User Assigned Identity ID used for accessing KeyVault secrets. The
+		// identity must be assigned to the application in the `identity` block. [For
+		// more information see - Access vaults with a user-assigned
+		// identity](https://learn.microsoft.com/azure/app-service/app-service-key-vault-references#access-vaults-with-a-user-assigned-identity).
 		key_vault_reference_identity_id?: string
-		hosting_environment_id?:          string
 
 		// The Kind value for this Windows Function App Slot.
 		kind?: string
 
 		// The name of the Windows Function App Slot.
 		name!: string
-		id?:   string
 
 		// A list of outbound IP addresses. For example `["52.23.25.3", "52.143.43.12"]`.
 		outbound_ip_address_list?: [...string]
@@ -90,30 +99,46 @@ azurerm_windows_function_app_slot: {
 		// "52.143.43.12","52.143.43.17"]`.
 		possible_outbound_ip_addresses?: string
 
-		// The access key which will be used to access the Storage Account for the Function App Slot.
-		storage_account_access_key?: string
-
-		// The backend Storage Account name which will be used by this Function App Slot.
-		storage_account_name?: string
-
-		// The Key Vault Secret ID, including version, that contains the Connection
-		// String to connect to the Storage Account for this Function App.
-		storage_key_vault_secret_id?: string
-
-		// Should the Function App Slot use its Managed Identity to access storage?
-		storage_uses_managed_identity?: bool
+		// Whether public network access should be enabled for the Function App.
 		public_network_access_enabled?: bool
 
-		// Is container image pull over Virtual Network enabled?
-		vnet_image_pull_enabled?: bool
-		service_plan_id?:         string
+		// The ID of the Service Plan in which to run this slot. If not specified the
+		// same Service Plan as the Windows Function App will be used.
+		service_plan_id?: string
+
+		// The access key which will be used to access the Storage Account for the Function App Slot.
+		storage_account_access_key?: string
 		site_credential?: [...close({
 			name?:     string
 			password?: string
 		})]
+
+		// The backend Storage Account name which will be used by this Function App Slot.
+		storage_account_name?: string
+
+		// The Key Vault Secret ID, optionally including version, that contains the
+		// Connection String to connect to the Storage Account for this Function App
+		// Slot.
+		storage_key_vault_secret_id?: string
+
+		// Whether the Function App Slot should use its Managed Identity to access storage.
+		storage_uses_managed_identity?: bool
+
+		// A mapping of tags which should be assigned to the resource.
 		tags?: [string]: string
-		virtual_network_backup_restore_enabled?:         bool
-		virtual_network_subnet_id?:                      string
+
+		// Whether backup and restore operations over the linked Virtual Network are enabled.
+		virtual_network_backup_restore_enabled?: bool
+
+		// The subnet ID which will be used by this Function App Slot for [regional
+		// Virtual Network
+		// integration](https://learn.microsoft.com/azure/app-service/overview-vnet-integration#regional-virtual-network-integration).
+		virtual_network_subnet_id?: string
+
+		// Whether container image pull over Virtual Network is enabled.
+		vnet_image_pull_enabled?: bool
+
+		// Whether the default WebDeploy Basic Authentication publishing credentials are enabled.
 		webdeploy_publish_basic_authentication_enabled?: bool
 	})
 
@@ -154,7 +179,7 @@ azurerm_windows_function_app_slot: {
 		// The default authentication provider to use when multiple providers are configured.
 		default_provider?: string
 
-		// Should the Authentication / Authorization feature be enabled?
+		// Whether the Authentication / Authorization feature should be enabled.
 		enabled!: bool
 
 		// The OpenID Connect Issuer URI that represents the entity which issues access tokens.
@@ -167,8 +192,8 @@ azurerm_windows_function_app_slot: {
 		// be used to call the token refresh API.
 		token_refresh_extension_hours?: number
 
-		// Should the Windows Web App durably store platform-specific security tokens
-		// that are obtained during login flows?
+		// Whether the Windows Web App should durably store platform-specific security
+		// tokens that are obtained during login flows.
 		token_store_enabled?: bool
 
 		// The action to take when an unauthenticated client attempts to access the app.
@@ -217,7 +242,7 @@ azurerm_windows_function_app_slot: {
 			list.MaxItems(1) & [..._#defs."/$defs/auth_settings_v2/$defs/twitter_v2"],
 		])
 
-		// Should the AuthV2 Settings be enabled?
+		// Whether the AuthV2 Settings should be enabled.
 		auth_enabled?: bool
 
 		// The path to the App Auth settings. **Note:** Relative Paths are evaluated
@@ -246,10 +271,10 @@ azurerm_windows_function_app_slot: {
 		// The prefix that should precede all the authentication and authorisation paths.
 		http_route_api_prefix?: string
 
-		// Should the authentication flow be used for all requests?
+		// Whether the authentication flow should be used for all requests.
 		require_authentication?: bool
 
-		// Should HTTPS be required on connections?
+		// Whether HTTPS should be required on connections.
 		require_https?: bool
 
 		// The Runtime Version of the Authentication and Authorisation feature of this App.
@@ -265,7 +290,7 @@ azurerm_windows_function_app_slot: {
 			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/backup/$defs/schedule"],
 		])
 
-		// Should this backup job be enabled?
+		// Whether this backup job should be enabled.
 		enabled?: bool
 
 		// The name which should be used for this Backup.
@@ -287,10 +312,17 @@ azurerm_windows_function_app_slot: {
 	})
 
 	#identity: close({
+		// A set of User Assigned Managed Identity IDs to assign to this resource.
 		identity_ids?: [...string]
+
+		// The Principal ID associated with this Managed Service Identity.
 		principal_id?: string
-		tenant_id?:    string
-		type!:         string
+
+		// The Tenant ID associated with this Managed Service Identity.
+		tenant_id?: string
+
+		// The type of Managed Service Identity to configure on this resource.
+		type!: string
 	})
 
 	#site_config: close({
@@ -337,12 +369,14 @@ azurerm_windows_function_app_slot: {
 
 		// The Instrumentation Key for connecting the Windows Function App to Application Insights.
 		application_insights_key?: string
-		auto_swap_slot_name?:      string
+
+		// The name of the slot to automatically swap with when this slot is successfully deployed.
+		auto_swap_slot_name?: string
 
 		// A list of Default Documents for the Windows Web App.
 		default_documents?: [...string]
 
-		// Is detailed error logging enabled?
+		// Whether detailed error logging is enabled.
 		detailed_error_logging_enabled?: bool
 
 		// The number of minimum instances for this Windows Function App. Only affects
@@ -359,17 +393,17 @@ azurerm_windows_function_app_slot: {
 		// The path to be checked for this Function App health.
 		health_check_path?: string
 
-		// Whether the http2 protocol should be enabled.
-		http2_enabled?: bool
+		// Whether the HTTP2 protocol should be enabled.
+		http2_enabled?:                 bool
+		ip_restriction_default_action?: string
 
 		// The Site load balancing mode.
-		load_balancing_mode?:           string
-		ip_restriction_default_action?: string
+		load_balancing_mode?: string
 
 		// The Managed Pipeline mode.
 		managed_pipeline_mode?: string
 
-		// Configures the minimum TLS cipher suite for the incoming requests to the Site.
+		// The configures the minimum cipher suite of TLS required for SSL requests.
 		minimum_tls_cipher_suite?: string
 
 		// The configures the minimum version of TLS required for SSL requests.
@@ -379,33 +413,33 @@ azurerm_windows_function_app_slot: {
 		// on an Elastic Premium plan.
 		pre_warmed_instance_count?: number
 
-		// Should Remote Debugging be enabled?
+		// Whether Remote Debugging should be enabled.
 		remote_debugging_enabled?: bool
 
 		// The Remote Debugging Version.
 		remote_debugging_version?: string
 
-		// Should Functions Runtime Scale Monitoring be enabled?
+		// Whether Functions Runtime Scale Monitoring should be enabled.
 		runtime_scale_monitoring_enabled?: bool
 
 		// Configures the minimum version of TLS required for SSL requests to the SCM site.
-		scm_minimum_tls_version?: string
-
-		// The SCM Type in use by the Windows Function App.
-		scm_type?:                          string
+		scm_minimum_tls_version?:           string
 		scm_ip_restriction_default_action?: string
 
-		// Should the Windows Function App `ip_restriction` configuration be used for the SCM also?
+		// The SCM Type in use by the Windows Function App.
+		scm_type?: string
+
+		// Whether the Windows Function App `ip_restriction` configuration should be used for the SCM also.
 		scm_use_main_ip_restriction?: bool
 
-		// Should the Windows Function App use a 32-bit worker?
+		// Whether the Windows Function App should use a 32-bit worker.
 		use_32_bit_worker?: bool
 
-		// Should all outbound traffic to have Virtual Network Security Groups and User
-		// Defined Routes applied?
+		// Whether all outbound traffic should have Virtual Network Security Groups and
+		// User Defined Routes applied.
 		vnet_route_all_enabled?: bool
 
-		// Should Web Sockets be enabled?
+		// Whether Web Sockets should be enabled.
 		websockets_enabled?: bool
 
 		// The Windows FX Version string.
@@ -485,7 +519,7 @@ azurerm_windows_function_app_slot: {
 		client_secret_setting_name?: string
 
 		// A list of OAuth 2.0 scopes that will be requested as part of Google Sign-In
-		// authentication. If not specified, "openid", "profile", and "email" are used
+		// authentication. If not specified, `openid`, `profile`, and `email` are used
 		// as default scopes.
 		oauth_scopes?: [...string]
 	})
@@ -556,7 +590,7 @@ azurerm_windows_function_app_slot: {
 		// `https://login.microsoftonline.com/v2.0/{tenant-guid}/`.
 		tenant_auth_endpoint!: string
 
-		// Should the www-authenticate provider should be omitted from the request?
+		// Whether the www-authenticate provider should be omitted from the request.
 		www_authentication_disabled?: bool
 	})
 
@@ -581,7 +615,7 @@ azurerm_windows_function_app_slot: {
 		// The endpoint that provides the keys necessary to validate the token.
 		certification_uri?: string
 
-		// The Client Credential Method used. Currently the only supported value is `ClientSecretPost`.
+		// The Client Credential Method used.
 		client_credential_method?: string
 
 		// The ID of the Client to use to authenticate with this Custom OIDC.
@@ -667,14 +701,14 @@ azurerm_windows_function_app_slot: {
 		// The time after the request is made when the nonce should expire.
 		nonce_expiration_time?: string
 
-		// Should the fragments from the request be preserved after the login request is made?
+		// Whether the fragments from the request should be preserved after the login request is made.
 		preserve_url_fragments_for_logins?: bool
 
 		// The number of hours after session token expiration that a session token can
 		// be used to call the token refresh API.
 		token_refresh_extension_time?: number
 
-		// Should the Token Store configuration Enabled?
+		// Whether the Token Store configuration should be enabled.
 		token_store_enabled?: bool
 
 		// The directory path in the App Filesystem in which the tokens will be stored.
@@ -683,7 +717,7 @@ azurerm_windows_function_app_slot: {
 		// The name of the app setting which contains the SAS URL of the blob storage containing the tokens.
 		token_store_sas_setting_name?: string
 
-		// Should the nonce be validated while completing the login flow?
+		// Whether the nonce should be validated while completing the login flow.
 		validate_nonce?: bool
 	})
 
@@ -719,7 +753,7 @@ azurerm_windows_function_app_slot: {
 		// The unit of time for how often the backup should take place.
 		frequency_unit!: string
 
-		// Should the service keep at least one backup, regardless of age of backup?
+		// Whether the service should keep at least one backup, regardless of age of backup.
 		keep_at_least_one_backup?: bool
 
 		// The time the backup was last attempted.
@@ -753,10 +787,10 @@ azurerm_windows_function_app_slot: {
 		// The PowerShell Core version to use.
 		powershell_core_version?: string
 
-		// Does the Function App use a custom Application Stack?
+		// Whether the Function App uses a custom Application Stack.
 		use_custom_runtime?: bool
 
-		// Should the DotNet process use an isolated runtime?
+		// Whether the DotNet process should use an isolated runtime.
 		use_dotnet_isolated_runtime?: bool
 	})
 
@@ -764,7 +798,7 @@ azurerm_windows_function_app_slot: {
 		// A list of origins that should be allowed to make cross-origin calls.
 		allowed_origins?: [...string]
 
-		// Are credentials allowed in CORS requests?
+		// Whether credentials are allowed in CORS requests.
 		support_credentials?: bool
 	})
 

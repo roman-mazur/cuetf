@@ -19,7 +19,7 @@ azurerm_app_service_source_control_slot: {
 		// The branch name to use for deployments.
 		repo_url?: string
 
-		// Should the Deployment Rollback be enabled?
+		// Whether the Deployment Rollback should be enabled.
 		rollback_enabled?: bool
 
 		// The SCM Type in use. This value is decoded by the service from the repository
@@ -29,10 +29,10 @@ azurerm_app_service_source_control_slot: {
 		// The ID of the Linux or Windows Web App Slot.
 		slot_id!: string
 
-		// Should the Slot use local Git configuration?
+		// Whether the Slot should use local Git configuration.
 		use_local_git?: bool
 
-		// Should code be deployed manually? Set to `true` to disable continuous
+		// Whether code should be deployed manually. Set to `true` to disable continuous
 		// integration, such as webhooks into online repos such as GitHub.
 		use_manual_integration?: bool
 
@@ -54,7 +54,7 @@ azurerm_app_service_source_control_slot: {
 			list.MaxItems(1) & [..._#defs."/$defs/github_action_configuration/$defs/container_configuration"],
 		])
 
-		// Should the service generate the GitHub Action Workflow file?
+		// Whether the service should generate the GitHub Action Workflow file.
 		generate_workflow_file?: bool
 
 		// Whether this action uses a Linux base image.

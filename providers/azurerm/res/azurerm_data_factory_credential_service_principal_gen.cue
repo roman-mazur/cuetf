@@ -9,17 +9,17 @@ azurerm_data_factory_credential_service_principal: {
 		service_principal_key?: matchN(1, [#service_principal_key, list.MaxItems(1) & [...#service_principal_key]])
 		timeouts?:              #timeouts
 
-		// List of string annotations.
+		// List of tags that can be used for describing the Data Factory Credential.
 		annotations?: [...string]
 
-		// The resource ID of the parent Data Factory.
+		// The Data Factory ID in which to associate the Credential with.
 		data_factory_id!: string
 
-		// Short text description.
+		// The description for the Data Factory Credential.
 		description?: string
 		id?:          string
 
-		// The desired name of the credential resource.
+		// The name of the Credential.
 		name!: string
 
 		// The Client ID of the Service Principal.
@@ -30,9 +30,14 @@ azurerm_data_factory_credential_service_principal: {
 	})
 
 	#service_principal_key: close({
+		// The name of the Linked Service to use for the Service Principal Key.
 		linked_service_name!: string
-		secret_name!:         string
-		secret_version?:      string
+
+		// The name of the Secret in the Key Vault.
+		secret_name!: string
+
+		// The version of the Secret in the Key Vault.
+		secret_version?: string
 	})
 
 	#timeouts: close({

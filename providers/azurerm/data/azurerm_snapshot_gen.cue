@@ -6,7 +6,12 @@ azurerm_snapshot: {
 	close({
 		timeouts?:        #timeouts
 		creation_option?: string
-		disk_size_gb?:    number
+
+		// The size of the Snapshotted Disk in GB.
+		disk_size_gb?: number
+
+		// The name of the Snapshot.
+		name!: string
 		encryption_settings?: [...close({
 			disk_encryption_key?: [...close({
 				secret_url?:      string
@@ -18,15 +23,24 @@ azurerm_snapshot: {
 				source_vault_id?: string
 			})]
 		})]
-		id?:                     string
-		name!:                   string
-		os_type?:                string
-		resource_group_name!:    string
-		source_resource_id?:     string
-		source_uri?:             string
-		storage_account_id?:     string
-		time_created?:           string
+
+		// The name of the resource group in which the resource is located.
+		resource_group_name!: string
+		id?:                  string
+
+		// The reference to an existing snapshot.
+		source_resource_id?: string
+
+		// The URI to a Managed or Unmanaged Disk.
+		source_uri?: string
+		os_type?:    string
+
+		// The ID of a Storage Account.
+		storage_account_id?: string
+
+		// Whether Trusted Launch is enabled for the Snapshot.
 		trusted_launch_enabled?: bool
+		time_created?:           string
 	})
 
 	#timeouts: close({read?: string})

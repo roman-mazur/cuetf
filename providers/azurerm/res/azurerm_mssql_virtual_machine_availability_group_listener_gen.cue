@@ -13,32 +13,63 @@ azurerm_mssql_virtual_machine_availability_group_listener: {
 		multi_subnet_ip_configuration?: matchN(1, [#multi_subnet_ip_configuration, [...#multi_subnet_ip_configuration]])
 		replica!:                       matchN(1, [#replica, list.MinItems(1) & [...#replica]])
 		timeouts?:                      #timeouts
-		availability_group_name?:       string
-		id?:                            string
-		name!:                          string
-		port?:                          number
-		sql_virtual_machine_group_id!:  string
+
+		// The name of the Availability Group.
+		availability_group_name?: string
+		id?:                      string
+
+		// The name which should be used for the Microsoft SQL Virtual Machine Availability Group Listener.
+		name!: string
+
+		// The port of the listener.
+		port?: number
+
+		// The ID of the SQL Virtual Machine Group to create the listener.
+		sql_virtual_machine_group_id!: string
 	})
 
 	#load_balancer_configuration: close({
-		load_balancer_id!:        string
-		private_ip_address!:      string
-		probe_port!:              number
+		// The ID of the Load Balancer.
+		load_balancer_id!: string
+
+		// The private IP Address of the listener.
+		private_ip_address!: string
+
+		// The probe port of the listener.
+		probe_port!: number
+
+		// A list of SQL Virtual Machine IDs.
 		sql_virtual_machine_ids!: [...string]
-		subnet_id!:               string
+
+		// The ID of the Subnet to create the listener.
+		subnet_id!: string
 	})
 
 	#multi_subnet_ip_configuration: close({
-		private_ip_address!:     string
+		// The private IP Address of the listener.
+		private_ip_address!: string
+
+		// The ID of the SQL Virtual Machine.
 		sql_virtual_machine_id!: string
-		subnet_id!:              string
+
+		// The ID of the Subnet to create the listener.
+		subnet_id!: string
 	})
 
 	#replica: close({
-		commit!:                 string
-		failover_mode!:          string
-		readable_secondary!:     string
-		role!:                   string
+		// The replica commit mode for the availability group.
+		commit!: string
+
+		// The replica failover mode for the availability group.
+		failover_mode!: string
+
+		// The replica readable secondary mode for the availability group.
+		readable_secondary!: string
+
+		// The replica role for the availability group.
+		role!: string
+
+		// The ID of the SQL Virtual Machine.
 		sql_virtual_machine_id!: string
 	})
 

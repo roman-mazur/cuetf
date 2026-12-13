@@ -4,7 +4,9 @@ azurerm_api_management_workspace_api_version_set: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_api_management_workspace_api_version_set")
 	close({
-		timeouts?:                    #timeouts
+		timeouts?: #timeouts
+
+		// The ID of the API Management Workspace.
 		api_management_workspace_id!: string
 
 		// The description of the API Management Workspace API Version Set.
@@ -12,10 +14,10 @@ azurerm_api_management_workspace_api_version_set: {
 
 		// The display name of the API Management Workspace API Version Set.
 		display_name!: string
+		id?:           string
 
 		// The name of the API Management Workspace API Version Set.
 		name!: string
-		id?:   string
 
 		// The name of the header to read from inbound requests to determine the API version.
 		version_header_name?: string

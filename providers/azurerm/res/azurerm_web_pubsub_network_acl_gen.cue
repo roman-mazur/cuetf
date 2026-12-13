@@ -10,19 +10,29 @@ azurerm_web_pubsub_network_acl: {
 		public_network!:   matchN(1, [#public_network, list.MaxItems(1) & list.MinItems(1) & [...#public_network]])
 		timeouts?:         #timeouts
 		default_action?:   string
-		id?:               string
-		web_pubsub_id!:    string
+
+		// The ID of the Web Pub/Sub Service.
+		web_pubsub_id!: string
+		id?:            string
 	})
 
 	#private_endpoint: close({
+		// The allowed request types for the Private Endpoint Connection.
 		allowed_request_types?: [...string]
-		denied_request_types?:  [...string]
-		id!:                    string
+
+		// The denied request types for the Private Endpoint Connection.
+		denied_request_types?: [...string]
+
+		// The ID of the Private Endpoint which is based on the Web Pubsub service.
+		id!: string
 	})
 
 	#public_network: close({
+		// The allowed request types for the public network.
 		allowed_request_types?: [...string]
-		denied_request_types?:  [...string]
+
+		// The denied request types for the public network.
+		denied_request_types?: [...string]
 	})
 
 	#timeouts: close({

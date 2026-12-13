@@ -4,13 +4,25 @@ azurerm_private_dns_a_record: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_private_dns_a_record")
 	close({
-		timeouts?:            #timeouts
-		fqdn?:                string
-		id?:                  string
-		name!:                string
+		timeouts?: #timeouts
+
+		// The FQDN of the DNS A Record.
+		fqdn?: string
+		id?:   string
+
+		// The name of the DNS A Record.
+		name!: string
+
+		// The ID of the Private DNS Zone where the resource exists.
 		private_dns_zone_id!: string
-		records!:             [...string]
+
+		// List of IPv4 Addresses.
+		records!: [...string]
+
+		// A mapping of tags which should be assigned to the resource.
 		tags?: [string]: string
+
+		// The Time To Live (TTL) of the DNS record in seconds.
 		ttl!: number
 	})
 

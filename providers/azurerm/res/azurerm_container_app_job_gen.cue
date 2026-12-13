@@ -11,19 +11,39 @@ azurerm_container_app_job: {
 		manual_trigger_config?: matchN(1, [#manual_trigger_config, list.MaxItems(1) & [...#manual_trigger_config]])
 		registry?:              matchN(1, [#registry, [...#registry]])
 		schedule_trigger_config?: matchN(1, [#schedule_trigger_config, list.MaxItems(1) & [...#schedule_trigger_config]])
-		secret?:                       matchN(1, [#secret, [...#secret]])
-		template!:                     matchN(1, [#template, list.MaxItems(1) & list.MinItems(1) & [...#template]])
-		timeouts?:                     #timeouts
+		secret?:   matchN(1, [#secret, [...#secret]])
+		template!: matchN(1, [#template, list.MaxItems(1) & list.MinItems(1) & [...#template]])
+		timeouts?: #timeouts
+
+		// The ID of the Container App Environment.
 		container_app_environment_id!: string
-		event_stream_endpoint?:        string
-		id?:                           string
-		location!:                     string
-		name!:                         string
-		outbound_ip_addresses?:        [...string]
-		replica_retry_limit?:          number
-		replica_timeout_in_seconds!:   number
-		resource_group_name!:          string
+
+		// The endpoint for the Container App Job event stream.
+		event_stream_endpoint?: string
+		id?:                    string
+
+		// The Azure Region in which to provision the resource.
+		location!: string
+
+		// The name of the Container App Job resource.
+		name!: string
+
+		// A list of the Public IP Addresses which the Container App uses for outbound network access.
+		outbound_ip_addresses?: [...string]
+
+		// The maximum number of times a replica is allowed to retry.
+		replica_retry_limit?: number
+
+		// The maximum number of seconds a replica is allowed to run.
+		replica_timeout_in_seconds!: number
+
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
+		// A mapping of tags which should be assigned to the resource.
 		tags?: [string]: string
+
+		// The name of the workload profile to use for the Container App Job.
 		workload_profile_name?: string
 	})
 
@@ -32,31 +52,45 @@ azurerm_container_app_job: {
 			_#defs."/$defs/event_trigger_config/$defs/scale",
 			[..._#defs."/$defs/event_trigger_config/$defs/scale"],
 		])
-		parallelism?:              number
+
+		// Number of parallel replicas of a job that can run at a given time.
+		parallelism?: number
+
+		// Minimum number of successful replica completions before overall job completion.
 		replica_completion_count?: number
 	})
 
 	#identity: close({
+		// A set of User Assigned Managed Identity IDs to assign to this resource.
 		identity_ids?: [...string]
+
+		// The Principal ID associated with this Managed Service Identity.
 		principal_id?: string
-		tenant_id?:    string
-		type!:         string
+
+		// The Tenant ID associated with this Managed Service Identity.
+		tenant_id?: string
+
+		// The type of Managed Service Identity to configure on this resource.
+		type!: string
 	})
 
 	#manual_trigger_config: close({
-		parallelism?:              number
+		// Number of parallel replicas of a job that can run at a given time.
+		parallelism?: number
+
+		// Minimum number of successful replica completions before overall job completion.
 		replica_completion_count?: number
 	})
 
 	#registry: close({
-		// ID of the System or User Managed Identity used to pull images from the Container Registry.
+		// The ID of the Managed Identity to use when pulling from the Container Registry.
 		identity?: string
 
 		// The name of the Secret Reference containing the password value for this user
 		// on the Container Registry.
 		password_secret_name?: string
 
-		// The hostname for the Container Registry.
+		// The FQDN for the Container Registry.
 		server!: string
 
 		// The username to use for this Container Registry.
@@ -64,8 +98,13 @@ azurerm_container_app_job: {
 	})
 
 	#schedule_trigger_config: close({
-		cron_expression!:          string
-		parallelism?:              number
+		// Cron formatted repeating schedule of a Cron Job.
+		cron_expression!: string
+
+		// Number of parallel replicas of a job that can run at a given time.
+		parallelism?: number
+
+		// Minimum number of successful replica completions before overall job completion.
 		replica_completion_count?: number
 	})
 
@@ -73,10 +112,10 @@ azurerm_container_app_job: {
 		// The identity to use for accessing Key Vault reference.
 		identity?: string
 
-		// The Key Vault Secret ID. Could be either one of `id` or `versionless_id`.
+		// The Key Vault Secret ID. This can be a versioned or version-less ID.
 		key_vault_secret_id?: string
 
-		// The secret name.
+		// The Secret name.
 		name!: string
 
 		// The value for this secret.
@@ -107,8 +146,14 @@ azurerm_container_app_job: {
 			_#defs."/$defs/event_trigger_config/$defs/scale/$defs/rules",
 			[..._#defs."/$defs/event_trigger_config/$defs/scale/$defs/rules"],
 		])
-		max_executions?:              number
-		min_executions?:              number
+
+		// Maximum number of job executions that are created for a trigger.
+		max_executions?: number
+
+		// Minimum number of job executions that are created for a trigger.
+		min_executions?: number
+
+		// Interval to check each event source in seconds.
 		polling_interval_in_seconds?: number
 	})
 
@@ -119,7 +164,9 @@ azurerm_container_app_job: {
 		])
 		custom_rule_type!: string
 
-		// ID of the System or User Managed Identity used to execute scale rule.
+		// The ID of the identity used to authenticate with the scale rule backend. This
+		// can either be the Resource ID of a User Assigned Identity, or `System` for
+		// the System Assigned Identity.
 		identity_id?: string
 		metadata!: [string]: string
 		name!: string
@@ -152,7 +199,7 @@ azurerm_container_app_job: {
 			[..._#defs."/$defs/template/$defs/container/$defs/volume_mounts"],
 		])
 
-		// A list of args to pass to the container.
+		// A list of extra arguments to pass to the container.
 		args?: [...string]
 
 		// A command to pass to the container to override the default. This is provided
@@ -176,10 +223,10 @@ azurerm_container_app_job: {
 	})
 
 	_#defs: "/$defs/template/$defs/container/$defs/env": close({
-		// The name of the environment variable for the container.
+		// The name of the environment variable.
 		name!: string
 
-		// The name of the secret that contains the value for this environment variable.
+		// Name of the Container App secret from which to pull the environment variable value.
 		secret_name?: string
 
 		// The value for this environment variable. **NOTE:** This value is ignored if
@@ -196,12 +243,11 @@ azurerm_container_app_job: {
 		// The number of consecutive failures required to consider this probe as failed.
 		failure_count_threshold?: number
 
-		// The probe hostname. Defaults to the pod IP address. Setting a value for
-		// `Host` in `headers` can be used to override this for `http` and `https` type
-		// probes.
+		// The probe hostname. Setting a value for `Host` in `headers` can be used to
+		// override this for `HTTP` and `HTTPS` type probes.
 		host?: string
 
-		// The number of seconds elapsed after the container has started before the probe is initiated.
+		// The time in seconds to wait after the container has started before the probe is started.
 		initial_delay?: number
 
 		// How often, in seconds, the probe should run.
@@ -237,9 +283,8 @@ azurerm_container_app_job: {
 		// The number of consecutive failures required to consider this probe as failed.
 		failure_count_threshold?: number
 
-		// The probe hostname. Defaults to the pod IP address. Setting a value for
-		// `Host` in `headers` can be used to override this for `http` and `https` type
-		// probes.
+		// The probe hostname. Setting a value for `Host` in `headers` can be used to
+		// override this for `HTTP` and `HTTPS` type probes.
 		host?: string
 
 		// The number of seconds elapsed after the container has started before the probe is initiated.
@@ -281,9 +326,10 @@ azurerm_container_app_job: {
 		// The number of consecutive failures required to consider this probe as failed.
 		failure_count_threshold?: number
 
-		// The probe hostname. Defaults to the pod IP address. Setting a value for
-		// `Host` in `headers` can be used to override this for `http` and `https` type
-		// probes.
+		// The value for the host header which should be sent with this probe. If
+		// unspecified, the IP Address of the Pod is used as the host header. Setting a
+		// value for `Host` in `headers` can be used to override this for `HTTP` and
+		// `HTTPS` type probes.
 		host?: string
 
 		// The number of seconds elapsed after the container has started before the probe is initiated.
@@ -314,10 +360,11 @@ azurerm_container_app_job: {
 	})
 
 	_#defs: "/$defs/template/$defs/container/$defs/volume_mounts": close({
-		// The name of the Volume to be mounted in the container.
+		// The name of the volume to mount. This must match the name of a volume defined
+		// in the `volume` block.
 		name!: string
 
-		// The path in the container at which to mount this volume.
+		// The path within the container at which the volume should be mounted. Must not contain `:`.
 		path!: string
 
 		// The sub path of the volume to be mounted in the container.
@@ -334,7 +381,7 @@ azurerm_container_app_job: {
 			[..._#defs."/$defs/template/$defs/init_container/$defs/volume_mounts"],
 		])
 
-		// A list of args to pass to the container.
+		// A list of extra arguments to pass to the container.
 		args?: [...string]
 
 		// A command to pass to the container to override the default. This is provided
@@ -358,10 +405,10 @@ azurerm_container_app_job: {
 	})
 
 	_#defs: "/$defs/template/$defs/init_container/$defs/env": close({
-		// The name of the environment variable for the container.
+		// The name of the environment variable.
 		name!: string
 
-		// The name of the secret that contains the value for this environment variable.
+		// Name of the Container App secret from which to pull the environment variable value.
 		secret_name?: string
 
 		// The value for this environment variable. **NOTE:** This value is ignored if
@@ -370,10 +417,11 @@ azurerm_container_app_job: {
 	})
 
 	_#defs: "/$defs/template/$defs/init_container/$defs/volume_mounts": close({
-		// The name of the Volume to be mounted in the container.
+		// The name of the volume to mount. This must match the name of a volume defined
+		// in the `volume` block.
 		name!: string
 
-		// The path in the container at which to mount this volume.
+		// The path within the container at which the volume should be mounted. Must not contain `:`.
 		path!: string
 
 		// The sub path of the volume to be mounted in the container.
@@ -381,7 +429,7 @@ azurerm_container_app_job: {
 	})
 
 	_#defs: "/$defs/template/$defs/volume": close({
-		// Mount options used while mounting the AzureFile. Must be a comma-separated string.
+		// Mount options used while mounting the AzureFile.
 		mount_options?: string
 
 		// The name of the volume.
@@ -390,7 +438,7 @@ azurerm_container_app_job: {
 		// The name of the `AzureFile` storage. Required when `storage_type` is `AzureFile`.
 		storage_name?: string
 
-		// The type of storage volume.
+		// The type of storage to use for the volume.
 		storage_type?: string
 	})
 }

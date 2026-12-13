@@ -24,6 +24,8 @@ azurerm_oracle_autonomous_database_backups: {
 			time_started?:                    string
 			type?:                            string
 		})]
+
+		// The azureId of the Autonomous Database for which the backups will be listed.
 		autonomous_database_id!: string
 		id?:                     string
 	})

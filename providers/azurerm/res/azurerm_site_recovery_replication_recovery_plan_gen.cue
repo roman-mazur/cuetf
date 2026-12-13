@@ -16,19 +16,36 @@ azurerm_site_recovery_replication_recovery_plan: {
 			#shutdown_recovery_group,
 			list.MaxItems(1) & list.MinItems(1) & [...#shutdown_recovery_group],
 		])
-		timeouts?:                  #timeouts
-		id?:                        string
-		name!:                      string
-		recovery_vault_id!:         string
+		timeouts?: #timeouts
+		id?:       string
+
+		// The name of the Replication Plan. The name can contain only letters, numbers,
+		// and hyphens. It should start with a letter and end with a letter or a
+		// number. Can be a maximum of 63 characters.
+		name!: string
+
+		// The ID of the vault that should be updated.
+		recovery_vault_id!: string
+
+		// ID of source fabric to be recovered from.
 		source_recovery_fabric_id!: string
+
+		// ID of target fabric to recover.
 		target_recovery_fabric_id!: string
 	})
 
 	#azure_to_azure_settings: close({
-		primary_edge_zone?:  string
-		primary_zone?:       string
+		// The Edge Zone within the Azure Region where the VM exists.
+		primary_edge_zone?: string
+
+		// The Availability Zone in which the VM is located.
+		primary_zone?: string
+
+		// The Edge Zone within the Azure Region where the VM is recovered.
 		recovery_edge_zone?: string
-		recovery_zone?:      string
+
+		// The Availability Zone in which the VM is recovered.
+		recovery_zone?: string
 	})
 
 	#boot_recovery_group: close({
@@ -40,6 +57,8 @@ azurerm_site_recovery_replication_recovery_plan: {
 			_#defs."/$defs/boot_recovery_group/$defs/pre_action",
 			[..._#defs."/$defs/boot_recovery_group/$defs/pre_action"],
 		])
+
+		// One or more protected VM IDs.
 		replicated_protected_items?: [...string]
 	})
 
@@ -73,68 +92,164 @@ azurerm_site_recovery_replication_recovery_plan: {
 	})
 
 	_#defs: "/$defs/boot_recovery_group/$defs/post_action": close({
-		fabric_location?:           string
-		fail_over_directions!:      [...string]
-		fail_over_types!:           [...string]
+		// The fabric location of runbook or script. It must not be specified when
+		// `type` is `ManualActionDetails`.
+		fabric_location?: string
+
+		// Directions of fail over.
+		fail_over_directions!: [...string]
+
+		// Types of fail over.
+		fail_over_types!: [...string]
+
+		// Instructions of manual action.
 		manual_action_instruction?: string
-		name!:                      string
-		runbook_id?:                string
-		script_path?:               string
-		type!:                      string
+
+		// Name of the Action.
+		name!: string
+
+		// ID of runbook.
+		runbook_id?: string
+
+		// Path of action script.
+		script_path?: string
+
+		// Type of the action detail.
+		type!: string
 	})
 
 	_#defs: "/$defs/boot_recovery_group/$defs/pre_action": close({
-		fabric_location?:           string
-		fail_over_directions!:      [...string]
-		fail_over_types!:           [...string]
+		// The fabric location of runbook or script. It must not be specified when
+		// `type` is `ManualActionDetails`.
+		fabric_location?: string
+
+		// Directions of fail over.
+		fail_over_directions!: [...string]
+
+		// Types of fail over.
+		fail_over_types!: [...string]
+
+		// Instructions of manual action.
 		manual_action_instruction?: string
-		name!:                      string
-		runbook_id?:                string
-		script_path?:               string
-		type!:                      string
+
+		// Name of the Action.
+		name!: string
+
+		// ID of runbook.
+		runbook_id?: string
+
+		// Path of action script.
+		script_path?: string
+
+		// Type of the action detail.
+		type!: string
 	})
 
 	_#defs: "/$defs/failover_recovery_group/$defs/post_action": close({
-		fabric_location?:           string
-		fail_over_directions!:      [...string]
-		fail_over_types!:           [...string]
+		// The fabric location of runbook or script. It must not be specified when
+		// `type` is `ManualActionDetails`.
+		fabric_location?: string
+
+		// Directions of fail over.
+		fail_over_directions!: [...string]
+
+		// Types of fail over.
+		fail_over_types!: [...string]
+
+		// Instructions of manual action.
 		manual_action_instruction?: string
-		name!:                      string
-		runbook_id?:                string
-		script_path?:               string
-		type!:                      string
+
+		// Name of the Action.
+		name!: string
+
+		// ID of runbook.
+		runbook_id?: string
+
+		// Path of action script.
+		script_path?: string
+
+		// Type of the action detail.
+		type!: string
 	})
 
 	_#defs: "/$defs/failover_recovery_group/$defs/pre_action": close({
-		fabric_location?:           string
-		fail_over_directions!:      [...string]
-		fail_over_types!:           [...string]
+		// The fabric location of runbook or script. It must not be specified when
+		// `type` is `ManualActionDetails`.
+		fabric_location?: string
+
+		// Directions of fail over.
+		fail_over_directions!: [...string]
+
+		// Types of fail over.
+		fail_over_types!: [...string]
+
+		// Instructions of manual action.
 		manual_action_instruction?: string
-		name!:                      string
-		runbook_id?:                string
-		script_path?:               string
-		type!:                      string
+
+		// Name of the Action.
+		name!: string
+
+		// ID of runbook.
+		runbook_id?: string
+
+		// Path of action script.
+		script_path?: string
+
+		// Type of the action detail.
+		type!: string
 	})
 
 	_#defs: "/$defs/shutdown_recovery_group/$defs/post_action": close({
-		fabric_location?:           string
-		fail_over_directions!:      [...string]
-		fail_over_types!:           [...string]
+		// The fabric location of runbook or script. It must not be specified when
+		// `type` is `ManualActionDetails`.
+		fabric_location?: string
+
+		// Directions of fail over.
+		fail_over_directions!: [...string]
+
+		// Types of fail over.
+		fail_over_types!: [...string]
+
+		// Instructions of manual action.
 		manual_action_instruction?: string
-		name!:                      string
-		runbook_id?:                string
-		script_path?:               string
-		type!:                      string
+
+		// Name of the Action.
+		name!: string
+
+		// ID of runbook.
+		runbook_id?: string
+
+		// Path of action script.
+		script_path?: string
+
+		// Type of the action detail.
+		type!: string
 	})
 
 	_#defs: "/$defs/shutdown_recovery_group/$defs/pre_action": close({
-		fabric_location?:           string
-		fail_over_directions!:      [...string]
-		fail_over_types!:           [...string]
+		// The fabric location of runbook or script. It must not be specified when
+		// `type` is `ManualActionDetails`.
+		fabric_location?: string
+
+		// Directions of fail over.
+		fail_over_directions!: [...string]
+
+		// Types of fail over.
+		fail_over_types!: [...string]
+
+		// Instructions of manual action.
 		manual_action_instruction?: string
-		name!:                      string
-		runbook_id?:                string
-		script_path?:               string
-		type!:                      string
+
+		// Name of the Action.
+		name!: string
+
+		// ID of runbook.
+		runbook_id?: string
+
+		// Path of action script.
+		script_path?: string
+
+		// Type of the action detail.
+		type!: string
 	})
 }

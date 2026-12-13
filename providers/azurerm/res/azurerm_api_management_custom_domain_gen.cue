@@ -37,7 +37,7 @@ azurerm_api_management_custom_domain: {
 		// of the type `application/x-pkcs12`.
 		key_vault_certificate_id?: string
 
-		// Should Client Certificate Negotiation be enabled for this Hostname?
+		// Whether Client Certificate Negotiation should be enabled for this Hostname.
 		negotiate_client_certificate?: bool
 
 		// The Managed Service Identity Client ID, which has `GET` access to the Key
@@ -69,7 +69,7 @@ azurerm_api_management_custom_domain: {
 		// of the type `application/x-pkcs12`.
 		key_vault_certificate_id?: string
 
-		// Should Client Certificate Negotiation be enabled for this Hostname?
+		// Whether Client Certificate Negotiation should be enabled for this Hostname.
 		negotiate_client_certificate?: bool
 
 		// The Managed Service Identity Client ID, which has `GET` access to the Key
@@ -100,7 +100,7 @@ azurerm_api_management_custom_domain: {
 		// of the type `application/x-pkcs12`.
 		key_vault_certificate_id?: string
 
-		// Should Client Certificate Negotiation be enabled for this Hostname?
+		// Whether Client Certificate Negotiation should be enabled for this Hostname.
 		negotiate_client_certificate?: bool
 
 		// The Managed Service Identity Client ID, which has `GET` access to the Key
@@ -131,7 +131,7 @@ azurerm_api_management_custom_domain: {
 		// of the type `application/x-pkcs12`.
 		key_vault_certificate_id?: string
 
-		// Should Client Certificate Negotiation be enabled for this Hostname?
+		// Whether Client Certificate Negotiation should be enabled for this Hostname.
 		negotiate_client_certificate?: bool
 
 		// The Managed Service Identity Client ID, which has `GET` access to the Key
@@ -162,7 +162,7 @@ azurerm_api_management_custom_domain: {
 		// of the type `application/x-pkcs12`.
 		key_vault_certificate_id?: string
 
-		// Should Client Certificate Negotiation be enabled for this Hostname?
+		// Whether Client Certificate Negotiation should be enabled for this Hostname.
 		negotiate_client_certificate?: bool
 
 		// The Managed Service Identity Client ID, which has `GET` access to the Key

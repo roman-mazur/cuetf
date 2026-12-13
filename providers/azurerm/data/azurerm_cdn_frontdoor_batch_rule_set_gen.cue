@@ -4,12 +4,20 @@ azurerm_cdn_frontdoor_batch_rule_set: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/azurerm_cdn_frontdoor_batch_rule_set")
 	close({
-		timeouts?:                 #timeouts
+		timeouts?: #timeouts
+
+		// The ID of the Front Door Profile associated with this Front Door Batch Rule Set.
 		cdn_frontdoor_profile_id?: string
 		id?:                       string
-		name!:                     string
-		profile_name!:             string
-		resource_group_name!:      string
+
+		// The name of the Front Door Batch Rule Set.
+		name!: string
+
+		// The name of the Front Door Profile.
+		profile_name!: string
+
+		// The name of the resource group in which the resource is located.
+		resource_group_name!: string
 		rules?: [...close({
 			actions?: [...close({
 				modify_request_header?: [...close({

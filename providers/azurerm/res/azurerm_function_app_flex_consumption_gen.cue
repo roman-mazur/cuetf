@@ -20,70 +20,130 @@ azurerm_function_app_flex_consumption: {
 		// and custom values.
 		app_settings?: [string]: string
 
-		// Should the Function App use Client Certificates?
+		// Whether the Function App should use Client Certificates.
 		client_certificate_enabled?: bool
 
 		// Paths to exclude when using client certificates, separated by `;`.
 		client_certificate_exclusion_paths?: string
 
 		// The mode of the Function App's client certificates requirement for incoming requests.
-		client_certificate_mode?:       string
+		client_certificate_mode?: string
+
+		// The identifier used by App Service to perform domain ownership verification via DNS TXT record.
 		custom_domain_verification_id?: string
+		default_hostname?:              string
 
-		// Is the Function App enabled?
-		enabled?:          bool
-		default_hostname?: string
+		// Whether the Function App is enabled.
+		enabled?: bool
 
-		// Can the Function App only be accessed via HTTPS?
-		https_only?: bool
-
-		// The name of the Function App.
-		name!:                   string
+		// The ID of the App Service Environment used by Function App.
 		hosting_environment_id?: string
 
-		// The ID of the App Service Plan within which to create this Function App.
-		service_plan_id!:  string
+		// The HTTP concurrency of the instances on which your app runs.
 		http_concurrency?: number
 
-		// The endpoint of the Storage Container where the Function App's code is hosted.
-		storage_container_endpoint!: string
+		// Whether the Function App can only be accessed via HTTPS.
+		https_only?: bool
 
-		// The type of the Storage Container where the Function App's code is hosted.
-		storage_container_type!: string
-		id?:                     string
+		// The memory size of the instances on which your app runs. Reference the
+		// Microsoft Documentation for the [currently supported
+		// values](https://learn.microsoft.com/azure/azure-functions/flex-consumption-plan#instance-memory).
+		instance_memory_in_mb?: number
+		id?:                    string
 
-		// The local path and filename of the Zip packaged application to deploy to this
-		// Function App. **Note:** Using this value requires either
-		// `WEBSITE_RUN_FROM_PACKAGE=1` or `SCM_DO_BUILD_DURING_DEPLOYMENT=true` to be
-		// set on the App in `app_settings`.
-		zip_deploy_file?:                   string
-		instance_memory_in_mb?:             number
-		kind?:                              string
-		location!:                          string
-		maximum_instance_count?:            number
-		outbound_ip_address_list?:          [...string]
-		outbound_ip_addresses?:             string
+		// The Kind value for this Linux Function App.
+		kind?: string
+
+		// The Azure Region in which to provision the resource.
+		location!: string
+
+		// The number of workers this Function App can scale out to.
+		maximum_instance_count?: number
+
+		// The name which should be used for this Function App. Limit the function name
+		// to 32 characters to avoid naming collisions. For more information about
+		// [Function App naming
+		// rule](https://learn.microsoft.com/azure/azure-resource-manager/management/resource-name-rules#microsoftweb)
+		// and [Host ID
+		// Collisions](https://github.com/Azure/azure-functions-host/wiki/Host-IDs#host-id-collisions).
+		name!: string
+
+		// A list of outbound IP addresses. For example `["52.23.25.3", "52.143.43.12"]`.
+		outbound_ip_address_list?: [...string]
+
+		// A comma separated list of outbound IP addresses as a string. For example
+		// `52.23.25.3,52.143.43.12`.
+		outbound_ip_addresses?: string
+
+		// A list of possible outbound IP addresses, not all of which are necessarily in
+		// use. This is a superset of `outbound_ip_address_list`. For example
+		// `["52.23.25.3", "52.143.43.12"]`.
 		possible_outbound_ip_address_list?: [...string]
-		possible_outbound_ip_addresses?:    string
-		public_network_access_enabled?:     bool
-		resource_group_name!:               string
-		runtime_name!:                      string
-		runtime_version!:                   string
+
+		// A comma separated list of possible outbound IP addresses as a string. For
+		// example `52.23.25.3,52.143.43.12,52.143.43.17`. This is a superset of
+		// `outbound_ip_addresses`.
+		possible_outbound_ip_addresses?: string
+
+		// Whether public network access should be enabled for the Function App.
+		public_network_access_enabled?: bool
+
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
+		// The Runtime of the Linux Function App.
+		runtime_name!: string
+
+		// The Runtime version of the Linux Function App.
+		runtime_version!: string
+
+		// The ID of the App Service Plan within which to create this Function App.
+		service_plan_id!: string
+
+		// The access key which will be used to access the backend Storage Account for the Function App.
+		storage_access_key?: string
+
+		// The authentication type which will be used to access the backend Storage
+		// Account for the Function App.
+		storage_authentication_type!: string
 		site_credential?: [...close({
 			name?:     string
 			password?: string
 		})]
-		storage_access_key?:                string
-		storage_authentication_type!:       string
+
+		// The backend Storage Container endpoint which will be used by this Function App.
+		storage_container_endpoint!: string
+
+		// The Storage Container type used for the Function App. The current supported
+		// type is `blobContainer`.
+		storage_container_type!: string
+
+		// The User Assigned Managed Identity to access the Storage Account.
 		storage_user_assigned_identity_id?: string
+
+		// A mapping of tags which should be assigned to the resource.
 		tags?: [string]: string
-		virtual_network_subnet_id?:                      string
+
+		// The subnet ID which will be used by this Function App for [regional Virtual
+		// Network
+		// integration](https://learn.microsoft.com/azure/app-service/overview-vnet-integration#regional-virtual-network-integration).
+		virtual_network_subnet_id?: string
+
+		// Whether the default WebDeploy Basic Authentication publishing credentials are enabled.
 		webdeploy_publish_basic_authentication_enabled?: bool
+
+		// The local path and filename of the Zip packaged application to deploy to this Linux Function App.
+		zip_deploy_file?: string
 	})
 
 	#always_ready: close({
+		// The instance count of the `always_ready` of the Function App. The minimum
+		// number is `0`. The total number of `instance_count` should not exceed the
+		// `maximum_instance_count`.
 		instance_count?: number
-		name!:           string
+
+		// The name of the `always_ready` of the Function App.
+		name!: string
 	})
 
 	#auth_settings: close({
@@ -123,7 +183,7 @@ azurerm_function_app_flex_consumption: {
 		// The default authentication provider to use when multiple providers are configured.
 		default_provider?: string
 
-		// Should the Authentication / Authorization feature be enabled?
+		// Whether the Authentication / Authorization feature should be enabled.
 		enabled!: bool
 
 		// The OpenID Connect Issuer URI that represents the entity which issues access tokens.
@@ -136,8 +196,8 @@ azurerm_function_app_flex_consumption: {
 		// be used to call the token refresh API.
 		token_refresh_extension_hours?: number
 
-		// Should the Windows Web App durably store platform-specific security tokens
-		// that are obtained during login flows?
+		// Whether the Windows Web App should durably store platform-specific security
+		// tokens that are obtained during login flows.
 		token_store_enabled?: bool
 
 		// The action to take when an unauthenticated client attempts to access the app.
@@ -186,7 +246,7 @@ azurerm_function_app_flex_consumption: {
 			list.MaxItems(1) & [..._#defs."/$defs/auth_settings_v2/$defs/twitter_v2"],
 		])
 
-		// Should the AuthV2 Settings be enabled?
+		// Whether the AuthV2 Settings should be enabled.
 		auth_enabled?: bool
 
 		// The path to the App Auth settings. **Note:** Relative Paths are evaluated
@@ -215,10 +275,10 @@ azurerm_function_app_flex_consumption: {
 		// The prefix that should precede all the authentication and authorisation paths.
 		http_route_api_prefix?: string
 
-		// Should the authentication flow be used for all requests?
+		// Whether the authentication flow should be used for all requests.
 		require_authentication?: bool
 
-		// Should HTTPS be required on connections?
+		// Whether HTTPS should be required on connections.
 		require_https?: bool
 
 		// The Runtime Version of the Authentication and Authorisation feature of this App.
@@ -240,10 +300,17 @@ azurerm_function_app_flex_consumption: {
 	})
 
 	#identity: close({
+		// A set of User Assigned Managed Identity IDs to assign to this resource.
 		identity_ids?: [...string]
+
+		// The Principal ID associated with this Managed Service Identity.
 		principal_id?: string
-		tenant_id?:    string
-		type!:         string
+
+		// The Tenant ID associated with this Managed Service Identity.
+		tenant_id?: string
+
+		// The type of Managed Service Identity to configure on this resource.
+		type!: string
 	})
 
 	#site_config: close({
@@ -284,13 +351,13 @@ azurerm_function_app_flex_consumption: {
 		// Azure Container Registry.
 		container_registry_managed_identity_client_id?: string
 
-		// Should connections for Azure Container Registry use Managed Identity?
+		// Whether connections for Azure Container Registry should use Managed Identity.
 		container_registry_use_managed_identity?: bool
 
 		// A list of Default Documents for the Linux Web App.
 		default_documents?: [...string]
 
-		// Is detailed error logging enabled?
+		// Whether detailed error logging is enabled.
 		detailed_error_logging_enabled?: bool
 
 		// The number of minimum instances for this Linux Function App. Only affects
@@ -317,13 +384,13 @@ azurerm_function_app_flex_consumption: {
 		// The configures the minimum version of TLS required for SSL requests.
 		minimum_tls_version?: string
 
-		// Should Remote Debugging be enabled?
+		// Whether Remote Debugging should be enabled.
 		remote_debugging_enabled?: bool
 
 		// The Remote Debugging Version.
 		remote_debugging_version?: string
 
-		// Should Functions Runtime Scale Monitoring be enabled?
+		// Whether Functions Runtime Scale Monitoring should be enabled.
 		runtime_scale_monitoring_enabled?: bool
 
 		// Configures the minimum version of TLS required for SSL requests to the SCM site.
@@ -333,16 +400,16 @@ azurerm_function_app_flex_consumption: {
 		// The SCM Type in use by the Linux Function App.
 		scm_type?: string
 
-		// Should the Linux Function App `ip_restriction` configuration be used for the SCM also?
+		// Whether the Linux Function App `ip_restriction` configuration should be used for the SCM also.
 		scm_use_main_ip_restriction?: bool
 
-		// Should the Linux Function App use a 32-bit worker?
+		// Whether the Linux Function App should use a 32-bit worker.
 		use_32_bit_worker?: bool
 
-		// Should the Linux Function App route all traffic through the Virtual Network?
+		// Whether the Linux Function App should route all traffic through the Virtual Network.
 		vnet_route_all_enabled?: bool
 
-		// Should Web Sockets be enabled?
+		// Whether Web Sockets should be enabled.
 		websockets_enabled?: bool
 
 		// The number of Workers for this Linux Function App.
@@ -415,7 +482,7 @@ azurerm_function_app_flex_consumption: {
 		client_secret_setting_name?: string
 
 		// A list of OAuth 2.0 scopes that will be requested as part of Google Sign-In
-		// authentication. If not specified, "openid", "profile", and "email" are used
+		// authentication. If not specified, `openid`, `profile`, and `email` are used
 		// as default scopes.
 		oauth_scopes?: [...string]
 	})
@@ -486,7 +553,7 @@ azurerm_function_app_flex_consumption: {
 		// `https://login.microsoftonline.com/v2.0/{tenant-guid}/`.
 		tenant_auth_endpoint!: string
 
-		// Should the www-authenticate provider should be omitted from the request?
+		// Whether the www-authenticate provider should be omitted from the request.
 		www_authentication_disabled?: bool
 	})
 
@@ -511,7 +578,7 @@ azurerm_function_app_flex_consumption: {
 		// The endpoint that provides the keys necessary to validate the token.
 		certification_uri?: string
 
-		// The Client Credential Method used. Currently the only supported value is `ClientSecretPost`.
+		// The Client Credential Method used.
 		client_credential_method?: string
 
 		// The ID of the Client to use to authenticate with this Custom OIDC.
@@ -597,14 +664,14 @@ azurerm_function_app_flex_consumption: {
 		// The time after the request is made when the nonce should expire.
 		nonce_expiration_time?: string
 
-		// Should the fragments from the request be preserved after the login request is made?
+		// Whether the fragments from the request should be preserved after the login request is made.
 		preserve_url_fragments_for_logins?: bool
 
 		// The number of hours after session token expiration that a session token can
 		// be used to call the token refresh API.
 		token_refresh_extension_time?: number
 
-		// Should the Token Store configuration Enabled?
+		// Whether the Token Store configuration should be enabled.
 		token_store_enabled?: bool
 
 		// The directory path in the App Filesystem in which the tokens will be stored.
@@ -613,7 +680,7 @@ azurerm_function_app_flex_consumption: {
 		// The name of the app setting which contains the SAS URL of the blob storage containing the tokens.
 		token_store_sas_setting_name?: string
 
-		// Should the nonce be validated while completing the login flow?
+		// Whether the nonce should be validated while completing the login flow.
 		validate_nonce?: bool
 	})
 
@@ -653,7 +720,7 @@ azurerm_function_app_flex_consumption: {
 		// A list of origins that should be allowed to make cross-origin calls.
 		allowed_origins?: [...string]
 
-		// Are credentials allowed in CORS requests?
+		// Whether credentials are allowed in CORS requests.
 		support_credentials?: bool
 	})
 

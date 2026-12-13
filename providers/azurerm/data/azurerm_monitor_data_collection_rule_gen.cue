@@ -4,7 +4,9 @@ azurerm_monitor_data_collection_rule: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/azurerm_monitor_data_collection_rule")
 	close({
-		timeouts?:                    #timeouts
+		timeouts?: #timeouts
+
+		// The resource ID of the Data Collection Endpoint that this rule can be used with.
 		data_collection_endpoint_id?: string
 		data_flow?: [...close({
 			built_in_transform?: string
@@ -13,6 +15,9 @@ azurerm_monitor_data_collection_rule: {
 			streams?:            [...string]
 			transform_kql?:      string
 		})]
+
+		// This property is optional and can be omitted if the rule is meant to be used
+		// via direct calls to the provisioned endpoint.
 		data_sources?: [...close({
 			data_import?: [...close({
 				event_hub_data_source?: [...close({
@@ -74,7 +79,12 @@ azurerm_monitor_data_collection_rule: {
 				streams?: [...string]
 			})]
 		})]
+
+		// The description of the Data Collection Rule.
 		description?: string
+
+		// The immutable ID of the Data Collection Rule.
+		immutable_id?: string
 		destinations?: [...close({
 			azure_monitor_metrics?: [...close({name?: string})]
 			event_hub?: [...close({
@@ -109,20 +119,37 @@ azurerm_monitor_data_collection_rule: {
 				table_name?:         string
 			})]
 		})]
-		id?: string
+
+		// The kind of the Data Collection Rule. A rule of kind `Linux` does not allow
+		// for `windows_event_log` data sources. A rule of kind `Windows` does not
+		// allow for `syslog` data sources. If kind is not specified, all kinds of data
+		// sources are allowed.
+		kind?: string
+		id?:   string
+
+		// The Azure Region in which the resource exists.
+		location?: string
 		identity?: [...close({
 			identity_ids?: [...string]
 			principal_id?: string
 			tenant_id?:    string
 			type?:         string
 		})]
-		immutable_id?:               string
-		kind?:                       string
-		location?:                   string
-		logs_ingestion_endpoint?:    string
+
+		// The endpoint used for ingesting logs.
+		logs_ingestion_endpoint?: string
+
+		// The endpoint used for ingesting metrics.
 		metrics_ingestion_endpoint?: string
-		name!:                       string
-		resource_group_name!:        string
+
+		// The name of the Data Collection Rule.
+		name!: string
+
+		// The name of the resource group in which the resource is located.
+		resource_group_name!: string
+
+		// A mapping of tags assigned to the resource.
+		tags?: [string]: string
 		stream_declaration?: [...close({
 			column?: [...close({
 				name?: string
@@ -130,7 +157,6 @@ azurerm_monitor_data_collection_rule: {
 			})]
 			stream_name?: string
 		})]
-		tags?: [string]: string
 	})
 
 	#timeouts: close({read?: string})

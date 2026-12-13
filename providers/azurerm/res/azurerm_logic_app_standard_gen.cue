@@ -6,56 +6,139 @@ azurerm_logic_app_standard: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_logic_app_standard")
 	close({
-		connection_string?:   matchN(1, [#connection_string, [...#connection_string]])
-		identity?:            matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
-		site_config?:         matchN(1, [#site_config, list.MaxItems(1) & [...#site_config]])
-		timeouts?:            #timeouts
+		connection_string?: matchN(1, [#connection_string, [...#connection_string]])
+		identity?:          matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		site_config?:       matchN(1, [#site_config, list.MaxItems(1) & [...#site_config]])
+		timeouts?:          #timeouts
+
+		// The ID of the App Service Plan within which to create this Logic App.
 		app_service_plan_id!: string
+
+		// A map of key-value pairs for [App
+		// Settings](https://learn.microsoft.com/azure/azure-functions/functions-app-settings)
+		// and custom values.
 		app_settings?: [string]: string
-		bundle_version?:                           string
-		client_affinity_enabled?:                  bool
-		client_certificate_mode?:                  string
-		custom_domain_verification_id?:            string
-		default_hostname?:                         string
-		enabled?:                                  bool
+
+		// If `use_extension_bundle` is set to `true` this controls the allowed range for bundle versions.
+		bundle_version?: string
+
+		// Whether the Logic App should send session affinity cookies, which route
+		// client requests in the same session to the same instance.
+		client_affinity_enabled?: bool
+
+		// The mode of the Logic App's client certificates requirement for incoming requests.
+		client_certificate_mode?: string
+
+		// An identifier used by App Service to perform domain ownership verification via DNS TXT record.
+		custom_domain_verification_id?: string
+		default_hostname?:              string
+
+		// Whether the Logic App is enabled.
+		enabled?: bool
+
+		// Whether the FTP basic authentication publishing profile is enabled.
 		ftp_publish_basic_authentication_enabled?: bool
-		https_only?:                               bool
-		id?:                                       string
-		key_vault_reference_identity_id?:          string
-		kind?:                                     string
-		location!:                                 string
-		name!:                                     string
-		outbound_ip_addresses?:                    string
-		possible_outbound_ip_addresses?:           string
-		public_network_access?:                    string
-		resource_group_name!:                      string
+
+		// Whether the Logic App can only be accessed via HTTPS.
+		https_only?: bool
+
+		// The User Assigned Identity ID used for accessing KeyVault secrets.
+		key_vault_reference_identity_id?: string
+		id?:                              string
+
+		// The Logic App kind.
+		kind?: string
+
+		// The Azure Region in which to provision the resource.
+		location!: string
+
+		// The name of the Logic App.
+		name!: string
+
+		// A comma separated list of outbound IP addresses - such as `52.23.25.3,52.143.43.12`.
+		outbound_ip_addresses?: string
+
+		// A comma separated list of outbound IP addresses - such as
+		// `52.23.25.3,52.143.43.12,52.143.43.17` - not all of which are necessarily in
+		// use. Superset of `outbound_ip_addresses`.
+		possible_outbound_ip_addresses?: string
+
+		// Whether Public Network Access should be enabled.
+		public_network_access?: string
+
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
+		// Whether the default SCM basic authentication publishing profile is enabled.
 		scm_publish_basic_authentication_enabled?: bool
+
+		// The access key which will be used to access the backend Storage Account for the Logic App.
+		storage_account_access_key?: string
+
+		// The backend Storage Account name which will be used by this Logic App (e.g.
+		// for Stateful workflows data).
+		storage_account_name?: string
 		site_credential?: [...close({
 			password?: string
 			username?: string
 		})]
-		storage_account_access_key?:  string
-		storage_account_name?:        string
-		storage_account_share_name?:  string
+
+		// The name of the share used by the Logic App, if you want to use a custom
+		// name. This corresponds to the WEBSITE_CONTENTSHARE appsetting, which this
+		// resource will create for you. If you don't specify a name, then this
+		// resource will generate a dynamic name. This setting is useful if you want to
+		// provision a Storage Account and create a share using
+		// `azurerm_storage_share`.
+		storage_account_share_name?: string
+
+		// The Key Vault Secret ID, optionally including version, that contains the
+		// connection string to the backend Storage Account for the Logic App.
 		storage_key_vault_secret_id?: string
+
+		// A mapping of tags which should be assigned to the resource.
 		tags?: [string]: string
-		use_extension_bundle?:       bool
-		version?:                    string
-		virtual_network_subnet_id?:  string
+
+		// Whether the Logic App should use the bundled extension package. If true, then
+		// application settings for `AzureFunctionsJobHost__extensionBundle__id` and
+		// `AzureFunctionsJobHost__extensionBundle__version` will be created.
+		use_extension_bundle?: bool
+
+		// The runtime version associated with the Logic App.
+		version?: string
+
+		// The subnet ID which will be used by this resource for [regional Virtual
+		// Network
+		// integration](https://learn.microsoft.com/azure/app-service/overview-vnet-integration#regional-virtual-network-integration).
+		virtual_network_subnet_id?: string
+
+		// Whether allow routing traffic between the Logic App and Storage Account
+		// content share through a Virtual Network.
 		vnet_content_share_enabled?: bool
 	})
 
 	#connection_string: close({
-		name!:  string
-		type!:  string
+		// The name of the Connection String.
+		name!: string
+
+		// The type of the Connection String.
+		type!: string
+
+		// The value for the Connection String.
 		value!: string
 	})
 
 	#identity: close({
+		// A set of User Assigned Managed Identity IDs to assign to this resource.
 		identity_ids?: [...string]
+
+		// The Principal ID associated with this Managed Service Identity.
 		principal_id?: string
-		tenant_id?:    string
-		type!:         string
+
+		// The Tenant ID associated with this Managed Service Identity.
+		tenant_id?: string
+
+		// The type of Managed Service Identity to configure on this resource.
+		type!: string
 	})
 
 	#site_config: close({
@@ -104,7 +187,7 @@ azurerm_logic_app_standard: {
 		// A list of origins that should be allowed to make cross-origin calls.
 		allowed_origins?: [...string]
 
-		// Are credentials allowed in CORS requests?
+		// Whether credentials are allowed in CORS requests.
 		support_credentials?: bool
 	})
 

@@ -6,24 +6,46 @@ azurerm_firewall_application_rule_collection: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_firewall_application_rule_collection")
 	close({
-		rule!:                matchN(1, [#rule, list.MinItems(1) & [...#rule]])
-		timeouts?:            #timeouts
-		action!:              string
+		rule!:     matchN(1, [#rule, list.MinItems(1) & [...#rule]])
+		timeouts?: #timeouts
+
+		// The action the rule will apply to matching traffic.
+		action!: string
+
+		// The name of the Firewall in which the Application Rule Collection should be created.
 		azure_firewall_name!: string
 		id?:                  string
-		name!:                string
-		priority!:            number
+
+		// The name of the Application Rule Collection which must be unique within the Firewall.
+		name!: string
+
+		// The priority of the rule collection.
+		priority!: number
+
+		// The name of the resource group in which to create the resource.
 		resource_group_name!: string
 	})
 
 	#rule: close({
-		protocol?:         matchN(1, [_#defs."/$defs/rule/$defs/protocol", [..._#defs."/$defs/rule/$defs/protocol"]])
-		description?:      string
-		fqdn_tags?:        [...string]
-		name!:             string
+		protocol?: matchN(1, [_#defs."/$defs/rule/$defs/protocol", [..._#defs."/$defs/rule/$defs/protocol"]])
+
+		// A description for the rule.
+		description?: string
+
+		// A list of FQDN tags.
+		fqdn_tags?: [...string]
+
+		// The name of the rule.
+		name!: string
+
+		// A list of source IP addresses and/or IP ranges.
 		source_addresses?: [...string]
+
+		// A list of source IP Group IDs for the rule.
 		source_ip_groups?: [...string]
-		target_fqdns?:     [...string]
+
+		// A list of FQDNs.
+		target_fqdns?: [...string]
 	})
 
 	#timeouts: close({
@@ -34,7 +56,10 @@ azurerm_firewall_application_rule_collection: {
 	})
 
 	_#defs: "/$defs/rule/$defs/protocol": close({
+		// A port for the connection.
 		port!: number
+
+		// The type of connection.
 		type!: string
 	})
 }

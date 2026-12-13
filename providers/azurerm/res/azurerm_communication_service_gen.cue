@@ -4,16 +4,34 @@ azurerm_communication_service: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_communication_service")
 	close({
-		timeouts?:                    #timeouts
-		data_location!:               string
-		hostname?:                    string
-		id?:                          string
-		name!:                        string
-		primary_connection_string?:   string
-		primary_key?:                 string
-		resource_group_name!:         string
+		timeouts?: #timeouts
+
+		// The location where the Communication Service stores its data at rest.
+		data_location!: string
+
+		// The hostname of the Communication Service.
+		hostname?: string
+		id?:       string
+
+		// The name of the Communication Service resource.
+		name!: string
+
+		// The primary connection string of the Communication Service.
+		primary_connection_string?: string
+
+		// The primary key of the Communication Service.
+		primary_key?: string
+
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
+		// The secondary connection string of the Communication Service.
 		secondary_connection_string?: string
-		secondary_key?:               string
+
+		// The secondary key of the Communication Service.
+		secondary_key?: string
+
+		// A mapping of tags which should be assigned to the resource.
 		tags?: [string]: string
 	})
 

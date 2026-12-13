@@ -6,12 +6,18 @@ azurerm_virtual_machine_scale_set: {
 	close({
 		timeouts?: #timeouts
 		id?:       string
+
+		// The Azure Region in which the resource exists.
+		location?: string
 		identity?: [...close({
 			identity_ids?: [...string]
 			principal_id?: string
 			tenant_id?:    string
 			type?:         string
 		})]
+
+		// The name of this Virtual Machine Scale Set.
+		name!: string
 		instances?: [...close({
 			computer_name?:        string
 			instance_id?:          string
@@ -25,8 +31,9 @@ azurerm_virtual_machine_scale_set: {
 			virtual_machine_id?:   string
 			zone?:                 string
 		})]
-		location?: string
-		name!:     string
+
+		// The name of the resource group in which the resource is located.
+		resource_group_name!: string
 		network_interface?: [...close({
 			accelerated_networking_enabled?: bool
 			auxiliary_mode?:                 string
@@ -58,7 +65,6 @@ azurerm_virtual_machine_scale_set: {
 			network_security_group_id?: string
 			primary?:                   bool
 		})]
-		resource_group_name!: string
 	})
 
 	#timeouts: close({read?: string})

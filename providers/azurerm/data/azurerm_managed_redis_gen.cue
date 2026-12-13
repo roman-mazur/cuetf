@@ -9,6 +9,9 @@ azurerm_managed_redis: {
 			key_vault_key_id?:          string
 			user_assigned_identity_id?: string
 		})]
+
+		// Whether high availability is enabled for the Managed Redis instance.
+		high_availability_enabled?: bool
 		default_database?: [...close({
 			access_keys_authentication_enabled?:  bool
 			client_protocol?:                     string
@@ -28,20 +31,33 @@ azurerm_managed_redis: {
 			primary_access_key?:                            string
 			secondary_access_key?:                          string
 		})]
-		high_availability_enabled?: bool
-		hostname?:                  string
-		id?:                        string
+
+		// The DNS hostname of the Managed Redis instance.
+		hostname?: string
+
+		// The Azure Region in which the resource exists.
+		location?: string
+
+		// The name of the Managed Redis instance.
+		name!: string
+		id?:   string
+
+		// The public network access setting for the Managed Redis instance.
+		public_network_access?: string
 		identity?: [...close({
 			identity_ids?: [...string]
 			principal_id?: string
 			tenant_id?:    string
 			type?:         string
 		})]
-		location?:              string
-		name!:                  string
-		public_network_access?: string
-		resource_group_name!:   string
-		sku_name?:              string
+
+		// The name of the resource group in which the resource is located.
+		resource_group_name!: string
+
+		// The SKU name of the Managed Redis instance.
+		sku_name?: string
+
+		// A mapping of tags assigned to the resource.
 		tags?: [string]: string
 	})
 

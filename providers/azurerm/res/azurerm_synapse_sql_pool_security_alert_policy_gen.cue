@@ -4,16 +4,34 @@ azurerm_synapse_sql_pool_security_alert_policy: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_synapse_sql_pool_security_alert_policy")
 	close({
-		timeouts?:                     #timeouts
-		disabled_alerts?:              [...string]
+		timeouts?: #timeouts
+
+		// An array of alerts that are disabled.
+		disabled_alerts?: [...string]
+
+		// Boolean flag which specifies if the alert is sent to the account administrators.
 		email_account_admins_enabled?: bool
-		email_addresses?:              [...string]
-		id?:                           string
-		policy_state!:                 string
-		retention_days?:               number
-		sql_pool_id!:                  string
-		storage_account_access_key?:   string
-		storage_endpoint?:             string
+
+		// An array of email addresses to which the alert is sent.
+		email_addresses?: [...string]
+		id?:              string
+
+		// The state of the policy, whether it is enabled or disabled or a policy has
+		// not been applied yet on the specific SQL pool.
+		policy_state!: string
+
+		// The number of days to keep in the Threat Detection audit logs.
+		retention_days?: number
+
+		// The ID of the Synapse SQL Pool.
+		sql_pool_id!: string
+
+		// The identifier key of the Threat Detection audit Storage Account.
+		storage_account_access_key?: string
+
+		// The blob storage endpoint (e.g. <https://example.blob.core.windows.net>).
+		// This blob storage will hold all Threat Detection audit logs.
+		storage_endpoint?: string
 	})
 
 	#timeouts: close({

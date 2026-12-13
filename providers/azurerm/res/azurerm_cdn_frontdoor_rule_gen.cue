@@ -6,15 +6,28 @@ azurerm_cdn_frontdoor_rule: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_cdn_frontdoor_rule")
 	close({
-		actions!:                     matchN(1, [#actions, list.MaxItems(1) & list.MinItems(1) & [...#actions]])
-		conditions?:                  matchN(1, [#conditions, list.MaxItems(1) & [...#conditions]])
-		timeouts?:                    #timeouts
-		behaviour_on_match?:          string
-		cdn_frontdoor_rule_set_id!:   string
+		actions!:    matchN(1, [#actions, list.MaxItems(1) & list.MinItems(1) & [...#actions]])
+		conditions?: matchN(1, [#conditions, list.MaxItems(1) & [...#conditions]])
+		timeouts?:   #timeouts
+
+		// The behaviour on a condition match.
+		behaviour_on_match?: string
+
+		// The resource ID of the Front Door Rule Set for this Front Door Rule.
+		cdn_frontdoor_rule_set_id!: string
+
+		// The name of the Front Door Rule Set containing this Front Door Rule.
 		cdn_frontdoor_rule_set_name?: string
 		id?:                          string
-		name!:                        string
-		order!:                       number
+
+		// The name which should be used for this Front Door Rule.
+		name!: string
+
+		// The order in which the rules will be applied for the Front Door Endpoint. The
+		// order value should be sequential and begin at `1` (e.g. `1`, `2`, `3`...). A
+		// Front Door Rule with a lesser order value will be applied before a rule with
+		// a greater order value.
+		order!: number
 	})
 
 	#actions: close({
@@ -127,15 +140,25 @@ azurerm_cdn_frontdoor_rule: {
 	})
 
 	_#defs: "/$defs/actions/$defs/modify_request_header": close({
-		header_name!:  string
+		// The name of the header to modify.
+		header_name!: string
+
+		// The value to append or overwrite.
 		header_value?: string
-		operator!:     string
+
+		// The action to take on `header_name`.
+		operator!: string
 	})
 
 	_#defs: "/$defs/actions/$defs/modify_response_header": close({
-		header_name!:  string
+		// The name of the header to modify.
+		header_name!: string
+
+		// The value to append or overwrite.
 		header_value?: string
-		operator!:     string
+
+		// The action to take on `header_name`.
+		operator!: string
 	})
 
 	_#defs: "/$defs/actions/$defs/route_configuration_override": close({
@@ -152,134 +175,255 @@ azurerm_cdn_frontdoor_rule: {
 	})
 
 	_#defs: "/$defs/actions/$defs/route_configuration_override/$defs/caching": close({
-		behaviour!:               string
-		compression_enabled?:     bool
-		duration?:                string
-		query_string_behaviour?:  string
+		// Controls how Front Door handles cache behaviour for the response.
+		behaviour!: string
+
+		// Whether compression is enabled.
+		compression_enabled?: bool
+
+		// When `behaviour` is set to `OverrideAlways` or `OverrideIfOriginMissing`,
+		// this field specifies the cache duration to use and is required. The maximum.
+		// If the desired maximum cache duration is less than `1` day, specify it in
+		// the `HH:MM:SS` format, for example `23:59:59`.
+		duration?: string
+
+		// Controls how query strings contribute to the cache key.
+		query_string_behaviour?: string
+
+		// A list of query string parameter names. A maximum of `100` parameters may be defined.
 		query_string_parameters?: [...string]
 	})
 
 	_#defs: "/$defs/actions/$defs/route_configuration_override/$defs/origin_group": close({
+		// The Front Door Origin Group resource ID that the request should be routed to.
 		cdn_frontdoor_origin_group_id!: string
-		forwarding_protocol!:           string
+
+		// The forwarding protocol the request is redirected as.
+		forwarding_protocol!: string
 	})
 
 	_#defs: "/$defs/actions/$defs/url_redirect": close({
-		destination_fragment?:  string
+		// The fragment to use in the redirect. Leave this unset to preserve the incoming fragment.
+		destination_fragment?: string
+
+		// The host name you want the request to be redirected to. Leave this unset to
+		// preserve the incoming host.
 		destination_host_name?: string
-		destination_path?:      string
-		query_string?:          string
-		redirect_protocol?:     string
-		redirect_type!:         string
+
+		// The path to use in the redirect. Leave this unset to preserve the incoming path.
+		destination_path?: string
+
+		// The query string used in the redirect URL. Leave this unset to preserve the
+		// incoming query string. The maximum allowed length for this field is `2048`
+		// characters.
+		query_string?: string
+
+		// The protocol the request is redirected as.
+		redirect_protocol?: string
+
+		// The response type to return to the requestor.
+		redirect_type!: string
 	})
 
 	_#defs: "/$defs/actions/$defs/url_rewrite": close({
-		destination_path!:                string
+		// The destination path to use in the rewrite.
+		destination_path!: string
+
+		// Whether to append the remaining path after the source pattern to the new destination path.
 		preserve_unmatched_path_enabled?: bool
-		source_pattern!:                  string
+
+		// The source pattern in the URL path to replace.
+		source_pattern!: string
 	})
 
 	_#defs: "/$defs/conditions/$defs/client_port": close({
+		// A condition operator.
 		operator!: string
-		values?:   [...string]
+
+		// The values to match. If multiple values are specified, they are evaluated using `OR` logic.
+		values?: [...string]
 	})
 
 	_#defs: "/$defs/conditions/$defs/device_type": close({
+		// A condition operator.
 		operator!: string
-		values!:   [...string]
+
+		// The device type to match.
+		values!: [...string]
 	})
 
 	_#defs: "/$defs/conditions/$defs/host_name": close({
-		operator!:   string
+		// A condition operator.
+		operator!: string
+
+		// A list of condition transforms. A maximum of `4` transforms may be defined.
 		transforms?: [...string]
-		values?:     [...string]
+
+		// The values to match. If multiple values are specified, they are evaluated using `OR` logic.
+		values?: [...string]
 	})
 
 	_#defs: "/$defs/conditions/$defs/http_version": close({
+		// A condition operator.
 		operator!: string
-		values!:   [...string]
+
+		// A list of one or more HTTP versions to match.
+		values!: [...string]
 	})
 
 	_#defs: "/$defs/conditions/$defs/post_argument": close({
-		name!:       string
-		operator!:   string
+		// A string value representing the name of the `POST` argument.
+		name!: string
+
+		// A condition operator.
+		operator!: string
+
+		// A list of condition transforms. A maximum of `4` transforms may be defined.
 		transforms?: [...string]
-		values?:     [...string]
+
+		// The values to match. If multiple values are specified, they are evaluated using `OR` logic.
+		values?: [...string]
 	})
 
 	_#defs: "/$defs/conditions/$defs/query_string": close({
-		operator!:   string
+		// A condition operator.
+		operator!: string
+
+		// A list of condition transforms. A maximum of `4` transforms may be defined.
 		transforms?: [...string]
-		values?:     [...string]
+
+		// The values to match. If multiple values are specified, they are evaluated using `OR` logic.
+		values?: [...string]
 	})
 
 	_#defs: "/$defs/conditions/$defs/remote_address": close({
+		// The type of remote address to match.
 		operator!: string
-		values!:   [...string]
+
+		// A list of CIDR ranges or country codes. If multiple values are specified,
+		// they are evaluated using `OR` logic.
+		values!: [...string]
 	})
 
 	_#defs: "/$defs/conditions/$defs/request_body": close({
-		operator!:   string
+		// A condition operator.
+		operator!: string
+
+		// A list of condition transforms. A maximum of `4` transforms may be defined.
 		transforms?: [...string]
-		values?:     [...string]
+
+		// The values to match. If multiple values are specified, they are evaluated using `OR` logic.
+		values?: [...string]
 	})
 
 	_#defs: "/$defs/conditions/$defs/request_cookies": close({
-		name!:       string
-		operator!:   string
+		// The name of the cookie.
+		name!: string
+
+		// A condition operator.
+		operator!: string
+
+		// A list of condition transforms. A maximum of `4` transforms may be defined.
 		transforms?: [...string]
-		values?:     [...string]
+
+		// The values to match. If multiple values are specified, they are evaluated using `OR` logic.
+		values?: [...string]
 	})
 
 	_#defs: "/$defs/conditions/$defs/request_file_extension": close({
-		operator!:   string
+		// A condition operator.
+		operator!: string
+
+		// A list of condition transforms. A maximum of `4` transforms may be defined.
 		transforms?: [...string]
-		values?:     [...string]
+
+		// One or more values representing the request file extension to match. If
+		// multiple values are specified, they are evaluated using `OR` logic.
+		values?: [...string]
 	})
 
 	_#defs: "/$defs/conditions/$defs/request_filename": close({
-		operator!:   string
+		// A condition operator.
+		operator!: string
+
+		// A list of condition transforms. A maximum of `4` transforms may be defined.
 		transforms?: [...string]
-		values?:     [...string]
+
+		// The values to match. If multiple values are specified, they are evaluated using `OR` logic.
+		values?: [...string]
 	})
 
 	_#defs: "/$defs/conditions/$defs/request_header": close({
-		name!:       string
-		operator!:   string
+		// The name of the request header.
+		name!: string
+
+		// A condition operator.
+		operator!: string
+
+		// A list of condition transforms. A maximum of `4` transforms may be defined.
 		transforms?: [...string]
-		values?:     [...string]
+
+		// The values to match. If multiple values are specified, they are evaluated using `OR` logic.
+		values?: [...string]
 	})
 
 	_#defs: "/$defs/conditions/$defs/request_method": close({
+		// A condition operator.
 		operator!: string
-		values!:   [...string]
+
+		// A list of one or more HTTP methods. If multiple values are specified, they
+		// are evaluated using `OR` logic.
+		values!: [...string]
 	})
 
 	_#defs: "/$defs/conditions/$defs/request_path": close({
-		operator!:   string
+		// A condition operator.
+		operator!: string
+
+		// A list of condition transforms. A maximum of `4` transforms may be defined.
 		transforms?: [...string]
-		values?:     [...string]
+
+		// One or more values representing the request path to match. Do not include the
+		// leading slash (`/`). If multiple values are specified, they are evaluated
+		// using `OR` logic.
+		values?: [...string]
 	})
 
 	_#defs: "/$defs/conditions/$defs/request_scheme": close({
+		// A condition operator.
 		operator!: string
-		values!:   [...string]
+
+		// The request protocol to match.
+		values!: [...string]
 	})
 
 	_#defs: "/$defs/conditions/$defs/request_url": close({
-		operator!:   string
+		// A condition operator.
+		operator!: string
+
+		// A list of condition transforms. A maximum of `4` transforms may be defined.
 		transforms?: [...string]
-		values?:     [...string]
+
+		// The values to match. If multiple values are specified, they are evaluated using `OR` logic.
+		values?: [...string]
 	})
 
 	_#defs: "/$defs/conditions/$defs/server_port": close({
+		// A condition operator.
 		operator!: string
-		values?:   [...string]
+
+		// A list of one or more values representing the server port to match. If
+		// multiple values are specified, they are evaluated using `OR` logic.
+		values?: [...string]
 	})
 
 	_#defs: "/$defs/conditions/$defs/socket_address": close({
+		// The type of match.
 		operator!: string
-		values!:   [...string]
+
+		// One or more IP address ranges. If multiple IP address ranges are specified,
+		// they are evaluated using `OR` logic.
+		values!: [...string]
 	})
 
 	_#defs: "/$defs/conditions/$defs/ssl_protocol": close({

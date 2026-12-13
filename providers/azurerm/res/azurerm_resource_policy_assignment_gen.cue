@@ -11,28 +11,62 @@ azurerm_resource_policy_assignment: {
 		overrides?:              matchN(1, [#overrides, [...#overrides]])
 		resource_selectors?:     matchN(1, [#resource_selectors, [...#resource_selectors]])
 		timeouts?:               #timeouts
-		description?:            string
-		display_name?:           string
-		enforce?:                bool
-		id?:                     string
-		location?:               string
-		metadata?:               string
-		name!:                   string
-		not_scopes?:             [...string]
-		parameters?:             string
-		policy_definition_id!:   string
-		resource_id!:            string
+
+		// The description of the Policy Assignment.
+		description?: string
+
+		// The display name of the Policy Assignment.
+		display_name?: string
+
+		// Whether to enforce the policy.
+		enforce?: bool
+		id?:      string
+
+		// The Azure Region in which to provision the resource.
+		location?: string
+
+		// A JSON string representing additional metadata to include.
+		metadata?: string
+
+		// The name which should be used for this Policy Assignment.
+		name!: string
+
+		// A list of resource scopes (for example a Subscription, or a Resource Group)
+		// that are excluded from this policy.
+		not_scopes?: [...string]
+
+		// A JSON mapping of any parameters for this policy.
+		parameters?: string
+
+		// The ID of the Policy Definition or Policy Definition Set.
+		policy_definition_id!: string
+
+		// The ID of the Resource (or Resource Scope) where this should be applied.
+		resource_id!: string
 	})
 
 	#identity: close({
+		// A set of User Assigned Managed Identity IDs to assign to this resource.
 		identity_ids?: [...string]
+
+		// The Principal ID associated with this Managed Service Identity.
 		principal_id?: string
-		tenant_id?:    string
-		type!:         string
+
+		// The Tenant ID associated with this Managed Service Identity.
+		tenant_id?: string
+
+		// The type of Managed Service Identity to configure on this resource.
+		type!: string
 	})
 
 	#non_compliance_message: close({
-		content!:                        string
+		// The non-compliance message text. When assigning policy sets (initiatives),
+		// unless `policy_definition_reference_id` is specified then this message will
+		// be the default for all policies.
+		content!: string
+
+		// When assigning policy sets (initiatives), this is the ID of the policy
+		// definition that the non-compliance message applies to.
 		policy_definition_reference_id?: string
 	})
 
@@ -41,6 +75,10 @@ azurerm_resource_policy_assignment: {
 			_#defs."/$defs/overrides/$defs/selectors",
 			[..._#defs."/$defs/overrides/$defs/selectors"],
 		])
+
+		// The value to override the policy property. Possible values for `policyEffect`
+		// override are listed [policy
+		// effects](https://learn.microsoft.com/azure/governance/policy/concepts/effects).
 		value!: string
 	})
 
@@ -49,6 +87,8 @@ azurerm_resource_policy_assignment: {
 			_#defs."/$defs/resource_selectors/$defs/selectors",
 			list.MinItems(1) & [..._#defs."/$defs/resource_selectors/$defs/selectors"],
 		])
+
+		// The name of the resource selector.
 		name?: string
 	})
 
@@ -60,14 +100,26 @@ azurerm_resource_policy_assignment: {
 	})
 
 	_#defs: "/$defs/overrides/$defs/selectors": close({
-		in?:     [...string]
-		kind?:   string
+		// A list of policy reference ID values to filter in. Cannot be used with `not_in`.
+		in?: [...string]
+
+		// The characteristic which will narrow down the set of evaluated resources.
+		kind?: string
+
+		// A list of policy reference ID values to filter out. Cannot be used with `in`.
 		not_in?: [...string]
 	})
 
 	_#defs: "/$defs/resource_selectors/$defs/selectors": close({
-		in?:     [...string]
-		kind!:   string
+		// A list of allowed values for the specified kind. Cannot be used with
+		// `not_in`. Can contain up to 50 values.
+		in?: [...string]
+
+		// The characteristic which will narrow down the set of evaluated resources.
+		kind!: string
+
+		// A list of not-allowed values for the specified kind. Cannot be used with
+		// `in`. Can contain up to 50 values.
 		not_in?: [...string]
 	})
 }

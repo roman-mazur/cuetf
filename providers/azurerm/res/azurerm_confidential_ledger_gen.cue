@@ -14,26 +14,49 @@ azurerm_confidential_ledger: {
 			#certificate_based_security_principal,
 			[...#certificate_based_security_principal],
 		])
-		timeouts?:                  #timeouts
-		id?:                        string
+		timeouts?: #timeouts
+		id?:       string
+
+		// The Identity Service Endpoint for this Confidential Ledger.
 		identity_service_endpoint?: string
-		ledger_endpoint?:           string
-		ledger_type!:               string
-		location!:                  string
-		name!:                      string
-		resource_group_name!:       string
+
+		// The Endpoint for this Confidential Ledger.
+		ledger_endpoint?: string
+
+		// The type of Confidential Ledger.
+		ledger_type!: string
+
+		// The Azure Region in which to provision the resource.
+		location!: string
+
+		// The name of the Confidential Ledger.
+		name!: string
+
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
+		// A mapping of tags which should be assigned to the resource.
 		tags?: [string]: string
 	})
 
 	#azuread_based_service_principal: close({
+		// The Ledger Role to grant this AzureAD Service Principal.
 		ledger_role_name!: string
-		principal_id!:     string
-		tenant_id!:        string
+
+		// The Principal ID of the AzureAD Service Principal.
+		principal_id!: string
+
+		// The Tenant ID for this AzureAD Service Principal.
+		tenant_id!: string
 	})
 
 	#certificate_based_security_principal: close({
+		// The Ledger Role to grant this Certificate Security Principal.
 		ledger_role_name!: string
-		pem_public_key!:   string
+
+		// The public key, in PEM format, of the certificate used by this identity to
+		// authenticate with the Confidential Ledger.
+		pem_public_key!: string
 	})
 
 	#timeouts: close({

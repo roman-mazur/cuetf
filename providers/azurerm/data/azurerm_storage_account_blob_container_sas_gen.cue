@@ -6,21 +6,48 @@ azurerm_storage_account_blob_container_sas: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/azurerm_storage_account_blob_container_sas")
 	close({
-		permissions?:         matchN(1, [#permissions, list.MaxItems(1) & [...#permissions]])
-		timeouts?:            #timeouts
-		cache_control?:       string
-		connection_string!:   string
-		container_name!:      string
+		permissions?: matchN(1, [#permissions, list.MaxItems(1) & [...#permissions]])
+		timeouts?:    #timeouts
+
+		// The `Cache-Control` response header that is sent when this SAS token is used.
+		cache_control?: string
+
+		// The connection string for the Storage Account to which this SAS applies.
+		// Typically directly from the `primary_connection_string` attribute of a
+		// terraform created `azurerm_storage_account` resource.
+		connection_string!: string
+
+		// Name of the container.
+		container_name!: string
+
+		// The `Content-Disposition` response header that is sent when this SAS token is used.
 		content_disposition?: string
-		content_encoding?:    string
-		content_language?:    string
-		content_type?:        string
-		expiry!:              string
-		https_only?:          bool
-		id?:                  string
-		ip_address?:          string
-		sas?:                 string
-		start!:               string
+
+		// The `Content-Encoding` response header that is sent when this SAS token is used.
+		content_encoding?: string
+
+		// The `Content-Language` response header that is sent when this SAS token is used.
+		content_language?: string
+
+		// The `Content-Type` response header that is sent when this SAS token is used.
+		content_type?: string
+
+		// The expiration time and date of this SAS.
+		expiry!: string
+
+		// Only permit `https` access. If `false`, both `http` and `https` are permitted.
+		https_only?: bool
+		id?:         string
+
+		// Single IPv4 address or range (connected with a dash) of IPv4 addresses.
+		ip_address?: string
+
+		// The computed Blob Container Shared Access Signature (SAS). The delimiter
+		// character (`?`) For the query string is the prefix of `sas`.
+		sas?: string
+
+		// The starting time and date of validity of this SAS.
+		start!: string
 	})
 
 	#permissions: close({

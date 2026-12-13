@@ -11,12 +11,14 @@ azurerm_api_management_product_policy: {
 		product_id!: string
 		id?:         string
 
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
 		// The XML Content for this Policy.
 		xml_content?: string
 
 		// A link to a Policy XML Document, which must be publicly available.
-		xml_link?:            string
-		resource_group_name!: string
+		xml_link?: string
 	})
 
 	#timeouts: close({

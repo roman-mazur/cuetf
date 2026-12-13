@@ -11,23 +11,46 @@ azurerm_workloads_sap_three_tier_virtual_instance: {
 			#three_tier_configuration,
 			list.MaxItems(1) & list.MinItems(1) & [...#three_tier_configuration],
 		])
-		timeouts?:                              #timeouts
-		app_location!:                          string
-		environment!:                           string
-		id?:                                    string
-		location!:                              string
-		managed_resource_group_name?:           string
+		timeouts?: #timeouts
+
+		// The Azure Region in which to provision the resource.
+		app_location!: string
+
+		// The environment type for the SAP Three Tier Virtual Instance.
+		environment!: string
+		id?:          string
+
+		// The Azure Region in which to provision the resource.
+		location!: string
+
+		// The name of the managed Resource Group for the SAP Three Tier Virtual Instance.
+		managed_resource_group_name?: string
+
+		// The network access type for managed resources.
 		managed_resources_network_access_type?: string
-		name!:                                  string
-		resource_group_name!:                   string
-		sap_fqdn!:                              string
-		sap_product!:                           string
+
+		// The name of this SAP Three Tier Virtual Instance.
+		name!: string
+
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
+		// The FQDN of the SAP system.
+		sap_fqdn!: string
+
+		// The SAP Product type for the SAP Three Tier Virtual Instance.
+		sap_product!: string
+
+		// A mapping of tags which should be assigned to the resource.
 		tags?: [string]: string
 	})
 
 	#identity: close({
+		// A set of User Assigned Managed Identity IDs to assign to this resource.
 		identity_ids!: [...string]
-		type!:         string
+
+		// The type of Managed Service Identity to configure on this resource.
+		type!: string
 	})
 
 	#three_tier_configuration: close({
@@ -57,9 +80,16 @@ azurerm_workloads_sap_three_tier_virtual_instance: {
 			_#defs."/$defs/three_tier_configuration/$defs/transport_create_and_mount",
 			list.MaxItems(1) & [..._#defs."/$defs/three_tier_configuration/$defs/transport_create_and_mount"],
 		])
+
+		// The name of the resource group in which to create the resource.
 		app_resource_group_name!: string
-		high_availability_type?:  string
-		secondary_ip_enabled?:    bool
+
+		// The high availability type for the three tier configuration.
+		high_availability_type?: string
+
+		// Whether a secondary IP address should be added to the network interface on
+		// all VMs of the SAP system being deployed.
+		secondary_ip_enabled?: bool
 	})
 
 	#timeouts: close({
@@ -76,8 +106,12 @@ azurerm_workloads_sap_three_tier_virtual_instance: {
 				..._#defs."/$defs/three_tier_configuration/$defs/application_server_configuration/$defs/virtual_machine_configuration"
 			],
 		])
+
+		// The number of instances for the Application Server.
 		instance_count!: number
-		subnet_id!:      string
+
+		// The resource ID of the Subnet for the Application Server.
+		subnet_id!: string
 	})
 
 	_#defs:
@@ -94,22 +128,36 @@ azurerm_workloads_sap_three_tier_virtual_instance: {
 					..._#defs."/$defs/three_tier_configuration/$defs/application_server_configuration/$defs/virtual_machine_configuration/$defs/os_profile"
 				],
 			])
+
+			// The size of the Virtual Machine.
 			virtual_machine_size!: string
 		})
 
 	_#defs:
 		"/$defs/three_tier_configuration/$defs/application_server_configuration/$defs/virtual_machine_configuration/$defs/image": close({
-			offer!:     string
+			// The offer of the platform image or marketplace image used to create the Virtual Machine.
+			offer!: string
+
+			// The publisher of the Image.
 			publisher!: string
-			sku!:       string
-			version!:   string
+
+			// The SKU of the Image.
+			sku!: string
+
+			// The version of the platform image or marketplace image used to create the Virtual Machine.
+			version!: string
 		})
 
 	_#defs:
 		"/$defs/three_tier_configuration/$defs/application_server_configuration/$defs/virtual_machine_configuration/$defs/os_profile": close({
-			admin_username!:  string
+			// The name of the administrator account.
+			admin_username!: string
+
+			// The SSH private key that is used to authenticate with the Virtual Machine.
 			ssh_private_key!: string
-			ssh_public_key!:  string
+
+			// The SSH public key that is used to authenticate with the Virtual Machine.
+			ssh_public_key!: string
 		})
 
 	_#defs: "/$defs/three_tier_configuration/$defs/central_server_configuration": close({
@@ -119,8 +167,12 @@ azurerm_workloads_sap_three_tier_virtual_instance: {
 				..._#defs."/$defs/three_tier_configuration/$defs/central_server_configuration/$defs/virtual_machine_configuration"
 			],
 		])
+
+		// The number of instances for the Central Server.
 		instance_count!: number
-		subnet_id!:      string
+
+		// The resource ID of the Subnet for the Central Server.
+		subnet_id!: string
 	})
 
 	_#defs: "/$defs/three_tier_configuration/$defs/central_server_configuration/$defs/virtual_machine_configuration": close({
@@ -136,22 +188,36 @@ azurerm_workloads_sap_three_tier_virtual_instance: {
 				..._#defs."/$defs/three_tier_configuration/$defs/central_server_configuration/$defs/virtual_machine_configuration/$defs/os_profile"
 			],
 		])
+
+		// The size of the Virtual Machine.
 		virtual_machine_size!: string
 	})
 
 	_#defs:
 		"/$defs/three_tier_configuration/$defs/central_server_configuration/$defs/virtual_machine_configuration/$defs/image": close({
-			offer!:     string
+			// The offer of the platform image or marketplace image used to create the Virtual Machine.
+			offer!: string
+
+			// The publisher of the Image.
 			publisher!: string
-			sku!:       string
-			version!:   string
+
+			// The SKU of the Image.
+			sku!: string
+
+			// The version of the platform image or marketplace image used to create the Virtual Machine.
+			version!: string
 		})
 
 	_#defs:
 		"/$defs/three_tier_configuration/$defs/central_server_configuration/$defs/virtual_machine_configuration/$defs/os_profile": close({
-			admin_username!:  string
+			// The name of the administrator account.
+			admin_username!: string
+
+			// The SSH public key that is used to authenticate with the Virtual Machine.
 			ssh_private_key!: string
-			ssh_public_key!:  string
+
+			// The SSH private key that is used to authenticate with the Virtual Machine.
+			ssh_public_key!: string
 		})
 
 	_#defs: "/$defs/three_tier_configuration/$defs/database_server_configuration": close({
@@ -167,16 +233,29 @@ azurerm_workloads_sap_three_tier_virtual_instance: {
 				..._#defs."/$defs/three_tier_configuration/$defs/database_server_configuration/$defs/virtual_machine_configuration"
 			],
 		])
-		database_type?:  string
+
+		// The database type for the Database Server.
+		database_type?: string
+
+		// The number of instances for the Database Server.
 		instance_count!: number
-		subnet_id!:      string
+
+		// The resource ID of the Subnet for the Database Server.
+		subnet_id!: string
 	})
 
 	_#defs: "/$defs/three_tier_configuration/$defs/database_server_configuration/$defs/disk_volume_configuration": close({
+		// The total number of disks required for the concerned volume.
 		number_of_disks!: number
-		size_in_gb!:      number
-		sku_name!:        string
-		volume_name!:     string
+
+		// The size of the Disk in GB.
+		size_in_gb!: number
+
+		// The name of the Disk SKU.
+		sku_name!: string
+
+		// The volume name of the database disk.
+		volume_name!: string
 	})
 
 	_#defs: "/$defs/three_tier_configuration/$defs/database_server_configuration/$defs/virtual_machine_configuration": close({
@@ -192,22 +271,36 @@ azurerm_workloads_sap_three_tier_virtual_instance: {
 				..._#defs."/$defs/three_tier_configuration/$defs/database_server_configuration/$defs/virtual_machine_configuration/$defs/os_profile"
 			],
 		])
+
+		// The size of the Virtual Machine.
 		virtual_machine_size!: string
 	})
 
 	_#defs:
 		"/$defs/three_tier_configuration/$defs/database_server_configuration/$defs/virtual_machine_configuration/$defs/image": close({
-			offer!:     string
+			// The offer of the platform image or marketplace image used to create the Virtual Machine.
+			offer!: string
+
+			// The publisher of the Image.
 			publisher!: string
-			sku!:       string
-			version!:   string
+
+			// The SKU of the Image.
+			sku!: string
+
+			// The version of the platform image or marketplace image used to create the Virtual Machine.
+			version!: string
 		})
 
 	_#defs:
 		"/$defs/three_tier_configuration/$defs/database_server_configuration/$defs/virtual_machine_configuration/$defs/os_profile": close({
-			admin_username!:  string
+			// The name of the administrator account.
+			admin_username!: string
+
+			// The SSH public key that is used to authenticate with the Virtual Machine.
 			ssh_private_key!: string
-			ssh_public_key!:  string
+
+			// The SSH private key that is used to authenticate with the Virtual Machine.
+			ssh_public_key!: string
 		})
 
 	_#defs: "/$defs/three_tier_configuration/$defs/resource_names": close({
@@ -238,6 +331,8 @@ azurerm_workloads_sap_three_tier_virtual_instance: {
 				..._#defs."/$defs/three_tier_configuration/$defs/resource_names/$defs/application_server/$defs/virtual_machine"
 			],
 		])
+
+		// The full name for the Availability Set.
 		availability_set_name?: string
 	})
 
@@ -248,15 +343,26 @@ azurerm_workloads_sap_three_tier_virtual_instance: {
 				..._#defs."/$defs/three_tier_configuration/$defs/resource_names/$defs/application_server/$defs/virtual_machine/$defs/data_disk"
 			],
 		])
-		host_name?:               string
+
+		// The full name of the host of the Virtual Machine.
+		host_name?: string
+
+		// A list of full names for the Network Interface of the Virtual Machine.
 		network_interface_names?: [...string]
-		os_disk_name?:            string
-		virtual_machine_name?:    string
+
+		// The full name of the OS Disk attached to the Virtual Machine.
+		os_disk_name?: string
+
+		// The full name of the Virtual Machine in a single server SAP system.
+		virtual_machine_name?: string
 	})
 
 	_#defs:
 		"/$defs/three_tier_configuration/$defs/resource_names/$defs/application_server/$defs/virtual_machine/$defs/data_disk": close({
-			names!:       [...string]
+			// A list of full names of Data Disks per Volume.
+			names!: [...string]
+
+			// The name of the Volume.
 			volume_name!: string
 		})
 
@@ -273,14 +379,23 @@ azurerm_workloads_sap_three_tier_virtual_instance: {
 				..._#defs."/$defs/three_tier_configuration/$defs/resource_names/$defs/central_server/$defs/virtual_machine"
 			],
 		])
+
+		// The full name for the Availability Set.
 		availability_set_name?: string
 	})
 
 	_#defs: "/$defs/three_tier_configuration/$defs/resource_names/$defs/central_server/$defs/load_balancer": close({
-		backend_pool_names?:              [...string]
+		// A list of Backend Pool names for the Load Balancer.
+		backend_pool_names?: [...string]
+
+		// A list of Frontend IP Configuration names.
 		frontend_ip_configuration_names?: [...string]
-		health_probe_names?:              [...string]
-		name?:                            string
+
+		// A list of Health Probe names.
+		health_probe_names?: [...string]
+
+		// The full resource name of the Load Balancer.
+		name?: string
 	})
 
 	_#defs: "/$defs/three_tier_configuration/$defs/resource_names/$defs/central_server/$defs/virtual_machine": close({
@@ -290,15 +405,26 @@ azurerm_workloads_sap_three_tier_virtual_instance: {
 				..._#defs."/$defs/three_tier_configuration/$defs/resource_names/$defs/central_server/$defs/virtual_machine/$defs/data_disk"
 			],
 		])
-		host_name?:               string
+
+		// The full name of the host of the Virtual Machine.
+		host_name?: string
+
+		// A list of full names for the Network Interface of the Virtual Machine.
 		network_interface_names?: [...string]
-		os_disk_name?:            string
-		virtual_machine_name?:    string
+
+		// The full name of the OS Disk attached to the Virtual Machine.
+		os_disk_name?: string
+
+		// The full name of the Virtual Machine in a single server SAP system.
+		virtual_machine_name?: string
 	})
 
 	_#defs:
 		"/$defs/three_tier_configuration/$defs/resource_names/$defs/central_server/$defs/virtual_machine/$defs/data_disk": close({
-			names!:       [...string]
+			// A list of full names of Data Disks per Volume.
+			names!: [...string]
+
+			// The name of the Volume.
 			volume_name!: string
 		})
 
@@ -315,14 +441,23 @@ azurerm_workloads_sap_three_tier_virtual_instance: {
 				..._#defs."/$defs/three_tier_configuration/$defs/resource_names/$defs/database_server/$defs/virtual_machine"
 			],
 		])
+
+		// The full name for the Availability Set.
 		availability_set_name?: string
 	})
 
 	_#defs: "/$defs/three_tier_configuration/$defs/resource_names/$defs/database_server/$defs/load_balancer": close({
-		backend_pool_names?:              [...string]
+		// A list of Backend Pool names for the Load Balancer.
+		backend_pool_names?: [...string]
+
+		// A list of Frontend IP Configuration names.
 		frontend_ip_configuration_names?: [...string]
-		health_probe_names?:              [...string]
-		name?:                            string
+
+		// A list of Health Probe names.
+		health_probe_names?: [...string]
+
+		// The full resource name of the Load Balancer.
+		name?: string
 	})
 
 	_#defs: "/$defs/three_tier_configuration/$defs/resource_names/$defs/database_server/$defs/virtual_machine": close({
@@ -332,25 +467,42 @@ azurerm_workloads_sap_three_tier_virtual_instance: {
 				..._#defs."/$defs/three_tier_configuration/$defs/resource_names/$defs/database_server/$defs/virtual_machine/$defs/data_disk"
 			],
 		])
-		host_name?:               string
+
+		// The full name of the host of the Virtual Machine.
+		host_name?: string
+
+		// A list of full names for the Network Interface of the Virtual Machine.
 		network_interface_names?: [...string]
-		os_disk_name?:            string
-		virtual_machine_name?:    string
+
+		// The full name of the OS Disk attached to the Virtual Machine.
+		os_disk_name?: string
+
+		// The full name of the Virtual Machine in a single server SAP system.
+		virtual_machine_name?: string
 	})
 
 	_#defs:
 		"/$defs/three_tier_configuration/$defs/resource_names/$defs/database_server/$defs/virtual_machine/$defs/data_disk": close({
-			names!:       [...string]
+			// A list of full names of Data Disks per Volume.
+			names!: [...string]
+
+			// The name of the Volume.
 			volume_name!: string
 		})
 
 	_#defs: "/$defs/three_tier_configuration/$defs/resource_names/$defs/shared_storage": close({
-		account_name?:          string
+		// The full name of the Shared Storage Account.
+		account_name?: string
+
+		// The full name of Private Endpoint for the Shared Storage Account.
 		private_endpoint_name?: string
 	})
 
 	_#defs: "/$defs/three_tier_configuration/$defs/transport_create_and_mount": close({
-		resource_group_id?:    string
+		// The ID of the Resource Group of the transport File Share.
+		resource_group_id?: string
+
+		// The name of the Storage Account of the File Share.
 		storage_account_name?: string
 	})
 }

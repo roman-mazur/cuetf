@@ -6,18 +6,31 @@ azurerm_cdn_frontdoor_profile: {
 	close({
 		timeouts?: #timeouts
 		id?:       string
+
+		// The name of the Front Door Profile.
+		name!: string
 		identity?: [...close({
 			identity_ids?: [...string]
 			principal_id?: string
 			tenant_id?:    string
 			type?:         string
 		})]
-		log_scrubbing_rule?:       [...close({match_variable?: string})]
-		name!:                     string
-		resource_group_name!:      string
-		resource_guid?:            string
+
+		// The name of the resource group in which the resource is located.
+		resource_group_name!: string
+		log_scrubbing_rule?:  [...close({match_variable?: string})]
+
+		// The UUID of the Front Door Profile which will be sent in the HTTP Header as
+		// the `X-Azure-FDID` attribute.
+		resource_guid?: string
+
+		// The maximum response timeout in seconds.
 		response_timeout_seconds?: number
-		sku_name?:                 string
+
+		// The SKU for this Front Door Profile.
+		sku_name?: string
+
+		// A mapping of tags assigned to the resource.
 		tags?: [string]: string
 	})
 

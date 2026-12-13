@@ -4,11 +4,18 @@ azurerm_cosmosdb_postgresql_node_configuration: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_cosmosdb_postgresql_node_configuration")
 	close({
-		timeouts?:   #timeouts
+		timeouts?: #timeouts
+
+		// The resource ID of the Azure Cosmos DB for PostgreSQL Cluster where we want
+		// to change configuration.
 		cluster_id!: string
 		id?:         string
-		name!:       string
-		value!:      string
+
+		// The name of the Node Configuration on Azure Cosmos DB for PostgreSQL Cluster.
+		name!: string
+
+		// The value of the Node Configuration on Azure Cosmos DB for PostgreSQL Cluster.
+		value!: string
 	})
 
 	#timeouts: close({

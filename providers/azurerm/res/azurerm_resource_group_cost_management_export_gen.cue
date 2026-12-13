@@ -14,24 +14,45 @@ azurerm_resource_group_cost_management_export: {
 			#export_data_storage_location,
 			list.MaxItems(1) & list.MinItems(1) & [...#export_data_storage_location],
 		])
-		timeouts?:                     #timeouts
-		active?:                       bool
-		file_format?:                  string
-		id?:                           string
-		name!:                         string
-		recurrence_period_end_date!:   string
+		timeouts?: #timeouts
+
+		// Whether the cost management export is active.
+		active?: bool
+
+		// Format for export.
+		file_format?: string
+		id?:          string
+
+		// The name of the Cost Management Export.
+		name!: string
+
+		// The date the export will stop capturing information.
+		recurrence_period_end_date!: string
+
+		// The date the export will start capturing information.
 		recurrence_period_start_date!: string
-		recurrence_type!:              string
-		resource_group_id!:            string
+
+		// How often the request information will be exported.
+		recurrence_type!: string
+
+		// The ID of the Resource Group on which to create an export.
+		resource_group_id!: string
 	})
 
 	#export_data_options: close({
+		// The time frame for pulling date for the query. If custom, then a specific
+		// time period must be provided.
 		time_frame!: string
-		type!:       string
+
+		// The type of the query.
+		type!: string
 	})
 
 	#export_data_storage_location: close({
-		container_id!:     string
+		// The Resource Manager ID of the container where exports will be uploaded.
+		container_id!: string
+
+		// The path of the directory where exports will be uploaded.
 		root_folder_path!: string
 	})
 

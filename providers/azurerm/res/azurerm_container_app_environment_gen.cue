@@ -26,33 +26,26 @@ azurerm_container_app_environment: {
 		id?:                 string
 
 		// Name of the platform-managed Resource Group created for the Managed
-		// Environment to host infrastructure resources. **Note:** Only valid if a
-		// `workload_profile` is specified. If `infrastructure_subnet_id` is specified,
-		// this Resource Group will be created in the same subscription as
-		// `infrastructure_subnet_id`.
+		// Environment to host infrastructure resources.
 		infrastructure_resource_group_name?: string
 
-		// The existing Subnet to use for the Container Apps Control Plane. **NOTE:**
-		// The Subnet must have a `/21` or larger address space.
+		// The existing Subnet to use for the Container Apps Control Plane.
 		infrastructure_subnet_id?: string
 
-		// Should the Container Environment operate in Internal Load Balancing Mode?
-		// **Note:** can only be set to `true` if `infrastructure_subnet_id` is
-		// specified.
+		// Whether the Container Environment should operate in Internal Load Balancing Mode.
 		internal_load_balancer_enabled?: bool
+
+		// The Azure Region in which to provision the resource.
+		location!: string
 
 		// The ID for the Log Analytics Workspace to link this Container Apps Managed Environment to.
 		log_analytics_workspace_id?: string
-		location!:                   string
 
-		// The destination for the application logs. Omitting this value will result in
-		// logs being streamed only.
+		// Where the application logs will be saved for this Container Apps Managed
+		// Environment. Omitting this value will result in logs being streamed only.
 		logs_destination?: string
 
-		// Should mutual transport layer security (mTLS) be enabled? **Note:** This
-		// feature is in public preview. Enabling mTLS for your applications may
-		// increase response latency and reduce maximum throughput in high-load
-		// scenarios.
+		// Whether mutual transport layer security (mTLS) should be enabled.
 		mutual_tls_enabled?: bool
 
 		// The name of the Container Apps Managed Environment.
@@ -68,18 +61,31 @@ azurerm_container_app_environment: {
 		// The public network access setting for the Container App Environment.
 		public_network_access?: string
 
-		// The Static IP Address of the Environment.
-		static_ip_address?:   string
+		// The name of the resource group in which to create the resource.
 		resource_group_name!: string
+
+		// The Static IP address of the Environment.
+		static_ip_address?: string
+
+		// A mapping of tags which should be assigned to the resource.
 		tags?: [string]: string
+
+		// Whether the Container App Environment should be created with Zone Redundancy enabled.
 		zone_redundancy_enabled?: bool
 	})
 
 	#identity: close({
+		// A set of User Assigned Managed Identity IDs to assign to this resource.
 		identity_ids?: [...string]
+
+		// The Principal ID associated with this Managed Service Identity.
 		principal_id?: string
-		tenant_id?:    string
-		type!:         string
+
+		// The Tenant ID associated with this Managed Service Identity.
+		tenant_id?: string
+
+		// The type of Managed Service Identity to configure on this resource.
+		type!: string
 	})
 
 	#timeouts: close({
@@ -90,9 +96,18 @@ azurerm_container_app_environment: {
 	})
 
 	#workload_profile: close({
-		maximum_count?:         number
-		minimum_count?:         number
-		name!:                  string
+		// The maximum number of instances of workload profile that can be deployed in
+		// the Container App Environment.
+		maximum_count?: number
+
+		// The minimum number of instances of workload profile that can be deployed in
+		// the Container App Environment.
+		minimum_count?: number
+
+		// The name of the workload profile.
+		name!: string
+
+		// Workload profile type for the workloads to run on.
 		workload_profile_type!: string
 	})
 }

@@ -7,13 +7,19 @@ azurerm_oracle_gi_versions: {
 		timeouts?: #timeouts
 		id?:       string
 
-		// Filter the versions by system shape.
-		shape?:    string
+		// The Azure Region in which to provision the resource.
 		location!: string
 
-		// Filter the versions by zone.
-		zone?:     string
+		// The model name of the Cloud Exadata Infrastructure resource. This is used to
+		// filter out the available GI versions compatible with the given model.
+		shape?: string
+
+		// A list of valid GI software versions.
 		versions?: [...string]
+
+		// The Azure zone for the Cloud Exadata Infrastructure, used to filter the
+		// available GI versions within a given zone.
+		zone?: string
 	})
 
 	#timeouts: close({read?: string})

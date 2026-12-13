@@ -9,16 +9,27 @@ azurerm_cdn_endpoint_custom_domain: {
 		cdn_managed_https?:  matchN(1, [#cdn_managed_https, list.MaxItems(1) & [...#cdn_managed_https]])
 		timeouts?:           #timeouts
 		user_managed_https?: matchN(1, [#user_managed_https, list.MaxItems(1) & [...#user_managed_https]])
-		cdn_endpoint_id!:    string
-		host_name!:          string
-		id?:                 string
-		name!:               string
+
+		// The ID of the CDN Endpoint.
+		cdn_endpoint_id!: string
+
+		// The host name of the custom domain.
+		host_name!: string
+		id?:        string
+
+		// The name which should be used for this CDN Endpoint Custom Domain.
+		name!: string
 	})
 
 	#cdn_managed_https: close({
+		// The type of HTTPS certificate.
 		certificate_type!: string
-		protocol_type!:    string
-		tls_version?:      string
+
+		// The type of protocol.
+		protocol_type!: string
+
+		// The minimum TLS protocol version that is used for HTTPS.
+		tls_version?: string
 	})
 
 	#timeouts: close({
@@ -29,7 +40,10 @@ azurerm_cdn_endpoint_custom_domain: {
 	})
 
 	#user_managed_https: close({
+		// The ID of the Key Vault Secret that contains the HTTPS certificate.
 		key_vault_secret_id!: string
-		tls_version?:         string
+
+		// The minimum TLS protocol version that is used for HTTPS.
+		tls_version?: string
 	})
 }

@@ -37,10 +37,22 @@ azurerm_spring_cloud_service: {
 			})]
 			uri?: string
 		})]
-		id?:                           string
-		location?:                     string
-		name!:                         string
+
+		// The Azure Region in which the resource exists.
+		location?: string
+		id?:       string
+
+		// The name of the Spring Cloud Service resource.
+		name!: string
+
+		// A list of the outbound Public IP Addresses used by this Spring Cloud Service.
 		outbound_public_ip_addresses?: [...string]
+
+		// The name of the resource group in which the resource is located.
+		resource_group_name!: string
+
+		// A mapping of tags assigned to the resource.
+		tags?: [string]: string
 		required_network_traffic_rules?: [...close({
 			direction?:    string
 			fqdns?:        [...string]
@@ -48,8 +60,6 @@ azurerm_spring_cloud_service: {
 			port?:         number
 			protocol?:     string
 		})]
-		resource_group_name!: string
-		tags?: [string]: string
 	})
 
 	#timeouts: close({read?: string})

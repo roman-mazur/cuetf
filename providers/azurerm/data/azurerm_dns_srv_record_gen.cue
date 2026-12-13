@@ -5,18 +5,32 @@ azurerm_dns_srv_record: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/azurerm_dns_srv_record")
 	close({
 		timeouts?: #timeouts
-		fqdn?:     string
-		id?:       string
-		name!:     string
+
+		// The FQDN of the DNS SRV Record.
+		fqdn?: string
+		id?:   string
+
+		// The name of the DNS SRV Record.
+		name!: string
+
+		// A list of values that make up the SRV record.
 		record?: [...close({
 			port?:     number
 			priority?: number
 			target?:   string
 			weight?:   number
 		})]
+
+		// The name of the resource group in which the resource is located.
 		resource_group_name!: string
+
+		// A mapping of tags assigned to the resource.
 		tags?: [string]: string
-		ttl?:       number
+
+		// The Time To Live (TTL) of the DNS record in seconds.
+		ttl?: number
+
+		// The DNS Zone where the resource exists.
 		zone_name!: string
 	})
 

@@ -11,20 +11,20 @@ azurerm_container_app_environment_dapr_component: {
 		// The Dapr Component Type. For example `state.azure.blobstorage`.
 		component_type!: string
 
-		// The Container App Managed Environment ID to configure this Dapr component on.
+		// The ID of the Container App Managed Environment for this Dapr Component.
 		container_app_environment_id!: string
 		id?:                           string
 
-		// Should the Dapr sidecar to continue initialisation if the component fails to load?
+		// Whether the Dapr sidecar should continue initialisation if the component fails to load.
 		ignore_errors?: bool
 
-		// The component initialisation timeout in ISO8601 format. e.g. `5s`, `2h`, `1m`.
+		// The timeout for component initialisation as a `ISO8601` formatted string. e.g. `5s`, `2h`, `1m`.
 		init_timeout?: string
 
-		// The name for this Dapr Component.
+		// The name for this Dapr component.
 		name!: string
 
-		// A list of scopes to which this component applies. e.g. a Container App's `dapr.app_id` value.
+		// A list of scopes to which this component applies.
 		scopes?: [...string]
 
 		// The version of the component.
@@ -47,10 +47,10 @@ azurerm_container_app_environment_dapr_component: {
 		// The identity to use for accessing Key Vault reference.
 		identity?: string
 
-		// The Key Vault Secret ID. Could be either one of `id` or `versionless_id`.
+		// The Key Vault Secret ID. This can be a versioned or version-less ID.
 		key_vault_secret_id?: string
 
-		// The secret name.
+		// The Secret name.
 		name!: string
 
 		// The value for this secret.

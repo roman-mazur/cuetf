@@ -25,7 +25,9 @@ azurerm_api_management_openid_connect_provider: {
 
 		// The name of the OpenID Connect Provider which should be created within the
 		// API Management Service.
-		name!:                string
+		name!: string
+
+		// The name of the resource group in which to create the resource.
 		resource_group_name!: string
 	})
 

@@ -17,12 +17,14 @@ azurerm_api_management_named_value: {
 		name!: string
 		id?:   string
 
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
 		// Whether the API Management Named Value is secret.
 		secret?: bool
 
 		// A list of tags to be applied to the API Management Named Value.
-		tags?:                [...string]
-		resource_group_name!: string
+		tags?: [...string]
 
 		// The value of this API Management Named Value.
 		value?: string

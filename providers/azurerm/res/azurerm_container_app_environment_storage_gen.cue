@@ -19,12 +19,15 @@ azurerm_container_app_environment_storage: {
 		container_app_environment_id!: string
 		id?:                           string
 
-		// The name for this Storage.
+		// The name for this Container App Environment Storage.
 		name!: string
 
-		// The name of the Azure Storage Share to use.
-		share_name!:     string
+		// The NFS server to use for the Azure File Share, the format will be
+		// `yourstorageaccountname.file.core.windows.net`.
 		nfs_server_url?: string
+
+		// The name of the Azure Storage Share to use.
+		share_name!: string
 	})
 
 	#timeouts: close({

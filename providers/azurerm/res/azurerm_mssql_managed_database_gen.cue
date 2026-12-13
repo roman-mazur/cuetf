@@ -10,26 +10,48 @@ azurerm_mssql_managed_database: {
 			#long_term_retention_policy,
 			list.MaxItems(1) & [...#long_term_retention_policy],
 		])
-		point_in_time_restore?:     matchN(1, [#point_in_time_restore, list.MaxItems(1) & [...#point_in_time_restore]])
-		timeouts?:                  #timeouts
-		id?:                        string
-		managed_instance_id!:       string
-		name!:                      string
-		recover_database_id?:       string
+		point_in_time_restore?: matchN(1, [#point_in_time_restore, list.MaxItems(1) & [...#point_in_time_restore]])
+		timeouts?:              #timeouts
+		id?:                    string
+
+		// The ID of the Azure SQL Managed Instance on which to create this Managed Database.
+		managed_instance_id!: string
+
+		// The name of the Managed Database to create.
+		name!: string
+
+		// The ID of the Recoverable Managed Database from which to perform a
+		// cross-region / recovery restore.
+		recover_database_id?: string
+
+		// The backup retention period in days. This is how many days Point-in-Time
+		// Restore will be supported.
 		short_term_retention_days?: number
+
+		// A mapping of tags which should be assigned to the resource.
 		tags?: [string]: string
 	})
 
 	#long_term_retention_policy: close({
+		// The monthly retention policy for an LTR backup in an ISO 8601 format.
 		monthly_retention?: string
-		week_of_year?:      number
-		weekly_retention?:  string
-		yearly_retention?:  string
+
+		// The week of year to take the yearly backup. Value has to be between `1` and `52`.
+		week_of_year?: number
+
+		// The weekly retention policy for an LTR backup in an ISO 8601 format.
+		weekly_retention?: string
+
+		// The yearly retention policy for an LTR backup in an ISO 8601 format.
+		yearly_retention?: string
 	})
 
 	#point_in_time_restore: close({
+		// The point in time for the restore from `source_database_id`.
 		restore_point_in_time!: string
-		source_database_id!:    string
+
+		// The source database ID that will be used to restore from.
+		source_database_id!: string
 	})
 
 	#timeouts: close({

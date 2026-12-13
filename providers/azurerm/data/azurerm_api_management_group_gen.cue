@@ -20,9 +20,11 @@ azurerm_api_management_group: {
 		name!: string
 		id?:   string
 
-		// The type of this API Management Group, such as `custom` or `external`.
-		type?:                string
+		// The name of the resource group in which the resource is located.
 		resource_group_name!: string
+
+		// The type of this API Management Group, such as `custom` or `external`.
+		type?: string
 	})
 
 	#timeouts: close({read?: string})

@@ -6,8 +6,14 @@ azurerm_managed_api: {
 	close({
 		timeouts?: #timeouts
 		id?:       string
+
+		// The Azure Region in which to provision the resource.
 		location!: string
-		name!:     string
+
+		// The name of the Managed API.
+		name!: string
+
+		// A mapping of tags assigned to the resource.
 		tags?: [string]: string
 	})
 

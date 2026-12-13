@@ -27,41 +27,82 @@ azurerm_hdinsight_kafka_cluster: {
 		storage_account?:      matchN(1, [#storage_account, [...#storage_account]])
 		storage_account_gen2?: matchN(1, [#storage_account_gen2, list.MaxItems(1) & [...#storage_account_gen2]])
 		timeouts?:             #timeouts
-		cluster_version!:      string
+
+		// The Version of HDInsights which should be used for this Cluster.
+		cluster_version!: string
+
+		// Whether encryption in transit is enabled for this HDInsight Kafka Cluster.
 		encryption_in_transit_enabled?: bool
-		https_endpoint?:                string
-		id?:                            string
-		kafka_rest_proxy_endpoint?:     string
-		location!:                      string
-		name!:                          string
-		resource_group_name!:           string
-		ssh_endpoint?:                  string
+
+		// The HTTPS Connectivity Endpoint for this HDInsight Kafka Cluster.
+		https_endpoint?: string
+		id?:             string
+
+		// The Kafka Rest Proxy Endpoint for this HDInsight Kafka Cluster.
+		kafka_rest_proxy_endpoint?: string
+
+		// The Azure Region in which to provision the resource.
+		location!: string
+
+		// Specifies the name for this HDInsight Kafka Cluster.
+		name!: string
+
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
+		// The SSH Connectivity Endpoint for this HDInsight Kafka Cluster.
+		ssh_endpoint?: string
+
+		// A mapping of tags which should be assigned to the resource.
 		tags?: [string]: string
-		tier!:            string
+
+		// Specifies the Tier which should be used for this HDInsight Kafka Cluster.
+		tier!: string
+
+		// The minimal supported TLS version.
 		tls_min_version!: string
 	})
 
-	#component_version: close({kafka!: string})
+	#component_version: close({
+		// The version of Kafka which should be used for this HDInsight Kafka Cluster.
+		kafka!: string
+	})
 
 	#compute_isolation: close({
+		// This field indicates whether to enable compute isolation.
 		compute_isolation_enabled?: bool
-		host_sku?:                  string
+
+		// The name of the host SKU.
+		host_sku?: string
 	})
 
 	#disk_encryption: close({
-		encryption_algorithm?:          string
-		encryption_at_host_enabled?:    bool
-		key_vault_key_id?:              string
+		// This is an algorithm identifier for encryption.
+		encryption_algorithm?: string
+
+		// This is an indicator to show whether resource disk encryption is enabled.
+		encryption_at_host_enabled?: bool
+
+		// The ID of the Key Vault Key.
+		key_vault_key_id?: string
+
+		// This is the resource ID of Managed Identity used to access the Key Vault.
 		key_vault_managed_identity_id?: string
 	})
 
 	#extension: close({
+		// The workspace ID of the Log Analytics extension.
 		log_analytics_workspace_id!: string
-		primary_key!:                string
+
+		// The workspace key of the Log Analytics extension.
+		primary_key!: string
 	})
 
 	#gateway: close({
+		// The password used for the Ambari Portal.
 		password!: string
+
+		// The username used for the Ambari Portal.
 		username!: string
 	})
 
@@ -81,12 +122,18 @@ azurerm_hdinsight_kafka_cluster: {
 	})
 
 	#monitor: close({
+		// The Operations Management Suite (OMS) workspace ID.
 		log_analytics_workspace_id!: string
-		primary_key!:                string
+
+		// The Operations Management Suite (OMS) workspace key.
+		primary_key!: string
 	})
 
 	#network: close({
+		// The direction of the Resource Provider connection.
 		connection_direction?: string
+
+		// Whether the Private Link is enabled.
 		private_link_enabled?: bool
 	})
 
@@ -95,12 +142,19 @@ azurerm_hdinsight_kafka_cluster: {
 			_#defs."/$defs/private_link_configuration/$defs/ip_configuration",
 			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/private_link_configuration/$defs/ip_configuration"],
 		])
+
+		// The ID of the Private Link Service group.
 		group_id!: string
-		name!:     string
+
+		// The name of the Private Link configuration.
+		name!: string
 	})
 
 	#rest_proxy: close({
-		security_group_id!:   string
+		// The Azure Active Directory Security Group ID.
+		security_group_id!: string
+
+		// The Azure Active Directory Security Group name.
 		security_group_name!: string
 	})
 
@@ -124,26 +178,53 @@ azurerm_hdinsight_kafka_cluster: {
 	})
 
 	#security_profile: close({
-		aadds_resource_id!:       string
+		// The resource ID of the Azure Active Directory Domain Service.
+		aadds_resource_id!: string
+
+		// A list of the distinguished names for the cluster user groups.
 		cluster_users_group_dns?: [...string]
-		domain_name!:             string
-		domain_user_password!:    string
-		domain_username!:         string
-		ldaps_urls!:              [...string]
-		msi_resource_id!:         string
+
+		// The name of the Azure Active Directory Domain.
+		domain_name!: string
+
+		// The user password of the Azure Active Directory Domain.
+		domain_user_password!: string
+
+		// The username of the Azure Active Directory Domain.
+		domain_username!: string
+
+		// A list of the LDAPS URLs to communicate with the Azure Active Directory.
+		ldaps_urls!: [...string]
+
+		// The User Assigned Identity for the HDInsight Cluster.
+		msi_resource_id!: string
 	})
 
 	#storage_account: close({
-		is_default!:            bool
-		storage_account_id?:    string
-		storage_account_key!:   string
+		// Whether this is the Default Storage Account for the HDInsight Hadoop Cluster.
+		is_default!: bool
+
+		// The ID of the Storage Account.
+		storage_account_id?: string
+
+		// The Access Key which should be used to connect to the Storage Account.
+		storage_account_key!: string
+
+		// The URL of the Storage Container.
 		storage_container_url!: string
 	})
 
 	#storage_account_gen2: close({
-		filesystem_id!:             string
-		is_default!:                bool
-		storage_account_id!:        string
+		// The ID of the Gen2 Filesystem.
+		filesystem_id!: string
+
+		// Whether this is the Default Storage Account for the HDInsight Hadoop Cluster.
+		is_default!: bool
+
+		// The ID of the Storage Account.
+		storage_account_id!: string
+
+		// The ID of User Assigned Identity to use for accessing the Gen2 filesystem.
 		user_assigned_identity_id!: string
 	})
 
@@ -155,32 +236,62 @@ azurerm_hdinsight_kafka_cluster: {
 	})
 
 	_#defs: "/$defs/metastores/$defs/ambari": close({
+		// The external metastore's existing SQL database.
 		database_name!: string
-		password!:      string
-		server!:        string
-		username!:      string
+
+		// The external metastore's existing SQL server admin password.
+		password!: string
+
+		// The fully-qualified domain name (FQDN) of the SQL server to use for the metastore.
+		server!: string
+
+		// The external metastore's existing SQL server admin username.
+		username!: string
 	})
 
 	_#defs: "/$defs/metastores/$defs/hive": close({
+		// The external metastore's existing SQL database.
 		database_name!: string
-		password!:      string
-		server!:        string
-		username!:      string
+
+		// The external metastore's existing SQL server admin password.
+		password!: string
+
+		// The fully-qualified domain name (FQDN) of the SQL server to use for the metastore.
+		server!: string
+
+		// The external metastore's existing SQL server admin username.
+		username!: string
 	})
 
 	_#defs: "/$defs/metastores/$defs/oozie": close({
+		// The external metastore's existing SQL database.
 		database_name!: string
-		password!:      string
-		server!:        string
-		username!:      string
+
+		// The external metastore's existing SQL server admin password.
+		password!: string
+
+		// The fully-qualified domain name (FQDN) of the SQL server to use for the metastore.
+		server!: string
+
+		// The external metastore's existing SQL server admin username.
+		username!: string
 	})
 
 	_#defs: "/$defs/private_link_configuration/$defs/ip_configuration": close({
-		name!:                         string
-		primary?:                      bool
-		private_ip_address?:           string
+		// The name of the IP configuration.
+		name!: string
+
+		// Whether this IP configuration is primary.
+		primary?: bool
+
+		// The private IP address of the IP configuration.
+		private_ip_address?: string
+
+		// The private IP allocation method.
 		private_ip_allocation_method?: string
-		subnet_id?:                    string
+
+		// The ID of the Subnet within the Virtual Network where the IP configuration should be provisioned.
+		subnet_id?: string
 	})
 
 	_#defs: "/$defs/roles/$defs/head_node": close({
@@ -188,18 +299,35 @@ azurerm_hdinsight_kafka_cluster: {
 			_#defs."/$defs/roles/$defs/head_node/$defs/script_actions",
 			[..._#defs."/$defs/roles/$defs/head_node/$defs/script_actions"],
 		])
-		password?:           string
-		ssh_keys?:           [...string]
-		subnet_id?:          string
-		username!:           string
+
+		// The password associated with the local administrator.
+		password?: string
+
+		// A set of SSH keys which should be used for the local administrator.
+		ssh_keys?: [...string]
+
+		// The ID of the subnet within the Virtual Network in which to provision the nodes.
+		subnet_id?: string
+
+		// The username of the local administrator.
+		username!: string
+
+		// The ID of the Virtual Network in which to provision the nodes.
 		virtual_network_id?: string
-		vm_size!:            string
+
+		// The size of the Virtual Machine.
+		vm_size!: string
 	})
 
 	_#defs: "/$defs/roles/$defs/head_node/$defs/script_actions": close({
-		name!:       string
+		// The name of the script action.
+		name!: string
+
+		// The parameters for the script provided.
 		parameters?: string
-		uri!:        string
+
+		// The URI to the script.
+		uri!: string
 	})
 
 	_#defs: "/$defs/roles/$defs/kafka_management_node": close({
@@ -207,18 +335,37 @@ azurerm_hdinsight_kafka_cluster: {
 			_#defs."/$defs/roles/$defs/kafka_management_node/$defs/script_actions",
 			[..._#defs."/$defs/roles/$defs/kafka_management_node/$defs/script_actions"],
 		])
-		password?:           string
-		ssh_keys?:           [...string]
-		subnet_id?:          string
-		username?:           string
+
+		// The Password associated with the local administrator for the Kafka Management Nodes.
+		password?: string
+
+		// A list of SSH Keys which should be used for the local administrator on the
+		// Kafka Management Nodes.
+		ssh_keys?: [...string]
+
+		// The ID of the Subnet within the Virtual Network where the Kafka Management
+		// Nodes should be provisioned within.
+		subnet_id?: string
+
+		// The Username of the local administrator for the Kafka Management Nodes.
+		username?: string
+
+		// The ID of the Virtual Network where the Kafka Management Nodes should be provisioned within.
 		virtual_network_id?: string
-		vm_size!:            string
+
+		// The Size of the Virtual Machine which should be used as the Kafka Management Nodes.
+		vm_size!: string
 	})
 
 	_#defs: "/$defs/roles/$defs/kafka_management_node/$defs/script_actions": close({
-		name!:       string
+		// The name of the script action.
+		name!: string
+
+		// The parameters for the script provided.
 		parameters?: string
-		uri!:        string
+
+		// The URI to the script.
+		uri!: string
 	})
 
 	_#defs: "/$defs/roles/$defs/worker_node": close({
@@ -227,19 +374,36 @@ azurerm_hdinsight_kafka_cluster: {
 			[..._#defs."/$defs/roles/$defs/worker_node/$defs/script_actions"],
 		])
 		number_of_disks_per_node!: number
-		password?:                 string
-		ssh_keys?:                 [...string]
-		subnet_id?:                string
-		target_instance_count!:    number
-		username!:                 string
-		virtual_network_id?:       string
-		vm_size!:                  string
+
+		// The password associated with the local administrator.
+		password?: string
+
+		// A set of SSH keys which should be used for the local administrator.
+		ssh_keys?: [...string]
+
+		// The ID of the subnet within the Virtual Network in which to provision the nodes.
+		subnet_id?: string
+
+		// The username of the local administrator.
+		username!:              string
+		target_instance_count!: number
+
+		// The ID of the Virtual Network in which to provision the nodes.
+		virtual_network_id?: string
+
+		// The size of the Virtual Machine.
+		vm_size!: string
 	})
 
 	_#defs: "/$defs/roles/$defs/worker_node/$defs/script_actions": close({
-		name!:       string
+		// The name of the script action.
+		name!: string
+
+		// The parameters for the script provided.
 		parameters?: string
-		uri!:        string
+
+		// The URI to the script.
+		uri!: string
 	})
 
 	_#defs: "/$defs/roles/$defs/zookeeper_node": close({
@@ -247,17 +411,34 @@ azurerm_hdinsight_kafka_cluster: {
 			_#defs."/$defs/roles/$defs/zookeeper_node/$defs/script_actions",
 			[..._#defs."/$defs/roles/$defs/zookeeper_node/$defs/script_actions"],
 		])
-		password?:           string
-		ssh_keys?:           [...string]
-		subnet_id?:          string
-		username!:           string
+
+		// The password associated with the local administrator.
+		password?: string
+
+		// A set of SSH keys which should be used for the local administrator.
+		ssh_keys?: [...string]
+
+		// The ID of the subnet within the Virtual Network in which to provision the nodes.
+		subnet_id?: string
+
+		// The username of the local administrator.
+		username!: string
+
+		// The ID of the Virtual Network in which to provision the nodes.
 		virtual_network_id?: string
-		vm_size!:            string
+
+		// The size of the Virtual Machine.
+		vm_size!: string
 	})
 
 	_#defs: "/$defs/roles/$defs/zookeeper_node/$defs/script_actions": close({
-		name!:       string
+		// The name of the script action.
+		name!: string
+
+		// The parameters for the script provided.
 		parameters?: string
-		uri!:        string
+
+		// The URI to the script.
+		uri!: string
 	})
 }

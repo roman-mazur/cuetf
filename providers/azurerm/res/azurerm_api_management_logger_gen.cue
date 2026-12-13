@@ -11,7 +11,7 @@ azurerm_api_management_logger: {
 		timeouts?:             #timeouts
 		api_management_name!:  string
 
-		// Whether records should be buffered in the Logger prior to publishing.
+		// Whether records should be buffered in the Logger before publishing.
 		buffered?: bool
 
 		// A description of this Logger.
@@ -21,9 +21,11 @@ azurerm_api_management_logger: {
 		name!: string
 		id?:   string
 
-		// The target resource ID which will be linked in the API-Management portal page.
-		resource_id?:         string
+		// The name of the resource group in which to create the resource.
 		resource_group_name!: string
+
+		// The target resource ID which will be linked in the API-Management portal page.
+		resource_id?: string
 	})
 
 	#application_insights: close({

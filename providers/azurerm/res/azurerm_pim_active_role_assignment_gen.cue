@@ -11,7 +11,7 @@ azurerm_pim_active_role_assignment: {
 		timeouts?: #timeouts
 		id?:       string
 
-		// The justification for this Role Assignment.
+		// The justification for the Role Assignment.
 		justification?: string
 
 		// Object ID of the principal for this Role Assignment.
@@ -20,10 +20,10 @@ azurerm_pim_active_role_assignment: {
 		// Type of principal to which the role will be assigned.
 		principal_type?: string
 
-		// Role Definition ID for this Role Assignment.
+		// The Role Definition ID for this Role Assignment.
 		role_definition_id!: string
 
-		// Scope for this Role Assignment, should be a valid resource ID.
+		// The scope for this Role Assignment, should be a valid resource ID.
 		scope!: string
 	})
 

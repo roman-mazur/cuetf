@@ -22,14 +22,15 @@ azurerm_api_management: {
 			list.MaxItems(1) & [...#virtual_network_configuration],
 		])
 
-		// Enforce a client certificate to be presented on each request to the gateway?
-		// This is only supported when SKU type is `Consumption`.
+		// Whether to enforce a client certificate to be presented on each request to
+		// the gateway. This is only supported when SKU type is `Consumption`.
 		client_certificate_enabled?: bool
 
 		// The URL for the Developer Portal associated with this API Management service.
 		developer_portal_url?: string
 
-		// Disable the gateway in main region? This is only supported when `additional_location` is set.
+		// Whether to disable the gateway in the main region. This is only supported
+		// when `additional_location` is set.
 		gateway_disabled?: bool
 
 		// The Region URL for the Gateway of the API Management Service.
@@ -39,9 +40,11 @@ azurerm_api_management: {
 		gateway_url?: string
 		id?:          string
 
+		// The Azure Region in which to provision the resource.
+		location!: string
+
 		// The URL for the Management API associated with this API Management service.
 		management_api_url?: string
-		location!:           string
 
 		// The version which the control plane API calls to API Management service are
 		// limited with version equal to or newer than.
@@ -49,10 +52,10 @@ azurerm_api_management: {
 
 		// Email address from which the notification will be sent.
 		notification_sender_email?: string
+		name!:                      string
 
 		// The URL for the Publisher Portal associated with this API Management service.
 		portal_url?: string
-		name!:       string
 
 		// The Private IP addresses of the API Management Service.
 		private_ip_addresses?: [...string]
@@ -63,7 +66,7 @@ azurerm_api_management: {
 		// The Public IP addresses of the API Management Service.
 		public_ip_addresses?: [...string]
 
-		// Is public access to the service allowed?
+		// Whether public access to the service is allowed.
 		public_network_access_enabled?: bool
 
 		// The email of publisher/company.
@@ -72,20 +75,26 @@ azurerm_api_management: {
 		// The name of publisher/company.
 		publisher_name!: string
 
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
 		// The URL for the SCM (Source Code Management) Endpoint associated with this
 		// API Management service.
 		scm_url?: string
 
-		// `sku_name` is a string consisting of two parts separated by an
-		// underscore(\_). The first part is the `name`. The second part is the
-		// `capacity` (e.g. the number of deployed units of the `sku`), which must be a
-		// positive `integer` (e.g. `Developer_1`).
+		// `sku_name` is a string consisting of two parts separated by an underscore
+		// (\_). The first part is the `name`. The second part is the `capacity` (e.g.
+		// the number of deployed units of the `sku`), which must be a positive
+		// `integer` (e.g. `Developer_1`).
 		sku_name!: string
+
+		// A mapping of tags which should be assigned to the resource.
+		tags?: [string]: string
 
 		// The type of Virtual Network you want to use.
 		virtual_network_type?: string
-		resource_group_name!:  string
-		tags?: [string]: string
+
+		// A set of availability zones to deploy to.
 		zones?: [...string]
 	})
 
@@ -104,7 +113,9 @@ azurerm_api_management: {
 
 		// The URL of the Regional Gateway for the API Management Service in the specified region.
 		gateway_regional_url?: string
-		location!:             string
+
+		// The Azure Region in which to provision the resource.
+		location!: string
 
 		// The Private IP addresses of the API Management Service. Available only when
 		// the API Manager instance is using Virtual Network mode.
@@ -116,7 +127,9 @@ azurerm_api_management: {
 		// Public Static Load Balanced IP addresses of the API Management service in the
 		// additional location. Available only for Basic, Standard and Premium SKU.
 		public_ip_addresses?: [...string]
-		zones?:               [...string]
+
+		// A set of availability zones to deploy to.
+		zones?: [...string]
 	})
 
 	#certificate: close({
@@ -140,13 +153,13 @@ azurerm_api_management: {
 	})
 
 	#delegation: close({
-		// Should subscription requests be delegated to an external URL?
+		// Whether subscription requests should be delegated to an external URL.
 		subscriptions_enabled?: bool
 
 		// The delegation URL.
 		url?: string
 
-		// Should user registration requests be delegated to an external URL?
+		// Whether user registration requests should be delegated to an external URL.
 		user_registration_enabled?: bool
 
 		// A base64-encoded validation key to validate, that a request is coming from Azure API Management.
@@ -177,73 +190,80 @@ azurerm_api_management: {
 	})
 
 	#identity: close({
+		// A set of User Assigned Managed Identity IDs to assign to this resource.
 		identity_ids?: [...string]
+
+		// The Principal ID associated with this Managed Service Identity.
 		principal_id?: string
-		tenant_id?:    string
-		type!:         string
+
+		// The Tenant ID associated with this Managed Service Identity.
+		tenant_id?: string
+
+		// The type of Managed Service Identity to configure on this resource.
+		type!: string
 	})
 
 	#protocols: close({
-		// Should HTTP/2 be supported by the API Management Service?
+		// Whether HTTP/2 should be supported by the API Management Service.
 		http2_enabled?: bool
 	})
 
 	#security: close({
-		// Should SSL 3.0 be enabled on the backend of the gateway?
+		// Whether SSL 3.0 should be enabled on the backend of the gateway.
 		backend_ssl30_enabled?: bool
 
-		// Should TLS 1.0 be enabled on the backend of the gateway?
+		// Whether TLS 1.0 should be enabled on the backend of the gateway.
 		backend_tls10_enabled?: bool
 
-		// Should TLS 1.1 be enabled on the backend of the gateway?
+		// Whether TLS 1.1 should be enabled on the backend of the gateway.
 		backend_tls11_enabled?: bool
 
-		// Should SSL 3.0 be enabled on the frontend of the gateway?
+		// Whether SSL 3.0 should be enabled on the frontend of the gateway.
 		frontend_ssl30_enabled?: bool
 
-		// Should TLS 1.0 be enabled on the frontend of the gateway?
+		// Whether TLS 1.0 should be enabled on the frontend of the gateway.
 		frontend_tls10_enabled?: bool
 
-		// Should TLS 1.1 be enabled on the frontend of the gateway?
+		// Whether TLS 1.1 should be enabled on the frontend of the gateway.
 		frontend_tls11_enabled?: bool
 
-		// Should the `TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA` cipher be enabled?
+		// Whether the `TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA` cipher should be enabled.
 		tls_ecdhe_ecdsa_with_aes128_cbc_sha_ciphers_enabled?: bool
 
-		// Should the `TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA` cipher be enabled?
+		// Whether the `TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA` cipher should be enabled.
 		tls_ecdhe_ecdsa_with_aes256_cbc_sha_ciphers_enabled?: bool
 
-		// Should the `TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA` cipher be enabled?
+		// Whether the `TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA` cipher should be enabled.
 		tls_ecdhe_rsa_with_aes128_cbc_sha_ciphers_enabled?: bool
 
-		// Should the `TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA` cipher be enabled?
+		// Whether the `TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA` cipher should be enabled.
 		tls_ecdhe_rsa_with_aes256_cbc_sha_ciphers_enabled?: bool
 
-		// Should the `TLS_RSA_WITH_AES_128_CBC_SHA256` cipher be enabled?
+		// Whether the `TLS_RSA_WITH_AES_128_CBC_SHA256` cipher should be enabled.
 		tls_rsa_with_aes128_cbc_sha256_ciphers_enabled?: bool
 
-		// Should the `TLS_RSA_WITH_AES_128_CBC_SHA` cipher be enabled?
+		// Whether the `TLS_RSA_WITH_AES_128_CBC_SHA` cipher should be enabled.
 		tls_rsa_with_aes128_cbc_sha_ciphers_enabled?: bool
 
-		// Should the `TLS_RSA_WITH_AES_128_GCM_SHA256` cipher be enabled?
+		// Whether the `TLS_RSA_WITH_AES_128_GCM_SHA256` cipher should be enabled.
 		tls_rsa_with_aes128_gcm_sha256_ciphers_enabled?: bool
 
-		// Should the `TLS_RSA_WITH_AES_256_CBC_SHA256` cipher be enabled?
+		// Whether the `TLS_RSA_WITH_AES_256_CBC_SHA256` cipher should be enabled.
 		tls_rsa_with_aes256_cbc_sha256_ciphers_enabled?: bool
 
-		// Should the `TLS_RSA_WITH_AES_256_CBC_SHA` cipher be enabled?
+		// Whether the `TLS_RSA_WITH_AES_256_CBC_SHA` cipher should be enabled.
 		tls_rsa_with_aes256_cbc_sha_ciphers_enabled?: bool
 
-		// Should the `TLS_RSA_WITH_AES_256_GCM_SHA384` cipher be enabled?
+		// Whether the `TLS_RSA_WITH_AES_256_GCM_SHA384` cipher should be enabled.
 		tls_rsa_with_aes256_gcm_sha384_ciphers_enabled?: bool
 
-		// Should the `TLS_RSA_WITH_3DES_EDE_CBC_SHA` cipher be enabled for alL TLS
-		// versions (1.0, 1.1 and 1.2)?
+		// Whether the `TLS_RSA_WITH_3DES_EDE_CBC_SHA` cipher should be enabled for alL
+		// TLS versions (1.0, 1.1 and 1.2).
 		triple_des_ciphers_enabled?: bool
 	})
 
 	#sign_in: close({
-		// Should anonymous users be redirected to the sign in page?
+		// Whether anonymous users should be redirected to the sign in page.
 		enabled!: bool
 	})
 
@@ -253,12 +273,12 @@ azurerm_api_management: {
 			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/sign_up/$defs/terms_of_service"],
 		])
 
-		// Can users sign up on the development portal?
+		// Whether users can sign up on the development portal.
 		enabled!: bool
 	})
 
 	#tenant_access: close({
-		// Should the access to the management API be enabled?
+		// Whether the access to the management API should be enabled.
 		enabled!: bool
 
 		// Primary access key for the tenant access information contract.
@@ -309,7 +329,7 @@ azurerm_api_management: {
 		// of the type `application/x-pkcs12`.
 		key_vault_certificate_id?: string
 
-		// Should Client Certificate Negotiation be enabled for this Hostname?
+		// Whether Client Certificate Negotiation should be enabled for this Hostname.
 		negotiate_client_certificate?: bool
 
 		// The Managed Service Identity Client ID, which has `GET` access to the Key
@@ -340,7 +360,7 @@ azurerm_api_management: {
 		// of the type `application/x-pkcs12`.
 		key_vault_certificate_id?: string
 
-		// Should Client Certificate Negotiation be enabled for this Hostname?
+		// Whether Client Certificate Negotiation should be enabled for this Hostname.
 		negotiate_client_certificate?: bool
 
 		// The Managed Service Identity Client ID, which has `GET` access to the Key
@@ -371,7 +391,7 @@ azurerm_api_management: {
 		// of the type `application/x-pkcs12`.
 		key_vault_certificate_id?: string
 
-		// Should Client Certificate Negotiation be enabled for this Hostname?
+		// Whether Client Certificate Negotiation should be enabled for this Hostname.
 		negotiate_client_certificate?: bool
 
 		// The Managed Service Identity Client ID, which has `GET` access to the Key
@@ -403,7 +423,7 @@ azurerm_api_management: {
 		// of the type `application/x-pkcs12`.
 		key_vault_certificate_id?: string
 
-		// Should Client Certificate Negotiation be enabled for this Hostname?
+		// Whether Client Certificate Negotiation should be enabled for this Hostname.
 		negotiate_client_certificate?: bool
 
 		// The Managed Service Identity Client ID, which has `GET` access to the Key
@@ -434,7 +454,7 @@ azurerm_api_management: {
 		// of the type `application/x-pkcs12`.
 		key_vault_certificate_id?: string
 
-		// Should Client Certificate Negotiation be enabled for this Hostname?
+		// Whether Client Certificate Negotiation should be enabled for this Hostname.
 		negotiate_client_certificate?: bool
 
 		// The Managed Service Identity Client ID, which has `GET` access to the Key
@@ -445,13 +465,13 @@ azurerm_api_management: {
 	})
 
 	_#defs: "/$defs/sign_up/$defs/terms_of_service": close({
-		// Should the user be asked for consent during sign up?
+		// Whether the user should be asked for consent during sign up.
 		consent_required!: bool
 
-		// Should Terms of Service be displayed during sign up?
+		// Whether Terms of Service should be displayed during sign up.
 		enabled!: bool
 
-		// The Terms of Service which users are required to agree to in order to sign up.
+		// The Terms of Service which users are required to agree to before signing up.
 		text?: string
 	})
 }

@@ -99,10 +99,11 @@ azurerm_role_management_policy: {
 			})]
 		})]
 
-		// ID of the Azure Role to which this policy is assigned.
+		// The scoped Role Definition ID of the role for which this policy applies.
 		role_definition_id!: string
 
-		// The scope of the role to which this policy will apply.
+		// The scope to which this Role Management Policy applies. Can refer to a
+		// Management Group, a subscription, a Resource Group or a resource.
 		scope!: string
 	})
 

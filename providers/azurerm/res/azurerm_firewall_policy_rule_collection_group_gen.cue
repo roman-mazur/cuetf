@@ -10,10 +10,16 @@ azurerm_firewall_policy_rule_collection_group: {
 		nat_rule_collection?:         matchN(1, [#nat_rule_collection, [...#nat_rule_collection]])
 		network_rule_collection?:     matchN(1, [#network_rule_collection, [...#network_rule_collection]])
 		timeouts?:                    #timeouts
-		firewall_policy_id!:          string
-		id?:                          string
-		name!:                        string
-		priority!:                    number
+
+		// The ID of the Firewall Policy where the Firewall Policy Rule Collection Group should exist.
+		firewall_policy_id!: string
+		id?:                 string
+
+		// The name which should be used for this Firewall Policy Rule Collection Group.
+		name!: string
+
+		// The priority of the Firewall Policy Rule Collection Group.
+		priority!: number
 	})
 
 	#application_rule_collection: close({
@@ -21,8 +27,14 @@ azurerm_firewall_policy_rule_collection_group: {
 			_#defs."/$defs/application_rule_collection/$defs/rule",
 			list.MinItems(1) & [..._#defs."/$defs/application_rule_collection/$defs/rule"],
 		])
-		action!:   string
-		name!:     string
+
+		// The action to take for the application rules in this collection.
+		action!: string
+
+		// The name which should be used for this application rule collection.
+		name!: string
+
+		// The priority of the application rule collection.
 		priority!: number
 	})
 
@@ -31,8 +43,14 @@ azurerm_firewall_policy_rule_collection_group: {
 			_#defs."/$defs/nat_rule_collection/$defs/rule",
 			list.MinItems(1) & [..._#defs."/$defs/nat_rule_collection/$defs/rule"],
 		])
-		action!:   string
-		name!:     string
+
+		// The action to take for the NAT rules in this collection.
+		action!: string
+
+		// The name which should be used for this NAT rule collection.
+		name!: string
+
+		// The priority of the NAT rule collection.
 		priority!: number
 	})
 
@@ -41,8 +59,14 @@ azurerm_firewall_policy_rule_collection_group: {
 			_#defs."/$defs/network_rule_collection/$defs/rule",
 			list.MinItems(1) & [..._#defs."/$defs/network_rule_collection/$defs/rule"],
 		])
-		action!:   string
-		name!:     string
+
+		// The action to take for the network rules in this collection.
+		action!: string
+
+		// The name which should be used for this network rule collection.
+		name!: string
+
+		// The priority of the network rule collection.
 		priority!: number
 	})
 
@@ -75,12 +99,18 @@ azurerm_firewall_policy_rule_collection_group: {
 	})
 
 	_#defs: "/$defs/application_rule_collection/$defs/rule/$defs/http_headers": close({
-		name!:  string
+		// The name of the header.
+		name!: string
+
+		// The value of the value.
 		value!: string
 	})
 
 	_#defs: "/$defs/application_rule_collection/$defs/rule/$defs/protocols": close({
+		// Port number of the protocol.
 		port!: number
+
+		// Protocol type.
 		type!: string
 	})
 

@@ -9,14 +9,20 @@ azurerm_nginx_configuration: {
 			content?:      string
 			virtual_path?: string
 		})]
-		id?:                  string
+
+		// The ID of the Nginx Deployment.
 		nginx_deployment_id!: string
-		package_data?:        string
+		id?:                  string
+
+		// The package data for this configuration.
+		package_data?: string
+
+		// The root file path of this Nginx Configuration.
+		root_file?: string
 		protected_file?: [...close({
 			content_hash?: string
 			virtual_path?: string
 		})]
-		root_file?: string
 	})
 
 	#timeouts: close({read?: string})

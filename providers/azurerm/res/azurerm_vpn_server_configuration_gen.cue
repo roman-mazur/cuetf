@@ -16,22 +16,42 @@ azurerm_vpn_server_configuration: {
 		radius?:                     matchN(1, [#radius, list.MaxItems(1) & [...#radius]])
 		timeouts?:                   #timeouts
 		id?:                         string
-		location!:                   string
-		name!:                       string
-		resource_group_name!:        string
+
+		// The Azure Region in which to provision the resource.
+		location!: string
+
+		// The name which should be used for this VPN Server Configuration.
+		name!: string
+
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
+		// A mapping of tags which should be assigned to the resource.
 		tags?: [string]: string
+
+		// A list of Authentication Types applicable for this VPN Server Configuration.
 		vpn_authentication_types!: [...string]
-		vpn_protocols?:            [...string]
+
+		// A list of VPN Protocols to use for this Server Configuration.
+		vpn_protocols?: [...string]
 	})
 
 	#azure_active_directory_authentication: close({
+		// The Audience which should be used for authentication.
 		audience!: string
-		issuer!:   string
-		tenant!:   string
+
+		// The Issuer which should be used for authentication.
+		issuer!: string
+
+		// The Tenant which should be used for authentication.
+		tenant!: string
 	})
 
 	#client_revoked_certificate: close({
-		name!:       string
+		// A name used to uniquely identify this certificate.
+		name!: string
+
+		// The Thumbprint of the Certificate.
 		thumbprint!: string
 	})
 
@@ -41,14 +61,29 @@ azurerm_vpn_server_configuration: {
 	})
 
 	#ipsec_policy: close({
-		dh_group!:               string
-		ike_encryption!:         string
-		ike_integrity!:          string
-		ipsec_encryption!:       string
-		ipsec_integrity!:        string
-		pfs_group!:              string
+		// The DH Group, used in IKE Phase 1.
+		dh_group!: string
+
+		// The IKE encryption algorithm, used for IKE Phase 2.
+		ike_encryption!: string
+
+		// The IKE encryption integrity algorithm, used for IKE Phase 2.
+		ike_integrity!: string
+
+		// The IPSec encryption algorithm, used for IKE phase 1.
+		ipsec_encryption!: string
+
+		// The IPSec integrity algorithm, used for IKE phase 1.
+		ipsec_integrity!: string
+
+		// The Pfs Group, used in IKE Phase 2.
+		pfs_group!: string
+
+		// The IPSec Security Association payload size in KB for a Site-to-Site VPN tunnel.
 		sa_data_size_kilobytes!: number
-		sa_lifetime_seconds!:    number
+
+		// The IPSec Security Association lifetime in seconds for a Site-to-Site VPN tunnel.
+		sa_lifetime_seconds!: number
 	})
 
 	#radius: close({
@@ -76,13 +111,21 @@ azurerm_vpn_server_configuration: {
 	})
 
 	_#defs: "/$defs/radius/$defs/server": close({
+		// The Address of the Radius Server.
 		address!: string
-		score!:   number
-		secret!:  string
+
+		// The Score of the Radius Server determines the priority of the server. Ranges from 1 to 30.
+		score!: number
+
+		// The Secret used to communicate with the Radius Server.
+		secret!: string
 	})
 
 	_#defs: "/$defs/radius/$defs/server_root_certificate": close({
-		name!:             string
+		// A name used to uniquely identify this certificate.
+		name!: string
+
+		// The Public Key Data associated with the Certificate.
 		public_cert_data!: string
 	})
 }

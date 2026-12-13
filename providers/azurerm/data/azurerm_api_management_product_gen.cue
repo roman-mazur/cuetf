@@ -7,7 +7,7 @@ azurerm_api_management_product: {
 		timeouts?:            #timeouts
 		api_management_name!: string
 
-		// Do subscribers need to be approved prior to being able to use the Product?
+		// Whether subscribers need to be approved before being able to use the Product.
 		approval_required?: bool
 
 		// The description of this Product, which may include HTML formatting tags.
@@ -20,15 +20,17 @@ azurerm_api_management_product: {
 		product_id!: string
 		id?:         string
 
-		// Is this Product Published?
+		// Whether this Product is published.
 		published?: bool
 
-		// Is a Subscription required to access API's included in this Product?
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
+		// Whether a Subscription is required to access API's included in this Product.
 		subscription_required?: bool
 
 		// The number of subscriptions a user can have to this Product at the same time.
 		subscriptions_limit?: number
-		resource_group_name!: string
 
 		// Any Terms and Conditions for this Product, which must be accepted by
 		// Developers before they can begin the Subscription process.

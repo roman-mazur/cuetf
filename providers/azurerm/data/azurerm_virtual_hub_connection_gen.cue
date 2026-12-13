@@ -4,12 +4,23 @@ azurerm_virtual_hub_connection: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/azurerm_virtual_hub_connection")
 	close({
-		timeouts?:                  #timeouts
-		id?:                        string
+		timeouts?: #timeouts
+		id?:       string
+
+		// Whether Internet Security is enabled to secure internet traffic on this connection.
 		internet_security_enabled?: bool
-		name!:                      string
+
+		// The name of the Connection which should be retrieved.
+		name!: string
+
+		// The ID of the Virtual Network which the Virtual Hub is connected.
 		remote_virtual_network_id?: string
-		resource_group_name!:       string
+
+		// The name of the resource group in which the resource is located.
+		resource_group_name!: string
+
+		// The ID of the Virtual Hub within which this connection is created.
+		virtual_hub_id?: string
 		routing?: [...close({
 			associated_route_table_id?: string
 			inbound_route_map_id?:      string
@@ -26,7 +37,6 @@ azurerm_virtual_hub_connection: {
 				next_hop_ip_address?: string
 			})]
 		})]
-		virtual_hub_id?:   string
 		virtual_hub_name!: string
 	})
 

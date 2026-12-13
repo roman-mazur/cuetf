@@ -16,7 +16,7 @@ azurerm_container_app_environment_storage: {
 		container_app_environment_id!: string
 		id?:                           string
 
-		// The name for this Container App Environment Storage.
+		// The name of the Container App Environment Storage.
 		name!: string
 
 		// The NFS server URL for the Azure File Share.

@@ -11,28 +11,63 @@ azurerm_cosmosdb_sql_container: {
 			#conflict_resolution_policy,
 			list.MaxItems(1) & [...#conflict_resolution_policy],
 		])
-		indexing_policy?:        matchN(1, [#indexing_policy, list.MaxItems(1) & [...#indexing_policy]])
-		timeouts?:               #timeouts
-		unique_key?:             matchN(1, [#unique_key, [...#unique_key]])
-		account_name!:           string
+		indexing_policy?: matchN(1, [#indexing_policy, list.MaxItems(1) & [...#indexing_policy]])
+		timeouts?:        #timeouts
+		unique_key?:      matchN(1, [#unique_key, [...#unique_key]])
+
+		// The name of the Cosmos DB Account to create the container within.
+		account_name!: string
+
+		// If present and the value is set to `-1`, it is equal to infinity, and items
+		// don't expire by default. If present and the value is set to some number `n`
+		// - items will expire `n` seconds after their last modified time.
 		analytical_storage_ttl?: number
-		database_name!:          string
-		default_ttl?:            number
-		id?:                     string
-		name!:                   string
-		partition_key_kind?:     string
-		partition_key_paths!:    [...string]
-		partition_key_version?:  number
-		resource_group_name!:    string
-		throughput?:             number
+
+		// The name of the Cosmos DB SQL Database to create the container within.
+		database_name!: string
+
+		// If missing, items are not expired automatically. If present and the value is
+		// set to `-1`, it is equal to infinity, and items don't expire by default. If
+		// present and the value is set to some number `n` - items will expire `n`
+		// seconds after their last modified time.
+		default_ttl?: number
+		id?:          string
+
+		// The name of the Cosmos DB SQL Container.
+		name!: string
+
+		// Define a partition key kind.
+		partition_key_kind?: string
+
+		// A list of partition key paths.
+		partition_key_paths!: [...string]
+
+		// Define a partition key version. This should be set to `2` to use large partition keys.
+		partition_key_version?: number
+
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
+		// The throughput of SQL container (RU/s). The minimum value is `400`. This must
+		// be set upon container creation otherwise it cannot be updated without a
+		// manual terraform destroy-apply.
+		throughput?: number
 	})
 
-	#autoscale_settings: close({max_throughput?: number})
+	#autoscale_settings: close({
+		// The maximum throughput (RU/s).
+		max_throughput?: number
+	})
 
 	#conflict_resolution_policy: close({
-		conflict_resolution_path?:      string
+		// The conflict resolution path in the case of `LastWriterWins` mode.
+		conflict_resolution_path?: string
+
+		// The procedure to resolve conflicts in the case of `Custom` mode.
 		conflict_resolution_procedure?: string
-		mode!:                          string
+
+		// The conflict resolution mode.
+		mode!: string
 	})
 
 	#indexing_policy: close({
@@ -52,6 +87,8 @@ azurerm_cosmosdb_sql_container: {
 			_#defs."/$defs/indexing_policy/$defs/spatial_index",
 			[..._#defs."/$defs/indexing_policy/$defs/spatial_index"],
 		])
+
+		// The indexing mode.
 		indexing_mode?: string
 	})
 
@@ -62,7 +99,10 @@ azurerm_cosmosdb_sql_container: {
 		update?: string
 	})
 
-	#unique_key: close({paths!: [...string]})
+	#unique_key: close({
+		// A list of paths to use for this unique key.
+		paths!: [...string]
+	})
 
 	_#defs: "/$defs/indexing_policy/$defs/composite_index": close({
 		index!: matchN(1, [
@@ -72,16 +112,30 @@ azurerm_cosmosdb_sql_container: {
 	})
 
 	_#defs: "/$defs/indexing_policy/$defs/composite_index/$defs/index": close({
+		// Order of the index.
 		order!: string
-		path!:  string
+
+		// Path to apply the indexing behaviour to.
+		path!: string
 	})
 
-	_#defs: "/$defs/indexing_policy/$defs/excluded_path": close({path!: string})
+	_#defs: "/$defs/indexing_policy/$defs/excluded_path": close({
+		// Path that is excluded from indexing.
+		path!: string
+	})
 
-	_#defs: "/$defs/indexing_policy/$defs/included_path": close({path!: string})
+	_#defs: "/$defs/indexing_policy/$defs/included_path": close({
+		// Path for which the indexing behaviour applies to.
+		path!: string
+	})
 
 	_#defs: "/$defs/indexing_policy/$defs/spatial_index": close({
-		path!:  string
+		// Path for which the indexing behaviour applies to. According to the service
+		// design, all spatial types including `LineString`, `MultiPolygon`, `Point`,
+		// and `Polygon` will be applied to the path.
+		path!: string
+
+		// A set of spatial types of the path.
 		types?: [...string]
 	})
 }
