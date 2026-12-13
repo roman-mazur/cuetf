@@ -6,11 +6,13 @@ azurerm_web_pubsub_private_link_resource: {
 	close({
 		timeouts?: #timeouts
 		id?:       string
+
+		// The ID of an existing Web Pubsub Resource which Private Link Resource should be retrieved for.
+		web_pubsub_id!: string
 		shared_private_link_resource_types?: [...close({
 			description?:      string
 			subresource_name?: string
 		})]
-		web_pubsub_id!: string
 	})
 
 	#timeouts: close({read?: string})

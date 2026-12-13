@@ -594,6 +594,7 @@ import (
 	_#res: "\(#azurermPrefix)_machine_learning_datastore_datalake_gen2": close({res.azurerm_machine_learning_datastore_datalake_gen2 & cuetf.MetaArgs})
 	_#res: "\(#azurermPrefix)_machine_learning_datastore_fileshare": close({res.azurerm_machine_learning_datastore_fileshare & cuetf.MetaArgs})
 	_#res: "\(#azurermPrefix)_machine_learning_inference_cluster": close({res.azurerm_machine_learning_inference_cluster & cuetf.MetaArgs})
+	_#res: "\(#azurermPrefix)_machine_learning_registry": close({res.azurerm_machine_learning_registry & cuetf.MetaArgs})
 	_#res: "\(#azurermPrefix)_machine_learning_synapse_spark": close({res.azurerm_machine_learning_synapse_spark & cuetf.MetaArgs})
 	_#res: "\(#azurermPrefix)_machine_learning_workspace": close({res.azurerm_machine_learning_workspace & cuetf.MetaArgs})
 	_#res: "\(#azurermPrefix)_machine_learning_workspace_network_outbound_rule_fqdn": close({res.azurerm_machine_learning_workspace_network_outbound_rule_fqdn & cuetf.MetaArgs})

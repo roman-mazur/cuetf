@@ -4,10 +4,17 @@ azurerm_role_assignments: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/azurerm_role_assignments")
 	close({
-		timeouts?:       #timeouts
-		id?:             string
+		timeouts?: #timeouts
+		id?:       string
+
+		// Whether to limit the result exactly at the specified scope and not above or below it.
 		limit_at_scope?: bool
-		principal_id?:   string
+
+		// The principal ID to filter the list of Role Assignments against.
+		principal_id?: string
+
+		// The scope at which to list Role Assignments.
+		scope!: string
 		role_assignments?: [...close({
 			condition?:                              string
 			condition_version?:                      string
@@ -20,7 +27,8 @@ azurerm_role_assignments: {
 			role_assignment_scope?:                  string
 			role_definition_id?:                     string
 		})]
-		scope!:     string
+
+		// The tenant ID for cross-tenant requests.
 		tenant_id?: string
 	})
 

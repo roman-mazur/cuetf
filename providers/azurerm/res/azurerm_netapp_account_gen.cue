@@ -6,13 +6,21 @@ azurerm_netapp_account: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_netapp_account")
 	close({
-		active_directory?:    matchN(1, [#active_directory, list.MaxItems(1) & [...#active_directory]])
-		identity?:            matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
-		timeouts?:            #timeouts
-		id?:                  string
-		location!:            string
-		name!:                string
+		active_directory?: matchN(1, [#active_directory, list.MaxItems(1) & [...#active_directory]])
+		identity?:         matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
+		timeouts?:         #timeouts
+		id?:               string
+
+		// The Azure Region in which to provision the resource.
+		location!: string
+
+		// The name of the NetApp Account.
+		name!: string
+
+		// The name of the resource group in which to create the resource.
 		resource_group_name!: string
+
+		// A mapping of tags which should be assigned to the resource.
 		tags?: [string]: string
 	})
 
@@ -30,11 +38,15 @@ azurerm_netapp_account: {
 
 		// Domain users to be added to the built-in Backup Operators Active Directory group.
 		backup_users?: [...string]
-		dns_servers!:  [...string]
+
+		// A list of DNS server IP addresses for the Active Directory domain. Only allows `IPv4` addresses.
+		dns_servers!: [...string]
+
+		// The name of the Active Directory domain.
+		domain!: string
 
 		// Whether traffic between the Domain Controller and SMB server is encrypted.
 		domain_controller_connection_encryption_enabled?: bool
-		domain!:                                          string
 
 		// Name of the Active Directory machine. This optional parameter is used only
 		// while creating kerberos volume.
@@ -47,10 +59,10 @@ azurerm_netapp_account: {
 		// The preferred LDAP server IPs for the LDAP client.
 		ldap_client_preferred_servers?: [...string]
 
-		// Whether or not the LDAP traffic needs to be secured via TLS.
+		// Whether the LDAP traffic needs to be secured via TLS.
 		ldap_over_tls_enabled?: bool
 
-		// Whether or not the LDAP traffic needs to be signed.
+		// Whether the LDAP traffic needs to be signed.
 		ldap_signing_enabled?: bool
 
 		// If enabled, NFS client local users can also (in addition to LDAP users) access the NFS volumes.
@@ -58,6 +70,9 @@ azurerm_netapp_account: {
 
 		// The Organizational Unit (OU) within the Windows Active Directory where machines will be created.
 		organizational_unit?: string
+
+		// The password associated with the `username`.
+		password!: string
 
 		// Domain users to be given SeSecurityPrivilege privilege.
 		security_users?: [...string]
@@ -67,19 +82,30 @@ azurerm_netapp_account: {
 		// certificate, this optional parameter is used only for dual protocol with
 		// LDAP user-mapping volumes.
 		server_root_ca_certificate?: string
-		password!:                   string
 
 		// The Active Directory site the service will limit Domain Controller discovery to.
-		site_name?:       string
+		site_name?: string
+
+		// The NetBIOS name which should be used for the NetApp SMB Server, which will
+		// be registered as a computer account in the AD and used to mount volumes.
 		smb_server_name!: string
-		username!:        string
+
+		// The Username of Active Directory Domain Administrator.
+		username!: string
 	})
 
 	#identity: close({
+		// A set of User Assigned Managed Identity IDs to assign to this resource.
 		identity_ids?: [...string]
+
+		// The Principal ID associated with this Managed Service Identity.
 		principal_id?: string
-		tenant_id?:    string
-		type!:         string
+
+		// The Tenant ID associated with this Managed Service Identity.
+		tenant_id?: string
+
+		// The type of Managed Service Identity to configure on this resource.
+		type!: string
 	})
 
 	#timeouts: close({

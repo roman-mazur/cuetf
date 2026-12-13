@@ -4,14 +4,26 @@ azurerm_netapp_volume_group_sap_hana: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/azurerm_netapp_volume_group_sap_hana")
 	close({
-		timeouts?:               #timeouts
-		account_name!:           string
+		timeouts?: #timeouts
+
+		// Name of the account where the application volume group belongs to.
+		account_name!: string
+
+		// The application identifier.
 		application_identifier?: string
-		group_description?:      string
-		id?:                     string
-		location?:               string
-		name!:                   string
-		resource_group_name!:    string
+
+		// Volume group description.
+		group_description?: string
+		id?:                string
+
+		// The Azure Region in which the resource exists.
+		location?: string
+
+		// The name of this Application Volume Group for SAP HANA application.
+		name!: string
+
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
 		volume?: [...close({
 			capacity_pool_id?: string
 			data_protection_replication?: [...close({

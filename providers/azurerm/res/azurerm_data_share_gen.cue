@@ -8,17 +8,32 @@ azurerm_data_share: {
 	close({
 		snapshot_schedule?: matchN(1, [#snapshot_schedule, list.MaxItems(1) & [...#snapshot_schedule]])
 		timeouts?:          #timeouts
-		account_id!:        string
-		description?:       string
-		id?:                string
-		kind!:              string
-		name!:              string
-		terms?:             string
+
+		// The ID of the Data Share Account in which the Data Share is created.
+		account_id!: string
+
+		// The Data Share's description.
+		description?: string
+		id?:          string
+
+		// The kind of the Data Share.
+		kind!: string
+
+		// The name which should be used for this Data Share.
+		name!: string
+
+		// The terms of the Data Share.
+		terms?: string
 	})
 
 	#snapshot_schedule: close({
-		name!:       string
+		// The name of the snapshot schedule.
+		name!: string
+
+		// The interval of the synchronization with the source data.
 		recurrence!: string
+
+		// The synchronization with the source data's start time.
 		start_time!: string
 	})
 

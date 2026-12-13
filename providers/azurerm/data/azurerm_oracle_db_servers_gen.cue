@@ -4,7 +4,9 @@ azurerm_oracle_db_servers: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/azurerm_oracle_db_servers")
 	close({
-		timeouts?:                          #timeouts
+		timeouts?: #timeouts
+
+		// The name of the Cloud Exadata Infrastructure.
 		cloud_exadata_infrastructure_name!: string
 		db_servers?: [...close({
 			autonomous_virtual_machine_ds?: [...string]
@@ -27,8 +29,10 @@ azurerm_oracle_db_servers: {
 			time_created?:                  string
 			vm_cluster_ids?:                [...string]
 		})]
-		id?:                  string
+
+		// The name of the resource group in which the resource is located.
 		resource_group_name!: string
+		id?:                  string
 	})
 
 	#timeouts: close({read?: string})

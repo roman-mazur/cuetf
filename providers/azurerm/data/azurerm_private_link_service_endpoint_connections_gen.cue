@@ -6,7 +6,12 @@ azurerm_private_link_service_endpoint_connections: {
 	close({
 		timeouts?: #timeouts
 		id?:       string
+
+		// The Azure Region in which the resource exists.
 		location?: string
+
+		// The name of the resource group in which the resource is located.
+		resource_group_name!: string
 		private_endpoint_connections?: [...close({
 			action_required?:       string
 			connection_id?:         string
@@ -16,9 +21,12 @@ azurerm_private_link_service_endpoint_connections: {
 			private_endpoint_name?: string
 			status?:                string
 		})]
-		resource_group_name!: string
-		service_id!:          string
-		service_name?:        string
+
+		// The resource ID of the Private Link Service.
+		service_id!: string
+
+		// The name of the Private Link Service.
+		service_name?: string
 	})
 
 	#timeouts: close({read?: string})

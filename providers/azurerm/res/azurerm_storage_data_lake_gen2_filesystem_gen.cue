@@ -7,19 +7,40 @@ azurerm_storage_data_lake_gen2_filesystem: {
 		ace?:                      matchN(1, [#ace, [...#ace]])
 		timeouts?:                 #timeouts
 		default_encryption_scope?: string
-		group?:                    string
-		id?:                       string
-		name!:                     string
-		owner?:                    string
+
+		// The Object ID of the Azure Active Directory Group to make the owning group of
+		// the root path (i.e. `/`).
+		group?: string
+
+		// The name of the Data Lake Gen2 File System which should be created within the Storage Account.
+		name!: string
+		id?:   string
+
+		// The Object ID of the Azure Active Directory User to make the owning user of
+		// the root path (i.e. `/`).
+		owner?: string
+
+		// A mapping of metadata to assign to this resource.
 		properties?: [string]: string
+
+		// The ID of the Storage Account in which the Data Lake Gen2 File System should exist.
 		storage_account_id!: string
 	})
 
 	#ace: close({
-		id?:          string
+		// The Object ID of the Azure Active Directory User or Group that the entry
+		// relates to. Only valid for `user` or `group` entries.
+		id?: string
+
+		// The permissions for the entry in `rwx` form. For example, `rwx` gives full
+		// permissions but `r--` only gives read permissions.
 		permissions!: string
-		scope?:       string
-		type!:        string
+
+		// Whether the ACE represents an `access` entry or a `default` entry.
+		scope?: string
+
+		// The type of entry.
+		type!: string
 	})
 
 	#timeouts: close({

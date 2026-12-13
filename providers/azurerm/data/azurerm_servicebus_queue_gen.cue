@@ -4,26 +4,75 @@ azurerm_servicebus_queue: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/azurerm_servicebus_queue")
 	close({
-		timeouts?:                                #timeouts
-		auto_delete_on_idle?:                     string
-		batched_operations_enabled?:              bool
-		dead_lettering_on_message_expiration?:    bool
-		default_message_ttl?:                     string
+		timeouts?: #timeouts
+
+		// The ISO 8601 timespan duration of the idle interval after which the Queue is
+		// automatically deleted, minimum of 5 minutes.
+		auto_delete_on_idle?: string
+
+		// Boolean flag which controls whether server-side batched operations are enabled.
+		batched_operations_enabled?: bool
+
+		// Boolean flag which controls whether the Queue has dead letter support when a message expires.
+		dead_lettering_on_message_expiration?: bool
+
+		// The ISO 8601 timespan duration of the TTL of messages sent to this queue.
+		// This is the default value used when TTL is not set on a message itself.
+		default_message_ttl?: string
+
+		// The ISO 8601 timespan duration during which duplicates can be detected.
 		duplicate_detection_history_time_window?: string
-		express_enabled?:                         bool
-		forward_dead_lettered_messages_to?:       string
-		forward_to?:                              string
-		id?:                                      string
-		lock_duration?:                           string
-		max_delivery_count?:                      number
-		max_size_in_megabytes?:                   number
-		maximum_message_size_in_kb?:              number
-		name!:                                    string
-		namespace_id!:                            string
-		partitioning_enabled?:                    bool
-		requires_duplicate_detection?:            bool
-		requires_session?:                        bool
-		status?:                                  string
+
+		// Boolean flag which controls whether Express Entities are enabled. An express
+		// queue holds a message in memory temporarily before writing it to persistent
+		// storage.
+		express_enabled?: bool
+
+		// The name of a Queue or Topic to automatically forward dead lettered messages to.
+		forward_dead_lettered_messages_to?: string
+
+		// The name of a Queue or Topic to automatically forward messages to. [See the
+		// documentation](https://learn.microsoft.com/azure/service-bus-messaging/service-bus-auto-forwarding)
+		// for more information.
+		forward_to?: string
+		id?:         string
+
+		// The ISO 8601 timespan duration of a peek-lock; that is, the amount of time
+		// that the message is locked for other receivers.
+		lock_duration?: string
+
+		// Integer value which controls when a message is automatically dead lettered.
+		max_delivery_count?: number
+
+		// Integer value which controls the size of memory allocated for the queue. For
+		// supported values see the "Queue or topic size" section of [Service Bus
+		// Quotas](https://learn.microsoft.com/azure/service-bus-messaging/service-bus-quotas).
+		max_size_in_megabytes?: number
+
+		// Integer value which controls the maximum size of a message allowed on the queue for Premium SKU.
+		maximum_message_size_in_kb?: number
+
+		// The name of this Service Bus Queue.
+		name!: string
+
+		// The ID of the ServiceBus Namespace where the Service Bus Queue exists.
+		namespace_id!: string
+
+		// Boolean flag which controls whether to enable the queue to be partitioned
+		// across multiple message brokers.
+		partitioning_enabled?: bool
+
+		// Boolean flag which controls whether the Queue requires duplicate detection.
+		requires_duplicate_detection?: bool
+
+		// Boolean flag which controls whether the Queue requires sessions. This will
+		// allow ordered handling of unbounded sequences of related messages. With
+		// sessions enabled a queue can guarantee first-in-first-out delivery of
+		// messages.
+		requires_session?: bool
+
+		// The status of the Queue.
+		status?: string
 	})
 
 	#timeouts: close({read?: string})

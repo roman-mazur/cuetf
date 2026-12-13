@@ -24,8 +24,8 @@ azurerm_api_management: {
 		// The URL for the API Management Service's Gateway.
 		gateway_url?: string
 
-		// The URL for the Management API.
-		management_api_url?: string
+		// The Azure Region in which the resource exists.
+		location?: string
 		hostname_configuration?: [...close({
 			developer_portal?: [...close({
 				host_name?:                    string
@@ -55,12 +55,12 @@ azurerm_api_management: {
 			})]
 		})]
 
+		// The URL for the Management API.
+		management_api_url?: string
+		id?:                 string
+
 		// The email address from which the notification will be sent.
 		notification_sender_email?: string
-		id?:                        string
-
-		// The URL of the Publisher Portal.
-		portal_url?: string
 		identity?: [...close({
 			identity_ids?: [...string]
 			principal_id?: string
@@ -68,17 +68,19 @@ azurerm_api_management: {
 			type?:         string
 		})]
 
+		// The URL of the Publisher Portal.
+		portal_url?: string
+
 		// The Private IP addresses of the API Management Service.
 		private_ip_addresses?: [...string]
-		location?:             string
 
 		// ID of the standard SKU IPv4 Public IP. Available only for Premium and
 		// Developer SKU deployed in a Virtual Network.
 		public_ip_address_id?: string
+		name!:                 string
 
 		// The Public IP addresses of the API Management Service.
 		public_ip_addresses?: [...string]
-		name!:                string
 
 		// The email of Publisher/Company of the API Management Service.
 		publisher_email?: string
@@ -86,13 +88,17 @@ azurerm_api_management: {
 		// The name of the Publisher/Company of the API Management Service.
 		publisher_name?: string
 
+		// The name of the resource group in which the resource is located.
+		resource_group_name!: string
+
 		// The SCM (Source Code Management) endpoint.
 		scm_url?: string
 
 		// The SKU of the API Management Service consisting of the name and capacity,
 		// separated by an underscore.
-		sku_name?:            string
-		resource_group_name!: string
+		sku_name?: string
+
+		// A mapping of tags which should be assigned to the resource.
 		tags?: [string]: string
 		tenant_access?: [...close({
 			enabled?:       bool

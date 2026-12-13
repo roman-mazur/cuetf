@@ -6,6 +6,9 @@ azurerm_storage_management_policy: {
 	close({
 		timeouts?: #timeouts
 		id?:       string
+
+		// The ID of the Storage Account to retrieve the management policy for.
+		storage_account_id!: string
 		rule?: [...close({
 			actions?: [...close({
 				base_blob?: [...close({
@@ -51,7 +54,6 @@ azurerm_storage_management_policy: {
 			})]
 			name?: string
 		})]
-		storage_account_id!: string
 	})
 
 	#timeouts: close({read?: string})

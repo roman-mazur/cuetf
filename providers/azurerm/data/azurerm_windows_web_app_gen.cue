@@ -5,10 +5,9 @@ azurerm_windows_web_app: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/azurerm_windows_web_app")
 	close({
 		timeouts?: #timeouts
-		app_settings?: [string]: string
 
-		// Paths to exclude when using client certificates, separated by `;`.
-		client_certificate_exclusion_paths?: string
+		// A map of key-value pairs of App Settings.
+		app_settings?: [string]: string
 		auth_settings?: [...close({
 			active_directory?: [...close({
 				allowed_audiences?:          [...string]
@@ -55,6 +54,9 @@ azurerm_windows_web_app: {
 			})]
 			unauthenticated_client_action?: string
 		})]
+
+		// Whether Client Affinity is enabled.
+		client_affinity_enabled?: bool
 		auth_settings_v2?: [...close({
 			active_directory_v2?: [...close({
 				allowed_applications?:                 [...string]
@@ -142,6 +144,9 @@ azurerm_windows_web_app: {
 			})]
 			unauthenticated_action?: string
 		})]
+
+		// Whether Client Certificates are enabled.
+		client_certificate_enabled?: bool
 		backup?: [...close({
 			enabled?: bool
 			name?:    string
@@ -155,29 +160,68 @@ azurerm_windows_web_app: {
 			})]
 			storage_account_url?: string
 		})]
-		client_affinity_enabled?:    bool
-		client_certificate_enabled?: bool
-		client_certificate_mode?:    string
+
+		// Paths to exclude when using client certificates, separated by `;`.
+		client_certificate_exclusion_paths?: string
+
+		// The Client Certificate mode.
+		client_certificate_mode?: string
+
+		// The identifier used by App Service to perform domain ownership verification via DNS TXT record.
+		custom_domain_verification_id?: string
+
+		// Whether the Windows Web App is enabled.
+		enabled?: bool
+
+		// Whether the default FTP Basic Authentication publishing credentials are enabled.
+		ftp_publish_basic_authentication_enabled?: bool
 		connection_string?: [...close({
 			name?:  string
 			type?:  string
 			value?: string
 		})]
-		custom_domain_verification_id?:            string
-		default_hostname?:                         string
-		enabled?:                                  bool
-		ftp_publish_basic_authentication_enabled?: bool
-		hosting_environment_id?:                   string
-		https_only?:                               bool
-		id?:                                       string
+
+		// The ID of the App Service Environment used by App Service.
+		hosting_environment_id?: string
+
+		// Whether the Windows Web App requires HTTPS connections.
+		https_only?:       bool
+		default_hostname?: string
+
+		// The string representation of the Windows Web App Kind.
+		kind?: string
+
+		// The Azure Region in which the resource exists.
+		location?: string
+
+		// The name of this Windows Web App.
+		name!: string
+
+		// The list of Outbound IP Addresses for this Windows Web App.
+		outbound_ip_address_list?: [...string]
+
+		// A string representation of the list of Outbound IP Addresses for this Windows Web App.
+		outbound_ip_addresses?: string
+		id?:                    string
+
+		// The list of Possible Outbound IP Addresses that could be used by this Windows Web App.
+		possible_outbound_ip_address_list?: [...string]
 		identity?: [...close({
 			identity_ids?: [...string]
 			principal_id?: string
 			tenant_id?:    string
 			type?:         string
 		})]
-		kind?:     string
-		location?: string
+
+		// The string representation of the list of Possible Outbound IP Addresses that
+		// could be used by this Windows Web App.
+		possible_outbound_ip_addresses?: string
+
+		// Whether Public Network Access is enabled for the Windows Web App.
+		public_network_access_enabled?: bool
+
+		// The name of the resource group in which the resource is located.
+		resource_group_name!: string
 		logs?: [...close({
 			application_logs?: [...close({
 				azure_blob_storage?: [...close({
@@ -200,14 +244,18 @@ azurerm_windows_web_app: {
 				})]
 			})]
 		})]
-		name!:                              string
-		outbound_ip_address_list?:          [...string]
-		outbound_ip_addresses?:             string
-		possible_outbound_ip_address_list?: [...string]
-		possible_outbound_ip_addresses?:    string
-		public_network_access_enabled?:     bool
-		resource_group_name!:               string
-		service_plan_id?:                   string
+
+		// The ID of the Service Plan in which this Windows Web App resides.
+		service_plan_id?: string
+
+		// A mapping of tags assigned to the resource.
+		tags?: [string]: string
+
+		// The subnet ID which the Windows Web App is VNet Integrated with.
+		virtual_network_subnet_id?: string
+
+		// Whether the default WebDeploy Basic Authentication publishing credentials are enabled.
+		webdeploy_publish_basic_authentication_enabled?: bool
 		site_config?: [...close({
 			always_on?:             bool
 			api_definition_url?:    string
@@ -357,10 +405,7 @@ azurerm_windows_web_app: {
 			share_name?:   string
 			type?:         string
 		})]
-		tags?: [string]: string
-		virtual_network_backup_restore_enabled?:         bool
-		virtual_network_subnet_id?:                      string
-		webdeploy_publish_basic_authentication_enabled?: bool
+		virtual_network_backup_restore_enabled?: bool
 	})
 
 	#timeouts: close({read?: string})

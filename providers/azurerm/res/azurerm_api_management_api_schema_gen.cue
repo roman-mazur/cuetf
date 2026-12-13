@@ -19,13 +19,15 @@ azurerm_api_management_api_schema: {
 		// Types definitions. Used for Swagger/OpenAPI v1 schemas only.
 		definitions?: string
 
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+		id?:                  string
+
 		// A unique identifier for this API Schema.
 		schema_id!: string
-		id?:        string
 
 		// The JSON escaped string defining the document representing the Schema.
-		value?:               string
-		resource_group_name!: string
+		value?: string
 	})
 
 	#timeouts: close({

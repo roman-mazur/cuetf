@@ -10,6 +10,9 @@ azurerm_monitor_action_group: {
 			role_id?:                 string
 			use_common_alert_schema?: bool
 		})]
+
+		// Whether this action group is enabled.
+		enabled?: bool
 		automation_runbook_receiver?: [...close({
 			automation_account_id?:   string
 			is_global_runbook?:       bool
@@ -19,10 +22,16 @@ azurerm_monitor_action_group: {
 			use_common_alert_schema?: bool
 			webhook_resource_id?:     string
 		})]
+
+		// The name of the Action Group.
+		name!: string
 		azure_app_push_receiver?: [...close({
 			email_address?: string
 			name?:          string
 		})]
+
+		// The name of the resource group in which the resource is located.
+		resource_group_name!: string
 		azure_function_receiver?: [...close({
 			function_app_resource_id?: string
 			function_name?:            string
@@ -30,12 +39,14 @@ azurerm_monitor_action_group: {
 			name?:                     string
 			use_common_alert_schema?:  bool
 		})]
+
+		// The short name of the action group.
+		short_name?: string
 		email_receiver?: [...close({
 			email_address?:           string
 			name?:                    string
 			use_common_alert_schema?: bool
 		})]
-		enabled?: bool
 		event_hub_receiver?: [...close({
 			event_hub_name?:          string
 			event_hub_namespace?:     string
@@ -58,9 +69,6 @@ azurerm_monitor_action_group: {
 			resource_id?:             string
 			use_common_alert_schema?: bool
 		})]
-		name!:                string
-		resource_group_name!: string
-		short_name?:          string
 		sms_receiver?: [...close({
 			country_code?: string
 			name?:         string

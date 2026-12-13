@@ -10,12 +10,24 @@ azurerm_monitor_alert_processing_rule_action_group: {
 		schedule?:             matchN(1, [#schedule, list.MaxItems(1) & [...#schedule]])
 		timeouts?:             #timeouts
 		add_action_group_ids!: [...string]
-		description?:          string
-		enabled?:              bool
-		id?:                   string
-		name!:                 string
-		resource_group_name!:  string
-		scopes!:               [...string]
+
+		// A description for the Alert Processing Rule.
+		description?: string
+
+		// Whether the Alert Processing Rule should be enabled.
+		enabled?: bool
+
+		// The name which should be used for this Alert Processing Rule.
+		name!: string
+		id?:   string
+
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
+		// A list of resource IDs which will be the target of the alert processing rule.
+		scopes!: [...string]
+
+		// A mapping of tags which should be assigned to the resource.
 		tags?: [string]: string
 	})
 
@@ -71,9 +83,15 @@ azurerm_monitor_alert_processing_rule_action_group: {
 			_#defs."/$defs/schedule/$defs/recurrence",
 			list.MaxItems(1) & [..._#defs."/$defs/schedule/$defs/recurrence"],
 		])
-		effective_from?:  string
+
+		// The Alert Processing Rule effective start time (Y-m-d'T'H:M:S).
+		effective_from?: string
+
+		// The Alert Processing Rule effective end time (Y-m-d'T'H:M:S).
 		effective_until?: string
-		time_zone?:       string
+
+		// The time zone (e.g. Pacific Standard time, Eastern Standard Time).
+		time_zone?: string
 	})
 
 	#timeouts: close({
@@ -84,58 +102,91 @@ azurerm_monitor_alert_processing_rule_action_group: {
 	})
 
 	_#defs: "/$defs/condition/$defs/alert_context": close({
+		// The operator for a given condition.
 		operator!: string
-		values!:   [...string]
+
+		// A list of values to match for a given condition.
+		values!: [...string]
 	})
 
 	_#defs: "/$defs/condition/$defs/alert_rule_id": close({
+		// The operator for a given condition.
 		operator!: string
-		values!:   [...string]
+
+		// A list of values to match for a given condition.
+		values!: [...string]
 	})
 
 	_#defs: "/$defs/condition/$defs/alert_rule_name": close({
+		// The operator for a given condition.
 		operator!: string
-		values!:   [...string]
+
+		// A list of values to match for a given condition.
+		values!: [...string]
 	})
 
 	_#defs: "/$defs/condition/$defs/description": close({
+		// The operator for a given condition.
 		operator!: string
-		values!:   [...string]
+
+		// A list of values to match for a given condition.
+		values!: [...string]
 	})
 
 	_#defs: "/$defs/condition/$defs/monitor_condition": close({
+		// The operator for a given condition.
 		operator!: string
-		values!:   [...string]
+
+		// A list of values to match for a given condition.
+		values!: [...string]
 	})
 
 	_#defs: "/$defs/condition/$defs/monitor_service": close({
+		// The operator for a given condition.
 		operator!: string
-		values!:   [...string]
+
+		// A list of values to match for a given condition.
+		values!: [...string]
 	})
 
 	_#defs: "/$defs/condition/$defs/severity": close({
+		// The operator for a given condition.
 		operator!: string
-		values!:   [...string]
+
+		// A list of values to match for a given condition.
+		values!: [...string]
 	})
 
 	_#defs: "/$defs/condition/$defs/signal_type": close({
+		// The operator for a given condition.
 		operator!: string
-		values!:   [...string]
+
+		// A list of values to match for a given condition.
+		values!: [...string]
 	})
 
 	_#defs: "/$defs/condition/$defs/target_resource": close({
+		// The operator for a given condition.
 		operator!: string
-		values!:   [...string]
+
+		// A list of values to match for a given condition.
+		values!: [...string]
 	})
 
 	_#defs: "/$defs/condition/$defs/target_resource_group": close({
+		// The operator for a given condition.
 		operator!: string
-		values!:   [...string]
+
+		// A list of values to match for a given condition.
+		values!: [...string]
 	})
 
 	_#defs: "/$defs/condition/$defs/target_resource_type": close({
+		// The operator for a given condition.
 		operator!: string
-		values!:   [...string]
+
+		// A list of values to match for a given condition.
+		values!: [...string]
 	})
 
 	_#defs: "/$defs/schedule/$defs/recurrence": close({
@@ -154,19 +205,32 @@ azurerm_monitor_alert_processing_rule_action_group: {
 	})
 
 	_#defs: "/$defs/schedule/$defs/recurrence/$defs/daily": close({
-		end_time!:   string
+		// The recurrence end time (H:M:S).
+		end_time!: string
+
+		// The recurrence start time (H:M:S).
 		start_time!: string
 	})
 
 	_#defs: "/$defs/schedule/$defs/recurrence/$defs/monthly": close({
+		// A list of dayOfMonth to recurrence.
 		days_of_month!: [...number]
-		end_time?:      string
-		start_time?:    string
+
+		// The recurrence end time (H:M:S).
+		end_time?: string
+
+		// The recurrence start time (H:M:S).
+		start_time?: string
 	})
 
 	_#defs: "/$defs/schedule/$defs/recurrence/$defs/weekly": close({
+		// A list of dayOfWeek to recurrence.
 		days_of_week!: [...string]
-		end_time?:     string
-		start_time?:   string
+
+		// The recurrence end time (H:M:S).
+		end_time?: string
+
+		// The recurrence start time (H:M:S).
+		start_time?: string
 	})
 }

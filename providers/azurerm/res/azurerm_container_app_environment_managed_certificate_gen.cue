@@ -13,15 +13,17 @@ azurerm_container_app_environment_managed_certificate: {
 		domain_control_validation?: string
 		id?:                        string
 
-		// The name of the Container Apps Managed Certificate.
+		// The name of the Container Apps Environment Managed Certificate.
 		name!: string
 
-		// The Subject Name of the Certificate. Must be a valid domain name.
+		// The Subject Name of the Certificate.
 		subject_name!: string
+
+		// A mapping of tags which should be assigned to the resource.
+		tags?: [string]: string
 
 		// The validation token for the managed certificate.
 		validation_token?: string
-		tags?: [string]: string
 	})
 
 	#timeouts: close({

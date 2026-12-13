@@ -15,17 +15,18 @@ azurerm_role_management_policy: {
 		notification_rules?: matchN(1, [#notification_rules, list.MaxItems(1) & [...#notification_rules]])
 		timeouts?:           #timeouts
 
-		// The Description of the policy.
+		// The description of this policy.
 		description?: string
 		id?:          string
 
-		// The name of the policy.
+		// The name of this policy, which is typically a UUID and may change over time.
 		name?: string
 
-		// ID of the Azure Role to which this policy is assigned.
+		// The scoped Role Definition ID of the role for which this policy will apply.
 		role_definition_id!: string
 
-		// The scope of the role to which this policy will apply.
+		// The scope to which this Role Management Policy will apply. Can refer to a
+		// Management Group, a subscription, a Resource Group or a resource.
 		scope!: string
 	})
 
@@ -35,47 +36,49 @@ azurerm_role_management_policy: {
 			list.MaxItems(1) & [..._#defs."/$defs/activation_rules/$defs/approval_stage"],
 		])
 
-		// The time after which the an activation can be valid for.
+		// The maximum length of time an activated role can be valid, in an ISO8601
+		// Duration format (e.g. `PT8H`).
 		maximum_duration?: string
 
-		// Whether an approval is required for activation.
+		// Whether approval is required for activation. If `true` an `approval_stage`
+		// block must be provided.
 		require_approval?: bool
 
-		// Whether a justification is required during activation.
+		// Whether a justification is required during activation of the role.
 		require_justification?: bool
 
-		// Whether multi-factor authentication is required during activation.
+		// Whether multi-factor authentication is required to activate the role.
 		require_multifactor_authentication?: bool
 
-		// Whether ticket information is required during activation.
+		// Whether ticket information is required during activation of the role.
 		require_ticket_info?: bool
 
-		// Whether a conditional access context is required during activation.
+		// The Entra ID Conditional Access context that must be present for activation.
 		required_conditional_access_authentication_context?: string
 	})
 
 	#active_assignment_rules: close({
-		// Must the assignment have an expiry date?
+		// Whether an assignment must have an expiry date. `false` allows permanent assignment.
 		expiration_required?: bool
 
-		// The duration after which assignments expire.
+		// The maximum length of time an assignment can be valid, as an ISO8601 duration.
 		expire_after?: string
 
-		// Whether a justification is required to make an assignment.
+		// Whether a justification is required to create new assignments.
 		require_justification?: bool
 
-		// Whether multi-factor authentication is required to make an assignment.
+		// Whether multi-factor authentication is required to create new assignments.
 		require_multifactor_authentication?: bool
 
-		// Whether ticket information is required to make an assignment.
+		// Whether ticket information is required to create new assignments.
 		require_ticket_info?: bool
 	})
 
 	#eligible_assignment_rules: close({
-		// Must the assignment have an expiry date?
+		// Whether an assignment must have an expiry date. `false` allows permanent assignment.
 		expiration_required?: bool
 
-		// The duration after which assignments expire.
+		// The maximum length of time an assignment can be valid, as an ISO8601 duration.
 		expire_after?: string
 	})
 
@@ -109,7 +112,7 @@ azurerm_role_management_policy: {
 	})
 
 	_#defs: "/$defs/activation_rules/$defs/approval_stage/$defs/primary_approver": close({
-		// The ID of the object to act as an approver.
+		// The ID of the object which will act as an approver.
 		object_id!: string
 
 		// The type of object acting as an approver.
@@ -138,35 +141,35 @@ azurerm_role_management_policy: {
 	})
 
 	_#defs: "/$defs/notification_rules/$defs/active_assignments/$defs/admin_notifications": close({
-		// The additional recipients to notify.
+		// A list of additional email addresses that will receive these notifications.
 		additional_recipients?: [...string]
 
-		// Whether the default recipients are notified.
+		// Whether the default recipients should receive these notifications.
 		default_recipients!: bool
 
-		// What level of notifications are sent.
+		// What level of notifications should be sent.
 		notification_level!: string
 	})
 
 	_#defs: "/$defs/notification_rules/$defs/active_assignments/$defs/approver_notifications": close({
-		// The additional recipients to notify.
+		// A list of additional email addresses that will receive these notifications.
 		additional_recipients?: [...string]
 
-		// Whether the default recipients are notified.
+		// Whether the default recipients should receive these notifications.
 		default_recipients!: bool
 
-		// What level of notifications are sent.
+		// What level of notifications should be sent.
 		notification_level!: string
 	})
 
 	_#defs: "/$defs/notification_rules/$defs/active_assignments/$defs/assignee_notifications": close({
-		// The additional recipients to notify.
+		// A list of additional email addresses that will receive these notifications.
 		additional_recipients?: [...string]
 
-		// Whether the default recipients are notified.
+		// Whether the default recipients should receive these notifications.
 		default_recipients!: bool
 
-		// What level of notifications are sent.
+		// What level of notifications should be sent.
 		notification_level!: string
 	})
 
@@ -192,35 +195,35 @@ azurerm_role_management_policy: {
 	})
 
 	_#defs: "/$defs/notification_rules/$defs/eligible_activations/$defs/admin_notifications": close({
-		// The additional recipients to notify.
+		// A list of additional email addresses that will receive these notifications.
 		additional_recipients?: [...string]
 
-		// Whether the default recipients are notified.
+		// Whether the default recipients should receive these notifications.
 		default_recipients!: bool
 
-		// What level of notifications are sent.
+		// What level of notifications should be sent.
 		notification_level!: string
 	})
 
 	_#defs: "/$defs/notification_rules/$defs/eligible_activations/$defs/approver_notifications": close({
-		// The additional recipients to notify.
+		// A list of additional email addresses that will receive these notifications.
 		additional_recipients?: [...string]
 
-		// Whether the default recipients are notified.
+		// Whether the default recipients should receive these notifications.
 		default_recipients!: bool
 
-		// What level of notifications are sent.
+		// What level of notifications should be sent.
 		notification_level!: string
 	})
 
 	_#defs: "/$defs/notification_rules/$defs/eligible_activations/$defs/assignee_notifications": close({
-		// The additional recipients to notify.
+		// A list of additional email addresses that will receive these notifications.
 		additional_recipients?: [...string]
 
-		// Whether the default recipients are notified.
+		// Whether the default recipients should receive these notifications.
 		default_recipients!: bool
 
-		// What level of notifications are sent.
+		// What level of notifications should be sent.
 		notification_level!: string
 	})
 
@@ -246,35 +249,35 @@ azurerm_role_management_policy: {
 	})
 
 	_#defs: "/$defs/notification_rules/$defs/eligible_assignments/$defs/admin_notifications": close({
-		// The additional recipients to notify.
+		// A list of additional email addresses that will receive these notifications.
 		additional_recipients?: [...string]
 
-		// Whether the default recipients are notified.
+		// Whether the default recipients should receive these notifications.
 		default_recipients!: bool
 
-		// What level of notifications are sent.
+		// What level of notifications should be sent.
 		notification_level!: string
 	})
 
 	_#defs: "/$defs/notification_rules/$defs/eligible_assignments/$defs/approver_notifications": close({
-		// The additional recipients to notify.
+		// A list of additional email addresses that will receive these notifications.
 		additional_recipients?: [...string]
 
-		// Whether the default recipients are notified.
+		// Whether the default recipients should receive these notifications.
 		default_recipients!: bool
 
-		// What level of notifications are sent.
+		// What level of notifications should be sent.
 		notification_level!: string
 	})
 
 	_#defs: "/$defs/notification_rules/$defs/eligible_assignments/$defs/assignee_notifications": close({
-		// The additional recipients to notify.
+		// A list of additional email addresses that will receive these notifications.
 		additional_recipients?: [...string]
 
-		// Whether the default recipients are notified.
+		// Whether the default recipients should receive these notifications.
 		default_recipients!: bool
 
-		// What level of notifications are sent.
+		// What level of notifications should be sent.
 		notification_level!: string
 	})
 }

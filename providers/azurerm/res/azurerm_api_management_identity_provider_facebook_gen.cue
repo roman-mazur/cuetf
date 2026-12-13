@@ -11,9 +11,11 @@ azurerm_api_management_identity_provider_facebook: {
 		app_id!: string
 
 		// App Secret for Facebook.
-		app_secret!:          string
-		id?:                  string
+		app_secret!: string
+
+		// The name of the resource group in which to create the resource.
 		resource_group_name!: string
+		id?:                  string
 	})
 
 	#timeouts: close({

@@ -18,77 +18,163 @@ azurerm_monitor_action_group: {
 		timeouts?:                    #timeouts
 		voice_receiver?:              matchN(1, [#voice_receiver, [...#voice_receiver]])
 		webhook_receiver?:            matchN(1, [#webhook_receiver, [...#webhook_receiver]])
-		enabled?:                     bool
-		id?:                          string
-		location?:                    string
-		name!:                        string
-		resource_group_name!:         string
-		short_name!:                  string
+
+		// Whether this action group is enabled. If an action group is not enabled, then
+		// none of its receivers will receive communications.
+		enabled?: bool
+		id?:      string
+
+		// The Azure Region where the Action Group should exist.
+		location?: string
+
+		// The name of the Action Group.
+		name!: string
+
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
+		// The short name of the action group. This will be used in SMS messages.
+		short_name!: string
+
+		// A mapping of tags which should be assigned to the resource.
 		tags?: [string]: string
 	})
 
 	#arm_role_receiver: close({
-		name!:                    string
-		role_id!:                 string
+		// The name of the ARM role receiver.
+		name!: string
+
+		// The arm role ID.
+		role_id!: string
+
+		// Enables or disables the common alert schema.
 		use_common_alert_schema?: bool
 	})
 
 	#automation_runbook_receiver: close({
-		automation_account_id!:   string
-		is_global_runbook!:       bool
-		name!:                    string
-		runbook_name!:            string
-		service_uri!:             string
+		// The Automation Account ID which holds this runbook and authenticates to Azure resources.
+		automation_account_id!: string
+
+		// Whether this instance is global runbook.
+		is_global_runbook!: bool
+
+		// The name of the Automation Runbook receiver.
+		name!: string
+
+		// The name for this runbook.
+		runbook_name!: string
+
+		// The URI where webhooks should be sent.
+		service_uri!: string
+
+		// Enables or disables the common alert schema.
 		use_common_alert_schema?: bool
-		webhook_resource_id!:     string
+
+		// The resource ID for webhook linked to this runbook.
+		webhook_resource_id!: string
 	})
 
 	#azure_app_push_receiver: close({
+		// The email address of the user signed into the mobile app who will receive
+		// push notifications from this receiver.
 		email_address!: string
-		name!:          string
+
+		// The name of the Azure app push receiver.
+		name!: string
 	})
 
 	#azure_function_receiver: close({
+		// The Azure resource ID of the Function App.
 		function_app_resource_id!: string
-		function_name!:            string
-		http_trigger_url!:         string
-		name!:                     string
-		use_common_alert_schema?:  bool
+
+		// The function name in the Function App.
+		function_name!: string
+
+		// The HTTP trigger URL where HTTP request sent to.
+		http_trigger_url!: string
+
+		// The name of the Azure Function receiver.
+		name!: string
+
+		// Enables or disables the common alert schema.
+		use_common_alert_schema?: bool
 	})
 
 	#email_receiver: close({
-		email_address!:           string
-		name!:                    string
+		// The email address of this receiver.
+		email_address!: string
+
+		// The name of the email receiver. Names must be unique (case-insensitive)
+		// across all receivers within an action group.
+		name!: string
+
+		// Enables or disables the common alert schema.
 		use_common_alert_schema?: bool
 	})
 
 	#event_hub_receiver: close({
-		event_hub_name!:          string
-		event_hub_namespace!:     string
-		name!:                    string
-		subscription_id?:         string
-		tenant_id?:               string
+		// The name of the specific Event Hub queue.
+		event_hub_name!: string
+
+		// The namespace name of the Event Hub.
+		event_hub_namespace!: string
+
+		// The name of the EventHub Receiver, must be unique within action group.
+		name!: string
+
+		// The ID for the subscription containing this Event Hub.
+		subscription_id?: string
+
+		// The Tenant ID for the subscription containing this Event Hub.
+		tenant_id?: string
+
+		// Whether to use common alert schema.
 		use_common_alert_schema?: bool
 	})
 
 	#itsm_receiver: close({
-		connection_id!:        string
-		name!:                 string
-		region!:               string
+		// The unique connection identifier of the ITSM connection.
+		connection_id!: string
+
+		// The name of the ITSM receiver.
+		name!: string
+
+		// The region of the workspace.
+		region!: string
+
+		// A JSON blob for the configurations of the ITSM action.
+		// CreateMultipleWorkItems option will be part of this blob as well.
 		ticket_configuration!: string
-		workspace_id!:         string
+
+		// The Azure Log Analytics Workspace ID where this connection is defined. Format
+		// is `<subscription id>|<workspace id>`, for example
+		// `00000000-0000-0000-0000-000000000000|00000000-0000-0000-0000-000000000000`.
+		workspace_id!: string
 	})
 
 	#logic_app_receiver: close({
-		callback_url!:            string
-		name!:                    string
-		resource_id!:             string
+		// The callback URL where HTTP request sent to.
+		callback_url!: string
+
+		// The name of the Logic App receiver.
+		name!: string
+
+		// The Azure resource ID of the Logic App.
+		resource_id!: string
+
+		// Enables or disables the common alert schema.
 		use_common_alert_schema?: bool
 	})
 
 	#sms_receiver: close({
+		// The country code of the SMS receiver.
 		country_code!: string
-		name!:         string
+
+		// The name of the SMS receiver. Names must be unique (case-insensitive) across
+		// all receivers within an action group.
+		name!: string
+
+		// The phone number of the SMS receiver.
 		phone_number!: string
 	})
 
@@ -100,8 +186,13 @@ azurerm_monitor_action_group: {
 	})
 
 	#voice_receiver: close({
+		// The country code of the voice receiver.
 		country_code!: string
-		name!:         string
+
+		// The name of the voice receiver.
+		name!: string
+
+		// The phone number of the voice receiver.
 		phone_number!: string
 	})
 
@@ -110,14 +201,26 @@ azurerm_monitor_action_group: {
 			_#defs."/$defs/webhook_receiver/$defs/aad_auth",
 			list.MaxItems(1) & [..._#defs."/$defs/webhook_receiver/$defs/aad_auth"],
 		])
-		name!:                    string
-		service_uri!:             string
+
+		// The name of the webhook receiver. Names must be unique (case-insensitive)
+		// across all receivers within an action group.
+		name!: string
+
+		// The URI where webhooks should be sent.
+		service_uri!: string
+
+		// Enables or disables the common alert schema.
 		use_common_alert_schema?: bool
 	})
 
 	_#defs: "/$defs/webhook_receiver/$defs/aad_auth": close({
+		// The identifier URI for AAD auth.
 		identifier_uri?: string
-		object_id!:      string
-		tenant_id?:      string
+
+		// The webhook application object ID for AAD auth.
+		object_id!: string
+
+		// The tenant ID for AAD auth.
+		tenant_id?: string
 	})
 }

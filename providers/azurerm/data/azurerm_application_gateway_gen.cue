@@ -9,6 +9,9 @@ azurerm_application_gateway: {
 			max_capacity?: number
 			min_capacity?: number
 		})]
+
+		// Whether FIPS is enabled on the Application Gateway.
+		fips_enabled?: bool
 		backend?: [...close({
 			client_ip_preservation_enabled?: bool
 			host_name?:                      string
@@ -21,12 +24,18 @@ azurerm_application_gateway: {
 			timeout_in_seconds?:             number
 			trusted_root_certificate_names?: [...string]
 		})]
+
+		// The ID of the Web Application Firewall Policy.
+		firewall_policy_id?: string
 		backend_address_pool?: [...close({
 			fqdns?:        [...string]
 			id?:           string
 			ip_addresses?: [...string]
 			name?:         string
 		})]
+
+		// Whether the Firewall Policy is associated with the Application Gateway.
+		force_firewall_policy_association?: bool
 		backend_http_settings?: [...close({
 			affinity_cookie_name?:                 string
 			certificate_chain_validation_enabled?: bool
@@ -50,14 +59,26 @@ azurerm_application_gateway: {
 			sni_validation_enabled?:               bool
 			trusted_root_certificate_names?:       [...string]
 		})]
+
+		// Whether HTTP2 is enabled on the Application Gateway resource.
+		http2_enabled?: bool
 		custom_error_configuration?: [...close({
 			custom_error_page_url?: string
 			id?:                    string
 			status_code?:           string
 		})]
-		fips_enabled?:                      bool
-		firewall_policy_id?:                string
-		force_firewall_policy_association?: bool
+
+		// The Azure Region in which the resource exists.
+		location?: string
+
+		// The name of this Application Gateway.
+		name!: string
+
+		// The name of the resource group in which the resource is located.
+		resource_group_name!: string
+
+		// A mapping of tags assigned to the resource.
+		tags?: [string]: string
 		frontend_ip_configuration?: [...close({
 			id?:                              string
 			name?:                            string
@@ -68,6 +89,9 @@ azurerm_application_gateway: {
 			public_ip_address_id?:            string
 			subnet_id?:                       string
 		})]
+
+		// A list of availability zones the resource is deployed to.
+		zones?: [...string]
 		frontend_port?: [...close({
 			id?:   string
 			name?: string
@@ -82,7 +106,6 @@ azurerm_application_gateway: {
 			request_buffering_enabled?:  bool
 			response_buffering_enabled?: bool
 		})]
-		http2_enabled?: bool
 		http_listener?: [...close({
 			custom_error_configuration?: [...close({
 				custom_error_page_url?: string
@@ -126,8 +149,6 @@ azurerm_application_gateway: {
 			ssl_profile_id?:                 string
 			ssl_profile_name?:               string
 		})]
-		location?: string
-		name!:     string
 		private_endpoint_connection?: [...close({
 			id?:   string
 			name?: string
@@ -189,7 +210,6 @@ azurerm_application_gateway: {
 			url_path_map_id?:             string
 			url_path_map_name?:           string
 		})]
-		resource_group_name!: string
 		rewrite_rule_set?: [...close({
 			id?:   string
 			name?: string
@@ -262,7 +282,6 @@ azurerm_application_gateway: {
 			verify_client_certificate_issuer_dn?:  bool
 			verify_client_certificate_revocation?: string
 		})]
-		tags?: [string]: string
 		trusted_client_certificate?: [...close({
 			data?: string
 			id?:   string
@@ -317,7 +336,6 @@ azurerm_application_gateway: {
 			rule_set_type?:            string
 			rule_set_version?:         string
 		})]
-		zones?: [...string]
 	})
 
 	#timeouts: close({read?: string})

@@ -31,14 +31,18 @@ azurerm_aadb2c_directory: {
 		effective_start_date?: string
 		id?:                   string
 
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
 		// Billing SKU for the B2C tenant. See [official
 		// docs](https://aka.ms/b2cBilling) for more information.
-		sku_name!:            string
-		resource_group_name!: string
+		sku_name!: string
+
+		// A mapping of tags which should be assigned to the resource.
+		tags?: [string]: string
 
 		// The Tenant ID for the AAD B2C tenant.
 		tenant_id?: string
-		tags?: [string]: string
 	})
 
 	#timeouts: close({

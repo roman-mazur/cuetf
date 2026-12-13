@@ -12,9 +12,13 @@ azurerm_databricks_workspace_private_endpoint_connection: {
 			status?:                        string
 			workspace_private_endpoint_id?: string
 		})]
-		id?:                  string
+
+		// The resource ID of the Private Endpoint.
 		private_endpoint_id!: string
-		workspace_id!:        string
+		id?:                  string
+
+		// The resource ID of the Databricks Workspace.
+		workspace_id!: string
 	})
 
 	#timeouts: close({read?: string})

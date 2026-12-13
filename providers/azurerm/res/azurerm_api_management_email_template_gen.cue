@@ -13,13 +13,15 @@ azurerm_api_management_email_template: {
 		// The description of the Email Template.
 		description?: string
 
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+		id?:                  string
+
 		// The subject of the Email.
 		subject!: string
-		id?:      string
 
 		// The name of the Email Template.
-		template_name!:       string
-		resource_group_name!: string
+		template_name!: string
 
 		// The title of the Email Template.
 		title?: string

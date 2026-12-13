@@ -10,12 +10,22 @@ azurerm_network_profile: {
 			#container_network_interface,
 			list.MaxItems(1) & list.MinItems(1) & [...#container_network_interface],
 		])
-		timeouts?:                        #timeouts
+		timeouts?: #timeouts
+
+		// A list of Container Network Interface IDs.
 		container_network_interface_ids?: [...string]
 		id?:                              string
-		location!:                        string
-		name!:                            string
-		resource_group_name!:             string
+
+		// The Azure Region in which to provision the resource.
+		location!: string
+
+		// The name of the Network Profile.
+		name!: string
+
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
+		// A mapping of tags which should be assigned to the resource.
 		tags?: [string]: string
 	})
 
@@ -24,6 +34,8 @@ azurerm_network_profile: {
 			_#defs."/$defs/container_network_interface/$defs/ip_configuration",
 			list.MinItems(1) & [..._#defs."/$defs/container_network_interface/$defs/ip_configuration"],
 		])
+
+		// The name of the IP Configuration.
 		name!: string
 	})
 
@@ -35,7 +47,10 @@ azurerm_network_profile: {
 	})
 
 	_#defs: "/$defs/container_network_interface/$defs/ip_configuration": close({
-		name!:      string
+		// The name of the IP Configuration.
+		name!: string
+
+		// Reference to the subnet associated with the IP Configuration.
 		subnet_id!: string
 	})
 }

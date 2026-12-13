@@ -7,17 +7,23 @@ azurerm_managed_application_definition: {
 		authorization?:        matchN(1, [#authorization, [...#authorization]])
 		timeouts?:             #timeouts
 		create_ui_definition?: string
-		description?:          string
-		display_name!:         string
-		id?:                   string
-		location!:             string
-		lock_level!:           string
-		main_template?:        string
-		name!:                 string
-		package_enabled?:      bool
-		package_file_uri?:     string
-		resource_group_name!:  string
+
+		// The Azure Region in which to provision the resource.
+		location!:    string
+		description?: string
+
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+		display_name!:        string
+
+		// A mapping of tags which should be assigned to the resource.
 		tags?: [string]: string
+		id?:               string
+		lock_level!:       string
+		main_template?:    string
+		name!:             string
+		package_enabled?:  bool
+		package_file_uri?: string
 	})
 
 	#authorization: close({

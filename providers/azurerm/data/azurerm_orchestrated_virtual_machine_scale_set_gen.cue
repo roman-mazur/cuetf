@@ -6,14 +6,21 @@ azurerm_orchestrated_virtual_machine_scale_set: {
 	close({
 		timeouts?: #timeouts
 		id?:       string
+
+		// The Azure Region in which the resource exists.
+		location?: string
 		identity?: [...close({
 			identity_ids?: [...string]
 			principal_id?: string
 			tenant_id?:    string
 			type?:         string
 		})]
-		location?: string
-		name!:     string
+
+		// The name of this Orchestrated Virtual Machine Scale Set.
+		name!: string
+
+		// The name of the resource group in which the resource is located.
+		resource_group_name!: string
 		network_interface?: [...close({
 			accelerated_networking_enabled?: bool
 			dns_servers?:                    [...string]
@@ -43,7 +50,6 @@ azurerm_orchestrated_virtual_machine_scale_set: {
 			network_security_group_id?: string
 			primary?:                   bool
 		})]
-		resource_group_name!: string
 		sku_profile?: [...close({
 			allocation_strategy?: string
 			virtual_machine_size?: [...close({

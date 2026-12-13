@@ -16,47 +16,104 @@ azurerm_windows_web_app: {
 		sticky_settings?:   matchN(1, [#sticky_settings, list.MaxItems(1) & [...#sticky_settings]])
 		storage_account?:   matchN(1, [#storage_account, [...#storage_account]])
 		timeouts?:          #timeouts
+
+		// A map of key-value pairs of App Settings.
 		app_settings?: [string]: string
+
+		// Whether Client Affinity should be enabled.
+		client_affinity_enabled?: bool
+
+		// Whether Client Certificates should be enabled.
+		client_certificate_enabled?: bool
 
 		// Paths to exclude when using client certificates, separated by `;`.
 		client_certificate_exclusion_paths?: string
-		client_affinity_enabled?:            bool
 
-		// The local path and filename of the Zip packaged application to deploy to this
-		// Windows Web App. **Note:** Using this value requires either
-		// `WEBSITE_RUN_FROM_PACKAGE=1` or `SCM_DO_BUILD_DURING_DEPLOYMENT=true` to be
-		// set on the App in `app_settings`.
-		zip_deploy_file?:                          string
-		client_certificate_enabled?:               bool
-		client_certificate_mode?:                  string
-		custom_domain_verification_id?:            string
-		default_hostname?:                         string
-		enabled?:                                  bool
-		end_to_end_tls_encryption_enabled?:        bool
+		// The Client Certificate mode. This property has no effect when
+		// `client_certificate_enabled` is `false`.
+		client_certificate_mode?: string
+
+		// The identifier used by App Service to perform domain ownership verification via DNS TXT record.
+		custom_domain_verification_id?: string
+		default_hostname?:              string
+
+		// Whether the Windows Web App should be enabled.
+		enabled?: bool
+
+		// Whether to enable end-to-end TLS encryption.
+		end_to_end_tls_encryption_enabled?: bool
+
+		// Whether the default FTP Basic Authentication publishing profile should be enabled.
 		ftp_publish_basic_authentication_enabled?: bool
-		hosting_environment_id?:                   string
-		https_only?:                               bool
-		id?:                                       string
-		key_vault_reference_identity_id?:          string
-		kind?:                                     string
-		location!:                                 string
-		name!:                                     string
-		outbound_ip_address_list?:                 [...string]
-		outbound_ip_addresses?:                    string
-		possible_outbound_ip_address_list?:        [...string]
-		possible_outbound_ip_addresses?:           string
-		public_network_access_enabled?:            bool
-		resource_group_name!:                      string
-		service_plan_id!:                          string
+
+		// The ID of the App Service Environment used by App Service.
+		hosting_environment_id?: string
+
+		// Whether the Windows Web App should require HTTPS connections.
+		https_only?: bool
+
+		// The User Assigned Identity ID used for accessing KeyVault secrets. The
+		// identity must be assigned to the application in the `identity` block. [For
+		// more information see - Access vaults with a user-assigned
+		// identity](https://learn.microsoft.com/azure/app-service/app-service-key-vault-references#access-vaults-with-a-user-assigned-identity).
+		key_vault_reference_identity_id?: string
+		id?:                              string
+
+		// The Kind value for this Windows Web App.
+		kind?: string
+
+		// The Azure Region in which to provision the resource.
+		location!: string
+
+		// The name which should be used for this Windows Web App.
+		name!: string
+
+		// A list of outbound IP addresses - such as `["52.23.25.3", "52.143.43.12"]`.
+		outbound_ip_address_list?: [...string]
+
+		// A comma separated list of outbound IP addresses - such as `52.23.25.3,52.143.43.12`.
+		outbound_ip_addresses?: string
+
+		// A list of possible outbound IP address.
+		possible_outbound_ip_address_list?: [...string]
+
+		// A comma separated list of outbound IP addresses - such as
+		// `52.23.25.3,52.143.43.12,52.143.43.17` - not all of which are necessarily in
+		// use. Superset of `outbound_ip_addresses`.
+		possible_outbound_ip_addresses?: string
+
+		// Whether public network access should be enabled for the Web App.
+		public_network_access_enabled?: bool
+
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
+		// The ID of the Service Plan that this Windows App Service will be created in.
+		service_plan_id!: string
+
+		// A mapping of tags which should be assigned to the resource.
+		tags?: [string]: string
+
+		// Whether backup and restore operations over the linked Virtual Network are enabled.
+		virtual_network_backup_restore_enabled?: bool
 		site_credential?: [...close({
 			name?:     string
 			password?: string
 		})]
-		tags?: [string]: string
-		virtual_network_backup_restore_enabled?:         bool
-		virtual_network_image_pull_enabled?:             bool
-		virtual_network_subnet_id?:                      string
+
+		// Whether traffic for the image pull should be routed over the Virtual Network.
+		virtual_network_image_pull_enabled?: bool
+
+		// The subnet ID which will be used by this Web App for [regional Virtual
+		// Network
+		// integration](https://learn.microsoft.com/azure/app-service/overview-vnet-integration#regional-virtual-network-integration).
+		virtual_network_subnet_id?: string
+
+		// Whether the default WebDeploy Basic Authentication publishing credentials are enabled.
 		webdeploy_publish_basic_authentication_enabled?: bool
+
+		// The local path and filename of the Zip packaged application to deploy to this Windows Web App.
+		zip_deploy_file?: string
 	})
 
 	#auth_settings: close({
@@ -96,7 +153,7 @@ azurerm_windows_web_app: {
 		// The default authentication provider to use when multiple providers are configured.
 		default_provider?: string
 
-		// Should the Authentication / Authorization feature be enabled?
+		// Whether the Authentication / Authorization feature should be enabled.
 		enabled!: bool
 
 		// The OpenID Connect Issuer URI that represents the entity which issues access tokens.
@@ -109,8 +166,8 @@ azurerm_windows_web_app: {
 		// be used to call the token refresh API.
 		token_refresh_extension_hours?: number
 
-		// Should the Windows Web App durably store platform-specific security tokens
-		// that are obtained during login flows?
+		// Whether the Windows Web App should durably store platform-specific security
+		// tokens that are obtained during login flows.
 		token_store_enabled?: bool
 
 		// The action to take when an unauthenticated client attempts to access the app.
@@ -159,7 +216,7 @@ azurerm_windows_web_app: {
 			list.MaxItems(1) & [..._#defs."/$defs/auth_settings_v2/$defs/twitter_v2"],
 		])
 
-		// Should the AuthV2 Settings be enabled?
+		// Whether the AuthV2 Settings should be enabled.
 		auth_enabled?: bool
 
 		// The path to the App Auth settings. **Note:** Relative Paths are evaluated
@@ -188,10 +245,10 @@ azurerm_windows_web_app: {
 		// The prefix that should precede all the authentication and authorisation paths.
 		http_route_api_prefix?: string
 
-		// Should the authentication flow be used for all requests?
+		// Whether the authentication flow should be used for all requests.
 		require_authentication?: bool
 
-		// Should HTTPS be required on connections?
+		// Whether HTTPS should be required on connections.
 		require_https?: bool
 
 		// The Runtime Version of the Authentication and Authorisation feature of this App.
@@ -207,7 +264,7 @@ azurerm_windows_web_app: {
 			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/backup/$defs/schedule"],
 		])
 
-		// Should this backup job be enabled?
+		// Whether this backup job should be enabled.
 		enabled?: bool
 
 		// The name which should be used for this Backup.
@@ -229,10 +286,17 @@ azurerm_windows_web_app: {
 	})
 
 	#identity: close({
+		// A set of User Assigned Managed Identity IDs to assign to this resource.
 		identity_ids?: [...string]
+
+		// The Principal ID associated with this Managed Service Identity.
 		principal_id?: string
-		tenant_id?:    string
-		type!:         string
+
+		// The Tenant ID associated with this Managed Service Identity.
+		tenant_id?: string
+
+		// The type of Managed Service Identity to configure on this resource.
+		type!: string
 	})
 
 	#logs: close({
@@ -277,44 +341,87 @@ azurerm_windows_web_app: {
 			_#defs."/$defs/site_config/$defs/virtual_application",
 			[..._#defs."/$defs/site_config/$defs/virtual_application"],
 		])
+
+		// If this Windows Web App is Always On enabled.
 		always_on?: bool
 
-		// The amount of time in minutes that a node is unhealthy before being removed
-		// from the load balancer.
-		health_check_eviction_time_in_min?: number
-		api_definition_url?:                string
+		// The URL to the API Definition for this Windows Web App.
+		api_definition_url?: string
 
-		// Configures the minimum TLS cipher suite for the incoming requests to the Site.
-		minimum_tls_cipher_suite?: string
-		api_management_api_id?:    string
+		// The API Management API ID this Windows Web App Slot is associated with.
+		api_management_api_id?: string
 
-		// Should all outbound traffic to have Virtual Network Security Groups and User
-		// Defined Routes applied?
-		vnet_route_all_enabled?:                        bool
-		app_command_line?:                              string
+		// The App command line to launch.
+		app_command_line?: string
+
+		// The Client ID of the Managed Service Identity to use for connections to the
+		// Azure Container Registry.
 		container_registry_managed_identity_client_id?: string
-		container_registry_use_managed_identity?:       bool
-		default_documents?:                             [...string]
-		detailed_error_logging_enabled?:                bool
-		ftps_state?:                                    string
-		health_check_path?:                             string
-		http2_enabled?:                                 bool
-		ip_restriction_default_action?:                 string
-		linux_fx_version?:                              string
-		load_balancing_mode?:                           string
-		local_mysql_enabled?:                           bool
-		managed_pipeline_mode?:                         string
-		minimum_tls_version?:                           string
-		remote_debugging_enabled?:                      bool
-		remote_debugging_version?:                      string
-		scm_ip_restriction_default_action?:             string
-		scm_minimum_tls_version?:                       string
-		scm_type?:                                      string
-		scm_use_main_ip_restriction?:                   bool
-		use_32_bit_worker?:                             bool
-		websockets_enabled?:                            bool
-		windows_fx_version?:                            string
-		worker_count?:                                  number
+
+		// Whether connections for Azure Container Registry should use Managed Identity.
+		container_registry_use_managed_identity?: bool
+
+		// A list of Default Documents for the Windows Web App.
+		default_documents?:              [...string]
+		detailed_error_logging_enabled?: bool
+
+		// The State of FTP / FTPS service.
+		ftps_state?: string
+
+		// The amount of time in minutes that a node can be unhealthy before being
+		// removed from the load balancer.
+		health_check_eviction_time_in_min?: number
+
+		// The path to the Health Check.
+		health_check_path?: string
+
+		// Whether the HTTP2 should be enabled.
+		http2_enabled?: bool
+
+		// The Site load balancing.
+		load_balancing_mode?:           string
+		ip_restriction_default_action?: string
+
+		// Use Local MySQL.
+		local_mysql_enabled?: bool
+		linux_fx_version?:    string
+
+		// Managed pipeline mode.
+		managed_pipeline_mode?: string
+
+		// The configures the minimum cipher suite of TLS required for SSL requests.
+		minimum_tls_cipher_suite?: string
+
+		// The configures the minimum version of TLS required for SSL requests.
+		minimum_tls_version?: string
+
+		// Whether Remote Debugging should be enabled.
+		remote_debugging_enabled?: bool
+
+		// The Remote Debugging Version.
+		remote_debugging_version?: string
+
+		// The configures the minimum version of TLS required for SSL requests to the SCM site.
+		scm_minimum_tls_version?: string
+
+		// Whether the Windows Web App `ip_restriction` configuration should be used for the SCM also.
+		scm_use_main_ip_restriction?: bool
+
+		// Whether the Windows Web App should use a 32-bit worker.
+		use_32_bit_worker?:                 bool
+		scm_ip_restriction_default_action?: string
+
+		// Whether all outbound traffic should have Virtual Network Security Groups and
+		// User Defined Routes applied.
+		vnet_route_all_enabled?: bool
+
+		// Whether Web Sockets should be enabled.
+		websockets_enabled?: bool
+		scm_type?:           string
+
+		// The number of Workers for this Windows App Service.
+		worker_count?:       number
+		windows_fx_version?: string
 	})
 
 	#sticky_settings: close({
@@ -392,7 +499,7 @@ azurerm_windows_web_app: {
 		client_secret_setting_name?: string
 
 		// A list of OAuth 2.0 scopes that will be requested as part of Google Sign-In
-		// authentication. If not specified, "openid", "profile", and "email" are used
+		// authentication. If not specified, `openid`, `profile`, and `email` are used
 		// as default scopes.
 		oauth_scopes?: [...string]
 	})
@@ -463,7 +570,7 @@ azurerm_windows_web_app: {
 		// `https://login.microsoftonline.com/v2.0/{tenant-guid}/`.
 		tenant_auth_endpoint!: string
 
-		// Should the www-authenticate provider should be omitted from the request?
+		// Whether the www-authenticate provider should be omitted from the request.
 		www_authentication_disabled?: bool
 	})
 
@@ -488,7 +595,7 @@ azurerm_windows_web_app: {
 		// The endpoint that provides the keys necessary to validate the token.
 		certification_uri?: string
 
-		// The Client Credential Method used. Currently the only supported value is `ClientSecretPost`.
+		// The Client Credential Method used.
 		client_credential_method?: string
 
 		// The ID of the Client to use to authenticate with this Custom OIDC.
@@ -574,14 +681,14 @@ azurerm_windows_web_app: {
 		// The time after the request is made when the nonce should expire.
 		nonce_expiration_time?: string
 
-		// Should the fragments from the request be preserved after the login request is made?
+		// Whether the fragments from the request should be preserved after the login request is made.
 		preserve_url_fragments_for_logins?: bool
 
 		// The number of hours after session token expiration that a session token can
 		// be used to call the token refresh API.
 		token_refresh_extension_time?: number
 
-		// Should the Token Store configuration Enabled?
+		// Whether the Token Store configuration should be enabled.
 		token_store_enabled?: bool
 
 		// The directory path in the App Filesystem in which the tokens will be stored.
@@ -590,7 +697,7 @@ azurerm_windows_web_app: {
 		// The name of the app setting which contains the SAS URL of the blob storage containing the tokens.
 		token_store_sas_setting_name?: string
 
-		// Should the nonce be validated while completing the login flow?
+		// Whether the nonce should be validated while completing the login flow.
 		validate_nonce?: bool
 	})
 
@@ -626,7 +733,7 @@ azurerm_windows_web_app: {
 		// The unit of time for how often the backup should take place.
 		frequency_unit!: string
 
-		// Should the service keep at least one backup, regardless of age of backup?
+		// Whether the service should keep at least one backup, regardless of age of backup.
 		keep_at_least_one_backup?: bool
 
 		// The time the backup was last attempted.
@@ -685,7 +792,7 @@ azurerm_windows_web_app: {
 		dotnet_core_version?: string
 		dotnet_version?:      string
 
-		// Should the application use the embedded web server for the version of Java in use?
+		// Whether the application should use the embedded web server for the version of Java in use.
 		java_embedded_server_enabled?: bool
 		java_version?:                 string
 		node_version?:                 string
@@ -770,7 +877,7 @@ azurerm_windows_web_app: {
 		// A list of origins that should be allowed to make cross-origin calls.
 		allowed_origins?: [...string]
 
-		// Are credentials allowed in CORS requests?
+		// Whether credentials are allowed in CORS requests.
 		support_credentials?: bool
 	})
 

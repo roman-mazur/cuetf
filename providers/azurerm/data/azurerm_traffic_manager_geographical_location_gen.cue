@@ -6,7 +6,9 @@ azurerm_traffic_manager_geographical_location: {
 	close({
 		timeouts?: #timeouts
 		id?:       string
-		name!:     string
+
+		// The name of the Location, for example `World`, `Europe` or `Germany`.
+		name!: string
 	})
 
 	#timeouts: close({read?: string})

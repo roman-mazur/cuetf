@@ -33,78 +33,221 @@ azurerm_linux_virtual_machine_scale_set: {
 			#termination_notification,
 			list.MaxItems(1) & [...#termination_notification],
 		])
-		timeouts?:                                          #timeouts
-		admin_password?:                                    string
-		admin_username!:                                    string
-		automatic_zone_rebalancing_enabled?:                bool
-		capacity_reservation_group_id?:                     string
-		computer_name_prefix?:                              string
-		custom_data?:                                       string
-		disable_password_authentication?:                   bool
+		timeouts?: #timeouts
+
+		// The Password which should be used for the local-administrator on this Virtual Machine.
+		admin_password?: string
+
+		// The username of the local administrator on each Virtual Machine Scale Set instance.
+		admin_username!: string
+
+		// Whether to enable automatic zone balance. Requires `zones` to be set. When
+		// set to `true`, a `health_probe_id` or a health extension must be configured.
+		automatic_zone_rebalancing_enabled?: bool
+
+		// The ID of the Capacity Reservation Group which the Virtual Machine Scale Set
+		// should be allocated to.
+		capacity_reservation_group_id?: string
+
+		// The prefix which should be used for the name of the Virtual Machines in this
+		// Scale Set. If the value of the `name` field is not a valid
+		// `computer_name_prefix`, then you must specify `computer_name_prefix`.
+		computer_name_prefix?: string
+		custom_data?:          string
+
+		// Whether Password Authentication should be disabled on this Virtual Machine Scale Set.
+		disable_password_authentication?: bool
+
+		// Whether Virtual Machine Extensions should be run on Overprovisioned Virtual
+		// Machines in the Scale Set.
 		do_not_run_extensions_on_overprovisioned_machines?: bool
-		edge_zone?:                                         string
-		encryption_at_host_enabled?:                        bool
-		eviction_policy?:                                   string
-		extension_operations_enabled?:                      bool
-		extensions_time_budget?:                            string
-		health_probe_id?:                                   string
-		host_group_id?:                                     string
-		id?:                                                string
-		instances?:                                         number
-		location!:                                          string
-		max_bid_price?:                                     number
-		name!:                                              string
-		overprovision?:                                     bool
-		platform_fault_domain_count?:                       number
-		priority?:                                          string
-		provision_vm_agent?:                                bool
-		proximity_placement_group_id?:                      string
-		resilient_vm_creation_enabled?:                     bool
-		resilient_vm_deletion_enabled?:                     bool
-		resource_group_name!:                               string
-		secure_boot_enabled?:                               bool
-		single_placement_group?:                            bool
-		sku!:                                               string
-		source_image_id?:                                   string
+
+		// The Edge Zone within the Azure Region to deploy to.
+		edge_zone?: string
+
+		// Whether all of the disks (including the temp disk) attached to this Virtual
+		// Machine should be encrypted by enabling Encryption at Host.
+		encryption_at_host_enabled?: bool
+
+		// The eviction policy for Virtual Machines in this Scale Set.
+		eviction_policy?: string
+
+		// Whether extension operations should be allowed on the Virtual Machine Scale Set.
+		extension_operations_enabled?: bool
+
+		// The duration allocated for all extensions to start. The time duration should
+		// be between `15` minutes and `120` minutes (inclusive) and should be
+		// specified in ISO 8601 format.
+		extensions_time_budget?: string
+
+		// The ID of a Load Balancer Probe which should be used to determine the health of an instance.
+		health_probe_id?: string
+
+		// The ID of the Dedicated Host group that the Virtual Machine Scale Set resides in.
+		host_group_id?: string
+
+		// The number of Virtual Machines in the Scale Set.
+		instances?: number
+		id?:        string
+
+		// The Azure Region in which to provision the resource.
+		location!: string
+
+		// The maximum price you're willing to pay for each Virtual Machine in this
+		// Scale Set, in US Dollars; which must be greater than the current spot price.
+		// If this bid price falls below the current spot price the Virtual Machines in
+		// the Scale Set will be evicted using the `eviction_policy`.
+		max_bid_price?: number
+
+		// The name of the Linux Virtual Machine Scale Set.
+		name!: string
+
+		// Whether Azure should over-provision Virtual Machines in this Scale Set. This
+		// means that multiple Virtual Machines will be provisioned and Azure will keep
+		// the instances which become available first - which improves provisioning
+		// success rates and improves deployment time. You're not billed for these
+		// over-provisioned VM's and they don't count towards the Subscription Quota.
+		overprovision?: bool
+
+		// The number of fault domains that are used by this Linux Virtual Machine Scale Set.
+		platform_fault_domain_count?: number
+
+		// The Priority of this Virtual Machine Scale Set.
+		priority?: string
+
+		// Whether the Azure VM Agent should be provisioned on each Virtual Machine in the Scale Set.
+		provision_vm_agent?: bool
+
+		// The ID of the Proximity Placement Group in which the Virtual Machine Scale
+		// Set should be assigned to.
+		proximity_placement_group_id?: string
+
+		// Whether `resilient VM creation` is enabled.
+		resilient_vm_creation_enabled?: bool
+
+		// Whether `resilient VM deletion` is enabled.
+		resilient_vm_deletion_enabled?: bool
+
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
+		// Whether secure boot should be enabled on the Virtual Machine.
+		secure_boot_enabled?: bool
+
+		// Whether this Virtual Machine Scale Set should be limited to a Single
+		// Placement Group, which means the number of instances will be capped at 100
+		// Virtual Machines.
+		single_placement_group?: bool
+
+		// The Virtual Machine SKU for the Scale Set, such as `Standard_D4_v5`.
+		sku!: string
+
+		// The ID of an Image which each Virtual Machine in this Scale Set should be
+		// based on. Possible Image ID types include `Image ID`, `Shared Image ID`,
+		// `Shared Image Version ID`, `Community Gallery Image ID`, `Community Gallery
+		// Image Version ID`, `Shared Gallery Image ID` and `Shared Gallery Image
+		// Version ID`.
+		source_image_id?: string
+
+		// A mapping of tags which should be assigned to the resource.
 		tags?: [string]: string
-		unique_id?:    string
+
+		// The Unique ID for this Linux Virtual Machine Scale Set.
+		unique_id?: string
+
+		// How Upgrades (e.g. changing the Image/SKU) should be performed to Virtual Machine Instances.
 		upgrade_mode?: string
-		user_data?:    string
+
+		// The Base64-Encoded User Data which should be used for this Virtual Machine Scale Set.
+		user_data?: string
+
+		// Whether vTPM should be enabled on the Virtual Machine.
 		vtpm_enabled?: bool
+
+		// Whether the Virtual Machines in this Scale Set should be strictly evenly
+		// distributed across Availability Zones.
 		zone_balance?: bool
-		zones?:        [...string]
+
+		// A set of availability zones to deploy to.
+		zones?: [...string]
 	})
 
-	#additional_capabilities: close({ultra_ssd_enabled?: bool})
+	#additional_capabilities: close({
+		// Whether the capacity to enable Data Disks of the `UltraSSD_LRS` Storage
+		// Account type should be supported on this Virtual Machine Scale Set.
+		ultra_ssd_enabled?: bool
+	})
 
 	#admin_ssh_key: close({
+		// The Public Key which should be used for authentication, which needs to be in
+		// `ssh-rsa` format with at least 2048-bit or in `ssh-ed25519` format.
 		public_key!: string
-		username!:   string
+
+		// The Username for which this Public SSH Key should be configured.
+		username!: string
 	})
 
 	#automatic_instance_repair: close({
-		action?:       string
-		enabled!:      bool
+		// The repair action that will be used for repairing unhealthy Virtual Machines in the scale set.
+		action?: string
+
+		// Whether the automatic instance repair should be enabled on this Virtual Machine Scale Set.
+		enabled!: bool
+
+		// Amount of time for which automatic repairs will be delayed. The grace period
+		// starts right after the VM is found unhealthy. The time duration should be
+		// specified in `ISO 8601` format (e.g. `PT10M` to `PT90M`).
 		grace_period?: string
 	})
 
 	#automatic_os_upgrade_policy: close({
+		// Whether to automatically apply OS upgrades in a rolling fashion when a newer
+		// version of the OS image becomes available.
 		automatic_os_upgrade_enabled!: bool
-		automatic_rollback_enabled!:   bool
+
+		// Whether automatic rollbacks are enabled.
+		automatic_rollback_enabled!: bool
 	})
 
-	#boot_diagnostics: close({storage_account_uri?: string})
+	#boot_diagnostics: close({
+		// The Primary/Secondary endpoint for the Azure Storage Account which should be
+		// used to store Boot Diagnostics, including console output and screenshots
+		// from the Hypervisor.
+		storage_account_uri?: string
+	})
 
 	#data_disk: close({
-		caching!:                   string
-		create_option?:             string
-		disk_encryption_set_id?:    string
-		disk_iops_read_write?:      number
-		disk_mbps_read_write?:      number
-		disk_size_gb!:              number
-		lun!:                       number
-		name?:                      string
-		storage_account_type!:      string
+		// The type of Caching which should be used for this Data Disk.
+		caching!: string
+
+		// The create option which should be used for this Data Disk. (`FromImage`
+		// should only be used if the source image includes data disks).
+		create_option?: string
+
+		// The ID of the Disk Encryption Set which should be used to encrypt this Data Disk.
+		disk_encryption_set_id?: string
+
+		// The Read-Write IOPS for this Data Disk. Only settable when
+		// `storage_account_type` is `PremiumV2_LRS` or `UltraSSD_LRS`.
+		disk_iops_read_write?: number
+
+		// The bandwidth in MB per second for this Data Disk. Only settable when
+		// `storage_account_type` is `PremiumV2_LRS` or `UltraSSD_LRS`.
+		disk_mbps_read_write?: number
+
+		// The size of the Data Disk which should be created.
+		disk_size_gb!: number
+
+		// The Logical Unit Number of the Data Disk, which must be unique within the Virtual Machine.
+		lun!: number
+
+		// The name of the Data Disk.
+		name?: string
+
+		// The Type of Storage Account which should back this Data Disk.
+		storage_account_type!: string
+
+		// Whether Write Accelerator should be enabled for this Data Disk.
 		write_accelerator_enabled?: bool
 	})
 
@@ -113,30 +256,68 @@ azurerm_linux_virtual_machine_scale_set: {
 			_#defs."/$defs/extension/$defs/protected_settings_from_key_vault",
 			list.MaxItems(1) & [..._#defs."/$defs/extension/$defs/protected_settings_from_key_vault"],
 		])
+
+		// Whether the latest version of the Extension should be used at Deployment
+		// Time, if one is available. This won't auto-update the extension on existing
+		// installation.
 		auto_upgrade_minor_version?: bool
-		automatic_upgrade_enabled?:  bool
-		force_update_tag?:           string
-		name!:                       string
-		protected_settings?:         string
+
+		// Whether the Extension should be automatically updated whenever the Publisher
+		// releases a new version of this VM Extension.
+		automatic_upgrade_enabled?: bool
+
+		// A value which, when different to the previous value can be used to force-run
+		// the Extension even if the Extension Configuration hasn't changed.
+		force_update_tag?: string
+
+		// The name for the Virtual Machine Scale Set Extension.
+		name!: string
+
+		// A JSON String which specifies Sensitive Settings (such as Passwords) for the Extension.
+		protected_settings?: string
+
+		// An ordered list of Extension names which this should be provisioned after.
 		provision_after_extensions?: [...string]
-		publisher!:                  string
-		settings?:                   string
-		type!:                       string
-		type_handler_version!:       string
+
+		// The Publisher of the Extension.
+		publisher!: string
+
+		// A JSON String which specifies Settings for the Extension.
+		settings?: string
+
+		// The Type of the Extension.
+		type!: string
+
+		// The version of the extension to use, available versions can be found using the Azure CLI.
+		type_handler_version!: string
 	})
 
 	#gallery_application: close({
+		// The URI to an Azure Blob that will replace the default configuration for the package if provided.
 		configuration_blob_uri?: string
-		order?:                  number
-		tag?:                    string
-		version_id!:             string
+
+		// The order in which the packages have to be installed.
+		order?: number
+
+		// A passthrough value for more generic context. This field can be any valid `string` value.
+		tag?: string
+
+		// The Gallery Application Version resource ID.
+		version_id!: string
 	})
 
 	#identity: close({
+		// A set of User Assigned Managed Identity IDs to assign to this resource.
 		identity_ids?: [...string]
+
+		// The Principal ID associated with this Managed Service Identity.
 		principal_id?: string
-		tenant_id?:    string
-		type!:         string
+
+		// The Tenant ID associated with this Managed Service Identity.
+		tenant_id?: string
+
+		// The type of Managed Service Identity to configure on this resource.
+		type!: string
 	})
 
 	#network_interface: close({
@@ -144,14 +325,33 @@ azurerm_linux_virtual_machine_scale_set: {
 			_#defs."/$defs/network_interface/$defs/ip_configuration",
 			list.MinItems(1) & [..._#defs."/$defs/network_interface/$defs/ip_configuration"],
 		])
+
+		// Whether this Network Interface supports Accelerated Networking.
 		accelerated_networking_enabled?: bool
-		auxiliary_mode?:                 string
-		auxiliary_sku?:                  string
-		dns_servers?:                    [...string]
-		ip_forwarding_enabled?:          bool
-		name!:                           string
-		network_security_group_id?:      string
-		primary?:                        bool
+
+		// The auxiliary mode used to enable network high-performance feature on Network
+		// Virtual Appliances (NVAs). This feature offers competitive performance in
+		// Connections Per Second (CPS) optimization, along with improvements to
+		// handling large amounts of simultaneous connections.
+		auxiliary_mode?: string
+
+		// The SKU used for the network high-performance feature on Network Virtual Appliances (NVAs).
+		auxiliary_sku?: string
+
+		// A list of IP Addresses of DNS Servers which should be assigned to the Network Interface.
+		dns_servers?: [...string]
+
+		// Whether this Network Interface supports IP Forwarding.
+		ip_forwarding_enabled?: bool
+
+		// The Name which should be used for this Network Interface.
+		name!: string
+
+		// The ID of a Network Security Group which should be assigned to this Network Interface.
+		network_security_group_id?: string
+
+		// Whether this is the Primary IP Configuration.
+		primary?: bool
 	})
 
 	#os_disk: close({
@@ -159,34 +359,89 @@ azurerm_linux_virtual_machine_scale_set: {
 			_#defs."/$defs/os_disk/$defs/diff_disk_settings",
 			list.MaxItems(1) & [..._#defs."/$defs/os_disk/$defs/diff_disk_settings"],
 		])
-		caching!:                          string
-		disk_encryption_set_id?:           string
-		disk_size_gb?:                     number
+
+		// The Type of Caching which should be used for the Internal OS Disk.
+		caching!: string
+
+		// The ID of the Disk Encryption Set which should be used to encrypt this OS Disk.
+		disk_encryption_set_id?: string
+
+		// The Size of the Internal OS Disk in GB, if you wish to vary from the size
+		// used in the image this Virtual Machine Scale Set is sourced from.
+		disk_size_gb?: number
+
+		// The ID of the Disk Encryption Set which should be used to Encrypt the OS Disk
+		// when the Virtual Machine Scale Set is Confidential VMSS.
 		secure_vm_disk_encryption_set_id?: string
-		security_encryption_type?:         string
-		storage_account_type!:             string
-		write_accelerator_enabled?:        bool
+
+		// Encryption Type when the Virtual Machine Scale Set is Confidential VMSS.
+		security_encryption_type?: string
+
+		// The Type of Storage Account which should back the Internal OS Disk.
+		storage_account_type!: string
+
+		// Whether Write Accelerator should be Enabled for this OS Disk.
+		write_accelerator_enabled?: bool
 	})
 
 	#plan: close({
-		name!:      string
-		product!:   string
+		// The name of the Marketplace Image.
+		name!: string
+
+		// The product of the Marketplace Image.
+		product!: string
+
+		// The publisher of the Marketplace Image.
 		publisher!: string
 	})
 
 	#rolling_upgrade_policy: close({
-		cross_zone_upgrades_enabled?:             bool
-		max_batch_instance_percent!:              number
-		max_unhealthy_instance_percent!:          number
+		// Whether the Virtual Machine Scale Set should ignore the Azure Zone boundaries
+		// when constructing upgrade batches.
+		cross_zone_upgrades_enabled?: bool
+
+		// The maximum percent of total Virtual Machine instances that will be upgraded
+		// simultaneously by the rolling upgrade in one batch. As this is a maximum,
+		// unhealthy instances in previous or future batches can cause the percentage
+		// of instances in a batch to decrease to ensure higher reliability.
+		max_batch_instance_percent!: number
+
+		// The maximum percentage of the total Virtual Machine instances in the scale
+		// set that can be simultaneously unhealthy, either as a result of being
+		// upgraded, or by being found in an unhealthy state by the Virtual Machine
+		// health checks before the rolling upgrade aborts. This constraint will be
+		// checked before starting any batch.
+		max_unhealthy_instance_percent!: number
+
+		// The maximum percentage of upgraded Virtual Machine instances that can be
+		// found to be in an unhealthy state. This check will happen after each batch
+		// is upgraded. If this percentage is ever exceeded, the rolling update aborts.
 		max_unhealthy_upgraded_instance_percent!: number
-		maximum_surge_instances_enabled?:         bool
-		pause_time_between_batches!:              string
-		prioritize_unhealthy_instances_enabled?:  bool
+
+		// Create new Virtual Machines to upgrade the scale set, rather than updating
+		// the existing Virtual Machines. Existing Virtual Machines will be deleted
+		// once the new Virtual Machines are created for each batch.
+		maximum_surge_instances_enabled?: bool
+
+		// The wait time between completing the update for all Virtual Machines in one
+		// batch and starting the next batch. The time duration should be specified in
+		// ISO 8601 format.
+		pause_time_between_batches!: string
+
+		// Upgrade all unhealthy instances in a scale set before any healthy instances.
+		prioritize_unhealthy_instances_enabled?: bool
 	})
 
 	#scale_in: close({
+		// Whether the Virtual Machines chosen for removal should be force deleted when
+		// the Virtual Machine Scale Set is being scaled-in.
 		force_deletion_enabled?: bool
-		rule?:                   string
+
+		// The scale-in policy rule that decides which Virtual Machines are chosen for
+		// removal when a Virtual Machine Scale Set is scaled in. For more information
+		// about scale in policy, [refer to this
+		// doc](https://learn.microsoft.com/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-scale-in-policy).
+		rule?: string
 	})
 
 	#secret: close({
@@ -194,23 +449,46 @@ azurerm_linux_virtual_machine_scale_set: {
 			_#defs."/$defs/secret/$defs/certificate",
 			list.MinItems(1) & [..._#defs."/$defs/secret/$defs/certificate"],
 		])
+
+		// The ID of the Key Vault.
 		key_vault_id!: string
 	})
 
 	#source_image_reference: close({
-		offer!:     string
+		// The offer of the image used to create the Virtual Machines.
+		offer!: string
+
+		// The publisher of the image used to create the Virtual Machines.
 		publisher!: string
-		sku!:       string
-		version!:   string
+
+		// The SKU of the image used to create the Virtual Machines.
+		sku!: string
+
+		// The version of the image used to create the Virtual Machines.
+		version!: string
 	})
 
 	#spot_restore: close({
+		// Whether the Spot-Try-Restore feature should be enabled. The Spot-Try-Restore
+		// feature will attempt to automatically restore the evicted Spot Virtual
+		// Machine Scale Set VM instances opportunistically based on capacity
+		// availability and pricing constraints.
 		enabled?: bool
+
+		// The length of time that the Virtual Machine Scale Set should attempt to
+		// restore the Spot VM instances which have been evicted. The time duration
+		// should be between `15` minutes and `120` minutes (inclusive). The time
+		// duration should be specified in the ISO 8601 format.
 		timeout?: string
 	})
 
 	#termination_notification: close({
+		// Whether the termination notification should be enabled on this Virtual Machine Scale Set.
 		enabled!: bool
+
+		// Length of time (in minutes, between 5 and 15) a notification to be sent to
+		// the VM on the instance metadata server till the VM gets deleted. The time
+		// duration should be specified in ISO 8601 format.
 		timeout?: string
 	})
 
@@ -222,7 +500,10 @@ azurerm_linux_virtual_machine_scale_set: {
 	})
 
 	_#defs: "/$defs/extension/$defs/protected_settings_from_key_vault": close({
-		secret_url!:      string
+		// The URL to the Key Vault Secret which stores the protected settings.
+		secret_url!: string
+
+		// The ID of the Key Vault.
 		source_vault_id!: string
 	})
 
@@ -231,14 +512,34 @@ azurerm_linux_virtual_machine_scale_set: {
 			_#defs."/$defs/network_interface/$defs/ip_configuration/$defs/public_ip_address",
 			[..._#defs."/$defs/network_interface/$defs/ip_configuration/$defs/public_ip_address"],
 		])
+
+		// A list of Backend Address Pools ID's from an Application Gateway which this
+		// Virtual Machine Scale Set should be connected to.
 		application_gateway_backend_address_pool_ids?: [...string]
-		application_security_group_ids?:               [...string]
-		load_balancer_backend_address_pool_ids?:       [...string]
-		load_balancer_inbound_nat_rules_ids?:          [...string]
-		name!:                                         string
-		primary?:                                      bool
-		subnet_id?:                                    string
-		version?:                                      string
+
+		// A list of Application Security Group ID's which this Virtual Machine Scale
+		// Set should be connected to.
+		application_security_group_ids?: [...string]
+
+		// A list of Backend Address Pools ID's from a Load Balancer which this Virtual
+		// Machine Scale Set should be connected to.
+		load_balancer_backend_address_pool_ids?: [...string]
+
+		// A list of NAT Rule ID's from a Load Balancer which this Virtual Machine Scale
+		// Set should be connected to.
+		load_balancer_inbound_nat_rules_ids?: [...string]
+
+		// The Name which should be used for this IP Configuration.
+		name!: string
+
+		// Whether this is the Primary IP Configuration for this Network Interface.
+		primary?: bool
+
+		// The ID of the Subnet which this IP Configuration should be connected to.
+		subnet_id?: string
+
+		// The Internet Protocol Version which should be used for this IP Configuration.
+		version?: string
 	})
 
 	_#defs: "/$defs/network_interface/$defs/ip_configuration/$defs/public_ip_address": close({
@@ -246,22 +547,43 @@ azurerm_linux_virtual_machine_scale_set: {
 			_#defs."/$defs/network_interface/$defs/ip_configuration/$defs/public_ip_address/$defs/ip_tag",
 			[..._#defs."/$defs/network_interface/$defs/ip_configuration/$defs/public_ip_address/$defs/ip_tag"],
 		])
-		domain_name_label?:       string
+
+		// The Prefix which should be used for the Domain Name Label for each Virtual
+		// Machine Instance. Azure concatenates the Domain Name Label and Virtual
+		// Machine Index to create a unique Domain Name Label for each Virtual Machine.
+		domain_name_label?: string
+
+		// The Idle Timeout in Minutes for the Public IP Address.
 		idle_timeout_in_minutes?: number
-		name!:                    string
-		public_ip_prefix_id?:     string
-		version?:                 string
+
+		// The Name of the Public IP Address Configuration.
+		name!: string
+
+		// The ID of the Public IP Address Prefix from where Public IP Addresses should be allocated.
+		public_ip_prefix_id?: string
+
+		// The Internet Protocol Version which should be used for this public IP address.
+		version?: string
 	})
 
 	_#defs: "/$defs/network_interface/$defs/ip_configuration/$defs/public_ip_address/$defs/ip_tag": close({
-		tag!:  string
+		// The IP Tag associated with the Public IP, such as `SQL` or `Storage`.
+		tag!: string
+
+		// The Type of IP Tag, such as `FirstPartyUsage`.
 		type!: string
 	})
 
 	_#defs: "/$defs/os_disk/$defs/diff_disk_settings": close({
-		option!:    string
+		// The Ephemeral Disk Settings for the OS Disk.
+		option!: string
+
+		// Where to store the Ephemeral Disk.
 		placement?: string
 	})
 
-	_#defs: "/$defs/secret/$defs/certificate": close({url!: string})
+	_#defs: "/$defs/secret/$defs/certificate": close({
+		// The Secret URL of a Key Vault Certificate.
+		url!: string
+	})
 }

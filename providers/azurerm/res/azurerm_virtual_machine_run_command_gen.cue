@@ -18,8 +18,13 @@ azurerm_virtual_machine_run_command: {
 		protected_parameter?: matchN(1, [#protected_parameter, [...#protected_parameter]])
 		source!:              matchN(1, [#source, list.MaxItems(1) & list.MinItems(1) & [...#source]])
 		timeouts?:            #timeouts
-		error_blob_uri?:      string
-		id?:                  string
+
+		// The Azure storage blob where script error stream will be uploaded.
+		error_blob_uri?: string
+		id?:             string
+
+		// The Azure Region in which to provision the resource.
+		location!: string
 		instance_view?: [...close({
 			end_time?:          string
 			error_message?:     string
@@ -29,32 +34,55 @@ azurerm_virtual_machine_run_command: {
 			output?:            string
 			start_time?:        string
 		})]
-		location!:        string
-		name!:            string
+
+		// The name of this Virtual Machine Run Command.
+		name!: string
+
+		// The Azure storage blob where script output stream will be uploaded.
 		output_blob_uri?: string
+
+		// The user account password on the VM when executing the Virtual Machine Run Command.
 		run_as_password?: string
-		run_as_user?:     string
+
+		// The user account on the VM when executing the Virtual Machine Run Command.
+		run_as_user?: string
+
+		// A mapping of tags which should be assigned to the resource.
 		tags?: [string]: string
+
+		// The Virtual Machine ID within which this Virtual Machine Run Command should exist.
 		virtual_machine_id!: string
 	})
 
 	#error_blob_managed_identity: close({
+		// The client ID of the Managed Identity.
 		client_id?: string
+
+		// The object ID of the Managed Identity.
 		object_id?: string
 	})
 
 	#output_blob_managed_identity: close({
+		// The client ID of the Managed Identity.
 		client_id?: string
+
+		// The object ID of the Managed Identity.
 		object_id?: string
 	})
 
 	#parameter: close({
-		name!:  string
+		// The run parameter name.
+		name!: string
+
+		// The run parameter value.
 		value!: string
 	})
 
 	#protected_parameter: close({
-		name!:  string
+		// The run parameter name.
+		name!: string
+
+		// The run parameter value.
 		value!: string
 	})
 
@@ -76,7 +104,10 @@ azurerm_virtual_machine_run_command: {
 	})
 
 	_#defs: "/$defs/source/$defs/script_uri_managed_identity": close({
+		// The client ID of the Managed Identity.
 		client_id?: string
+
+		// The object ID of the Managed Identity.
 		object_id?: string
 	})
 }

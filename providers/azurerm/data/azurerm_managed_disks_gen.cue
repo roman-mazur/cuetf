@@ -36,8 +36,10 @@ azurerm_managed_disks: {
 			tags?: [string]: string
 			zones?: [...string]
 		})]
-		id?:                  string
+
+		// The name of the resource group in which the resource is located.
 		resource_group_name!: string
+		id?:                  string
 	})
 
 	#timeouts: close({read?: string})

@@ -36,14 +36,16 @@ azurerm_api_management_diagnostic: {
 		// The format of the Operation Name for Application Insights telemetries.
 		operation_name_format?: string
 
-		// Sampling (%). For high traffic APIs, please read this
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
+		// Sampling (%). For high traffic APIs, read this
 		// [documentation](https://learn.microsoft.com/azure/api-management/api-management-howto-app-insights#performance-implications-and-log-sampling)
 		// to understand performance implications and log sampling.
 		sampling_percentage?: number
 
 		// Logging verbosity.
-		verbosity?:           string
-		resource_group_name!: string
+		verbosity?: string
 	})
 
 	#backend_request: close({

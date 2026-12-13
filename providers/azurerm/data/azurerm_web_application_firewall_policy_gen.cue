@@ -4,11 +4,19 @@ azurerm_web_application_firewall_policy: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/azurerm_web_application_firewall_policy")
 	close({
-		timeouts?:            #timeouts
-		id?:                  string
-		location?:            string
-		name!:                string
+		timeouts?: #timeouts
+		id?:       string
+
+		// The Azure Region in which the resource exists.
+		location?: string
+
+		// The name of the Web Application Firewall Policy.
+		name!: string
+
+		// The name of the resource group in which the resource is located.
 		resource_group_name!: string
+
+		// A mapping of tags which should be assigned to the resource.
 		tags?: [string]: string
 	})
 

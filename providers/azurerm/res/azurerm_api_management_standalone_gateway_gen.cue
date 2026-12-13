@@ -13,14 +13,20 @@ azurerm_api_management_standalone_gateway: {
 		backend_subnet_id?: string
 		id?:                string
 
-		// The name which should be used for this API Management Standalone Gateway.
-		name!:     string
+		// The Azure Region in which to provision the resource.
 		location!: string
+
+		// The name which should be used for this API Management Standalone Gateway.
+		name!: string
+
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
+		// A mapping of tags which should be assigned to the resource.
+		tags?: [string]: string
 
 		// The type of VPN in which API Management gateway needs to be configured.
 		virtual_network_type?: string
-		resource_group_name!:  string
-		tags?: [string]: string
 	})
 
 	#sku: close({

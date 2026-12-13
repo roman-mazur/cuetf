@@ -9,6 +9,9 @@ azurerm_healthcare_dicom_service: {
 			audience?:  [...string]
 			authority?: string
 		})]
+
+		// If data partitions are enabled.
+		data_partitions_enabled?: bool
 		cors?: [...close({
 			allow_credentials?:  bool
 			allowed_headers?:    [...string]
@@ -16,28 +19,39 @@ azurerm_healthcare_dicom_service: {
 			allowed_origins?:    [...string]
 			max_age_in_seconds?: number
 		})]
-		data_partitions_enabled?: bool
-		encryption_key_url?:      string
-		id?:                      string
+
+		// The URL of the key to use for encryption as part of the customer-managed key encryption settings.
+		encryption_key_url?: string
+
+		// The Azure Region in which the resource exists.
+		location?: string
+
+		// The name of the Healthcare DICOM Service.
+		name!: string
+		id?:   string
+
+		// The URL of the Healthcare DICOM Services.
+		service_url?: string
 		identity?: [...close({
 			identity_ids?: [...string]
 			principal_id?: string
 			tenant_id?:    string
 			type?:         string
 		})]
-		location?: string
-		name!:     string
+
+		// A mapping of tags assigned to the resource.
+		tags?: [string]: string
+
+		// The ID of the Healthcare Workspace in which the Healthcare DICOM Service exists.
+		workspace_id!: string
 		private_endpoint?: [...close({
 			id?:   string
 			name?: string
 		})]
-		service_url?: string
 		storage?: [...close({
 			file_system_name?:   string
 			storage_account_id?: string
 		})]
-		tags?: [string]: string
-		workspace_id!: string
 	})
 
 	#timeouts: close({read?: string})

@@ -11,7 +11,9 @@ azurerm_advisor_recommendations: {
 
 		// A list of recommendation types about which the Advisor Recommendations will be listed.
 		filter_by_recommendation_type_guids?: [...string]
-		filter_by_resource_groups?:           [...string]
+
+		// A set of Resource Groups about which the Advisor Recommendations will be listed.
+		filter_by_resource_groups?: [...string]
 
 		// A list of resource about which the Advisor Recommendations will be listed.
 		filter_by_resource_ids?: [...string]

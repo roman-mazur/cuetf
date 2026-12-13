@@ -22,17 +22,17 @@ azurerm_app_service_source_control: {
 		// The URL for the repository.
 		repo_url?: string
 
-		// Should the Deployment Rollback be enabled?
+		// Whether the Deployment Rollback should be enabled.
 		rollback_enabled?: bool
 
 		// The SCM Type in use. This value is decoded by the service from the repository
 		// information supplied.
 		scm_type?: string
 
-		// Should the App use local Git configuration?
+		// Whether the App should use local Git configuration.
 		use_local_git?: bool
 
-		// Should code be deployed manually? Set to `false` to enable continuous
+		// Whether code should be deployed manually. Set to `false` to enable continuous
 		// integration, such as webhooks into online repos such as GitHub.
 		use_manual_integration?: bool
 
@@ -54,7 +54,7 @@ azurerm_app_service_source_control: {
 			list.MaxItems(1) & [..._#defs."/$defs/github_action_configuration/$defs/container_configuration"],
 		])
 
-		// Should the service generate the GitHub Action Workflow file?
+		// Whether the service should generate the GitHub Action Workflow file.
 		generate_workflow_file?: bool
 
 		// Whether this action uses a Linux base image.

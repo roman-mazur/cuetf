@@ -18,13 +18,21 @@ azurerm_managed_devops_pool: {
 			#virtual_machine_scale_set_fabric,
 			list.MaxItems(1) & list.MinItems(1) & [...#virtual_machine_scale_set_fabric],
 		])
+
+		// The ID of the Dev Center Project.
 		dev_center_project_id!: string
 		id?:                    string
-		location!:              string
-		maximum_concurrency!:   number
-		name!:                  string
-		resource_group_name!:   string
+
+		// The Azure Region in which to provision the resource.
+		location!: string
+
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+		maximum_concurrency!: number
+
+		// A mapping of tags which should be assigned to the resource.
 		tags?: [string]: string
+		name!:        string
 		work_folder?: string
 	})
 
@@ -40,8 +48,11 @@ azurerm_managed_devops_pool: {
 	})
 
 	#identity: close({
+		// A set of User Assigned Managed Identity IDs to assign to this resource.
 		identity_ids!: [...string]
-		type!:         string
+
+		// The type of Managed Service Identity to configure on this resource.
+		type!: string
 	})
 
 	#stateful_agent: close({

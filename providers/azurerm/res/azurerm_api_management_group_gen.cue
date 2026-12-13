@@ -21,9 +21,11 @@ azurerm_api_management_group: {
 		name!: string
 		id?:   string
 
-		// The type of this API Management Group.
-		type?:                string
+		// The name of the resource group in which to create the resource.
 		resource_group_name!: string
+
+		// The type of this API Management Group.
+		type?: string
 	})
 
 	#timeouts: close({

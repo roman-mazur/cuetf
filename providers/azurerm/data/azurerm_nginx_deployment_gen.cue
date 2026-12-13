@@ -10,31 +10,53 @@ azurerm_nginx_deployment: {
 			min_capacity?: number
 			name?:         string
 		})]
+
+		// The automatic upgrade channel for this NGINX deployment.
 		automatic_upgrade_channel?: string
-		capacity?:                  number
-		dataplane_api_endpoint?:    string
-		email?:                     string
+
+		// The number of NGINX capacity units for this NGINX Deployment.
+		capacity?: number
+
+		// The dataplane API endpoint of the NGINX Deployment.
+		dataplane_api_endpoint?: string
+
+		// Preferred email associated with the NGINX Deployment.
+		email?: string
+
+		// The IP address of the NGINX Deployment.
+		ip_address?: string
 		frontend_private?: [...close({
 			allocation_method?: string
 			ip_address?:        string
 			subnet_id?:         string
 		})]
+
+		// The Azure Region in which the resource exists.
+		location?:        string
 		frontend_public?: [...close({ip_address?: [...string]})]
-		id?:              string
+
+		// The name of this NGINX Deployment.
+		name!: string
+		id?:   string
+
+		// NGINX version of the Deployment.
+		nginx_version?: string
 		identity?: [...close({
 			identity_ids?: [...string]
 			principal_id?: string
 			tenant_id?:    string
 			type?:         string
 		})]
-		ip_address?:          string
-		location?:            string
-		name!:                string
-		network_interface?:   [...close({subnet_id?: string})]
-		nginx_version?:       string
+
+		// The name of the resource group in which the resource is located.
 		resource_group_name!: string
-		sku?:                 string
+
+		// The NGINX Deployment SKU.
+		sku?: string
+
+		// A mapping of tags assigned to the resource.
 		tags?: [string]: string
+		network_interface?: [...close({subnet_id?: string})]
 		web_application_firewall?: [...close({
 			activation_state_enabled?: bool
 			status?: [...close({

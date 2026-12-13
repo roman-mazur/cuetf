@@ -6,16 +6,18 @@ azurerm_api_management_workspace_named_value: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_api_management_workspace_named_value")
 	close({
-		timeouts?:                    #timeouts
-		value_from_key_vault?:        matchN(1, [#value_from_key_vault, list.MaxItems(1) & [...#value_from_key_vault]])
+		timeouts?:             #timeouts
+		value_from_key_vault?: matchN(1, [#value_from_key_vault, list.MaxItems(1) & [...#value_from_key_vault]])
+
+		// The ID of the API Management Workspace.
 		api_management_workspace_id!: string
 
 		// The display name of this API Management Workspace Named Value.
 		display_name!: string
+		id?:           string
 
 		// The name of the API Management Workspace Named Value.
 		name!: string
-		id?:   string
 
 		// Whether the API Management Workspace Named Value is secret.
 		secret?: bool

@@ -19,16 +19,23 @@ azurerm_managed_devops_pool: {
 				kind?: string
 			})]
 		})]
+
+		// The Azure Region in which the resource exists.
+		location?:              string
 		dev_center_project_id?: string
-		id?:                    string
+
+		// The name of the resource group in which the resource is located.
+		resource_group_name!: string
+		id?:                  string
+
+		// A mapping of tags assigned to the resource.
+		tags?: [string]: string
 		identity?: [...close({
 			identity_ids?: [...string]
 			type?:         string
 		})]
-		location?:            string
 		maximum_concurrency?: number
 		name!:                string
-		resource_group_name!: string
 		stateful_agent?: [...close({
 			automatic_resource_prediction?: [...close({prediction_preference?: string})]
 			grace_period_time_span?:        string
@@ -101,7 +108,6 @@ azurerm_managed_devops_pool: {
 				})]
 			})]
 		})]
-		tags?: [string]: string
 		virtual_machine_scale_set_fabric?: [...close({
 			image?: [...close({
 				aliases?:               [...string]

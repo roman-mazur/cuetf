@@ -10,10 +10,12 @@ azurerm_api_management_group_user: {
 		// The Name of the API Management Group within the API Management Service.
 		group_name!: string
 
-		// The ID of the API Management User which should be assigned to this API Management Group.
-		user_id!:             string
-		id?:                  string
+		// The name of the resource group in which to create the resource.
 		resource_group_name!: string
+		id?:                  string
+
+		// The ID of the API Management User which should be assigned to this API Management Group.
+		user_id!: string
 	})
 
 	#timeouts: close({

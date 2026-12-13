@@ -10,10 +10,14 @@ azurerm_cdn_frontdoor_security_policy: {
 			#security_policies,
 			list.MaxItems(1) & list.MinItems(1) & [...#security_policies],
 		])
-		timeouts?:                 #timeouts
+		timeouts?: #timeouts
+
+		// The Front Door Profile Resource ID that is linked to this Front Door Security Policy.
 		cdn_frontdoor_profile_id!: string
 		id?:                       string
-		name!:                     string
+
+		// The name which should be used for this Front Door Security Policy.
+		name!: string
 	})
 
 	#security_policies: close({
@@ -37,6 +41,9 @@ azurerm_cdn_frontdoor_security_policy: {
 				..._#defs."/$defs/security_policies/$defs/firewall/$defs/association"
 			],
 		])
+
+		// The Resource ID of the Front Door Firewall Policy that should be linked to
+		// this Front Door Security Policy.
 		cdn_frontdoor_firewall_policy_id!: string
 	})
 
@@ -47,11 +54,17 @@ azurerm_cdn_frontdoor_security_policy: {
 				..._#defs."/$defs/security_policies/$defs/firewall/$defs/association/$defs/domain"
 			],
 		])
+
+		// The list of paths to match for this Firewall Policy.
 		patterns_to_match!: [...string]
 	})
 
 	_#defs: "/$defs/security_policies/$defs/firewall/$defs/association/$defs/domain": close({
-		active?:                  bool
+		// Whether the Front Door Custom Domain or Front Door Endpoint is active.
+		active?: bool
+
+		// The Resource ID of the **Front Door Custom Domain** or **Front Door
+		// Endpoint** that should be bound to this Front Door Security Policy.
 		cdn_frontdoor_domain_id!: string
 	})
 }

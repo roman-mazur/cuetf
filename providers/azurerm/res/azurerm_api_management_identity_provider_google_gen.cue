@@ -11,9 +11,11 @@ azurerm_api_management_identity_provider_google: {
 		client_id!: string
 
 		// Client secret for Google Sign-in.
-		client_secret!:       string
-		id?:                  string
+		client_secret!: string
+
+		// The name of the resource group in which to create the resource.
 		resource_group_name!: string
+		id?:                  string
 	})
 
 	#timeouts: close({

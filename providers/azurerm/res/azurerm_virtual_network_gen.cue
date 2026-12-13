@@ -6,22 +6,47 @@ azurerm_virtual_network: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_virtual_network")
 	close({
-		ddos_protection_plan?:        matchN(1, [#ddos_protection_plan, list.MaxItems(1) & [...#ddos_protection_plan]])
-		encryption?:                  matchN(1, [#encryption, list.MaxItems(1) & [...#encryption]])
-		ip_address_pool?:             matchN(1, [#ip_address_pool, list.MaxItems(2) & [...#ip_address_pool]])
-		timeouts?:                    #timeouts
-		address_space?:               [...string]
+		ddos_protection_plan?: matchN(1, [#ddos_protection_plan, list.MaxItems(1) & [...#ddos_protection_plan]])
+		encryption?:           matchN(1, [#encryption, list.MaxItems(1) & [...#encryption]])
+		ip_address_pool?:      matchN(1, [#ip_address_pool, list.MaxItems(2) & [...#ip_address_pool]])
+		timeouts?:             #timeouts
+
+		// The address space that is used the Virtual Network. You can supply more than one address space.
+		address_space?: [...string]
+
+		// A set of CIDR prefixes that Azure gateways advertise to on-premises networks.
 		advertised_gateway_prefixes?: [...string]
-		bgp_community?:               string
-		dns_servers?:                 [...string]
-		edge_zone?:                   string
-		flow_timeout_in_minutes?:     number
-		guid?:                        string
-		id?:                          string
-		location!:                    string
-		name!:                        string
+
+		// The BGP community attribute in format `<as-number>:<community-value>`.
+		bgp_community?: string
+
+		// List of IP addresses of DNS servers.
+		dns_servers?: [...string]
+
+		// The Edge Zone within the Azure Region to deploy to.
+		edge_zone?: string
+
+		// The flow timeout in minutes for the Virtual Network, which is used to enable
+		// connection tracking for intra-VM flows.
+		flow_timeout_in_minutes?: number
+
+		// The GUID of the Virtual Network.
+		guid?: string
+		id?:   string
+
+		// The Azure Region in which to provision the resource.
+		location!: string
+
+		// The name of the Virtual Network.
+		name!: string
+
+		// The Private Endpoint VNet Policies for the Virtual Network.
 		private_endpoint_vnet_policies?: string
-		resource_group_name!:            string
+
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
+		// Can be specified multiple times to define multiple subnets.
 		subnet?: [...close({
 			address_prefixes?:                [...string]
 			default_outbound_access_enabled?: bool
@@ -44,20 +69,33 @@ azurerm_virtual_network: {
 			})]
 			service_endpoint_policy_ids?: [...string]
 		})]
+
+		// A mapping of tags which should be assigned to the resource.
 		tags?: [string]: string
 	})
 
 	#ddos_protection_plan: close({
+		// Enable/disable DDoS Protection Plan on Virtual Network.
 		enable!: bool
-		id!:     string
+
+		// The ID of DDoS Protection Plan.
+		id!: string
 	})
 
-	#encryption: close({enforcement!: string})
+	#encryption: close({
+		// Whether the encrypted Virtual Network allows VM that does not support encryption.
+		enforcement!: string
+	})
 
 	#ip_address_pool: close({
+		// The list of IP address prefixes allocated to the Virtual Network.
 		allocated_ip_address_prefixes?: [...string]
-		id!:                            string
-		number_of_ip_addresses!:        string
+
+		// The ID of the Network Manager IP Address Management (IPAM) Pool.
+		id!: string
+
+		// The number of IP addresses to allocated to the Virtual Network.
+		number_of_ip_addresses!: string
 	})
 
 	#timeouts: close({

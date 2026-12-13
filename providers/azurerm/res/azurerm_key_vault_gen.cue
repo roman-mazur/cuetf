@@ -17,27 +17,67 @@ azurerm_key_vault: {
 			storage_permissions?:     [...string]
 			tenant_id?:               string
 		})]
-		enabled_for_deployment?:          bool
-		enabled_for_disk_encryption?:     bool
+
+		// Boolean flag to specify whether Azure Virtual Machines are permitted to
+		// retrieve certificates stored as secrets from the Key Vault.
+		enabled_for_deployment?: bool
+
+		// Boolean flag to specify whether Azure Disk Encryption is permitted to
+		// retrieve secrets from the vault and unwrap keys.
+		enabled_for_disk_encryption?: bool
+
+		// Boolean flag to specify whether Azure Resource Manager is permitted to
+		// retrieve secrets from the Key Vault.
 		enabled_for_template_deployment?: bool
-		id?:                              string
-		location!:                        string
-		name!:                            string
-		public_network_access_enabled?:   bool
-		purge_protection_enabled?:        bool
-		rbac_authorization_enabled!:      bool
-		resource_group_name!:             string
-		sku_name!:                        string
-		soft_delete_retention_days?:      number
+
+		// The Azure Region in which to provision the resource.
+		location!: string
+		id?:       string
+
+		// The name of the Key Vault. The name must be globally unique. If the vault is
+		// in a recoverable state then the vault will need to be purged before reusing
+		// the name.
+		name!: string
+
+		// Whether public network access is allowed for this Key Vault.
+		public_network_access_enabled?: bool
+
+		// Whether Purge Protection is enabled for this Key Vault.
+		purge_protection_enabled?: bool
+
+		// Boolean flag to specify whether Azure Key Vault uses Role Based Access
+		// Control (RBAC) for authorization of data actions.
+		rbac_authorization_enabled!: bool
+
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
+		// The Name of the SKU used for this Key Vault.
+		sku_name!: string
+
+		// The number of days that items should be retained for once soft-deleted.
+		soft_delete_retention_days?: number
+
+		// A mapping of tags which should be assigned to the resource.
 		tags?: [string]: string
+
+		// The Azure Active Directory tenant ID that should be used for authenticating
+		// requests to the Key Vault.
 		tenant_id!: string
+
+		// The URI of the Key Vault, used for performing operations on keys and secrets.
 		vault_uri?: string
 	})
 
 	#network_acls: close({
-		bypass!:                     string
-		default_action!:             string
-		ip_rules?:                   [...string]
+		// Which traffic can bypass the network rules.
+		bypass!:         string
+		default_action!: string
+
+		// One or more IP Addresses, or CIDR Blocks which should be able to access the Key Vault.
+		ip_rules?: [...string]
+
+		// One or more Subnet IDs which should be able to access this Key Vault.
 		virtual_network_subnet_ids?: [...string]
 	})
 

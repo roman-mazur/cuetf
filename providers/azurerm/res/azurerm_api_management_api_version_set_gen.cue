@@ -18,13 +18,15 @@ azurerm_api_management_api_version_set: {
 		name!: string
 		id?:   string
 
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
 		// The name of the Header which should be read from Inbound Requests which defines the API Version.
 		version_header_name?: string
 
 		// The name of the Query String which should be read from Inbound Requests which
 		// defines the API Version.
-		version_query_name?:  string
-		resource_group_name!: string
+		version_query_name?: string
 
 		// Where in an Inbound HTTP Request that the API Version should be read from.
 		versioning_scheme!: string

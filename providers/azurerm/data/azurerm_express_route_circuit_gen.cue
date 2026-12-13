@@ -6,8 +6,15 @@ azurerm_express_route_circuit: {
 	close({
 		timeouts?: #timeouts
 		id?:       string
+
+		// The Azure Region in which the resource exists.
 		location?: string
-		name!:     string
+
+		// The name of the ExpressRoute circuit.
+		name!: string
+
+		// The name of the resource group in which the resource is located.
+		resource_group_name!: string
 		peerings?: [...close({
 			azure_asn?:                     number
 			peer_asn?:                      number
@@ -17,14 +24,17 @@ azurerm_express_route_circuit: {
 			shared_key?:                    string
 			vlan_id?:                       number
 		})]
-		resource_group_name!: string
-		service_key?:         string
+
+		// The string needed by the service provider to provision the ExpressRoute circuit.
+		service_key?: string
+
+		// The ExpressRoute circuit provisioning state from your chosen service provider.
+		service_provider_provisioning_state?: string
 		service_provider_properties?: [...close({
 			bandwidth_in_mbps?:     number
 			peering_location?:      string
 			service_provider_name?: string
 		})]
-		service_provider_provisioning_state?: string
 		sku?: [...close({
 			family?: string
 			tier?:   string

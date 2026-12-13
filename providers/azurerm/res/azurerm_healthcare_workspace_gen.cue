@@ -6,13 +6,21 @@ azurerm_healthcare_workspace: {
 	close({
 		timeouts?: #timeouts
 		id?:       string
+
+		// The Azure Region in which to provision the resource.
 		location!: string
-		name!:     string
+
+		// The name of the Healthcare Workspace.
+		name!: string
+
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
 		private_endpoint_connection?: [...close({
 			id?:   string
 			name?: string
 		})]
-		resource_group_name!: string
+
+		// A mapping of tags which should be assigned to the resource.
 		tags?: [string]: string
 	})
 

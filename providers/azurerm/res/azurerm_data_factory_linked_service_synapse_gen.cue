@@ -8,20 +8,41 @@ azurerm_data_factory_linked_service_synapse: {
 	close({
 		key_vault_password?: matchN(1, [#key_vault_password, list.MaxItems(1) & [...#key_vault_password]])
 		timeouts?:           #timeouts
+
+		// A map of additional properties to associate with the Data Factory Linked Service Synapse.
 		additional_properties?: [string]: string
-		annotations?:              [...string]
-		connection_string!:        string
-		data_factory_id!:          string
-		description?:              string
-		id?:                       string
+
+		// List of tags that can be used for describing the Data Factory Linked Service Synapse.
+		annotations?: [...string]
+
+		// The connection string in which to authenticate with the Synapse.
+		connection_string!: string
+
+		// The Data Factory ID in which to associate the Linked Service with.
+		data_factory_id!: string
+
+		// The description for the Data Factory Linked Service Synapse.
+		description?: string
+		id?:          string
+
+		// The integration runtime reference to associate with the Data Factory Linked Service Synapse.
 		integration_runtime_name?: string
-		name!:                     string
+
+		// The name of the Data Factory Linked Service Synapse. See the [Microsoft
+		// documentation](https://learn.microsoft.com/azure/data-factory/naming-rules)
+		// for all restrictions.
+		name!: string
+
+		// A map of parameters to associate with the Data Factory Linked Service Synapse.
 		parameters?: [string]: string
 	})
 
 	#key_vault_password: close({
+		// The name of an existing Key Vault Data Factory Linked Service.
 		linked_service_name!: string
-		secret_name!:         string
+
+		// The secret name in Azure Key Vault that stores Synapse password.
+		secret_name!: string
 	})
 
 	#timeouts: close({

@@ -20,80 +20,217 @@ azurerm_linux_virtual_machine: {
 			#termination_notification,
 			list.MaxItems(1) & [...#termination_notification],
 		])
-		timeouts?:                                               #timeouts
-		admin_password?:                                         string
-		admin_username?:                                         string
-		allow_extension_operations?:                             bool
-		availability_set_id?:                                    string
+		timeouts?: #timeouts
+
+		// The Password which should be used for the local-administrator on this Virtual Machine.
+		admin_password?: string
+
+		// The username of the local administrator used for the Virtual Machine.
+		admin_username?: string
+
+		// Whether Extension Operations should be allowed on this Virtual Machine.
+		allow_extension_operations?: bool
+
+		// The ID of the Availability Set in which the Virtual Machine should exist.
+		availability_set_id?: string
+
+		// Whether to skip platform scheduled patching when a user schedule is associated with the VM.
 		bypass_platform_safety_checks_on_user_schedule_enabled?: bool
-		capacity_reservation_group_id?:                          string
-		computer_name?:                                          string
-		custom_data?:                                            string
-		dedicated_host_group_id?:                                string
-		dedicated_host_id?:                                      string
-		disable_password_authentication?:                        bool
-		disk_controller_type?:                                   string
-		edge_zone?:                                              string
-		encryption_at_host_enabled?:                             bool
-		eviction_policy?:                                        string
-		extensions_time_budget?:                                 string
-		id?:                                                     string
-		license_type?:                                           string
-		location!:                                               string
-		max_bid_price?:                                          number
-		name!:                                                   string
-		network_interface_ids!:                                  [...string]
-		os_managed_disk_id?:                                     string
-		patch_assessment_mode?:                                  string
-		patch_mode?:                                             string
-		platform_fault_domain?:                                  number
-		priority?:                                               string
-		private_ip_address?:                                     string
-		private_ip_addresses?:                                   [...string]
-		provision_vm_agent?:                                     bool
-		proximity_placement_group_id?:                           string
-		public_ip_address?:                                      string
-		public_ip_addresses?:                                    [...string]
-		reboot_setting?:                                         string
-		resource_group_name!:                                    string
-		secure_boot_enabled?:                                    bool
-		size!:                                                   string
-		source_image_id?:                                        string
+
+		// The ID of the Capacity Reservation Group which the Virtual Machine should be allocated to.
+		capacity_reservation_group_id?: string
+
+		// The Hostname which should be used for this Virtual Machine. If the value of
+		// the `name` field is not a valid `computer_name`, then you must specify
+		// `computer_name`.
+		computer_name?: string
+
+		// The Base64-Encoded Custom Data which should be used for this Virtual Machine.
+		custom_data?: string
+
+		// The ID of a Dedicated Host Group that this Linux Virtual Machine should be run within.
+		dedicated_host_group_id?: string
+
+		// The ID of a Dedicated Host where this machine should be run on.
+		dedicated_host_id?: string
+
+		// Whether Password Authentication should be disabled on this Virtual Machine.
+		disable_password_authentication?: bool
+
+		// The Disk Controller Type used for this Virtual Machine.
+		disk_controller_type?: string
+
+		// The Edge Zone within the Azure Region to deploy to.
+		edge_zone?: string
+
+		// Whether all of the disks (including the temp disk) attached to this Virtual
+		// Machine should be encrypted by enabling Encryption at Host.
+		encryption_at_host_enabled?: bool
+
+		// What should happen when the Virtual Machine is evicted for price reasons when
+		// using a Spot instance.
+		eviction_policy?: string
+
+		// The duration allocated for all extensions to start. The time duration should
+		// be between 15 minutes and 120 minutes (inclusive) and should be specified in
+		// ISO 8601 format.
+		extensions_time_budget?: string
+		id?:                     string
+
+		// The License Type for this Virtual Machine.
+		license_type?: string
+
+		// The Azure Region in which to provision the resource.
+		location!: string
+
+		// The maximum price you're willing to pay for this Virtual Machine, in US
+		// Dollars; which must be greater than the current spot price. If this bid
+		// price falls below the current spot price the Virtual Machine will be evicted
+		// using the `eviction_policy`.
+		max_bid_price?: number
+
+		// The name of the Linux Virtual Machine.
+		name!: string
+
+		// A list of Network Interface IDs which should be attached to this Virtual
+		// Machine. The first Network Interface ID in this list will be the Primary
+		// Network Interface on the Virtual Machine.
+		network_interface_ids!: [...string]
+
+		// The ID of an existing Managed Disk to use as the OS Disk for this Linux Virtual Machine.
+		os_managed_disk_id?: string
+
+		// The mode of VM Guest Patching for the Virtual Machine.
+		patch_assessment_mode?: string
+
+		// The mode of in-guest patching to this Linux Virtual Machine. For more
+		// information on patch modes see the [product
+		// documentation](https://learn.microsoft.com/azure/virtual-machines/automatic-vm-guest-patching#patch-orchestration-modes).
+		patch_mode?: string
+
+		// The Platform Fault Domain in which this Linux Virtual Machine should be created.
+		platform_fault_domain?: number
+
+		// The priority of this Virtual Machine.
+		priority?: string
+
+		// The Primary Private IP Address assigned to this Virtual Machine.
+		private_ip_address?: string
+
+		// A list of Private IP Addresses assigned to this Virtual Machine.
+		private_ip_addresses?: [...string]
+
+		// Whether the Azure VM Agent should be provisioned on this Virtual Machine.
+		provision_vm_agent?: bool
+
+		// The ID of the Proximity Placement Group which the Virtual Machine should be assigned to.
+		proximity_placement_group_id?: string
+
+		// The Primary Public IP Address assigned to this Virtual Machine.
+		public_ip_address?: string
+
+		// A list of the Public IP Addresses assigned to this Virtual Machine.
+		public_ip_addresses?: [...string]
+
+		// The reboot setting for platform scheduled patching.
+		reboot_setting?: string
+
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
+		// Whether secure boot should be enabled on the Virtual Machine.
+		secure_boot_enabled?: bool
+
+		// The SKU which should be used for this Virtual Machine, such as `Standard_D4_v5`.
+		size!: string
+
+		// The ID of the Image which this Virtual Machine should be created from.
+		// Possible Image ID types include `Image ID`s, `Shared Image ID`s, `Shared
+		// Image Version ID`s, `Community Gallery Image ID`s, `Community Gallery Image
+		// Version ID`s, `Shared Gallery Image ID`s and `Shared Gallery Image Version
+		// ID`s.
+		source_image_id?: string
+
+		// A mapping of tags which should be assigned to the resource.
 		tags?: [string]: string
-		user_data?:                         string
-		virtual_machine_id?:                string
-		virtual_machine_scale_set_id?:      string
+
+		// The Base64-Encoded User Data which should be used for this Virtual Machine.
+		user_data?: string
+
+		// A 128-bit identifier which uniquely identifies this Virtual Machine.
+		virtual_machine_id?: string
+
+		// The Orchestrated Virtual Machine Scale Set that this Virtual Machine should be created within.
+		virtual_machine_scale_set_id?: string
+
+		// Whether Virtual Machine Agent Platform Updates are `enabled` on this Virtual Machine.
 		vm_agent_platform_updates_enabled?: bool
-		vtpm_enabled?:                      bool
-		zone?:                              string
+
+		// Whether vTPM should be enabled on the Virtual Machine.
+		vtpm_enabled?: bool
+
+		// The availability zone to deploy to.
+		zone?: string
 	})
 
 	#additional_capabilities: close({
+		// Whether to enable the hibernation capability.
 		hibernation_enabled?: bool
-		ultra_ssd_enabled?:   bool
+
+		// Whether the capacity to enable Data Disks of the `UltraSSD_LRS` Storage
+		// Account type should be supported on this Virtual Machine.
+		ultra_ssd_enabled?: bool
 	})
 
 	#admin_ssh_key: close({
+		// The Public Key which should be used for authentication, which needs to be in
+		// `ssh-rsa` format with at least 2048-bit or in `ssh-ed25519` format.
 		public_key!: string
-		username!:   string
+
+		// The Username for which this Public SSH Key should be configured.
+		username!: string
 	})
 
-	#boot_diagnostics: close({storage_account_uri?: string})
+	#boot_diagnostics: close({
+		// The Primary/Secondary endpoint for the Azure Storage Account which should be
+		// used to store Boot Diagnostics, including console output and screenshots
+		// from the Hypervisor.
+		storage_account_uri?: string
+	})
 
 	#gallery_application: close({
-		automatic_upgrade_enabled?:                   bool
-		configuration_blob_uri?:                      string
-		order?:                                       number
-		tag?:                                         string
+		// Whether the version will be automatically updated for the VM when a new
+		// Gallery Application Version is available in PIR/SIG.
+		automatic_upgrade_enabled?: bool
+
+		// The URI to an Azure Blob that will replace the default configuration for the package if provided.
+		configuration_blob_uri?: string
+
+		// The order in which the packages have to be installed.
+		order?: number
+
+		// A passthrough value for more generic context. This field can be any valid `string` value.
+		tag?: string
+
+		// Whether any failure for any operation in the VmApplication will fail the deployment of the VM.
 		treat_failure_as_deployment_failure_enabled?: bool
-		version_id!:                                  string
+
+		// The Gallery Application Version resource ID.
+		version_id!: string
 	})
 
 	#identity: close({
+		// A set of User Assigned Managed Identity IDs to assign to this resource.
 		identity_ids?: [...string]
+
+		// The Principal ID associated with this Managed Service Identity.
 		principal_id?: string
-		tenant_id?:    string
-		type!:         string
+
+		// The Tenant ID associated with this Managed Service Identity.
+		tenant_id?: string
+
+		// The type of Managed Service Identity to configure on this resource.
+		type!: string
 	})
 
 	#os_disk: close({
@@ -101,22 +238,51 @@ azurerm_linux_virtual_machine: {
 			_#defs."/$defs/os_disk/$defs/diff_disk_settings",
 			list.MaxItems(1) & [..._#defs."/$defs/os_disk/$defs/diff_disk_settings"],
 		])
-		caching!:                          string
-		disk_encryption_set_id?:           string
-		disk_size_gb?:                     number
-		id?:                               string
-		name?:                             string
+
+		// The Type of Caching which should be used for the Internal OS Disk.
+		caching!: string
+
+		// The ID of the Disk Encryption Set which should be used to Encrypt this OS Disk.
+		disk_encryption_set_id?: string
+
+		// The Size of the Internal OS Disk in GB, if you wish to vary from the size
+		// used in the image this Virtual Machine is sourced from.
+		disk_size_gb?: number
+
+		// The ID of the OS disk.
+		id?: string
+
+		// The name which should be used for the Internal OS Disk.
+		name?: string
+
+		// The ID of the Disk Encryption Set which should be used to Encrypt this OS
+		// Disk when the Virtual Machine is a Confidential VM.
 		secure_vm_disk_encryption_set_id?: string
-		security_encryption_type?:         string
-		storage_account_type?:             string
-		write_accelerator_enabled?:        bool
+
+		// Encryption Type when the Virtual Machine is a Confidential VM.
+		security_encryption_type?: string
+
+		// The Type of Storage Account which should back the Internal OS Disk.
+		storage_account_type?: string
+
+		// Whether Write Accelerator should be Enabled for this OS Disk.
+		write_accelerator_enabled?: bool
 	})
 
-	#os_image_notification: close({timeout?: string})
+	#os_image_notification: close({
+		// Length of time a notification to be sent to the VM on the instance metadata
+		// server till the VM gets OS upgraded.
+		timeout?: string
+	})
 
 	#plan: close({
-		name!:      string
-		product!:   string
+		// The name of the Marketplace Image.
+		name!: string
+
+		// The product of the Marketplace Image.
+		product!: string
+
+		// The publisher of the Marketplace Image.
 		publisher!: string
 	})
 
@@ -125,18 +291,32 @@ azurerm_linux_virtual_machine: {
 			_#defs."/$defs/secret/$defs/certificate",
 			list.MinItems(1) & [..._#defs."/$defs/secret/$defs/certificate"],
 		])
+
+		// The ID of the Key Vault.
 		key_vault_id!: string
 	})
 
 	#source_image_reference: close({
-		offer!:     string
+		// The offer of the image used to create the Virtual Machines.
+		offer!: string
+
+		// The publisher of the image used to create the Virtual Machines.
 		publisher!: string
-		sku!:       string
-		version!:   string
+
+		// The SKU of the image used to create the Virtual Machines.
+		sku!: string
+
+		// The version of the image used to create the Virtual Machines.
+		version!: string
 	})
 
 	#termination_notification: close({
+		// Whether the termination notification should be enabled on this Virtual Machine.
 		enabled!: bool
+
+		// Length of time (in minutes, between `5` and `15`) a notification to be sent
+		// to the VM on the instance metadata server till the VM gets deleted. The time
+		// duration should be specified in ISO 8601 format.
 		timeout?: string
 	})
 
@@ -148,9 +328,15 @@ azurerm_linux_virtual_machine: {
 	})
 
 	_#defs: "/$defs/os_disk/$defs/diff_disk_settings": close({
-		option!:    string
+		// The Ephemeral Disk Settings for the OS Disk.
+		option!: string
+
+		// Where to store the Ephemeral Disk.
 		placement?: string
 	})
 
-	_#defs: "/$defs/secret/$defs/certificate": close({url!: string})
+	_#defs: "/$defs/secret/$defs/certificate": close({
+		// The Secret URL of a Key Vault Certificate.
+		url!: string
+	})
 }

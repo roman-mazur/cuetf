@@ -46,15 +46,17 @@ azurerm_api_management_authorization_server: {
 		name!: string
 		id?:   string
 
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
 		// The password associated with the Resource Owner.
 		resource_owner_password?: string
 
 		// The username associated with the Resource Owner.
 		resource_owner_username?: string
-		resource_group_name!:     string
 
-		// Does this Authorization Server support State? If this is set to `true` the
-		// client may use the state parameter to raise protocol security.
+		// Whether this Authorization Server supports State. If this is set to `true`
+		// the client may use the state parameter to raise protocol security.
 		support_state?: bool
 
 		// The OAuth Token Endpoint.

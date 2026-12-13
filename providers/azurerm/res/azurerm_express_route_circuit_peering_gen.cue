@@ -11,22 +11,48 @@ azurerm_express_route_circuit_peering: {
 			#microsoft_peering_config,
 			list.MaxItems(1) & [...#microsoft_peering_config],
 		])
-		timeouts?:                      #timeouts
-		azure_asn?:                     number
-		express_route_circuit_name!:    string
-		gateway_manager_etag?:          string
-		id?:                            string
-		ipv4_enabled?:                  bool
-		peer_asn?:                      number
-		peering_type!:                  string
-		primary_azure_port?:            string
-		primary_peer_address_prefix?:   string
-		resource_group_name!:           string
-		route_filter_id?:               string
-		secondary_azure_port?:          string
+		timeouts?: #timeouts
+
+		// The ASN used by Azure.
+		azure_asn?: number
+
+		// The name of the ExpressRoute Circuit in which to create the Peering.
+		express_route_circuit_name!: string
+		gateway_manager_etag?:       string
+
+		// A boolean value indicating whether the IPv4 peering is enabled.
+		ipv4_enabled?: bool
+		id?:           string
+
+		// Either a 16-bit or a 32-bit ASN. Can either be public or private.
+		peer_asn?: number
+
+		// The type of the ExpressRoute Circuit Peering.
+		peering_type!: string
+
+		// The Primary Port used by Azure for this Peering.
+		primary_azure_port?: string
+
+		// A `/30` subnet for the primary link.
+		primary_peer_address_prefix?: string
+
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
+		// The ID of the Route Filter. Only available when `peering_type` is set to `MicrosoftPeering`.
+		route_filter_id?: string
+
+		// The Secondary Port used by Azure for this Peering.
+		secondary_azure_port?: string
+
+		// A `/30` subnet for the secondary link.
 		secondary_peer_address_prefix?: string
-		shared_key?:                    string
-		vlan_id!:                       number
+
+		// The shared key.
+		shared_key?: string
+
+		// A valid VLAN ID to establish this peering on.
+		vlan_id!: number
 	})
 
 	#ipv6: close({

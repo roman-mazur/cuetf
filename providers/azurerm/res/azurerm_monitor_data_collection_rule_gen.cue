@@ -12,25 +12,61 @@ azurerm_monitor_data_collection_rule: {
 		identity?:           matchN(1, [#identity, list.MaxItems(1) & [...#identity]])
 		stream_declaration?: matchN(1, [#stream_declaration, [...#stream_declaration]])
 		timeouts?:           #timeouts
+
+		// The resource ID of the Data Collection Endpoint that this rule can be used with.
 		data_collection_endpoint_id?: string
-		description?:                 string
-		id?:                          string
-		immutable_id?:                string
-		kind?:                        string
-		location!:                    string
-		logs_ingestion_endpoint?:     string
-		metrics_ingestion_endpoint?:  string
-		name!:                        string
-		resource_group_name!:         string
+
+		// The description of the Data Collection Rule.
+		description?: string
+		id?:          string
+
+		// The immutable ID of the Data Collection Rule.
+		immutable_id?: string
+
+		// The kind of the Data Collection Rule. A rule of kind `Linux` does not allow
+		// for `windows_event_log` data sources, and a rule of kind `Windows` does not
+		// allow for `syslog` data sources. If kind is not specified, all kinds of data
+		// sources are allowed. A rule of kind `Direct` must use a
+		// `data_collection_endpoint_id` if you're sending data to a Log Analytics
+		// Workspace configured for Private Link.
+		kind?: string
+
+		// The Azure Region in which to provision the resource.
+		location!: string
+
+		// The endpoint used for ingesting logs.
+		logs_ingestion_endpoint?: string
+
+		// The endpoint used for ingesting metrics.
+		metrics_ingestion_endpoint?: string
+
+		// The name which should be used for this Data Collection Rule.
+		name!: string
+
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
+		// A mapping of tags which should be assigned to the resource.
 		tags?: [string]: string
 	})
 
 	#data_flow: close({
+		// The built-in transform to transform stream data.
 		built_in_transform?: string
-		destinations!:       [...string]
-		output_stream?:      string
-		streams!:            [...string]
-		transform_kql?:      string
+
+		// A list of destination names. An `azure_monitor_metrics` data source only
+		// allows for stream of kind `Microsoft-InsightsMetrics`.
+		destinations!: [...string]
+
+		// The output stream of the transform. Only required if the data flow changes
+		// data to a different stream.
+		output_stream?: string
+
+		// A list of streams.
+		streams!: [...string]
+
+		// The KQL query to transform stream data.
+		transform_kql?: string
 	})
 
 	#data_sources: close({
@@ -109,10 +145,17 @@ azurerm_monitor_data_collection_rule: {
 	})
 
 	#identity: close({
+		// A set of User Assigned Managed Identity IDs to assign to this resource.
 		identity_ids?: [...string]
+
+		// The Principal ID associated with this Managed Service Identity.
 		principal_id?: string
-		tenant_id?:    string
-		type!:         string
+
+		// The Tenant ID associated with this Managed Service Identity.
+		tenant_id?: string
+
+		// The type of Managed Service Identity to configure on this resource.
+		type!: string
 	})
 
 	#stream_declaration: close({
@@ -120,6 +163,9 @@ azurerm_monitor_data_collection_rule: {
 			_#defs."/$defs/stream_declaration/$defs/column",
 			list.MinItems(1) & [..._#defs."/$defs/stream_declaration/$defs/column"],
 		])
+
+		// The name of the custom stream. This name should be unique across all
+		// `stream_declaration` blocks and must begin with a prefix of `Custom-`.
 		stream_name!: string
 	})
 
@@ -138,23 +184,54 @@ azurerm_monitor_data_collection_rule: {
 	})
 
 	_#defs: "/$defs/data_sources/$defs/data_import/$defs/event_hub_data_source": close({
+		// The Event Hub consumer group name.
 		consumer_group?: string
-		name!:           string
-		stream!:         string
+
+		// The name which should be used for this data source. This name should be
+		// unique across all data sources regardless of type within the Data Collection
+		// Rule.
+		name!: string
+
+		// The stream to collect from Event Hub.
+		stream!: string
 	})
 
 	_#defs: "/$defs/data_sources/$defs/extension": close({
-		extension_json?:     string
-		extension_name!:     string
+		// A JSON String which specifies the extension setting.
+		extension_json?: string
+
+		// The name of the VM extension.
+		extension_name!: string
+
+		// A list of data sources this extension needs data from. An item should be a
+		// name of a supported data source which produces only one stream. Supported
+		// data sources type: `performance_counter`, `windows_event_log`, and `syslog`.
 		input_data_sources?: [...string]
-		name!:               string
-		streams!:            [...string]
+
+		// The name which should be used for this data source. This name should be
+		// unique across all data sources regardless of type within the Data Collection
+		// Rule.
+		name!: string
+
+		// A list of streams that this data source will be sent to. A stream indicates
+		// what schema will be used for this data and usually what table in Log
+		// Analytics the data will be sent to.
+		streams!: [...string]
 	})
 
 	_#defs: "/$defs/data_sources/$defs/iis_log": close({
+		// A list of absolute paths where the log files are located.
 		log_directories?: [...string]
-		name!:            string
-		streams!:         [...string]
+
+		// The name which should be used for this data source. This name should be
+		// unique across all data sources regardless of type within the Data Collection
+		// Rule.
+		name!: string
+
+		// A list of streams that this data source will be sent to. A stream indicates
+		// what schema will be used for this data and usually what table in Log
+		// Analytics the data will be sent to.
+		streams!: [...string]
 	})
 
 	_#defs: "/$defs/data_sources/$defs/log_file": close({
@@ -162,10 +239,22 @@ azurerm_monitor_data_collection_rule: {
 			_#defs."/$defs/data_sources/$defs/log_file/$defs/settings",
 			list.MaxItems(1) & [..._#defs."/$defs/data_sources/$defs/log_file/$defs/settings"],
 		])
+
+		// A list of file patterns where the log files are located. For example, `C:\\JavaLogs\\*.log`.
 		file_patterns!: [...string]
-		format!:        string
-		name!:          string
-		streams!:       [...string]
+
+		// The data format of the log files.
+		format!: string
+
+		// The name which should be used for this data source. This name should be
+		// unique across all data sources regardless of type within the Data Collection
+		// Rule.
+		name!: string
+
+		// A list of streams that this data source will be sent to. A stream indicates
+		// what schema will be used for this data and usually what table in Log
+		// Analytics the data will be sent to.
+		streams!: [...string]
 	})
 
 	_#defs: "/$defs/data_sources/$defs/log_file/$defs/settings": close({
@@ -177,19 +266,44 @@ azurerm_monitor_data_collection_rule: {
 		])
 	})
 
-	_#defs: "/$defs/data_sources/$defs/log_file/$defs/settings/$defs/text": close(
-		{record_start_timestamp_format!: string},
-	)
+	_#defs: "/$defs/data_sources/$defs/log_file/$defs/settings/$defs/text": close({
+		// The timestamp format of the text log files.
+		record_start_timestamp_format!: string
+	})
 
 	_#defs: "/$defs/data_sources/$defs/performance_counter": close({
-		counter_specifiers!:            [...string]
-		name!:                          string
+		// A list of specifier names of the performance counters you want to collect. To
+		// get a list of performance counters on Windows, run the command `typeperf`.
+		// See [this
+		// document](https://learn.microsoft.com/azure/azure-monitor/agents/data-sources-performance-counters#configure-performance-counters)
+		// for more information.
+		counter_specifiers!: [...string]
+
+		// The name which should be used for this data source. This name should be
+		// unique across all data sources regardless of type within the Data Collection
+		// Rule.
+		name!: string
+
+		// The number of seconds between consecutive counter measurements (samples).
+		// `sampling_frequency_in_seconds` must be equal to `60` seconds for counters
+		// collected with `Microsoft-InsightsMetrics` stream.
 		sampling_frequency_in_seconds!: number
-		streams!:                       [...string]
+
+		// A list of streams that this data source will be sent to. A stream indicates
+		// what schema will be used for this data and usually what table in Log
+		// Analytics the data will be sent to.
+		streams!: [...string]
 	})
 
 	_#defs: "/$defs/data_sources/$defs/platform_telemetry": close({
-		name!:    string
+		// The name which should be used for this data source. This name should be
+		// unique across all data sources regardless of type within the Data Collection
+		// Rule.
+		name!: string
+
+		// A list of streams that this data source will be sent to. A stream indicates
+		// what schema will be used for this data and usually what table in Log
+		// Analytics the data will be sent to.
 		streams!: [...string]
 	})
 
@@ -198,75 +312,164 @@ azurerm_monitor_data_collection_rule: {
 			_#defs."/$defs/data_sources/$defs/prometheus_forwarder/$defs/label_include_filter",
 			[..._#defs."/$defs/data_sources/$defs/prometheus_forwarder/$defs/label_include_filter"],
 		])
-		name!:    string
+
+		// The name which should be used for this data source. This name should be
+		// unique across all data sources regardless of type within the Data Collection
+		// Rule.
+		name!: string
+
+		// A list of streams that this data source will be sent to. A stream indicates
+		// what schema will be used for this data and usually what table in Log
+		// Analytics the data will be sent to.
 		streams!: [...string]
 	})
 
 	_#defs: "/$defs/data_sources/$defs/prometheus_forwarder/$defs/label_include_filter": close({
+		// The label of the filter. This label should be unique across all `label_include_filter` block.
 		label!: string
+
+		// The value of the filter.
 		value!: string
 	})
 
 	_#defs: "/$defs/data_sources/$defs/syslog": close({
+		// A list of facility names. Use a wildcard `*` to collect logs for all facility names.
 		facility_names!: [...string]
-		log_levels!:     [...string]
-		name!:           string
-		streams!:        [...string]
+
+		// A list of log levels. Use a wildcard `*` to collect logs for all log levels.
+		log_levels!: [...string]
+
+		// The name which should be used for this data source. This name should be
+		// unique across all data sources regardless of type within the Data Collection
+		// Rule.
+		name!: string
+
+		// A list of streams that this data source will be sent to. A stream indicates
+		// what schema will be used for this data and usually what table in Log
+		// Analytics the data will be sent to.
+		streams!: [...string]
 	})
 
 	_#defs: "/$defs/data_sources/$defs/windows_event_log": close({
-		name!:           string
-		streams!:        [...string]
+		// The name which should be used for this data source. This name should be
+		// unique across all data sources regardless of type within the Data Collection
+		// Rule.
+		name!: string
+
+		// A list of streams that this data source will be sent to. A stream indicates
+		// what schema will be used for this data and usually what table in Log
+		// Analytics the data will be sent to.
+		streams!: [...string]
+
+		// A list of Windows Event Log queries in XPath expression. See [this
+		// document](https://learn.microsoft.com/azure/azure-monitor/agents/data-collection-rule-azure-monitor-agent?tabs=cli#filter-events-using-xpath-queries)
+		// for more information.
 		x_path_queries!: [...string]
 	})
 
 	_#defs: "/$defs/data_sources/$defs/windows_firewall_log": close({
-		name!:    string
+		// The name which should be used for this data source. This name should be
+		// unique across all data sources regardless of type within the Data Collection
+		// Rule.
+		name!: string
+
+		// A list of streams that this data source will be sent to. A stream indicates
+		// what schema will be used for this data and usually what table in Log
+		// Analytics the data will be sent to.
 		streams!: [...string]
 	})
 
-	_#defs: "/$defs/destinations/$defs/azure_monitor_metrics": close({name!: string})
+	_#defs: "/$defs/destinations/$defs/azure_monitor_metrics": close({
+		// The name which should be used for this destination. This name should be
+		// unique across all destinations regardless of type within the Data Collection
+		// Rule.
+		name!: string
+	})
 
 	_#defs: "/$defs/destinations/$defs/event_hub": close({
+		// The resource ID of the Event Hub.
 		event_hub_id!: string
-		name!:         string
+
+		// The name which should be used for this destination. This name should be
+		// unique across all destinations regardless of type within the Data Collection
+		// Rule.
+		name!: string
 	})
 
 	_#defs: "/$defs/destinations/$defs/event_hub_direct": close({
+		// The resource ID of the Event Hub.
 		event_hub_id!: string
-		name!:         string
+
+		// The name which should be used for this destination. This name should be
+		// unique across all destinations regardless of type within the Data Collection
+		// Rule.
+		name!: string
 	})
 
 	_#defs: "/$defs/destinations/$defs/log_analytics": close({
-		name!:                  string
+		// The name which should be used for this destination. This name should be
+		// unique across all destinations regardless of type within the Data Collection
+		// Rule.
+		name!: string
+
+		// The ID of a Log Analytic Workspace resource.
 		workspace_resource_id!: string
 	})
 
 	_#defs: "/$defs/destinations/$defs/monitor_account": close({
+		// The resource ID of the Monitor Account.
 		monitor_account_id!: string
-		name!:               string
+
+		// The name which should be used for this destination. This name should be
+		// unique across all destinations regardless of type within the Data Collection
+		// Rule.
+		name!: string
 	})
 
 	_#defs: "/$defs/destinations/$defs/storage_blob": close({
-		container_name!:     string
-		name!:               string
+		// The Storage Container name.
+		container_name!: string
+
+		// The name which should be used for this destination. This name should be
+		// unique across all destinations regardless of type within the Data Collection
+		// Rule.
+		name!: string
+
+		// The resource ID of the Storage Account.
 		storage_account_id!: string
 	})
 
 	_#defs: "/$defs/destinations/$defs/storage_blob_direct": close({
-		container_name!:     string
-		name!:               string
+		// The Storage Container name.
+		container_name!: string
+
+		// The name which should be used for this destination. This name should be
+		// unique across all destinations regardless of type within the Data Collection
+		// Rule.
+		name!: string
+
+		// The resource ID of the Storage Account.
 		storage_account_id!: string
 	})
 
 	_#defs: "/$defs/destinations/$defs/storage_table_direct": close({
-		name!:               string
+		// The name which should be used for this destination. This name should be
+		// unique across all destinations regardless of type within the Data Collection
+		// Rule.
+		name!: string
+
+		// The resource ID of the Storage Account.
 		storage_account_id!: string
-		table_name!:         string
+
+		// The Storage Table name.
+		table_name!: string
 	})
 
 	_#defs: "/$defs/stream_declaration/$defs/column": close({
+		// The name of the column.
 		name!: string
+
+		// The type of the column data.
 		type!: string
 	})
 }

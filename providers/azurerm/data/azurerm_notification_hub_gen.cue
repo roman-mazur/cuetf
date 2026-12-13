@@ -12,12 +12,22 @@ azurerm_notification_hub: {
 			team_id?:          string
 			token?:            string
 		})]
-		gcm_credential?:      [...close({api_key?: string})]
-		id?:                  string
-		location?:            string
-		name!:                string
-		namespace_name!:      string
+
+		// The Azure Region in which the resource exists.
+		location?:       string
+		gcm_credential?: [...close({api_key?: string})]
+
+		// The Name of the Notification Hub.
+		name!: string
+		id?:   string
+
+		// The Name of the Notification Hub Namespace which contains the Notification Hub.
+		namespace_name!: string
+
+		// The name of the resource group in which the resource is located.
 		resource_group_name!: string
+
+		// A mapping of tags assigned to the resource.
 		tags?: [string]: string
 	})
 

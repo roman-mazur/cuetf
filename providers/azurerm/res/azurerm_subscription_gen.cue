@@ -6,23 +6,29 @@ azurerm_subscription: {
 	close({
 		timeouts?: #timeouts
 
-		// The Alias Name of the subscription. If omitted a new UUID will be generated for this property.
-		alias?:            string
+		// The Alias name for the subscription. Terraform will generate a new GUID if this is not supplied.
+		alias?: string
+
+		// The Azure Billing Scope ID. Can be a Microsoft Customer Account Billing Scope
+		// ID, a Microsoft Partner Account Billing Scope ID or an Enrollment Billing
+		// Scope ID.
 		billing_scope_id?: string
+		id?:               string
 
-		// The GUID of the Subscription.
+		// The ID of the Subscription.
 		subscription_id?: string
-		id?:              string
 
-		// The Display Name for the Subscription.
+		// The name of the Subscription. This is the Display Name in the portal.
 		subscription_name!: string
 
-		// The Tenant ID to which the subscription belongs.
+		// A mapping of tags which should be assigned to the resource.
+		tags?: [string]: string
+
+		// The ID of the Tenant to which the subscription belongs.
 		tenant_id?: string
 
-		// The workload type for the Subscription.
+		// The workload type of the Subscription.
 		workload?: string
-		tags?: [string]: string
 	})
 
 	#timeouts: close({

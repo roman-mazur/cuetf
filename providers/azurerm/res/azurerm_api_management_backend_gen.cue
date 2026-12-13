@@ -24,14 +24,16 @@ azurerm_api_management_backend: {
 		// The protocol used by the backend host.
 		protocol!: string
 
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
 		// The management URI of the backend host in an external system. This URI can be
 		// the ARM Resource ID of Logic Apps, Function Apps or API Apps, or the
 		// management endpoint of a Service Fabric Cluster.
 		resource_id?: string
 
 		// The title of the backend.
-		title?:               string
-		resource_group_name!: string
+		title?: string
 
 		// The backend host URL should be specified in the format
 		// `"https://backend.com/api"`, avoiding trailing slashes (/) to minimize

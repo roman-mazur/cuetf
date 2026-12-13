@@ -6,18 +6,26 @@ azurerm_lb_backend_address_pool_address: {
 	close({
 		timeouts?: #timeouts
 
-		// For global load balancer, user needs to specify the
-		// `backend_address_ip_configuration_id` of the added regional load balancers.
+		// The IP config ID of the regional load balancer that's added to the global
+		// load balancer's backend address pool.
 		backend_address_ip_configuration_id?: string
-		backend_address_pool_id!:             string
-		id?:                                  string
+
+		// The ID of the Backend Address Pool.
+		backend_address_pool_id!: string
+		id?:                      string
+
+		// The Static IP Address which should be allocated to this Backend Address Pool.
+		ip_address?: string
 		inbound_nat_rule_port_mapping?: [...close({
 			backend_port?:          number
 			frontend_port?:         number
 			inbound_nat_rule_name?: string
 		})]
-		ip_address?:         string
-		name!:               string
+
+		// The name which should be used for this Backend Address Pool Address.
+		name!: string
+
+		// The ID of the Virtual Network within which the Backend Address Pool should exist.
 		virtual_network_id?: string
 	})
 

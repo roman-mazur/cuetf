@@ -19,10 +19,12 @@ azurerm_api_management_identity_provider_aad: {
 		// Client secret of the Application in the AAD Identity Provider.
 		client_secret!: string
 
-		// The AAD Tenant to use instead of Common when logging into Active Directory.
-		signin_tenant?:       string
-		id?:                  string
+		// The name of the resource group in which to create the resource.
 		resource_group_name!: string
+		id?:                  string
+
+		// The AAD Tenant to use instead of Common when logging into Active Directory.
+		signin_tenant?: string
 	})
 
 	#timeouts: close({

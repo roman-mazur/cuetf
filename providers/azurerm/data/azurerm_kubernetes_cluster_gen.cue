@@ -6,6 +6,9 @@ azurerm_kubernetes_cluster: {
 	close({
 		timeouts?:            #timeouts
 		aci_connector_linux?: [...close({subnet_name?: string})]
+
+		// The IP ranges to whitelist for incoming traffic to the primaries.
+		api_server_authorized_ip_ranges?: [...string]
 		agent_pool_profile?: [...close({
 			auto_scaling_enabled?: bool
 			count?:                number
@@ -33,30 +36,72 @@ azurerm_kubernetes_cluster: {
 			vnet_subnet_id?: string
 			zones?:          [...string]
 		})]
-		api_server_authorized_ip_ranges?: [...string]
+
+		// Whether Azure Policy is enabled on this managed Kubernetes Cluster.
+		azure_policy_enabled?: bool
+
+		// Contains the current version of Kubernetes running on the Cluster.
+		current_kubernetes_version?: string
 		azure_active_directory_role_based_access_control?: [...close({
 			admin_group_object_ids?: [...string]
 			azure_rbac_enabled?:     bool
 			tenant_id?:              string
 		})]
-		azure_policy_enabled?: bool
+
+		// The ID of the Disk Encryption Set used for the Nodes and Volumes.
+		disk_encryption_set_id?: string
+
+		// The DNS Prefix of the managed Kubernetes cluster.
+		dns_prefix?: string
 		bootstrap_profile?: [...close({
 			artifact_source?:       string
 			container_registry_id?: string
 		})]
-		current_kubernetes_version?:         string
-		disk_encryption_set_id?:             string
-		dns_prefix?:                         string
-		fqdn?:                               string
-		http_application_routing_enabled?:   bool
+
+		// The FQDN of the Azure Kubernetes Managed Cluster.
+		fqdn?: string
+
+		// Whether HTTP Application Routing is enabled for this managed Kubernetes Cluster.
+		http_application_routing_enabled?: bool
+
+		// The Zone Name of the HTTP Application Routing.
 		http_application_routing_zone_name?: string
-		id?:                                 string
+
+		// This is only available when Role Based Access Control with Azure Active
+		// Directory is enabled and local accounts are not disabled.
+		kube_admin_config?: [...close({
+			client_certificate?:     string
+			client_key?:             string
+			cluster_ca_certificate?: string
+			host?:                   string
+			password?:               string
+			username?:               string
+		})]
+
+		// Raw Kubernetes config for the admin account to be used by
+		// [kubectl](https://kubernetes.io/docs/reference/kubectl/overview/) and other
+		// compatible tools. This is only available when Role Based Access Control with
+		// Azure Active Directory is enabled and local accounts are not disabled.
+		kube_admin_config_raw?: string
+
+		// Base64 encoded Kubernetes configuration.
+		kube_config_raw?: string
+
+		// The version of Kubernetes used on the managed Kubernetes Cluster.
+		kubernetes_version?: string
+		id?:                 string
+
+		// The Azure Region in which the resource exists.
+		location?: string
 		identity?: [...close({
 			identity_ids?: [...string]
 			principal_id?: string
 			tenant_id?:    string
 			type?:         string
 		})]
+
+		// The name of the managed Kubernetes Cluster.
+		name!: string
 		ingress_application_gateway?: [...close({
 			effective_gateway_id?: string
 			gateway_id?:           string
@@ -69,10 +114,16 @@ azurerm_kubernetes_cluster: {
 			subnet_cidr?: string
 			subnet_id?:   string
 		})]
+
+		// Auto-generated Resource Group containing AKS Cluster resources.
+		node_resource_group?: string
 		key_management_service?: [...close({
 			key_vault_key_id?:         string
 			key_vault_network_access?: string
 		})]
+
+		// The ID of the Resource Group containing the resources for this Managed Kubernetes Cluster.
+		node_resource_group_id?: string
 		key_vault_secrets_provider?: [...close({
 			secret_identity?: [...close({
 				client_id?:                 string
@@ -82,15 +133,15 @@ azurerm_kubernetes_cluster: {
 			secret_rotation_enabled?:  bool
 			secret_rotation_interval?: string
 		})]
-		kube_admin_config?: [...close({
-			client_certificate?:     string
-			client_key?:             string
-			cluster_ca_certificate?: string
-			host?:                   string
-			password?:               string
-			username?:               string
-		})]
-		kube_admin_config_raw?: string
+
+		// Whether the OIDC feature is enabled or disabled.
+		oidc_issuer_enabled?: bool
+
+		// The OIDC issuer URL that is associated with the cluster.
+		oidc_issuer_url?: string
+
+		// Whether Open Service Mesh is enabled for this managed Kubernetes Cluster.
+		open_service_mesh_enabled?: bool
 		kube_config?: [...close({
 			client_certificate?:     string
 			client_key?:             string
@@ -99,20 +150,33 @@ azurerm_kubernetes_cluster: {
 			password?:               string
 			username?:               string
 		})]
-		kube_config_raw?: string
+
+		// If the cluster has the Kubernetes API only exposed on internal IP addresses.
+		private_cluster_enabled?: bool
+
+		// The FQDN of this Kubernetes Cluster when Private Link has been enabled. This
+		// name is only resolvable inside the Virtual Network where the Azure
+		// Kubernetes Service is located.
+		private_fqdn?: string
 		kubelet_identity?: [...close({
 			client_id?:                 string
 			object_id?:                 string
 			user_assigned_identity_id?: string
 		})]
-		kubernetes_version?: string
+
+		// The name of the resource group in which the resource is located.
+		resource_group_name!: string
+
+		// Whether Role Based Access Control is enabled for this managed Kubernetes Cluster.
+		role_based_access_control_enabled?: bool
 		linux_profile?: [...close({
 			admin_username?: string
 			ssh_key?:        [...close({key_data?: string})]
 		})]
-		location?:           string
+
+		// A mapping of tags assigned to the resource.
+		tags?: [string]: string
 		microsoft_defender?: [...close({log_analytics_workspace_id?: string})]
-		name!:               string
 		network_profile?: [...close({
 			dns_service_ip?:     string
 			docker_bridge_cidr?: string
@@ -123,10 +187,6 @@ azurerm_kubernetes_cluster: {
 			pod_cidr?:           string
 			service_cidr?:       string
 		})]
-		node_resource_group?:    string
-		node_resource_group_id?: string
-		oidc_issuer_enabled?:    bool
-		oidc_issuer_url?:        string
 		oms_agent?: [...close({
 			log_analytics_workspace_id?:      string
 			msi_auth_for_monitoring_enabled?: bool
@@ -137,11 +197,6 @@ azurerm_kubernetes_cluster: {
 			})]
 			retina_flow_logs_enabled?: bool
 		})]
-		open_service_mesh_enabled?:         bool
-		private_cluster_enabled?:           bool
-		private_fqdn?:                      string
-		resource_group_name!:               string
-		role_based_access_control_enabled?: bool
 		service_mesh_profile?: [...close({
 			certificate_authority?: [...close({
 				cert_chain_object_name?: string
@@ -162,7 +217,6 @@ azurerm_kubernetes_cluster: {
 			file_driver_enabled?:         bool
 			snapshot_controller_enabled?: bool
 		})]
-		tags?: [string]: string
 		windows_profile?: [...close({admin_username?: string})]
 	})
 

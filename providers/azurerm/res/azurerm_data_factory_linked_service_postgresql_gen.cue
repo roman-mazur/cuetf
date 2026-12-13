@@ -5,14 +5,32 @@ azurerm_data_factory_linked_service_postgresql: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_data_factory_linked_service_postgresql")
 	close({
 		timeouts?: #timeouts
+
+		// A map of additional properties to associate with the Data Factory Linked Service PostgreSQL.
 		additional_properties?: [string]: string
-		annotations?:              [...string]
-		connection_string!:        string
-		data_factory_id!:          string
-		description?:              string
-		id?:                       string
+
+		// List of tags that can be used for describing the Data Factory Linked Service PostgreSQL.
+		annotations?: [...string]
+
+		// The connection string in which to authenticate with PostgreSQL.
+		connection_string!: string
+
+		// The Data Factory ID in which to associate the Linked Service with.
+		data_factory_id!: string
+
+		// The description for the Data Factory Linked Service PostgreSQL.
+		description?: string
+		id?:          string
+
+		// The integration runtime reference to associate with the Data Factory Linked Service PostgreSQL.
 		integration_runtime_name?: string
-		name!:                     string
+
+		// The name of the Data Factory Linked Service PostgreSQL. See the [Microsoft
+		// documentation](https://learn.microsoft.com/azure/data-factory/naming-rules)
+		// for all restrictions.
+		name!: string
+
+		// A map of parameters to associate with the Data Factory Linked Service PostgreSQL.
 		parameters?: [string]: string
 	})
 

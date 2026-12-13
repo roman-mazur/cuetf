@@ -12,30 +12,71 @@ azurerm_data_factory_linked_service_azure_sql_database: {
 		])
 		key_vault_password?: matchN(1, [#key_vault_password, list.MaxItems(1) & [...#key_vault_password]])
 		timeouts?:           #timeouts
+
+		// A map of additional properties to associate with the Data Factory Linked
+		// Service Azure SQL Database.
 		additional_properties?: [string]: string
-		annotations?:              [...string]
-		connection_string?:        string
-		credential_name?:          string
-		data_factory_id!:          string
-		description?:              string
-		id?:                       string
+
+		// List of tags that can be used for describing the Data Factory Linked Service Azure SQL Database.
+		annotations?: [...string]
+
+		// The connection string in which to authenticate with Azure SQL Database.
+		connection_string?: string
+
+		// The name of a User-assigned Managed Identity. Use this argument to
+		// authenticate against the linked resource using a User-assigned Managed
+		// Identity.
+		credential_name?: string
+
+		// The Data Factory ID in which to associate the Linked Service with.
+		data_factory_id!: string
+
+		// The description for the Data Factory Linked Service Azure SQL Database.
+		description?: string
+		id?:          string
+
+		// The integration runtime reference to associate with the Data Factory Linked
+		// Service Azure SQL Database.
 		integration_runtime_name?: string
-		name!:                     string
+
+		// The name of the Data Factory Linked Service Azure SQL Database. See the
+		// [Microsoft
+		// documentation](https://learn.microsoft.com/azure/data-factory/naming-rules)
+		// for all restrictions.
+		name!: string
+
+		// A map of parameters to associate with the Data Factory Linked Service Azure SQL Database.
 		parameters?: [string]: string
-		service_principal_id?:  string
+
+		// The Service Principal ID in which to authenticate against the Azure SQL Database.
+		service_principal_id?: string
+
+		// The Service Principal key in which to authenticate against the Azure SQL Database.
 		service_principal_key?: string
-		tenant_id?:             string
-		use_managed_identity?:  bool
+
+		// The tenant ID or name in which to authenticate against the Azure SQL Database.
+		tenant_id?: string
+
+		// Whether to use the Data Factory's Managed Identity to authenticate against
+		// the Azure SQL Database. Incompatible with `service_principal_id` and
+		// `service_principal_key`.
+		use_managed_identity?: bool
 	})
 
 	#key_vault_connection_string: close({
+		// The name of an existing Key Vault Data Factory Linked Service.
 		linked_service_name!: string
-		secret_name!:         string
+
+		// The secret name in Azure Key Vault that stores SQL Server connection string.
+		secret_name!: string
 	})
 
 	#key_vault_password: close({
+		// The name of an existing Key Vault Data Factory Linked Service.
 		linked_service_name!: string
-		secret_name!:         string
+
+		// The secret name in Azure Key Vault that stores SQL Server password.
+		secret_name!: string
 	})
 
 	#timeouts: close({

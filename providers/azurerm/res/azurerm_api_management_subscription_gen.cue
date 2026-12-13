@@ -23,12 +23,14 @@ azurerm_api_management_subscription: {
 		// The ID of the Product which should be assigned to this Subscription.
 		product_id?: string
 
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
 		// The secondary subscription key to use for the subscription.
 		secondary_key?: string
 
 		// The state of this Subscription.
-		state?:               string
-		resource_group_name!: string
+		state?: string
 
 		// An Identifier which should used as the ID of this Subscription. If not
 		// specified a new Subscription ID will be generated.

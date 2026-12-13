@@ -7,11 +7,16 @@ azurerm_resource_provider_registration: {
 		feature?:  matchN(1, [#feature, [...#feature]])
 		timeouts?: #timeouts
 		id?:       string
-		name!:     string
+
+		// The namespace of the Resource Provider which should be registered.
+		name!: string
 	})
 
 	#feature: close({
-		name!:       string
+		// The name of the feature to register.
+		name!: string
+
+		// Whether this feature should be Registered or Unregistered.
 		registered!: bool
 	})
 

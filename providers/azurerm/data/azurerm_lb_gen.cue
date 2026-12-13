@@ -15,13 +15,29 @@ azurerm_lb: {
 			subnet_id?:                     string
 			zones?:                         [...string]
 		})]
-		id?:                   string
-		location?:             string
-		name!:                 string
-		private_ip_address?:   string
+
+		// The Azure Region in which the resource exists.
+		location?: string
+		id?:       string
+
+		// The name of the Load Balancer.
+		name!: string
+
+		// The first private IP address assigned to the load balancer in
+		// `frontend_ip_configuration` blocks, if any.
+		private_ip_address?: string
+
+		// The list of private IP address assigned to the load balancer in
+		// `frontend_ip_configuration` blocks, if any.
 		private_ip_addresses?: [...string]
-		resource_group_name!:  string
-		sku?:                  string
+
+		// The name of the resource group in which the resource is located.
+		resource_group_name!: string
+
+		// The SKU of the Load Balancer.
+		sku?: string
+
+		// A mapping of tags assigned to the resource.
 		tags?: [string]: string
 	})
 

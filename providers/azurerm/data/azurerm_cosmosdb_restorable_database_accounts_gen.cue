@@ -17,9 +17,13 @@ azurerm_cosmosdb_restorable_database_accounts: {
 				regional_database_account_instance_id?: string
 			})]
 		})]
-		id?:       string
+
+		// The Azure Region in which to provision the resource.
 		location!: string
-		name!:     string
+		id?:       string
+
+		// The name of this Cosmos DB Database Account.
+		name!: string
 	})
 
 	#timeouts: close({read?: string})

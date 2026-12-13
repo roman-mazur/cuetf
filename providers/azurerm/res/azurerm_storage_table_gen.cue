@@ -8,10 +8,14 @@ azurerm_storage_table: {
 		timeouts?: #timeouts
 		id?:       string
 
+		// The name of the Storage Table. Only Alphanumeric characters allowed, starting with a letter.
+		name!: string
+
 		// The Resource Manager ID of this Storage Table.
 		resource_manager_id?: string
-		name!:                string
-		storage_account_id!:  string
+
+		// The ID of the Storage Account in which to create the Storage Table.
+		storage_account_id!: string
 	})
 
 	#acl: close({
@@ -19,6 +23,8 @@ azurerm_storage_table: {
 			_#defs."/$defs/acl/$defs/access_policy",
 			[..._#defs."/$defs/acl/$defs/access_policy"],
 		])
+
+		// The ID which should be used for this Shared Identifier.
 		id!: string
 	})
 
@@ -30,8 +36,13 @@ azurerm_storage_table: {
 	})
 
 	_#defs: "/$defs/acl/$defs/access_policy": close({
-		expiry!:      string
+		// The ISO8061 UTC time at which this Access Policy should be valid until.
+		expiry!: string
+
+		// The permissions which should associated with this Shared Identifier.
 		permissions!: string
-		start!:       string
+
+		// The ISO8061 UTC time at which this Access Policy should be valid from.
+		start!: string
 	})
 }

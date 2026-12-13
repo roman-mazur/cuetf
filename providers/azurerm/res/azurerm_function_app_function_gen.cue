@@ -13,7 +13,7 @@ azurerm_function_app_function: {
 		// The URL of the configuration JSON.
 		config_url?: string
 
-		// Should this function be enabled?
+		// Whether this function should be enabled.
 		enabled?: bool
 
 		// The ID of the Function App in which this function should reside.

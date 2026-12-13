@@ -6,8 +6,14 @@ azurerm_storage_share_directory: {
 	close({
 		timeouts?: #timeouts
 		id?:       string
+
+		// A mapping of metadata to assign to this resource.
 		metadata?: [string]: string
-		name!:              string
+
+		// The name (or path) of the Directory that should be created within this File Share.
+		name!: string
+
+		// The Storage Share URL in which this file will be placed into.
 		storage_share_url!: string
 	})
 

@@ -10,13 +10,15 @@ azurerm_api_management_global_schema: {
 		// The description of the schema.
 		description?: string
 
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+		id?:                  string
+
 		// A unique identifier for this Schema.
 		schema_id!: string
-		id?:        string
 
 		// The content type of the Schema.
-		type!:                string
-		resource_group_name!: string
+		type!: string
 
 		// The string defining the document representing the Schema.
 		value!: string

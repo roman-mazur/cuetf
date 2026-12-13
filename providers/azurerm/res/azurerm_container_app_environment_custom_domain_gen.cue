@@ -6,16 +6,17 @@ azurerm_container_app_environment_custom_domain: {
 	close({
 		timeouts?: #timeouts
 
-		// The Custom Domain Certificate Private Key as a base64 encoded PFX or PEM.
+		// The bundle of Private Key and Certificate for the Custom DNS Suffix as a
+		// base64 encoded PFX or PEM.
 		certificate_blob_base64!: string
 
-		// The Custom Domain Certificate password.
+		// The password for the Certificate bundle.
 		certificate_password!: string
 
-		// The Container App Managed Environment ID to configure this Custom Domain on.
+		// The ID of the Container Apps Managed Environment.
 		container_app_environment_id!: string
 
-		// The Custom Domain DNS suffix for this Container App Environment.
+		// Custom DNS Suffix for the Container App Environment.
 		dns_suffix!: string
 		id?:         string
 	})

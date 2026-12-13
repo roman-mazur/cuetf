@@ -10,8 +10,12 @@ azurerm_storage_containers: {
 			name?:                string
 			resource_manager_id?: string
 		})]
-		id?:                 string
-		name_prefix?:        string
+
+		// A prefix match used for the Storage Container `name` field.
+		name_prefix?: string
+		id?:          string
+
+		// The ID of the Storage Account that the Storage Containers reside in.
 		storage_account_id!: string
 	})
 

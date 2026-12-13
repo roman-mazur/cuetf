@@ -9,7 +9,7 @@ azurerm_container_app_environment: {
 		// The ID of the Custom Domain Verification for this Container App Environment.
 		custom_domain_verification_id?: string
 
-		// The default publicly resolvable name of this Container App Environment.
+		// This is generated at creation time to be globally unique.
 		default_domain?: string
 
 		// The network addressing in which the Container Apps in this Container App
@@ -17,15 +17,17 @@ azurerm_container_app_environment: {
 		docker_bridge_cidr?: string
 		id?:                 string
 
-		// The existing Subnet in use by the Container Apps Control Plane.
+		// The ID of the Subnet in use by the Container Apps Control Plane.
 		infrastructure_subnet_id?: string
 
-		// Does the Container Environment operate in Internal Load Balancing Mode?
+		// Whether the Container App Environment operates in Internal Load Balancing Mode.
 		internal_load_balancer_enabled?: bool
+
+		// The Azure Region in which the resource exists.
+		location?: string
 
 		// The name of the Log Analytics Workspace this Container Apps Managed Environment is linked to.
 		log_analytics_workspace_name?: string
-		location?:                     string
 
 		// The name of the Container Apps Managed Environment.
 		name!: string
@@ -40,9 +42,13 @@ azurerm_container_app_environment: {
 		// The public network access setting for this Container App Environment.
 		public_network_access?: string
 
-		// The Static IP Address of the Environment.
-		static_ip_address?:   string
+		// The name of the resource group in which to create the resource.
 		resource_group_name!: string
+
+		// The Static IP address of the Environment.
+		static_ip_address?: string
+
+		// A mapping of tags assigned to the resource.
 		tags?: [string]: string
 	})
 

@@ -11,9 +11,20 @@ azurerm_palo_alto_next_generation_firewall_virtual_network_panorama: {
 		network_profile!: matchN(1, [#network_profile, list.MaxItems(1) & list.MinItems(1) & [...#network_profile]])
 		timeouts?:        #timeouts
 		id?:              string
-		location!:        string
+
+		// The Azure Region in which to provision the resource.
+		location!: string
+
+		// The marketplace offer ID.
 		marketplace_offer_id?: string
-		name!:                 string
+
+		// The name which should be used for this Palo Alto Next Generation Firewall
+		// Virtual Network Panorama.
+		name!: string
+
+		// The base64 encoded configuration registration string as defined by your
+		// Panorama Server for your Cloud Device Group.
+		panorama_base64_config!: string
 		panorama?: [...close({
 			device_group_name?:       string
 			host_name?:               string
@@ -23,9 +34,14 @@ azurerm_palo_alto_next_generation_firewall_virtual_network_panorama: {
 			template_name?:           string
 			virtual_machine_ssh_key?: string
 		})]
-		panorama_base64_config!: string
-		plan_id?:                string
-		resource_group_name!:    string
+
+		// The billing plan ID as published by Liftr.PAN.
+		plan_id?: string
+
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
+		// A mapping of tags which should be assigned to the resource.
 		tags?: [string]: string
 	})
 
@@ -38,14 +54,23 @@ azurerm_palo_alto_next_generation_firewall_virtual_network_panorama: {
 			_#defs."/$defs/destination_nat/$defs/frontend_config",
 			list.MaxItems(1) & [..._#defs."/$defs/destination_nat/$defs/frontend_config"],
 		])
-		name!:     string
+
+		// The name of the destination NAT.
+		name!: string
+
+		// The protocol of the destination NAT.
 		protocol!: string
 	})
 
 	#dns_settings: close({
+		// A list of Azure DNS servers.
 		azure_dns_servers?: [...string]
-		dns_servers?:       [...string]
-		use_azure_dns?:     bool
+
+		// A list of DNS servers to use.
+		dns_servers?: [...string]
+
+		// Whether to use Azure DNS servers.
+		use_azure_dns?: bool
 	})
 
 	#network_profile: close({
@@ -53,11 +78,21 @@ azurerm_palo_alto_next_generation_firewall_virtual_network_panorama: {
 			_#defs."/$defs/network_profile/$defs/vnet_configuration",
 			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/network_profile/$defs/vnet_configuration"],
 		])
+
+		// A list of Azure Public IP Address IDs to be used for egress (source) network address translation.
 		egress_nat_ip_address_ids?: [...string]
-		egress_nat_ip_addresses?:   [...string]
-		public_ip_address_ids!:     [...string]
-		public_ip_addresses?:       [...string]
-		trusted_address_ranges?:    [...string]
+
+		// A list of Egress NAT IP addresses.
+		egress_nat_ip_addresses?: [...string]
+
+		// A list of Azure Public IP Address IDs.
+		public_ip_address_ids!: [...string]
+
+		// A list of public IPs associated with this Next Generation Firewall.
+		public_ip_addresses?: [...string]
+
+		// A list of trusted addresses or address ranges.
+		trusted_address_ranges?: [...string]
 	})
 
 	#timeouts: close({
@@ -68,19 +103,32 @@ azurerm_palo_alto_next_generation_firewall_virtual_network_panorama: {
 	})
 
 	_#defs: "/$defs/destination_nat/$defs/backend_config": close({
-		port!:              number
+		// The port number to send traffic to.
+		port!: number
+
+		// The public IP address to send traffic to.
 		public_ip_address!: string
 	})
 
 	_#defs: "/$defs/destination_nat/$defs/frontend_config": close({
-		port!:                 number
+		// The port on which to receive traffic.
+		port!: number
+
+		// The ID of the Public IP Address on which to receive traffic.
 		public_ip_address_id!: string
 	})
 
 	_#defs: "/$defs/network_profile/$defs/vnet_configuration": close({
+		// The IP of trusted subnet for UDR.
 		ip_of_trust_for_user_defined_routes?: string
-		trusted_subnet_id?:                   string
-		untrusted_subnet_id?:                 string
-		virtual_network_id!:                  string
+
+		// The ID of the Trust subnet.
+		trusted_subnet_id?: string
+
+		// The ID of the UnTrust subnet.
+		untrusted_subnet_id?: string
+
+		// The ID of the Virtual Network.
+		virtual_network_id!: string
 	})
 }

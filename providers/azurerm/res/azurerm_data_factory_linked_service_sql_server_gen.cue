@@ -12,26 +12,52 @@ azurerm_data_factory_linked_service_sql_server: {
 		])
 		key_vault_password?: matchN(1, [#key_vault_password, list.MaxItems(1) & [...#key_vault_password]])
 		timeouts?:           #timeouts
+
+		// A map of additional properties to associate with the Data Factory Linked Service SQL Server.
 		additional_properties?: [string]: string
-		annotations?:              [...string]
-		connection_string?:        string
-		data_factory_id!:          string
-		description?:              string
-		id?:                       string
+
+		// List of tags that can be used for describing the Data Factory Linked Service SQL Server.
+		annotations?: [...string]
+
+		// The connection string in which to authenticate with the SQL Server.
+		connection_string?: string
+
+		// The Data Factory ID in which to associate the Linked Service with.
+		data_factory_id!: string
+
+		// The description for the Data Factory Linked Service SQL Server.
+		description?: string
+		id?:          string
+
+		// The integration runtime reference to associate with the Data Factory Linked Service SQL Server.
 		integration_runtime_name?: string
-		name!:                     string
+
+		// The name of the Data Factory Linked Service SQL Server. See the [Microsoft
+		// documentation](https://learn.microsoft.com/azure/data-factory/naming-rules)
+		// for all restrictions.
+		name!: string
+
+		// A map of parameters to associate with the Data Factory Linked Service SQL Server.
 		parameters?: [string]: string
+
+		// The on-premises Windows authentication user name.
 		user_name?: string
 	})
 
 	#key_vault_connection_string: close({
+		// The name of an existing Key Vault Data Factory Linked Service.
 		linked_service_name!: string
-		secret_name!:         string
+
+		// The secret name in Azure Key Vault that stores SQL Server connection string.
+		secret_name!: string
 	})
 
 	#key_vault_password: close({
+		// The name of an existing Key Vault Data Factory Linked Service.
 		linked_service_name!: string
-		secret_name!:         string
+
+		// The secret name in Azure Key Vault that stores SQL Server password.
+		secret_name!: string
 	})
 
 	#timeouts: close({

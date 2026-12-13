@@ -20,12 +20,14 @@ azurerm_api_management_user: {
 		// Any notes about this User.
 		note?: string
 
+		// The name of the resource group in which the resource is located.
+		resource_group_name!: string
+
 		// The current state of this User, for example `active`, `blocked` or `pending`.
 		state?: string
 
 		// The Identifier for the User.
-		user_id!:             string
-		resource_group_name!: string
+		user_id!: string
 	})
 
 	#timeouts: close({read?: string})

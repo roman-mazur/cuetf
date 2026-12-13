@@ -6,17 +6,23 @@ azurerm_maintenance_configuration: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/azurerm_maintenance_configuration")
 	close({
-		install_patches?:          matchN(1, [#install_patches, list.MaxItems(1) & [...#install_patches]])
-		timeouts?:                 #timeouts
-		window?:                   matchN(1, [#window, list.MaxItems(1) & [...#window]])
-		id?:                       string
-		in_guest_user_patch_mode?: string
+		install_patches?: matchN(1, [#install_patches, list.MaxItems(1) & [...#install_patches]])
+		timeouts?:        #timeouts
+		window?:          matchN(1, [#window, list.MaxItems(1) & [...#window]])
+		id?:              string
+
+		// The Azure Region in which to provision the resource.
 		location!:                 string
-		name!:                     string
-		properties?: [string]: string
+		in_guest_user_patch_mode?: string
+
+		// The name of the resource group in which to create the resource.
 		resource_group_name!: string
-		scope!:               string
+
+		// A mapping of tags which should be assigned to the resource.
 		tags?: [string]: string
+		name!: string
+		properties?: [string]: string
+		scope!:      string
 		visibility?: string
 	})
 

@@ -6,6 +6,9 @@ azurerm_images: {
 	close({
 		timeouts?: #timeouts
 		id?:       string
+
+		// The name of the resource group in which the resource is located.
+		resource_group_name!: string
 		images?: [...close({
 			data_disk?: [...close({
 				blob_uri?:        string
@@ -28,7 +31,8 @@ azurerm_images: {
 			tags?: [string]: string
 			zone_resilient?: bool
 		})]
-		resource_group_name!: string
+
+		// A mapping of tags which should be assigned to the resource.
 		tags_filter?: [string]: string
 	})
 

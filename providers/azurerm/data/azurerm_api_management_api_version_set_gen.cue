@@ -17,14 +17,16 @@ azurerm_api_management_api_version_set: {
 		name!: string
 		id?:   string
 
+		// The name of the resource group in which the resource is located.
+		resource_group_name!: string
+
 		// The name of the Header which should be read from Inbound Requests which defines the API Version.
 		version_header_name?: string
 
 		// The name of the Query String which should be read from Inbound Requests which
 		// defines the API Version.
-		version_query_name?:  string
-		resource_group_name!: string
-		versioning_scheme?:   string
+		version_query_name?: string
+		versioning_scheme?:  string
 	})
 
 	#timeouts: close({read?: string})

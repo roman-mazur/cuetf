@@ -11,15 +11,19 @@ azurerm_dev_center_catalog: {
 			path?:              string
 			uri?:               string
 		})]
+
+		// The ID of the Dev Center.
+		dev_center_id!: string
 		catalog_github?: [...close({
 			branch?:            string
 			key_vault_key_url?: string
 			path?:              string
 			uri?:               string
 		})]
-		dev_center_id!: string
-		id?:            string
-		name!:          string
+
+		// The name of this Dev Center Catalog.
+		name!: string
+		id?:   string
 	})
 
 	#timeouts: close({read?: string})

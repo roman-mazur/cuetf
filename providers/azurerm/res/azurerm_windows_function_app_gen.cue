@@ -21,11 +21,11 @@ azurerm_windows_function_app: {
 		// and custom values.
 		app_settings?: [string]: string
 
-		// Should built in logging be enabled? Configures `AzureWebJobsDashboard` app
-		// setting based on the configured storage setting.
+		// Whether built in logging should be enabled. Configures
+		// `AzureWebJobsDashboard` app setting based on the configured storage setting.
 		builtin_logging_enabled?: bool
 
-		// Should the Function App use Client Certificates?
+		// Whether the Function App should use Client Certificates.
 		client_certificate_enabled?: bool
 
 		// Paths to exclude when using client certificates, separated by `;`.
@@ -34,74 +34,120 @@ azurerm_windows_function_app: {
 		// The mode of the Function App's client certificates requirement for incoming requests.
 		client_certificate_mode?: string
 
-		// Force disable the content share settings.
-		content_share_force_disabled?:  bool
+		// Whether Content Share Settings should be disabled.
+		content_share_force_disabled?: bool
+
+		// The identifier used by App Service to perform domain ownership verification via DNS TXT record.
 		custom_domain_verification_id?: string
 
 		// The amount of memory in gigabyte-seconds that your application is allowed to
-		// consume per day. Setting this value only affects Function Apps in
-		// Consumption Plans.
+		// consume per day. Setting this value only affects Function Apps under the
+		// consumption plan.
 		daily_memory_time_quota?: number
+		default_hostname?:        string
 
-		// Is the Windows Function App enabled?
-		enabled?:          bool
-		default_hostname?: string
+		// Whether the Windows Function App is enabled.
+		enabled?: bool
+
+		// Whether to enable end-to-end TLS encryption.
+		end_to_end_tls_encryption_enabled?: bool
+
+		// Whether the default FTP Basic Authentication publishing profile should be enabled.
+		ftp_publish_basic_authentication_enabled?: bool
 
 		// The runtime version associated with the Function App.
 		functions_extension_version?: string
 
-		// Can the Function App only be accessed via HTTPS?
-		https_only?:                        bool
-		end_to_end_tls_encryption_enabled?: bool
-
-		// The User Assigned Identity to use for Key Vault access.
-		key_vault_reference_identity_id?:          string
-		ftp_publish_basic_authentication_enabled?: bool
-
-		// The name of the Function App.
-		name!: string
-
-		// The ID of the App Service Plan within which to create this Function App.
-		service_plan_id!:        string
+		// The ID of the App Service Environment used by Function App.
 		hosting_environment_id?: string
 
-		// The access key which will be used to access the Storage Account for the Function App.
+		// Whether the Function App can only be accessed via HTTPS.
+		https_only?: bool
+
+		// The User Assigned Identity ID used for accessing KeyVault secrets. The
+		// identity must be assigned to the application in the `identity` block. [For
+		// more information see - Access vaults with a user-assigned
+		// identity](https://learn.microsoft.com/azure/app-service/app-service-key-vault-references#access-vaults-with-a-user-assigned-identity).
+		key_vault_reference_identity_id?: string
+		id?:                              string
+
+		// The Kind value for this Windows Function App.
+		kind?: string
+
+		// The Azure Region in which to provision the resource.
+		location!: string
+
+		// The name which should be used for this Windows Function App. Limit the
+		// function name to 32 characters to avoid naming collisions. For more
+		// information about [Function App naming
+		// rule](https://learn.microsoft.com/azure/azure-resource-manager/management/resource-name-rules#microsoftweb)
+		// and [Host ID
+		// Collisions](https://github.com/Azure/azure-functions-host/wiki/Host-IDs#host-id-collisions).
+		name!: string
+
+		// A list of outbound IP addresses. For example `["52.23.25.3", "52.143.43.12"]`.
+		outbound_ip_address_list?: [...string]
+
+		// A comma separated list of outbound IP addresses as a string. For example
+		// `52.23.25.3,52.143.43.12`.
+		outbound_ip_addresses?: string
+
+		// A list of possible outbound IP addresses, not all of which are necessarily in
+		// use. This is a superset of `outbound_ip_address_list`. For example
+		// `["52.23.25.3", "52.143.43.12"]`.
+		possible_outbound_ip_address_list?: [...string]
+
+		// A comma separated list of possible outbound IP addresses as a string. For
+		// example `52.23.25.3,52.143.43.12,52.143.43.17`. This is a superset of
+		// `outbound_ip_addresses`.
+		possible_outbound_ip_addresses?: string
+
+		// Whether public network access should be enabled for the Function App.
+		public_network_access_enabled?: bool
+
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
+		// The ID of the App Service Plan within which to create this Function App.
+		service_plan_id!: string
+
+		// The access key which will be used to access the backend Storage Account for the Function App.
 		storage_account_access_key?: string
 
 		// The backend Storage Account name which will be used by this Function App.
 		storage_account_name?: string
-		id?:                   string
-
-		// The Key Vault Secret ID, including version, that contains the Connection
-		// String to connect to the Storage Account for this Function App.
-		storage_key_vault_secret_id?: string
-
-		// Should the Function App use its Managed Identity to access storage?
-		storage_uses_managed_identity?: bool
-		kind?:                          string
-
-		// Is container image pull over Virtual Network enabled?
-		vnet_image_pull_enabled?: bool
-		location!:                string
-
-		// The local path and filename of the Zip packaged application to deploy to this
-		// Windows Function App. **Note:** Using this value requires
-		// `WEBSITE_RUN_FROM_PACKAGE=1` to be set on the App in `app_settings`.
-		zip_deploy_file?:                   string
-		outbound_ip_address_list?:          [...string]
-		outbound_ip_addresses?:             string
-		possible_outbound_ip_address_list?: [...string]
-		possible_outbound_ip_addresses?:    string
-		public_network_access_enabled?:     bool
-		resource_group_name!:               string
 		site_credential?: [...close({
 			name?:     string
 			password?: string
 		})]
+
+		// The Key Vault Secret ID, optionally including version, that contains the
+		// Connection String to connect to the Storage Account for this Function App.
+		storage_key_vault_secret_id?: string
+
+		// Whether the Function App should use its Managed Identity to access storage.
+		storage_uses_managed_identity?: bool
+
+		// A mapping of tags which should be assigned to the resource.
 		tags?: [string]: string
-		virtual_network_backup_restore_enabled?:         bool
-		virtual_network_subnet_id?:                      string
+
+		// Whether backup and restore operations over the linked Virtual Network are enabled.
+		virtual_network_backup_restore_enabled?: bool
+
+		// The subnet ID which will be used by this Function App for [regional Virtual
+		// Network
+		// integration](https://learn.microsoft.com/azure/app-service/overview-vnet-integration#regional-virtual-network-integration).
+		virtual_network_subnet_id?: string
+
+		// Whether container image pull over Virtual Network is enabled.
+		vnet_image_pull_enabled?: bool
+
+		// Whether the default WebDeploy Basic Authentication publishing credentials are enabled.
 		webdeploy_publish_basic_authentication_enabled?: bool
+
+		// The local path and filename of the Zip packaged application to deploy to this
+		// Windows Function App.
+		zip_deploy_file?: string
 	})
 
 	#auth_settings: close({
@@ -141,7 +187,7 @@ azurerm_windows_function_app: {
 		// The default authentication provider to use when multiple providers are configured.
 		default_provider?: string
 
-		// Should the Authentication / Authorization feature be enabled?
+		// Whether the Authentication / Authorization feature should be enabled.
 		enabled!: bool
 
 		// The OpenID Connect Issuer URI that represents the entity which issues access tokens.
@@ -154,8 +200,8 @@ azurerm_windows_function_app: {
 		// be used to call the token refresh API.
 		token_refresh_extension_hours?: number
 
-		// Should the Windows Web App durably store platform-specific security tokens
-		// that are obtained during login flows?
+		// Whether the Windows Web App should durably store platform-specific security
+		// tokens that are obtained during login flows.
 		token_store_enabled?: bool
 
 		// The action to take when an unauthenticated client attempts to access the app.
@@ -204,7 +250,7 @@ azurerm_windows_function_app: {
 			list.MaxItems(1) & [..._#defs."/$defs/auth_settings_v2/$defs/twitter_v2"],
 		])
 
-		// Should the AuthV2 Settings be enabled?
+		// Whether the AuthV2 Settings should be enabled.
 		auth_enabled?: bool
 
 		// The path to the App Auth settings. **Note:** Relative Paths are evaluated
@@ -233,10 +279,10 @@ azurerm_windows_function_app: {
 		// The prefix that should precede all the authentication and authorisation paths.
 		http_route_api_prefix?: string
 
-		// Should the authentication flow be used for all requests?
+		// Whether the authentication flow should be used for all requests.
 		require_authentication?: bool
 
-		// Should HTTPS be required on connections?
+		// Whether HTTPS should be required on connections.
 		require_https?: bool
 
 		// The Runtime Version of the Authentication and Authorisation feature of this App.
@@ -252,7 +298,7 @@ azurerm_windows_function_app: {
 			list.MaxItems(1) & list.MinItems(1) & [..._#defs."/$defs/backup/$defs/schedule"],
 		])
 
-		// Should this backup job be enabled?
+		// Whether this backup job should be enabled.
 		enabled?: bool
 
 		// The name which should be used for this Backup.
@@ -274,10 +320,17 @@ azurerm_windows_function_app: {
 	})
 
 	#identity: close({
+		// A set of User Assigned Managed Identity IDs to assign to this resource.
 		identity_ids?: [...string]
+
+		// The Principal ID associated with this Managed Service Identity.
 		principal_id?: string
-		tenant_id?:    string
-		type!:         string
+
+		// The Tenant ID associated with this Managed Service Identity.
+		tenant_id?: string
+
+		// The type of Managed Service Identity to configure on this resource.
+		type!: string
 	})
 
 	#site_config: close({
@@ -328,7 +381,7 @@ azurerm_windows_function_app: {
 		// A list of Default Documents for the Windows Web App.
 		default_documents?: [...string]
 
-		// Is detailed error logging enabled?
+		// Whether detailed error logging is enabled.
 		detailed_error_logging_enabled?: bool
 
 		// The number of minimum instances for this Windows Function App. Only affects
@@ -365,13 +418,13 @@ azurerm_windows_function_app: {
 		// on an Elastic Premium plan.
 		pre_warmed_instance_count?: number
 
-		// Should Remote Debugging be enabled?
+		// Whether Remote Debugging should be enabled.
 		remote_debugging_enabled?: bool
 
 		// The Remote Debugging Version.
 		remote_debugging_version?: string
 
-		// Should Functions Runtime Scale Monitoring be enabled?
+		// Whether Functions Runtime Scale Monitoring should be enabled.
 		runtime_scale_monitoring_enabled?: bool
 
 		// Configures the minimum version of TLS required for SSL requests to the SCM site.
@@ -381,17 +434,17 @@ azurerm_windows_function_app: {
 		// The SCM Type in use by the Windows Function App.
 		scm_type?: string
 
-		// Should the Windows Function App `ip_restriction` configuration be used for the SCM also?
+		// Whether the Windows Function App `ip_restriction` configuration should be used for the SCM also.
 		scm_use_main_ip_restriction?: bool
 
-		// Should the Windows Web App use a 32-bit worker?
+		// Whether the Windows Web App should use a 32-bit worker.
 		use_32_bit_worker?: bool
 
-		// Should all outbound traffic to have Virtual Network Security Groups and User
-		// Defined Routes applied?
+		// Whether all outbound traffic should have Virtual Network Security Groups and
+		// User Defined Routes applied.
 		vnet_route_all_enabled?: bool
 
-		// Should Web Sockets be enabled?
+		// Whether Web Sockets should be enabled.
 		websockets_enabled?: bool
 
 		// The Windows FX Version string.
@@ -476,7 +529,7 @@ azurerm_windows_function_app: {
 		client_secret_setting_name?: string
 
 		// A list of OAuth 2.0 scopes that will be requested as part of Google Sign-In
-		// authentication. If not specified, "openid", "profile", and "email" are used
+		// authentication. If not specified, `openid`, `profile`, and `email` are used
 		// as default scopes.
 		oauth_scopes?: [...string]
 	})
@@ -547,7 +600,7 @@ azurerm_windows_function_app: {
 		// `https://login.microsoftonline.com/v2.0/{tenant-guid}/`.
 		tenant_auth_endpoint!: string
 
-		// Should the www-authenticate provider should be omitted from the request?
+		// Whether the www-authenticate provider should be omitted from the request.
 		www_authentication_disabled?: bool
 	})
 
@@ -572,7 +625,7 @@ azurerm_windows_function_app: {
 		// The endpoint that provides the keys necessary to validate the token.
 		certification_uri?: string
 
-		// The Client Credential Method used. Currently the only supported value is `ClientSecretPost`.
+		// The Client Credential Method used.
 		client_credential_method?: string
 
 		// The ID of the Client to use to authenticate with this Custom OIDC.
@@ -658,14 +711,14 @@ azurerm_windows_function_app: {
 		// The time after the request is made when the nonce should expire.
 		nonce_expiration_time?: string
 
-		// Should the fragments from the request be preserved after the login request is made?
+		// Whether the fragments from the request should be preserved after the login request is made.
 		preserve_url_fragments_for_logins?: bool
 
 		// The number of hours after session token expiration that a session token can
 		// be used to call the token refresh API.
 		token_refresh_extension_time?: number
 
-		// Should the Token Store configuration Enabled?
+		// Whether the Token Store configuration should be enabled.
 		token_store_enabled?: bool
 
 		// The directory path in the App Filesystem in which the tokens will be stored.
@@ -674,7 +727,7 @@ azurerm_windows_function_app: {
 		// The name of the app setting which contains the SAS URL of the blob storage containing the tokens.
 		token_store_sas_setting_name?: string
 
-		// Should the nonce be validated while completing the login flow?
+		// Whether the nonce should be validated while completing the login flow.
 		validate_nonce?: bool
 	})
 
@@ -710,7 +763,7 @@ azurerm_windows_function_app: {
 		// The unit of time for how often the backup should take place.
 		frequency_unit!: string
 
-		// Should the service keep at least one backup, regardless of age of backup?
+		// Whether the service should keep at least one backup, regardless of age of backup.
 		keep_at_least_one_backup?: bool
 
 		// The time the backup was last attempted.
@@ -744,10 +797,10 @@ azurerm_windows_function_app: {
 		// The PowerShell Core version to use.
 		powershell_core_version?: string
 
-		// Does the Function App use a custom Application Stack?
+		// Whether the Function App uses a custom Application Stack.
 		use_custom_runtime?: bool
 
-		// Should the DotNet process use an isolated runtime?
+		// Whether the DotNet process should use an isolated runtime.
 		use_dotnet_isolated_runtime?: bool
 	})
 
@@ -755,7 +808,7 @@ azurerm_windows_function_app: {
 		// A list of origins that should be allowed to make cross-origin calls.
 		allowed_origins?: [...string]
 
-		// Are credentials allowed in CORS requests?
+		// Whether credentials are allowed in CORS requests.
 		support_credentials?: bool
 	})
 

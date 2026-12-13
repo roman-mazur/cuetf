@@ -6,12 +6,14 @@ azurerm_automation_variable_int: {
 	close({
 		timeouts?:                #timeouts
 		automation_account_name!: string
-		description?:             string
-		encrypted?:               bool
-		id?:                      string
-		name!:                    string
-		resource_group_name!:     string
-		value?:                   number
+
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+		description?:         string
+		encrypted?:           bool
+		id?:                  string
+		name!:                string
+		value?:               number
 	})
 
 	#timeouts: close({read?: string})

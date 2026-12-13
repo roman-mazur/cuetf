@@ -5,7 +5,9 @@ azurerm_consumption_budget_subscription: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/azurerm_consumption_budget_subscription")
 	close({
 		timeouts?: #timeouts
-		amount?:   number
+
+		// The total amount of cost to track with the budget.
+		amount?: number
 		filter?: [...close({
 			dimension?: [...close({
 				name?:     string
@@ -30,8 +32,16 @@ azurerm_consumption_budget_subscription: {
 				values?:   [...string]
 			})]
 		})]
-		id?:   string
+
+		// The name of this Consumption Budget.
 		name!: string
+		id?:   string
+
+		// The ID of the subscription.
+		subscription_id!: string
+
+		// The time covered by a budget.
+		time_grain?: string
 		notification?: [...close({
 			contact_emails?: [...string]
 			contact_groups?: [...string]
@@ -41,8 +51,6 @@ azurerm_consumption_budget_subscription: {
 			threshold?:      number
 			threshold_type?: string
 		})]
-		subscription_id!: string
-		time_grain?:      string
 		time_period?: [...close({
 			end_date?:   string
 			start_date?: string

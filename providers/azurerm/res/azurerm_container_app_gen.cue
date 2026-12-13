@@ -14,7 +14,7 @@ azurerm_container_app: {
 		template!: matchN(1, [#template, list.MaxItems(1) & list.MinItems(1) & [...#template]])
 		timeouts?: #timeouts
 
-		// The ID of the Container App Environment to host this Container App.
+		// The ID of the Container App Environment within which this Container App should exist.
 		container_app_environment_id!: string
 
 		// The ID of the Custom Domain Verification for this Container App.
@@ -27,14 +27,31 @@ azurerm_container_app: {
 		// The name of the latest Container Revision.
 		latest_revision_name?: string
 
-		// The name for this Container App.
-		name!:                   string
-		location?:               string
+		// The Azure Region in which the resource exists.
+		location?: string
+
+		// The maximum of inactive revisions allowed for this Container App.
 		max_inactive_revisions?: number
-		outbound_ip_addresses?:  [...string]
-		resource_group_name!:    string
-		revision_mode!:          string
+
+		// The name for this Container App.
+		name!: string
+
+		// A list of the Public IP Addresses which the Container App uses for outbound network access.
+		outbound_ip_addresses?: [...string]
+
+		// The name of the resource group in which to create the resource.
+		resource_group_name!: string
+
+		// The revisions operational mode for the Container App. In `Single` mode, a
+		// single revision is in operation at any given time. In `Multiple` mode, more
+		// than one revision can be active at a time and can be configured with load
+		// distribution via the `traffic_weight` block in the `ingress` configuration.
+		revision_mode!: string
+
+		// A mapping of tags which should be assigned to the resource.
 		tags?: [string]: string
+
+		// The name of the Workload Profile in the Container App Environment to place this Container App.
 		workload_profile_name?: string
 	})
 
@@ -50,10 +67,17 @@ azurerm_container_app: {
 	})
 
 	#identity: close({
+		// A set of User Assigned Managed Identity IDs to assign to this resource.
 		identity_ids?: [...string]
+
+		// The Principal ID associated with this Managed Service Identity.
 		principal_id?: string
-		tenant_id?:    string
-		type!:         string
+
+		// The Tenant ID associated with this Managed Service Identity.
+		tenant_id?: string
+
+		// The type of Managed Service Identity to configure on this resource.
+		type!: string
 	})
 
 	#ingress: close({
@@ -70,13 +94,10 @@ azurerm_container_app: {
 			list.MinItems(1) & [..._#defs."/$defs/ingress/$defs/traffic_weight"],
 		])
 
-		// Should this ingress allow insecure connections?
+		// Whether this ingress should allow insecure connections.
 		allow_insecure_connections?: bool
 
-		// Client certificate mode for mTLS authentication. Ignore indicates server
-		// drops client certificate on forwarding. Accept indicates server forwards
-		// client certificate but does not require a client certificate. Require
-		// indicates server requires a client certificate.
+		// The client certificate mode for the Ingress.
 		client_certificate_mode?: string
 		custom_domain?: [...close({
 			certificate_binding_type?: string
@@ -87,13 +108,13 @@ azurerm_container_app: {
 		// The exposed port on the container for the Ingress traffic.
 		exposed_port?: number
 
-		// Is this an external Ingress?
+		// Whether connections to this Ingress from outside the Container App Environment are enabled.
 		external_enabled?: bool
 
 		// The FQDN of the ingress.
 		fqdn?: string
 
-		// Is session affinity enabled?
+		// Whether session affinity is enabled.
 		session_affinity_enabled?: bool
 
 		// The target port on the container for the Ingress traffic.
@@ -104,14 +125,14 @@ azurerm_container_app: {
 	})
 
 	#registry: close({
-		// ID of the System or User Managed Identity used to pull images from the Container Registry.
+		// The ID of the Managed Identity to use when pulling from the Container Registry.
 		identity?: string
 
 		// The name of the Secret Reference containing the password value for this user
 		// on the Container Registry.
 		password_secret_name?: string
 
-		// The hostname for the Container Registry.
+		// The FQDN for the Container Registry.
 		server!: string
 
 		// The username to use for this Container Registry.
@@ -122,10 +143,10 @@ azurerm_container_app: {
 		// The identity to use for accessing Key Vault reference.
 		identity?: string
 
-		// The Key Vault Secret ID. Could be either one of `id` or `versionless_id`.
+		// The Key Vault Secret ID. This can be a versioned or version-less ID.
 		key_vault_secret_id?: string
 
-		// The secret name.
+		// The Secret name.
 		name!: string
 
 		// The value for this secret.
@@ -176,7 +197,7 @@ azurerm_container_app: {
 		revision_suffix?: string
 
 		// The time in seconds after the container is sent the termination signal before
-		// the process if forcibly killed.
+		// the process is forcibly killed.
 		termination_grace_period_seconds?: number
 	})
 
@@ -188,16 +209,27 @@ azurerm_container_app: {
 	})
 
 	_#defs: "/$defs/ingress/$defs/cors": close({
+		// Whether user credentials are allowed in the cross-origin request.
 		allow_credentials_enabled?: bool
-		allowed_headers?:           [...string]
-		allowed_methods?:           [...string]
-		allowed_origins!:           [...string]
-		exposed_headers?:           [...string]
-		max_age_in_seconds?:        number
+
+		// The list of request headers that are permitted in the actual request.
+		allowed_headers?: [...string]
+
+		// The list of HTTP methods that are allowed when accessing the resource in a cross-origin request.
+		allowed_methods?: [...string]
+
+		// The list of origins that are allowed to make cross-origin calls.
+		allowed_origins!: [...string]
+
+		// The list of headers exposed to the browser in the response to a cross-origin request.
+		exposed_headers?: [...string]
+
+		// The number of seconds that the browser can cache the results of a preflight request.
+		max_age_in_seconds?: number
 	})
 
 	_#defs: "/$defs/ingress/$defs/ip_security_restriction": close({
-		// The action. Allow or Deny.
+		// The IP-filter action. `Allow` or `Deny`.
 		action!: string
 
 		// Describe the IP restriction rule that is being sent to the container-app.
@@ -214,15 +246,15 @@ azurerm_container_app: {
 		// The label to apply to the revision as a name prefix for routing traffic.
 		label?: string
 
-		// This traffic Weight relates to the latest stable Container Revision.
+		// This traffic Weight applies to the latest stable Container Revision. At most
+		// only one `traffic_weight` block can have the `latest_revision` set to
+		// `true`.
 		latest_revision?: bool
 
-		// The percentage of traffic to send to this revision.
+		// The percentage of traffic which should be sent this revision.
 		percentage!: number
 
-		// The suffix string to append to the revision. This must be unique for the
-		// Container App's lifetime. A default hash created by the service will be used
-		// if this value is omitted.
+		// The suffix string to which this `traffic_weight` applies.
 		revision_suffix?: string
 	})
 
@@ -231,13 +263,22 @@ azurerm_container_app: {
 			_#defs."/$defs/template/$defs/azure_queue_scale_rule/$defs/authentication",
 			list.MinItems(1) & [..._#defs."/$defs/template/$defs/azure_queue_scale_rule/$defs/authentication"],
 		])
-		name!:         string
+
+		// The name of the Scaling Rule.
+		name!: string
+
+		// The value of the length of the queue to trigger scaling actions.
 		queue_length!: number
-		queue_name!:   string
+
+		// The name of the Azure Queue.
+		queue_name!: string
 	})
 
 	_#defs: "/$defs/template/$defs/azure_queue_scale_rule/$defs/authentication": close({
-		secret_name!:       string
+		// The name of the Container App Secret to use for this Scale Rule Authentication.
+		secret_name!: string
+
+		// The Trigger Parameter name to use to supply the value retrieved from the `secret_name`.
 		trigger_parameter!: string
 	})
 
@@ -263,7 +304,7 @@ azurerm_container_app: {
 			[..._#defs."/$defs/template/$defs/container/$defs/volume_mounts"],
 		])
 
-		// A list of args to pass to the container.
+		// A list of extra arguments to pass to the container.
 		args?: [...string]
 
 		// A command to pass to the container to override the default. This is provided
@@ -287,10 +328,10 @@ azurerm_container_app: {
 	})
 
 	_#defs: "/$defs/template/$defs/container/$defs/env": close({
-		// The name of the environment variable for the container.
+		// The name of the environment variable.
 		name!: string
 
-		// The name of the secret that contains the value for this environment variable.
+		// Name of the Container App secret from which to pull the environment variable value.
 		secret_name?: string
 
 		// The value for this environment variable. **NOTE:** This value is ignored if
@@ -307,12 +348,11 @@ azurerm_container_app: {
 		// The number of consecutive failures required to consider this probe as failed.
 		failure_count_threshold?: number
 
-		// The probe hostname. Defaults to the pod IP address. Setting a value for
-		// `Host` in `headers` can be used to override this for `http` and `https` type
-		// probes.
+		// The probe hostname. Setting a value for `Host` in `headers` can be used to
+		// override this for `HTTP` and `HTTPS` type probes.
 		host?: string
 
-		// The number of seconds elapsed after the container has started before the probe is initiated.
+		// The time in seconds to wait after the container has started before the probe is started.
 		initial_delay?: number
 
 		// How often, in seconds, the probe should run.
@@ -348,9 +388,8 @@ azurerm_container_app: {
 		// The number of consecutive failures required to consider this probe as failed.
 		failure_count_threshold?: number
 
-		// The probe hostname. Defaults to the pod IP address. Setting a value for
-		// `Host` in `headers` can be used to override this for `http` and `https` type
-		// probes.
+		// The probe hostname. Setting a value for `Host` in `headers` can be used to
+		// override this for `HTTP` and `HTTPS` type probes.
 		host?: string
 
 		// The number of seconds elapsed after the container has started before the probe is initiated.
@@ -392,9 +431,10 @@ azurerm_container_app: {
 		// The number of consecutive failures required to consider this probe as failed.
 		failure_count_threshold?: number
 
-		// The probe hostname. Defaults to the pod IP address. Setting a value for
-		// `Host` in `headers` can be used to override this for `http` and `https` type
-		// probes.
+		// The value for the host header which should be sent with this probe. If
+		// unspecified, the IP Address of the Pod is used as the host header. Setting a
+		// value for `Host` in `headers` can be used to override this for `HTTP` and
+		// `HTTPS` type probes.
 		host?: string
 
 		// The number of seconds elapsed after the container has started before the probe is initiated.
@@ -425,10 +465,11 @@ azurerm_container_app: {
 	})
 
 	_#defs: "/$defs/template/$defs/container/$defs/volume_mounts": close({
-		// The name of the Volume to be mounted in the container.
+		// The name of the volume to mount. This must match the name of a volume defined
+		// in the `volume` block.
 		name!: string
 
-		// The path in the container at which to mount this volume.
+		// The path within the container at which the volume should be mounted. Must not contain `:`.
 		path!: string
 
 		// The sub path of the volume to be mounted in the container.
@@ -442,7 +483,9 @@ azurerm_container_app: {
 		])
 		custom_rule_type!: string
 
-		// ID of the System or User Managed Identity used to execute scale rule.
+		// The ID of the identity used to authenticate with the scale rule backend. This
+		// can either be the Resource ID of a User Assigned Identity, or `System` for
+		// the System Assigned Identity.
 		identity_id?: string
 		metadata!: [string]: string
 		name!: string
@@ -458,12 +501,19 @@ azurerm_container_app: {
 			_#defs."/$defs/template/$defs/http_scale_rule/$defs/authentication",
 			[..._#defs."/$defs/template/$defs/http_scale_rule/$defs/authentication"],
 		])
+
+		// The number of concurrent requests to trigger scaling.
 		concurrent_requests!: string
-		name!:                string
+
+		// The name of the Scaling Rule.
+		name!: string
 	})
 
 	_#defs: "/$defs/template/$defs/http_scale_rule/$defs/authentication": close({
-		secret_name!:       string
+		// The name of the Container App Secret to use for this Scale Rule Authentication.
+		secret_name!: string
+
+		// The Trigger Parameter name to supply the value retrieved from the `secret_name`.
 		trigger_parameter?: string
 	})
 
@@ -477,7 +527,7 @@ azurerm_container_app: {
 			[..._#defs."/$defs/template/$defs/init_container/$defs/volume_mounts"],
 		])
 
-		// A list of args to pass to the container.
+		// A list of extra arguments to pass to the container.
 		args?: [...string]
 
 		// A command to pass to the container to override the default. This is provided
@@ -501,10 +551,10 @@ azurerm_container_app: {
 	})
 
 	_#defs: "/$defs/template/$defs/init_container/$defs/env": close({
-		// The name of the environment variable for the container.
+		// The name of the environment variable.
 		name!: string
 
-		// The name of the secret that contains the value for this environment variable.
+		// Name of the Container App secret from which to pull the environment variable value.
 		secret_name?: string
 
 		// The value for this environment variable. **NOTE:** This value is ignored if
@@ -513,10 +563,11 @@ azurerm_container_app: {
 	})
 
 	_#defs: "/$defs/template/$defs/init_container/$defs/volume_mounts": close({
-		// The name of the Volume to be mounted in the container.
+		// The name of the volume to mount. This must match the name of a volume defined
+		// in the `volume` block.
 		name!: string
 
-		// The path in the container at which to mount this volume.
+		// The path within the container at which the volume should be mounted. Must not contain `:`.
 		path!: string
 
 		// The sub path of the volume to be mounted in the container.
@@ -528,17 +579,24 @@ azurerm_container_app: {
 			_#defs."/$defs/template/$defs/tcp_scale_rule/$defs/authentication",
 			[..._#defs."/$defs/template/$defs/tcp_scale_rule/$defs/authentication"],
 		])
+
+		// The number of concurrent requests to trigger scaling.
 		concurrent_requests!: string
-		name!:                string
+
+		// The name of the Scaling Rule.
+		name!: string
 	})
 
 	_#defs: "/$defs/template/$defs/tcp_scale_rule/$defs/authentication": close({
-		secret_name!:       string
+		// The name of the Container App Secret to use for this Scale Rule Authentication.
+		secret_name!: string
+
+		// The Trigger Parameter name to supply the value retrieved from the `secret_name`.
 		trigger_parameter?: string
 	})
 
 	_#defs: "/$defs/template/$defs/volume": close({
-		// Mount options used while mounting the AzureFile. Must be a comma-separated string.
+		// Mount options used while mounting the AzureFile.
 		mount_options?: string
 
 		// The name of the volume.
@@ -547,7 +605,7 @@ azurerm_container_app: {
 		// The name of the `AzureFile` storage. Required when `storage_type` is `AzureFile`.
 		storage_name?: string
 
-		// The type of storage volume.
+		// The type of storage to use for the volume.
 		storage_type?: string
 	})
 }

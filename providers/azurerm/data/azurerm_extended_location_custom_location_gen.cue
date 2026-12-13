@@ -9,15 +9,31 @@ azurerm_extended_location_custom_location: {
 			type?:  string
 			value?: string
 		})]
+
+		// The list of Cluster Extension IDs.
 		cluster_extension_ids?: [...string]
-		display_name?:          string
-		host_resource_id?:      string
-		host_type?:             string
-		id?:                    string
-		location?:              string
-		name!:                  string
-		namespace?:             string
-		resource_group_name!:   string
+
+		// The display name of the Custom Location.
+		display_name?: string
+
+		// The host resource ID.
+		host_resource_id?: string
+
+		// The host type of the Custom Location.
+		host_type?: string
+
+		// The Azure Region in which the resource exists.
+		location?: string
+		id?:       string
+
+		// The name of the Custom Location.
+		name!: string
+
+		// The namespace of the Custom Location.
+		namespace?: string
+
+		// The name of the resource group in which the resource is located.
+		resource_group_name!: string
 	})
 
 	#timeouts: close({read?: string})
