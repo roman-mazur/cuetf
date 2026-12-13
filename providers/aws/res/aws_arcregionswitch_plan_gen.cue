@@ -17,6 +17,7 @@ aws_arcregionswitch_plan: {
 		recovery_approach!:               string
 		recovery_time_objective_minutes?: number
 		regions!:                         [...string]
+		service_quota_checks_enabled?:    bool
 		tags?: [string]:     string
 		tags_all?: [string]: string
 	})
@@ -233,6 +234,7 @@ aws_arcregionswitch_plan: {
 		arn!:                string
 		cross_account_role?: string
 		external_id?:        string
+		payload?:            string
 	})
 
 	_#defs: "/$defs/workflow/$defs/step/$defs/custom_action_lambda_config/$defs/ungraceful": close({behavior!: string})
@@ -261,9 +263,10 @@ aws_arcregionswitch_plan: {
 			_#defs."/$defs/workflow/$defs/step/$defs/ec2_asg_capacity_increase_config/$defs/ungraceful",
 			[..._#defs."/$defs/workflow/$defs/step/$defs/ec2_asg_capacity_increase_config/$defs/ungraceful"],
 		])
-		capacity_monitoring_approach!: string
-		target_percent?:               number
-		timeout_minutes?:              number
+		capacity_monitoring_approach!:  string
+		target_percent?:                number
+		timeout_minutes?:               number
+		wait_elb_target_group_healthy?: string
 	})
 
 	_#defs: "/$defs/workflow/$defs/step/$defs/ec2_asg_capacity_increase_config/$defs/asg": close({
@@ -285,9 +288,10 @@ aws_arcregionswitch_plan: {
 			_#defs."/$defs/workflow/$defs/step/$defs/ecs_capacity_increase_config/$defs/ungraceful",
 			[..._#defs."/$defs/workflow/$defs/step/$defs/ecs_capacity_increase_config/$defs/ungraceful"],
 		])
-		capacity_monitoring_approach!: string
-		target_percent?:               number
-		timeout_minutes?:              number
+		capacity_monitoring_approach!:  string
+		target_percent?:                number
+		timeout_minutes?:               number
+		wait_elb_target_group_healthy?: string
 	})
 
 	_#defs: "/$defs/workflow/$defs/step/$defs/ecs_capacity_increase_config/$defs/service": close({
@@ -585,6 +589,7 @@ aws_arcregionswitch_plan: {
 			arn!:                string
 			cross_account_role?: string
 			external_id?:        string
+			payload?:            string
 		})
 
 	_#defs:
@@ -624,9 +629,10 @@ aws_arcregionswitch_plan: {
 				..._#defs."/$defs/workflow/$defs/step/$defs/parallel_config/$defs/step/$defs/ec2_asg_capacity_increase_config/$defs/ungraceful"
 			],
 		])
-		capacity_monitoring_approach!: string
-		target_percent?:               number
-		timeout_minutes?:              number
+		capacity_monitoring_approach!:  string
+		target_percent?:                number
+		timeout_minutes?:               number
+		wait_elb_target_group_healthy?: string
 	})
 
 	_#defs:
@@ -654,9 +660,10 @@ aws_arcregionswitch_plan: {
 				..._#defs."/$defs/workflow/$defs/step/$defs/parallel_config/$defs/step/$defs/ecs_capacity_increase_config/$defs/ungraceful"
 			],
 		])
-		capacity_monitoring_approach!: string
-		target_percent?:               number
-		timeout_minutes?:              number
+		capacity_monitoring_approach!:  string
+		target_percent?:                number
+		timeout_minutes?:               number
+		wait_elb_target_group_healthy?: string
 	})
 
 	_#defs:

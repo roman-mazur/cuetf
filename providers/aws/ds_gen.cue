@@ -647,6 +647,7 @@ import (
 	_#ds: "\(#awsPrefix)_subnets": close({data.aws_subnets & cuetf.MetaArgs})
 	_#ds: "\(#awsPrefix)_synthetics_runtime_version": close({data.aws_synthetics_runtime_version & cuetf.MetaArgs})
 	_#ds: "\(#awsPrefix)_synthetics_runtime_versions": close({data.aws_synthetics_runtime_versions & cuetf.MetaArgs})
+	_#ds: "\(#awsPrefix)_timestreaminfluxdb_db_backups": close({data.aws_timestreaminfluxdb_db_backups & cuetf.MetaArgs})
 	_#ds: "\(#awsPrefix)_timestreamwrite_database": close({data.aws_timestreamwrite_database & cuetf.MetaArgs})
 	_#ds: "\(#awsPrefix)_timestreamwrite_table": close({data.aws_timestreamwrite_table & cuetf.MetaArgs})
 	_#ds: "\(#awsPrefix)_transfer_connector": close({data.aws_transfer_connector & cuetf.MetaArgs})
