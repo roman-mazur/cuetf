@@ -4,8 +4,10 @@ aws_timestreaminfluxdb_db_cluster: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_timestreaminfluxdb_db_cluster")
 	close({
+		db_backup_configuration?:    matchN(1, [#db_backup_configuration, [...#db_backup_configuration]])
 		log_delivery_configuration?: matchN(1, [#log_delivery_configuration, [...#log_delivery_configuration]])
 		maintenance_schedule?:       matchN(1, [#maintenance_schedule, [...#maintenance_schedule]])
+		restore?:                    matchN(1, [#restore, [...#restore]])
 		timeouts?:                   #timeouts
 
 		// The amount of storage to allocate for your DB storage type in GiB (gibibytes).
@@ -22,7 +24,8 @@ aws_timestreaminfluxdb_db_cluster: {
 		bucket?: string
 
 		// The Timestream for InfluxDB DB instance type to run InfluxDB on.
-		db_instance_type!: string
+		// Required unless the restore block is configured, in which case it is inherited from the backup.
+		db_instance_type?: string
 
 		// The ID of the DB parameter group to assign to your DB cluster.
 		// DB parameter groups specify how the database is configured. For example, DB parameter groups
@@ -98,6 +101,10 @@ aws_timestreaminfluxdb_db_cluster: {
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
 		region?: string
 
+		// The identifier of the backup that the DB cluster was restored from. Retained
+		// after the restore block is removed.
+		restored_from_db_backup_id?: string
+
 		// Username of the initial admin user created in InfluxDB. Must start with a letter
 		// and can't end with a hyphen or contain two consecutive hyphens. This username will allow
 		// you to access the InfluxDB UI to perform various administrative tasks and also use the
@@ -108,13 +115,28 @@ aws_timestreaminfluxdb_db_cluster: {
 		username?: string
 
 		// A list of VPC security group IDs to associate with the Timestream for InfluxDB cluster.
-		vpc_security_group_ids!: [...string]
+		vpc_security_group_ids?: [...string]
 		tags?: [string]: string
 
 		// A list of VPC subnet IDs to associate with the DB cluster. Provide at least
 		// two VPC subnet IDs in different availability zones when deploying with a Multi-AZ standby.
-		vpc_subnet_ids!: [...string]
+		vpc_subnet_ids?: [...string]
 		tags_all?: [string]: string
+	})
+
+	#db_backup_configuration: close({
+		// A cron expression defining the backup schedule. Required when type is CUSTOM_SCHEDULE.
+		custom_schedule?: string
+
+		// Whether this automated backup configuration is enabled.
+		enabled!: bool
+
+		// The number of days to retain automated backups. Valid values are 1 to 365.
+		retention_days!: number
+
+		// The automated backup schedule type. Valid values are HOURLY, DAILY, WEEKLY,
+		// MONTHLY, CUSTOM_SCHEDULE, and CONTINUOUS.
+		type!: string
 	})
 
 	#log_delivery_configuration: close({
@@ -133,6 +155,18 @@ aws_timestreaminfluxdb_db_cluster: {
 		// The IANA timezone identifier for the maintenance window. For
 		// example, America/New_York or UTC.
 		timezone!: string
+	})
+
+	#restore: close({
+		// Whether to restore to a new resource (NEW_RESOURCE, the default) or replace
+		// an existing resource (REPLACE_EXISTING).
+		restore_mode?: string
+
+		// The point in time to restore to, in RFC3339 format. Only applies to CONTINUOUS backups.
+		restore_to_time?: string
+
+		// The identifier of the backup to restore from.
+		source_db_backup_id!: string
 	})
 
 	#timeouts: close({

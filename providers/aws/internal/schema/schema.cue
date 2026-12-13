@@ -21545,6 +21545,12 @@ provider_schemas: "registry.terraform.io/hashicorp/aws": {
 						description_kind: "plain"
 						required:         true
 					}
+					service_quota_checks_enabled: {
+						type:             "bool"
+						description_kind: "plain"
+						optional:         true
+						computed:         true
+					}
 					tags: {
 						type:             ["map", "string"]
 						description_kind: "plain"
@@ -21901,6 +21907,12 @@ provider_schemas: "registry.terraform.io/hashicorp/aws": {
 																	description_kind: "plain"
 																	optional:         true
 																}
+																payload: {
+																	type:             "string"
+																	description_kind: "plain"
+																	optional:         true
+																	sensitive:        true
+																}
 															}
 															description_kind: "plain"
 														}
@@ -21988,6 +22000,11 @@ provider_schemas: "registry.terraform.io/hashicorp/aws": {
 														description_kind: "plain"
 														optional:         true
 													}
+													wait_elb_target_group_healthy: {
+														type:             "string"
+														description_kind: "plain"
+														optional:         true
+													}
 												}
 												block_types: {
 													asg: {
@@ -22044,6 +22061,11 @@ provider_schemas: "registry.terraform.io/hashicorp/aws": {
 													}
 													timeout_minutes: {
 														type:             "number"
+														description_kind: "plain"
+														optional:         true
+													}
+													wait_elb_target_group_healthy: {
+														type:             "string"
 														description_kind: "plain"
 														optional:         true
 													}
@@ -22575,6 +22597,12 @@ provider_schemas: "registry.terraform.io/hashicorp/aws": {
 																						description_kind: "plain"
 																						optional:         true
 																					}
+																					payload: {
+																						type:             "string"
+																						description_kind: "plain"
+																						optional:         true
+																						sensitive:        true
+																					}
 																				}
 																				description_kind: "plain"
 																			}
@@ -22662,6 +22690,11 @@ provider_schemas: "registry.terraform.io/hashicorp/aws": {
 																			description_kind: "plain"
 																			optional:         true
 																		}
+																		wait_elb_target_group_healthy: {
+																			type:             "string"
+																			description_kind: "plain"
+																			optional:         true
+																		}
 																	}
 																	block_types: {
 																		asg: {
@@ -22718,6 +22751,11 @@ provider_schemas: "registry.terraform.io/hashicorp/aws": {
 																		}
 																		timeout_minutes: {
 																			type:             "number"
+																			description_kind: "plain"
+																			optional:         true
+																		}
+																		wait_elb_target_group_healthy: {
+																			type:             "string"
 																			description_kind: "plain"
 																			optional:         true
 																		}
@@ -67914,6 +67952,252 @@ provider_schemas: "registry.terraform.io/hashicorp/aws": {
 				description_kind: "plain"
 			}
 		}
+		aws_continuum_collector: {
+			version: 0
+			block: {
+				attributes: {
+					collector_arn: {
+						type:             "string"
+						description_kind: "plain"
+						computed:         true
+					}
+					collector_id: {
+						type:             "string"
+						description_kind: "plain"
+						computed:         true
+					}
+					config_recorder_arn: {
+						type:             "string"
+						description_kind: "plain"
+						computed:         true
+					}
+					created_at: {
+						type:             "string"
+						description_kind: "plain"
+						computed:         true
+					}
+					region: {
+						type:             "string"
+						description:      "Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the [provider configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference)."
+						description_kind: "plain"
+						optional:         true
+						computed:         true
+					}
+					status: {
+						type:             "string"
+						description_kind: "plain"
+						computed:         true
+					}
+					type: {
+						type:             "string"
+						description_kind: "plain"
+						optional:         true
+						computed:         true
+					}
+					updated_at: {
+						type:             "string"
+						description_kind: "plain"
+						computed:         true
+					}
+				}
+				block_types: {
+					kubernetes_cluster_role: {
+						nesting_mode: "list"
+						block: {
+							attributes: {
+								external_id: {
+									type:             "string"
+									description:      "External ID that Continuum presents when assuming `role_arn`. The service does not return this value."
+									description_kind: "plain"
+									optional:         true
+									sensitive:        true
+								}
+								role_arn: {
+									type:             "string"
+									description:      "ARN of the IAM role that Continuum assumes to read Kubernetes cluster context."
+									description_kind: "plain"
+									required:         true
+								}
+							}
+							description_kind: "plain"
+						}
+					}
+					timeouts: {
+						nesting_mode: "single"
+						block: {
+							attributes: {
+								create: {
+									type:             "string"
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
+									description_kind: "plain"
+									optional:         true
+								}
+								delete: {
+									type:             "string"
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
+									description_kind: "plain"
+									optional:         true
+								}
+							}
+							description_kind: "plain"
+						}
+					}
+				}
+				description_kind: "plain"
+			}
+		}
+		aws_continuum_integration: {
+			version: 0
+			block: {
+				attributes: {
+					arn: {
+						type:             "string"
+						description_kind: "plain"
+						computed:         true
+					}
+					created_at: {
+						type:             "string"
+						description_kind: "plain"
+						computed:         true
+					}
+					id: {
+						type:             "string"
+						description_kind: "plain"
+						computed:         true
+					}
+					integration_type: {
+						type:             "string"
+						description_kind: "plain"
+						computed:         true
+					}
+					name: {
+						type:             "string"
+						description_kind: "plain"
+						required:         true
+					}
+					region: {
+						type:             "string"
+						description:      "Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the [provider configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference)."
+						description_kind: "plain"
+						optional:         true
+						computed:         true
+					}
+					updated_at: {
+						type:             "string"
+						description_kind: "plain"
+						computed:         true
+					}
+				}
+				block_types: provider_configuration: {
+					nesting_mode: "list"
+					block: {
+						block_types: {
+							github: {
+								nesting_mode: "list"
+								block: {
+									attributes: organization_name: {
+										type:             "string"
+										description_kind: "plain"
+										optional:         true
+										computed:         true
+									}
+									block_types: authorization: {
+										nesting_mode: "list"
+										block: {
+											attributes: {
+												authorization_code: {
+													type:             "string"
+													description_kind: "plain"
+													required:         true
+													sensitive:        true
+												}
+												redirect_url: {
+													type:             "string"
+													description_kind: "plain"
+													optional:         true
+												}
+												state: {
+													type:             "string"
+													description_kind: "plain"
+													required:         true
+												}
+											}
+											description_kind: "plain"
+										}
+									}
+									description_kind: "plain"
+								}
+							}
+							gitlab: {
+								nesting_mode: "list"
+								block: {
+									attributes: {
+										access_token: {
+											type:             "string"
+											description_kind: "plain"
+											required:         true
+											sensitive:        true
+										}
+										expires_at: {
+											type:             "string"
+											description_kind: "plain"
+											computed:         true
+										}
+										instance_url: {
+											type:             "string"
+											description_kind: "plain"
+											required:         true
+										}
+										target_path: {
+											type:             "string"
+											description_kind: "plain"
+											required:         true
+										}
+										target_type: {
+											type:             "string"
+											description_kind: "plain"
+											required:         true
+										}
+										token_rotation: {
+											type:             "string"
+											description_kind: "plain"
+											computed:         true
+										}
+									}
+									description_kind: "plain"
+								}
+							}
+							s3: {
+								nesting_mode: "list"
+								block: {
+									attributes: {
+										bucket: {
+											type:             "string"
+											description_kind: "plain"
+											required:         true
+										}
+										external_id: {
+											type:             "string"
+											description_kind: "plain"
+											required:         true
+											sensitive:        true
+										}
+										role_arn: {
+											type:             "string"
+											description_kind: "plain"
+											required:         true
+										}
+									}
+									description_kind: "plain"
+								}
+							}
+						}
+						description_kind: "plain"
+					}
+				}
+				description_kind: "plain"
+			}
+		}
 		aws_controltower_baseline: {
 			version: 0
 			block: {
@@ -85222,7 +85506,7 @@ provider_schemas: "registry.terraform.io/hashicorp/aws": {
 			}
 		}
 		aws_ebs_encryption_by_default: {
-			version: 0
+			version: 1
 			block: {
 				attributes: {
 					enabled: {
@@ -103925,6 +104209,102 @@ provider_schemas: "registry.terraform.io/hashicorp/aws": {
 							description_kind: "plain"
 						}
 						max_items: 1
+					}
+				}
+				description_kind: "plain"
+			}
+		}
+		aws_eventbridgev2_event_bus: {
+			version: 0
+			block: {
+				attributes: {
+					arn: {
+						type:             "string"
+						description_kind: "plain"
+						computed:         true
+					}
+					creation_time: {
+						type:             "string"
+						description_kind: "plain"
+						computed:         true
+					}
+					description: {
+						type:             "string"
+						description_kind: "plain"
+						optional:         true
+					}
+					encryption_configuration: {
+						type:             ["object", {kms_key_identifier: "string"}]
+						description_kind: "plain"
+						optional:         true
+					}
+					last_modified_time: {
+						type:             "string"
+						description_kind: "plain"
+						computed:         true
+					}
+					name: {
+						type:             "string"
+						description_kind: "plain"
+						required:         true
+					}
+					region: {
+						type:             "string"
+						description:      "Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the [provider configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference)."
+						description_kind: "plain"
+						optional:         true
+						computed:         true
+					}
+					state: {
+						type:             "string"
+						description_kind: "plain"
+						computed:         true
+					}
+					state_reason: {
+						type:             "string"
+						description_kind: "plain"
+						computed:         true
+					}
+					storage_configuration: {
+						type:             ["object", {retention_period_in_days: "number"}]
+						description_kind: "plain"
+						optional:         true
+					}
+					tags: {
+						type:             ["map", "string"]
+						description_kind: "plain"
+						optional:         true
+					}
+					tags_all: {
+						type:             ["map", "string"]
+						description_kind: "plain"
+						computed:         true
+					}
+				}
+				block_types: timeouts: {
+					nesting_mode: "single"
+					block: {
+						attributes: {
+							create: {
+								type:             "string"
+								description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
+								description_kind: "plain"
+								optional:         true
+							}
+							delete: {
+								type:             "string"
+								description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
+								description_kind: "plain"
+								optional:         true
+							}
+							update: {
+								type:             "string"
+								description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
+								description_kind: "plain"
+								optional:         true
+							}
+						}
+						description_kind: "plain"
 					}
 				}
 				description_kind: "plain"
@@ -600258,7 +600638,7 @@ provider_schemas: "registry.terraform.io/hashicorp/aws": {
 						}
 					}
 					service_integration: {
-						nesting_mode: "list"
+						nesting_mode: "set"
 						block: {
 							block_types: {
 								lake_formation: {
@@ -643845,6 +644225,187 @@ provider_schemas: "registry.terraform.io/hashicorp/aws": {
 				description_kind: "plain"
 			}
 		}
+		aws_timestreaminfluxdb_db_backup: {
+			version: 0
+			block: {
+				attributes: {
+					allocated_storage: {
+						type:             "number"
+						description:      "The allocated storage of the resource at the time of backup, in GiB."
+						description_kind: "plain"
+						computed:         true
+					}
+					arn: {
+						type:             "string"
+						description_kind: "plain"
+						computed:         true
+					}
+					created_at: {
+						type:             "string"
+						description:      "The time when the backup was created."
+						description_kind: "plain"
+						computed:         true
+					}
+					db_instance_type: {
+						type:             "string"
+						description:      "The DB instance type of the resource at the time of backup."
+						description_kind: "plain"
+						computed:         true
+					}
+					db_parameter_group_id: {
+						type:             "string"
+						description:      "The identifier of the DB parameter group associated with the backup."
+						description_kind: "plain"
+						computed:         true
+					}
+					db_resource_id: {
+						type:             "string"
+						description:      "The id of the DB instance or DB cluster to back up."
+						description_kind: "plain"
+						required:         true
+					}
+					db_storage_type: {
+						type:             "string"
+						description:      "The storage type of the resource at the time of backup."
+						description_kind: "plain"
+						computed:         true
+					}
+					deployment_type: {
+						type:             "string"
+						description:      "The deployment type of the resource that the backup was created from."
+						description_kind: "plain"
+						computed:         true
+					}
+					engine_type: {
+						type:             "string"
+						description:      "The engine type of the resource that the backup was created from."
+						description_kind: "plain"
+						computed:         true
+					}
+					expires_after: {
+						type:             "string"
+						description:      "The date after which the backup will be automatically deleted."
+						description_kind: "plain"
+						computed:         true
+					}
+					failover_mode: {
+						type:             "string"
+						description:      "The failover mode of the resource at the time of backup."
+						description_kind: "plain"
+						computed:         true
+					}
+					id: {
+						type:             "string"
+						description_kind: "plain"
+						computed:         true
+					}
+					influx_auth_parameters_secret_arn: {
+						type:             "string"
+						description:      "The ARN of the Secrets Manager secret containing the InfluxDB auth parameters."
+						description_kind: "plain"
+						computed:         true
+					}
+					kms_key_id: {
+						type:             "string"
+						description:      "The AWS KMS key ARN used for encryption of the resource at the time of backup."
+						description_kind: "plain"
+						computed:         true
+					}
+					name: {
+						type:             "string"
+						description:      "The name of the backup. Must be unique within the account and Region."
+						description_kind: "plain"
+						required:         true
+					}
+					network_type: {
+						type:             "string"
+						description:      "The network type of the resource at the time of backup."
+						description_kind: "plain"
+						computed:         true
+					}
+					port: {
+						type:             "number"
+						description:      "The port number of the resource at the time of backup."
+						description_kind: "plain"
+						computed:         true
+					}
+					publicly_accessible: {
+						type:             "bool"
+						description:      "Indicates whether the resource was publicly accessible at the time of backup."
+						description_kind: "plain"
+						computed:         true
+					}
+					region: {
+						type:             "string"
+						description:      "Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the [provider configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference)."
+						description_kind: "plain"
+						optional:         true
+						computed:         true
+					}
+					retention_days: {
+						type:             "number"
+						description:      "The number of days to retain the backup. Valid values are 1 to 3650."
+						description_kind: "plain"
+						optional:         true
+					}
+					status: {
+						type:             "string"
+						description:      "The current status of the backup."
+						description_kind: "plain"
+						computed:         true
+					}
+					tags: {
+						type:             ["map", "string"]
+						description_kind: "plain"
+						optional:         true
+					}
+					tags_all: {
+						type:             ["map", "string"]
+						description_kind: "plain"
+						computed:         true
+					}
+					type: {
+						type:             "string"
+						description:      "The type of backup."
+						description_kind: "plain"
+						computed:         true
+					}
+					vpc_security_group_ids: {
+						type:             ["set", "string"]
+						description:      "The VPC security group IDs associated with the resource at the time of backup."
+						description_kind: "plain"
+						computed:         true
+					}
+					vpc_subnet_ids: {
+						type:             ["set", "string"]
+						description:      "The VPC subnet IDs associated with the resource at the time of backup."
+						description_kind: "plain"
+						computed:         true
+					}
+				}
+				block_types: timeouts: {
+					nesting_mode: "single"
+					block: {
+						attributes: {
+							create: {
+								type:             "string"
+								description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
+								description_kind: "plain"
+								optional:         true
+							}
+							delete: {
+								type:             "string"
+								description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
+								description_kind: "plain"
+								optional:         true
+							}
+						}
+						description_kind: "plain"
+					}
+				}
+				description_kind: "plain"
+			}
+		}
 		aws_timestreaminfluxdb_db_cluster: {
 			version: 0
 			block: {
@@ -643857,6 +644418,7 @@ provider_schemas: "registry.terraform.io/hashicorp/aws": {
 							"""
 						description_kind: "plain"
 						optional:         true
+						computed:         true
 					}
 					arn: {
 						type:             "string"
@@ -643877,10 +644439,14 @@ provider_schemas: "registry.terraform.io/hashicorp/aws": {
 						optional:         true
 					}
 					db_instance_type: {
-						type:             "string"
-						description:      "The Timestream for InfluxDB DB instance type to run InfluxDB on."
+						type: "string"
+						description: """
+							The Timestream for InfluxDB DB instance type to run InfluxDB on.
+							\t\t\t\t\tRequired unless the restore block is configured, in which case it is inherited from the backup.
+							"""
 						description_kind: "plain"
-						required:         true
+						optional:         true
+						computed:         true
 					}
 					db_parameter_group_identifier: {
 						type: "string"
@@ -644030,6 +644596,12 @@ provider_schemas: "registry.terraform.io/hashicorp/aws": {
 						optional:         true
 						computed:         true
 					}
+					restored_from_db_backup_id: {
+						type:             "string"
+						description:      "The identifier of the backup that the DB cluster was restored from. Retained after the restore block is removed."
+						description_kind: "plain"
+						computed:         true
+					}
 					tags: {
 						type:             ["map", "string"]
 						description_kind: "plain"
@@ -644057,7 +644629,8 @@ provider_schemas: "registry.terraform.io/hashicorp/aws": {
 						type:             ["set", "string"]
 						description:      "A list of VPC security group IDs to associate with the Timestream for InfluxDB cluster."
 						description_kind: "plain"
-						required:         true
+						optional:         true
+						computed:         true
 					}
 					vpc_subnet_ids: {
 						type: ["set", "string"]
@@ -644066,10 +644639,44 @@ provider_schemas: "registry.terraform.io/hashicorp/aws": {
 							\t\t\t\t\ttwo VPC subnet IDs in different availability zones when deploying with a Multi-AZ standby.
 							"""
 						description_kind: "plain"
-						required:         true
+						optional:         true
+						computed:         true
 					}
 				}
 				block_types: {
+					db_backup_configuration: {
+						nesting_mode: "set"
+						block: {
+							attributes: {
+								custom_schedule: {
+									type:             "string"
+									description:      "A cron expression defining the backup schedule. Required when type is CUSTOM_SCHEDULE."
+									description_kind: "plain"
+									optional:         true
+								}
+								enabled: {
+									type:             "bool"
+									description:      "Whether this automated backup configuration is enabled."
+									description_kind: "plain"
+									required:         true
+								}
+								retention_days: {
+									type:             "number"
+									description:      "The number of days to retain automated backups. Valid values are 1 to 365."
+									description_kind: "plain"
+									required:         true
+								}
+								type: {
+									type:             "string"
+									description:      "The automated backup schedule type. Valid values are HOURLY, DAILY, WEEKLY, MONTHLY, CUSTOM_SCHEDULE, and CONTINUOUS."
+									description_kind: "plain"
+									required:         true
+								}
+							}
+							description:      "Automated backup schedules for the DB cluster. Up to four backup configurations are supported."
+							description_kind: "plain"
+						}
+					}
 					log_delivery_configuration: {
 						nesting_mode: "list"
 						block: {
@@ -644130,6 +644737,33 @@ provider_schemas: "registry.terraform.io/hashicorp/aws": {
 							description_kind: "plain"
 						}
 					}
+					restore: {
+						nesting_mode: "list"
+						block: {
+							attributes: {
+								restore_mode: {
+									type:             "string"
+									description:      "Whether to restore to a new resource (NEW_RESOURCE, the default) or replace an existing resource (REPLACE_EXISTING)."
+									description_kind: "plain"
+									optional:         true
+								}
+								restore_to_time: {
+									type:             "string"
+									description:      "The point in time to restore to, in RFC3339 format. Only applies to CONTINUOUS backups."
+									description_kind: "plain"
+									optional:         true
+								}
+								source_db_backup_id: {
+									type:             "string"
+									description:      "The identifier of the backup to restore from."
+									description_kind: "plain"
+									required:         true
+								}
+							}
+							description:      "Restore the DB cluster from an existing backup instead of creating a new one. This block can only be set at creation time."
+							description_kind: "plain"
+						}
+					}
 					timeouts: {
 						nesting_mode: "single"
 						block: {
@@ -644165,10 +644799,14 @@ provider_schemas: "registry.terraform.io/hashicorp/aws": {
 			block: {
 				attributes: {
 					allocated_storage: {
-						type:             "number"
-						description:      "The amount of storage to allocate for your DB storage type in GiB (gibibytes)."
+						type: "number"
+						description: """
+							The amount of storage to allocate for your DB storage type in GiB (gibibytes).
+							\t\t\t\t\tRequired unless the restore block is configured, in which case it is inherited from the backup.
+							"""
 						description_kind: "plain"
-						required:         true
+						optional:         true
+						computed:         true
 					}
 					arn: {
 						type:             "string"
@@ -644189,13 +644827,17 @@ provider_schemas: "registry.terraform.io/hashicorp/aws": {
 							\t\t\t\t\tthat each data point persists). A bucket belongs to an organization.
 							"""
 						description_kind: "plain"
-						required:         true
+						optional:         true
 					}
 					db_instance_type: {
-						type:             "string"
-						description:      "The Timestream for InfluxDB DB instance type to run InfluxDB on."
+						type: "string"
+						description: """
+							The Timestream for InfluxDB DB instance type to run InfluxDB on.
+							\t\t\t\t\tRequired unless the restore block is configured, in which case it is inherited from the backup.
+							"""
 						description_kind: "plain"
-						required:         true
+						optional:         true
+						computed:         true
 					}
 					db_parameter_group_identifier: {
 						type:             "string"
@@ -644276,7 +644918,7 @@ provider_schemas: "registry.terraform.io/hashicorp/aws": {
 							\t\t\t\t\tInfluxDB organization is a workspace for a group of users.
 							"""
 						description_kind: "plain"
-						required:         true
+						optional:         true
 					}
 					password: {
 						type: "string"
@@ -644287,7 +644929,7 @@ provider_schemas: "registry.terraform.io/hashicorp/aws": {
 							\t\t\t\t\tstored in a Secret created in AWS SecretManager in your account.
 							"""
 						description_kind: "plain"
-						required:         true
+						optional:         true
 						sensitive:        true
 					}
 					port: {
@@ -644309,6 +644951,12 @@ provider_schemas: "registry.terraform.io/hashicorp/aws": {
 						description:      "Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the [provider configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference)."
 						description_kind: "plain"
 						optional:         true
+						computed:         true
+					}
+					restored_from_db_backup_id: {
+						type:             "string"
+						description:      "The identifier of the backup that the DB instance was restored from. Retained after the restore block is removed."
+						description_kind: "plain"
 						computed:         true
 					}
 					secondary_availability_zone: {
@@ -644342,13 +644990,14 @@ provider_schemas: "registry.terraform.io/hashicorp/aws": {
 							\t\t\t\t\tManager in your account
 							"""
 						description_kind: "plain"
-						required:         true
+						optional:         true
 					}
 					vpc_security_group_ids: {
 						type:             ["set", "string"]
 						description:      "A list of VPC security group IDs to associate with the DB instance."
 						description_kind: "plain"
-						required:         true
+						optional:         true
+						computed:         true
 					}
 					vpc_subnet_ids: {
 						type: ["set", "string"]
@@ -644357,10 +645006,44 @@ provider_schemas: "registry.terraform.io/hashicorp/aws": {
 							\t\t\t\t\ttwo VPC subnet IDs in different availability zones when deploying with a Multi-AZ standby.
 							"""
 						description_kind: "plain"
-						required:         true
+						optional:         true
+						computed:         true
 					}
 				}
 				block_types: {
+					db_backup_configuration: {
+						nesting_mode: "set"
+						block: {
+							attributes: {
+								custom_schedule: {
+									type:             "string"
+									description:      "A cron expression defining the backup schedule. Required when type is CUSTOM_SCHEDULE."
+									description_kind: "plain"
+									optional:         true
+								}
+								enabled: {
+									type:             "bool"
+									description:      "Whether this automated backup configuration is enabled."
+									description_kind: "plain"
+									required:         true
+								}
+								retention_days: {
+									type:             "number"
+									description:      "The number of days to retain automated backups. Valid values are 1 to 365."
+									description_kind: "plain"
+									required:         true
+								}
+								type: {
+									type:             "string"
+									description:      "The automated backup schedule type. Valid values are HOURLY, DAILY, WEEKLY, MONTHLY, CUSTOM_SCHEDULE, and CONTINUOUS."
+									description_kind: "plain"
+									required:         true
+								}
+							}
+							description:      "Automated backup schedules for the DB instance. Up to four backup configurations are supported."
+							description_kind: "plain"
+						}
+					}
 					log_delivery_configuration: {
 						nesting_mode: "list"
 						block: {
@@ -644405,6 +645088,33 @@ provider_schemas: "registry.terraform.io/hashicorp/aws": {
 								}
 							}
 							description:      "The maintenance schedule for the DB instance."
+							description_kind: "plain"
+						}
+					}
+					restore: {
+						nesting_mode: "list"
+						block: {
+							attributes: {
+								restore_mode: {
+									type:             "string"
+									description:      "Whether to restore to a new resource (NEW_RESOURCE, the default) or replace an existing resource (REPLACE_EXISTING)."
+									description_kind: "plain"
+									optional:         true
+								}
+								restore_to_time: {
+									type:             "string"
+									description:      "The point in time to restore to, in RFC3339 format. Only applies to CONTINUOUS backups."
+									description_kind: "plain"
+									optional:         true
+								}
+								source_db_backup_id: {
+									type:             "string"
+									description:      "The identifier of the backup to restore from."
+									description_kind: "plain"
+									required:         true
+								}
+							}
+							description:      "Restore the DB instance from an existing backup instead of creating a new one. This block can only be set at creation time."
 							description_kind: "plain"
 						}
 					}
@@ -1132946,6 +1133656,50 @@ provider_schemas: "registry.terraform.io/hashicorp/aws": {
 				description_kind: "plain"
 			}
 		}
+		aws_timestreaminfluxdb_db_backups: {
+			version: 0
+			block: {
+				attributes: {
+					backups: {
+						type: [
+							"list",
+							[
+								"object",
+								{
+									arn:             "string"
+									created_at:      "string"
+									db_resource_id:  "string"
+									deployment_type: "string"
+									engine_type:     "string"
+									expires_after:   "string"
+									id:              "string"
+									kms_key_id:      "string"
+									name:            "string"
+									status:          "string"
+									type:            "string"
+								}
+							]
+						]
+						description_kind: "plain"
+						computed:         true
+					}
+					db_resource_id: {
+						type:             "string"
+						description:      "The id of the DB instance or DB cluster to list backups for. If omitted, all backups in the account and Region are returned."
+						description_kind: "plain"
+						optional:         true
+					}
+					region: {
+						type:             "string"
+						description:      "Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the [provider configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference)."
+						description_kind: "plain"
+						optional:         true
+						computed:         true
+					}
+				}
+				description_kind: "plain"
+			}
+		}
 		aws_timestreamwrite_database: {
 			version: 0
 			block: {
@@ -1139023,6 +1139777,30 @@ provider_schemas: "registry.terraform.io/hashicorp/aws": {
 				description_kind: "plain"
 			}
 		}
+		aws_continuum_collector: {
+			version: 0
+			block: {
+				attributes: region: {
+					type:             "string"
+					description:      "Region to [query](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints) for resources of this type. Defaults to the Region set in the [provider configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference)."
+					description_kind: "plain"
+					optional:         true
+				}
+				description_kind: "plain"
+			}
+		}
+		aws_continuum_integration: {
+			version: 0
+			block: {
+				attributes: region: {
+					type:             "string"
+					description:      "Region to [query](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints) for resources of this type. Defaults to the Region set in the [provider configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference)."
+					description_kind: "plain"
+					optional:         true
+				}
+				description_kind: "plain"
+			}
+		}
 		aws_db_instance: {
 			version: 0
 			block: {
@@ -1139373,6 +1140151,18 @@ provider_schemas: "registry.terraform.io/hashicorp/aws": {
 						description_kind: "plain"
 						required:         true
 					}
+				}
+				description_kind: "plain"
+			}
+		}
+		aws_ebs_encryption_by_default: {
+			version: 0
+			block: {
+				attributes: region: {
+					type:             "string"
+					description:      "Region to [query](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints) for resources of this type. Defaults to the Region set in the [provider configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference)."
+					description_kind: "plain"
+					optional:         true
 				}
 				description_kind: "plain"
 			}
@@ -1139807,6 +1140597,26 @@ provider_schemas: "registry.terraform.io/hashicorp/aws": {
 					description:      "Region to [query](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints) for resources of this type. Defaults to the Region set in the [provider configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference)."
 					description_kind: "plain"
 					optional:         true
+				}
+				description_kind: "plain"
+			}
+		}
+		aws_eventbridgev2_event_bus: {
+			version: 0
+			block: {
+				attributes: {
+					name_prefix: {
+						type:             "string"
+						description:      "Filter to list only event buses whose name begins with the specified prefix."
+						description_kind: "plain"
+						optional:         true
+					}
+					region: {
+						type:             "string"
+						description:      "Region to [query](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints) for resources of this type. Defaults to the Region set in the [provider configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference)."
+						description_kind: "plain"
+						optional:         true
+					}
 				}
 				description_kind: "plain"
 			}
@@ -1142312,6 +1143122,26 @@ provider_schemas: "registry.terraform.io/hashicorp/aws": {
 							}
 						}
 						description_kind: "plain"
+					}
+				}
+				description_kind: "plain"
+			}
+		}
+		aws_timestreaminfluxdb_db_backup: {
+			version: 0
+			block: {
+				attributes: {
+					db_resource_id: {
+						type:             "string"
+						description:      "ID of the DB instance or DB cluster to list backups for."
+						description_kind: "plain"
+						optional:         true
+					}
+					region: {
+						type:             "string"
+						description:      "Region to [query](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints) for resources of this type. Defaults to the Region set in the [provider configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference)."
+						description_kind: "plain"
+						optional:         true
 					}
 				}
 				description_kind: "plain"
@@ -1145240,6 +1146070,40 @@ provider_schemas: "registry.terraform.io/hashicorp/aws": {
 				}
 			}
 		}
+		aws_continuum_collector: {
+			version: 0
+			attributes: {
+				account_id: {
+					type:                "string"
+					optional_for_import: true
+				}
+				collector_id: {
+					type:                "string"
+					required_for_import: true
+				}
+				region: {
+					type:                "string"
+					optional_for_import: true
+				}
+			}
+		}
+		aws_continuum_integration: {
+			version: 0
+			attributes: {
+				account_id: {
+					type:                "string"
+					optional_for_import: true
+				}
+				id: {
+					type:                "string"
+					required_for_import: true
+				}
+				region: {
+					type:                "string"
+					optional_for_import: true
+				}
+			}
+		}
 		aws_datasync_agent: {
 			version: 0
 			attributes: arn: {
@@ -1146061,6 +1146925,19 @@ provider_schemas: "registry.terraform.io/hashicorp/aws": {
 				}
 			}
 		}
+		aws_ebs_encryption_by_default: {
+			version: 0
+			attributes: {
+				account_id: {
+					type:                "string"
+					optional_for_import: true
+				}
+				region: {
+					type:                "string"
+					optional_for_import: true
+				}
+			}
+		}
 		aws_ebs_snapshot_block_public_access: {
 			version: 0
 			attributes: {
@@ -1146732,6 +1147609,13 @@ provider_schemas: "registry.terraform.io/hashicorp/aws": {
 					type:                "string"
 					optional_for_import: true
 				}
+			}
+		}
+		aws_eventbridgev2_event_bus: {
+			version: 0
+			attributes: arn: {
+				type:                "string"
+				required_for_import: true
 			}
 		}
 		aws_fis_safety_lever_state: {
@@ -1150720,6 +1151604,23 @@ provider_schemas: "registry.terraform.io/hashicorp/aws": {
 			}
 		}
 		aws_subnet: {
+			version: 0
+			attributes: {
+				account_id: {
+					type:                "string"
+					optional_for_import: true
+				}
+				id: {
+					type:                "string"
+					required_for_import: true
+				}
+				region: {
+					type:                "string"
+					optional_for_import: true
+				}
+			}
+		}
+		aws_timestreaminfluxdb_db_backup: {
 			version: 0
 			attributes: {
 				account_id: {

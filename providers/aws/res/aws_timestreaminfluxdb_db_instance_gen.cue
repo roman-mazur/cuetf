@@ -4,12 +4,15 @@ aws_timestreaminfluxdb_db_instance: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/aws_timestreaminfluxdb_db_instance")
 	close({
+		db_backup_configuration?:    matchN(1, [#db_backup_configuration, [...#db_backup_configuration]])
 		log_delivery_configuration?: matchN(1, [#log_delivery_configuration, [...#log_delivery_configuration]])
 		maintenance_schedule?:       matchN(1, [#maintenance_schedule, [...#maintenance_schedule]])
+		restore?:                    matchN(1, [#restore, [...#restore]])
 		timeouts?:                   #timeouts
 
 		// The amount of storage to allocate for your DB storage type in GiB (gibibytes).
-		allocated_storage!: number
+		// Required unless the restore block is configured, in which case it is inherited from the backup.
+		allocated_storage?: number
 		arn?:               string
 
 		// The Availability Zone in which the DB instance resides.
@@ -18,10 +21,11 @@ aws_timestreaminfluxdb_db_instance: {
 		// The name of the initial InfluxDB bucket. All InfluxDB data is stored in a bucket.
 		// A bucket combines the concept of a database and a retention period (the duration of time
 		// that each data point persists). A bucket belongs to an organization.
-		bucket!: string
+		bucket?: string
 
 		// The Timestream for InfluxDB DB instance type to run InfluxDB on.
-		db_instance_type!: string
+		// Required unless the restore block is configured, in which case it is inherited from the backup.
+		db_instance_type?: string
 
 		// The id of the DB parameter group assigned to your DB instance.
 		db_parameter_group_identifier?: string
@@ -59,13 +63,13 @@ aws_timestreaminfluxdb_db_instance: {
 
 		// The name of the initial organization for the initial admin user in InfluxDB. An
 		// InfluxDB organization is a workspace for a group of users.
-		organization!: string
+		organization?: string
 
 		// The password of the initial admin user created in InfluxDB. This password will
 		// allow you to access the InfluxDB UI to perform various administrative tasks and
 		// also use the InfluxDB CLI to create an operator token. These attributes will be
 		// stored in a Secret created in AWS SecretManager in your account.
-		password!: string
+		password?: string
 
 		// The port number on which InfluxDB accepts connections.
 		port?: number
@@ -79,6 +83,10 @@ aws_timestreaminfluxdb_db_instance: {
 		// configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
 		region?: string
 
+		// The identifier of the backup that the DB instance was restored from. Retained
+		// after the restore block is removed.
+		restored_from_db_backup_id?: string
+
 		// The Availability Zone in which the standby instance is located when deploying
 		// with a MultiAZ standby instance.
 		secondary_availability_zone?: string
@@ -90,16 +98,31 @@ aws_timestreaminfluxdb_db_instance: {
 		// and also use the InfluxDB CLI to create an operator token. These
 		// attributes will be stored in a Secret created in Amazon Secrets
 		// Manager in your account
-		username!: string
+		username?: string
 
 		// A list of VPC security group IDs to associate with the DB instance.
-		vpc_security_group_ids!: [...string]
+		vpc_security_group_ids?: [...string]
 		tags?: [string]: string
 
 		// A list of VPC subnet IDs to associate with the DB instance. Provide at least
 		// two VPC subnet IDs in different availability zones when deploying with a Multi-AZ standby.
-		vpc_subnet_ids!: [...string]
+		vpc_subnet_ids?: [...string]
 		tags_all?: [string]: string
+	})
+
+	#db_backup_configuration: close({
+		// A cron expression defining the backup schedule. Required when type is CUSTOM_SCHEDULE.
+		custom_schedule?: string
+
+		// Whether this automated backup configuration is enabled.
+		enabled!: bool
+
+		// The number of days to retain automated backups. Valid values are 1 to 365.
+		retention_days!: number
+
+		// The automated backup schedule type. Valid values are HOURLY, DAILY, WEEKLY,
+		// MONTHLY, CUSTOM_SCHEDULE, and CONTINUOUS.
+		type!: string
 	})
 
 	#log_delivery_configuration: close({
@@ -112,6 +135,18 @@ aws_timestreaminfluxdb_db_instance: {
 	#maintenance_schedule: close({
 		preferred_maintenance_window!: string
 		timezone!:                     string
+	})
+
+	#restore: close({
+		// Whether to restore to a new resource (NEW_RESOURCE, the default) or replace
+		// an existing resource (REPLACE_EXISTING).
+		restore_mode?: string
+
+		// The point in time to restore to, in RFC3339 format. Only applies to CONTINUOUS backups.
+		restore_to_time?: string
+
+		// The identifier of the backup to restore from.
+		source_db_backup_id!: string
 	})
 
 	#timeouts: close({
