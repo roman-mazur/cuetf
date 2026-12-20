@@ -41,6 +41,9 @@ scaleway_job_definition: {
 		// The region you want to attach the resource to
 		region?: string
 
+		// The Scaleway Resource Name (SRN) of the job definition
+		srn?: string
+
 		// Command to use for the job (in list format). Overrides the default command
 		// defined in the job image.
 		startup_command?: [...string]

@@ -23,6 +23,9 @@ scaleway_container_cron: {
 		// to be created and executed.
 		schedule!: string
 
+		// The Scaleway Resource Name (SRN) of the cron trigger
+		srn?: string
+
 		// Cron job status.
 		status?: string
 	})

@@ -25,6 +25,9 @@ scaleway_instance_ip: {
 		// The server associated with this IP
 		server_id?: string
 
+		// The Scaleway Resource Name (SRN) of the IP
+		srn?: string
+
 		// The tags associated with the ip
 		tags?: [...string]
 

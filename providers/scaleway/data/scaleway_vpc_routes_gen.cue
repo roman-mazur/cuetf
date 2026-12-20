@@ -33,6 +33,7 @@ scaleway_vpc_routes: {
 			nexthop_resource_id?:        string
 			nexthop_resource_type?:      string
 			region?:                     string
+			srn?:                        string
 			tags?:                       [...string]
 			vpc_id?:                     string
 		})]

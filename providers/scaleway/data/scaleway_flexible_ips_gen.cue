@@ -24,6 +24,7 @@ scaleway_flexible_ips: {
 			organization_id?: string
 			project_id?:      string
 			reverse?:         string
+			srn?:             string
 			status?:          string
 			tags?:            [...string]
 			updated_at?:      string

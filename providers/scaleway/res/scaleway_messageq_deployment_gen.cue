@@ -113,6 +113,9 @@ scaleway_messageq_deployment: {
 		// The region the MessageQ deployment is in.
 		region?: string
 
+		// The Scaleway Resource Name (SRN) of the deployment
+		srn?: string
+
 		// The status of the deployment
 		status?: string
 

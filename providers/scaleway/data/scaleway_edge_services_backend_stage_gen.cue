@@ -31,6 +31,7 @@ scaleway_edge_services_backend_stage: {
 
 		// The Scaleway Load Balancer origin linked to the backend stage
 		lb_backend_config?: [...close({
+			health_check_mode?: string
 			lb_config?: [...close({
 				domain_name?:   string
 				frontend_id?:   string

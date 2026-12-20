@@ -12,9 +12,6 @@ scaleway_instance_placement_group: {
 		// The ID of the placementgroup
 		placement_group_id?: string
 
-		// One of the two policy_mode may be selected: enforced or optional.
-		policy_mode?: string
-
 		// Is true when the policy is respected.
 		policy_respected?: bool
 

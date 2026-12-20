@@ -21,6 +21,9 @@ scaleway_flexible_ip_mac_address: {
 		flexible_ip_ids_to_duplicate?: [...string]
 		id?:                           string
 
+		// The Scaleway Resource Name (SRN) of the flexible IP
+		srn?: string
+
 		// Virtual MAC status
 		status?: string
 

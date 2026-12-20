@@ -31,5 +31,8 @@ scaleway_messageq_user: {
 
 		// The region of the MessageQ deployment.
 		region?: string
+
+		// The Scaleway Resource Name (SRN) of the user
+		srn?: string
 	})
 }

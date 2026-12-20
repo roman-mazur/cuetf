@@ -10,6 +10,9 @@ scaleway_instance_placement_group: {
 		// The name of the placement group
 		name?: string
 
+		// Is true when the policy is respected.
+		policy_respected?: bool
+
 		// The operating mode is selected by a policy_type
 		policy_type?: string
 

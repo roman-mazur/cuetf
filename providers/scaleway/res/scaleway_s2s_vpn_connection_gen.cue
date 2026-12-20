@@ -35,7 +35,10 @@ scaleway_s2s_vpn_connection: {
 		// The ID of the customer gateway to attach to the connection
 		customer_gateway_id?: string
 
-		// Defines whether route propagation is enabled or not
+		// Defines whether route propagation is enabled or not. Do not set it when
+		// managing route propagation with the
+		// `scaleway_s2s_vpn_connection_enable_route_propagation` /
+		// `scaleway_s2s_vpn_connection_disable_route_propagation` actions
 		enable_route_propagation?: bool
 		id?:                       string
 
@@ -57,7 +60,8 @@ scaleway_s2s_vpn_connection: {
 		// The region you want to attach the resource to
 		region?: string
 
-		// Defines whether route propagation is enabled or not
+		// Current route propagation state as reported by the API (read-only mirror of
+		// enable_route_propagation)
 		route_propagation_enabled?: bool
 
 		// The ID of a Secret Manager secret containing the PSK. Prefer creating a

@@ -35,6 +35,7 @@ scaleway_iam_policy: {
 		// Rules of the policy to create
 		rule?: [...close({
 			condition?:            string
+			deny?:                 bool
 			organization_id?:      string
 			permission_set_names?: [...string]
 			project_ids?:          [...string]

@@ -49,6 +49,10 @@ scaleway_edge_services_backend_stage: {
 			_#defs."/$defs/lb_backend_config/$defs/lb_config",
 			list.MaxItems(1) & [..._#defs."/$defs/lb_backend_config/$defs/lb_config"],
 		])
+
+		// Health check mode used to probe the Load Balancer to determine whether it is
+		// reachable (`tcp` or `http`)
+		health_check_mode?: string
 	})
 
 	#s3_backend_config: close({
