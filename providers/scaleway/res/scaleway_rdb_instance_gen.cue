@@ -87,6 +87,15 @@ scaleway_rdb_instance: {
 		// The project_id you want to attach the resource to
 		project_id?: string
 
+		// Public endpoint of the database instance (hostname, ip and port), set when
+		// public_exposition is enabled
+		public_endpoint?: [string]: string
+
+		// Whether to expose the instance publicly. Defaults to false when a
+		// private_network block is configured and true otherwise, or when a
+		// load_balancer block is configured.
+		public_exposition?: bool
+
 		// Read replicas of the database instance
 		read_replicas?: [...close({
 			ip?:   string

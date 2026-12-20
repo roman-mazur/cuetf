@@ -23,6 +23,9 @@ scaleway_messageq_version: {
 		// The region the MessageQ version is available in.
 		region?: string
 
+		// The Scaleway Resource Name (SRN) of the version
+		srn?: string
+
 		// The MessageQ version string.
 		version?: string
 	})

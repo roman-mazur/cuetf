@@ -50,6 +50,9 @@ scaleway_iam_policy: {
 		// Conditions of the policy
 		condition?: string
 
+		// Select whether the rule should remove the permissions instead of granting them
+		deny?: bool
+
 		// ID of organization scoped to the rule. Only one of project_ids and organization_id may be set.
 		organization_id?: string
 

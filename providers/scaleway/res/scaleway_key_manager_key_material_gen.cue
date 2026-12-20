@@ -53,5 +53,8 @@ scaleway_key_manager_key_material: {
 		// Version number to track changes to the write-only salt. Increment this value
 		// to recreate the resource with new salt. Required when using 'salt_wo'.
 		salt_wo_version?: number
+
+		// The Scaleway Resource Name (SRN) of the key
+		srn?: string
 	})
 }

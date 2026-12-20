@@ -18,6 +18,9 @@ scaleway_ipam_ip_reverse_dns: {
 
 		// The region you want to attach the resource to
 		region?: string
+
+		// The Scaleway Resource Name (SRN) of the IP
+		srn?: string
 	})
 
 	#timeouts: close({

@@ -896,439 +896,6 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 				description_kind: "markdown"
 			}
 		}
-		scaleway_autoscaling_instance_group: {
-			version: 0
-			block: {
-				attributes: {
-					created_at: {
-						type:             "string"
-						description:      "The date and time of the creation of the Instance group"
-						description_kind: "plain"
-						computed:         true
-					}
-					delete_servers_on_destroy: {
-						type:             "bool"
-						description:      "Whether to delete all instances in this group when the group is destroyed. Set to `true` to tear them down, `false` (the default) leaves them running"
-						description_kind: "plain"
-						optional:         true
-					}
-					id: {
-						type:             "string"
-						description_kind: "plain"
-						optional:         true
-						computed:         true
-					}
-					name: {
-						type:             "string"
-						description:      "The Instance group name"
-						description_kind: "plain"
-						optional:         true
-						computed:         true
-					}
-					project_id: {
-						type:             "string"
-						description:      "The project_id you want to attach the resource to"
-						description_kind: "plain"
-						optional:         true
-						computed:         true
-					}
-					tags: {
-						type:             ["list", "string"]
-						description:      "The tags associated with the Instance group"
-						description_kind: "plain"
-						optional:         true
-					}
-					template_id: {
-						type:             "string"
-						description:      "ID of the Instance template to attach to the Instance group"
-						description_kind: "plain"
-						required:         true
-					}
-					updated_at: {
-						type:             "string"
-						description:      "The date and time of the last update of the Instance group"
-						description_kind: "plain"
-						computed:         true
-					}
-					zone: {
-						type:             "string"
-						description:      "The zone you want to attach the resource to"
-						description_kind: "plain"
-						optional:         true
-						computed:         true
-					}
-				}
-				block_types: {
-					capacity: {
-						nesting_mode: "list"
-						block: {
-							attributes: {
-								cooldown_delay: {
-									type:             "number"
-									description:      "Time (in seconds) after a scaling action during which requests to carry out a new scaling action will be denied"
-									description_kind: "plain"
-									optional:         true
-								}
-								max_replicas: {
-									type:             "number"
-									description:      "The maximum count of Instances for the Instance group"
-									description_kind: "plain"
-									optional:         true
-								}
-								min_replicas: {
-									type:             "number"
-									description:      "The minimum count of Instances for the Instance group"
-									description_kind: "plain"
-									optional:         true
-								}
-							}
-							description:      "The specification of the minimum and maximum replicas for the Instance group, and the cooldown interval between two scaling events"
-							description_kind: "plain"
-						}
-					}
-					load_balancer: {
-						nesting_mode: "list"
-						block: {
-							attributes: {
-								backend_ids: {
-									type:             ["list", "string"]
-									description:      "The Load Balancer backend IDs"
-									description_kind: "plain"
-									optional:         true
-								}
-								id: {
-									type:             "string"
-									description:      "The ID of the load balancer"
-									description_kind: "plain"
-									optional:         true
-								}
-								private_network_id: {
-									type:             "string"
-									description:      "The ID of the Private Network attached to the Load Balancer"
-									description_kind: "plain"
-									optional:         true
-								}
-							}
-							description:      "The specification of the Load Balancer to link to the Instance group"
-							description_kind: "plain"
-						}
-					}
-				}
-				description: """
-					Books and manages Autoscaling Instance groups.
-
-					"""
-				description_kind: "plain"
-			}
-		}
-		scaleway_autoscaling_instance_policy: {
-			version: 0
-			block: {
-				attributes: {
-					action: {
-						type:             "string"
-						description:      "Action to execute when the metric-based condition is met"
-						description_kind: "plain"
-						required:         true
-					}
-					id: {
-						type:             "string"
-						description_kind: "plain"
-						optional:         true
-						computed:         true
-					}
-					instance_group_id: {
-						type:             "string"
-						description:      "ID of the instance group related to this policy"
-						description_kind: "plain"
-						required:         true
-					}
-					name: {
-						type:             "string"
-						description:      "The policy name"
-						description_kind: "plain"
-						optional:         true
-						computed:         true
-					}
-					priority: {
-						type:             "number"
-						description:      "Priority of this policy compared to all other scaling policies. This determines the processing order. The lower the number, the higher the priority"
-						description_kind: "plain"
-						required:         true
-					}
-					project_id: {
-						type:             "string"
-						description:      "The project_id you want to attach the resource to"
-						description_kind: "plain"
-						optional:         true
-						computed:         true
-					}
-					type: {
-						type:             "string"
-						description:      "How to use the number defined in `value` when determining by how many Instances to scale up/down"
-						description_kind: "plain"
-						required:         true
-					}
-					value: {
-						type:             "number"
-						description:      "Value representing the magnitude of the scaling action to take for the Instance group. Depending on the `type` parameter, this number could represent a total number of Instances in the group, a number of Instances to add, or a percentage to scale the group by"
-						description_kind: "plain"
-						required:         true
-					}
-					zone: {
-						type:             "string"
-						description:      "The zone you want to attach the resource to"
-						description_kind: "plain"
-						optional:         true
-						computed:         true
-					}
-				}
-				block_types: metric: {
-					nesting_mode: "list"
-					block: {
-						attributes: {
-							aggregate: {
-								type:             "string"
-								description:      "How the values sampled for the `metric` should be aggregated"
-								description_kind: "plain"
-								required:         true
-							}
-							cockpit_metric_name: {
-								type:             "string"
-								description:      "Custom metric to use for this policy. This must be stored in Scaleway Cockpit. The metric forms the basis of the condition that will be checked to determine whether a scaling action should be triggered"
-								description_kind: "plain"
-								optional:         true
-							}
-							managed_metric: {
-								type:             "string"
-								description:      "Managed metric to use for this policy. These are available by default in Cockpit without any configuration or `node_exporter`. The chosen metric forms the basis of the condition that will be checked to determine whether a scaling action should be triggered"
-								description_kind: "plain"
-								optional:         true
-							}
-							name: {
-								type:             "string"
-								description:      "Name or description of the metric policy"
-								description_kind: "plain"
-								required:         true
-							}
-							operator: {
-								type:             "string"
-								description:      "Operator used when comparing the threshold value of the chosen `metric` to the actual sampled and aggregated value"
-								description_kind: "plain"
-								required:         true
-							}
-							sampling_range_min: {
-								type:             "number"
-								description:      "Interval of time, in minutes, during which metric is sampled"
-								description_kind: "plain"
-								optional:         true
-							}
-							threshold: {
-								type:             "number"
-								description:      "Threshold value to measure the aggregated sampled `metric` value against. Combined with the `operator` field, determines whether a scaling action should be triggered"
-								description_kind: "plain"
-								optional:         true
-							}
-						}
-						description:      "Cockpit metric to use when determining whether to trigger a scale up/down action"
-						description_kind: "plain"
-					}
-				}
-				description: """
-					Books and manages Autoscaling Instance policies.
-
-					"""
-				description_kind: "plain"
-			}
-		}
-		scaleway_autoscaling_instance_template: {
-			version: 0
-			block: {
-				attributes: {
-					cloud_init: {
-						type:             "string"
-						description:      "Cloud-config to apply to each instance (will be passed in Base64 format)"
-						description_kind: "plain"
-						optional:         true
-					}
-					commercial_type: {
-						type:             "string"
-						description:      "Name of Instance commercial type"
-						description_kind: "plain"
-						required:         true
-					}
-					created_at: {
-						type:             "string"
-						description:      "The date and time of the creation of the Instance template"
-						description_kind: "plain"
-						computed:         true
-					}
-					id: {
-						type:             "string"
-						description_kind: "plain"
-						optional:         true
-						computed:         true
-					}
-					image_id: {
-						type:             "string"
-						description:      "Instance image ID. Can be an ID of a marketplace or personal image. This image must be compatible with `volume` and `commercial_type` template"
-						description_kind: "plain"
-						optional:         true
-					}
-					name: {
-						type:             "string"
-						description:      "The Instance template name"
-						description_kind: "plain"
-						optional:         true
-						computed:         true
-					}
-					placement_group_id: {
-						type:             "string"
-						description:      "Instance placement group ID. This is optional, but it is highly recommended to set a preference for Instance location within Availability Zone"
-						description_kind: "plain"
-						optional:         true
-					}
-					private_network_ids: {
-						type:             ["list", "string"]
-						description:      "Private Network IDs to attach to the new Instance"
-						description_kind: "plain"
-						optional:         true
-					}
-					project_id: {
-						type:             "string"
-						description:      "The project_id you want to attach the resource to"
-						description_kind: "plain"
-						optional:         true
-						computed:         true
-					}
-					public_ips_v4_count: {
-						type:             "number"
-						description:      "Number of flexible IPv4 addresses to attach to the new Instance"
-						description_kind: "plain"
-						optional:         true
-					}
-					public_ips_v6_count: {
-						type:             "number"
-						description:      "Number of flexible IPv6 addresses to attach to the new Instance"
-						description_kind: "plain"
-						optional:         true
-					}
-					security_group_id: {
-						type:             "string"
-						description:      "Instance security group ID"
-						description_kind: "plain"
-						optional:         true
-					}
-					status: {
-						type:             "string"
-						description:      "The Instance template status"
-						description_kind: "plain"
-						computed:         true
-					}
-					tags: {
-						type:             ["list", "string"]
-						description:      "The tags associated with the Instance template"
-						description_kind: "plain"
-						optional:         true
-					}
-					updated_at: {
-						type:             "string"
-						description:      "The date and time of the last update of the Instance template"
-						description_kind: "plain"
-						computed:         true
-					}
-					zone: {
-						type:             "string"
-						description:      "The zone you want to attach the resource to"
-						description_kind: "plain"
-						optional:         true
-						computed:         true
-					}
-				}
-				block_types: volumes: {
-					nesting_mode: "list"
-					block: {
-						attributes: {
-							boot: {
-								type:             "bool"
-								description:      "Force the Instance to boot on this volume"
-								description_kind: "plain"
-								optional:         true
-							}
-							name: {
-								type:             "string"
-								description:      "The name of the volume"
-								description_kind: "plain"
-								required:         true
-							}
-							perf_iops: {
-								type:             "number"
-								description:      "The maximum IO/s expected, according to the different options available in stock (`5000 | 15000`)"
-								description_kind: "plain"
-								optional:         true
-							}
-							tags: {
-								type:             ["list", "string"]
-								description:      "List of tags assigned to the volume"
-								description_kind: "plain"
-								optional:         true
-							}
-							volume_type: {
-								type:             "string"
-								description:      "Type of the volume"
-								description_kind: "plain"
-								required:         true
-							}
-						}
-						block_types: {
-							from_empty: {
-								nesting_mode: "list"
-								block: {
-									attributes: size: {
-										type:             "number"
-										description:      "Size in GB of the new empty volume"
-										description_kind: "plain"
-										required:         true
-									}
-									description:      "Volume instance template from empty"
-									description_kind: "plain"
-								}
-								max_items: 1
-							}
-							from_snapshot: {
-								nesting_mode: "list"
-								block: {
-									attributes: {
-										size: {
-											type:             "number"
-											description:      "Override size (in GB) of the cloned volume"
-											description_kind: "plain"
-											optional:         true
-										}
-										snapshot_id: {
-											type:             "string"
-											description:      "ID of the snapshot to clone"
-											description_kind: "plain"
-											required:         true
-										}
-									}
-									description:      "Volume instance template from snapshot"
-									description_kind: "plain"
-								}
-								max_items: 1
-							}
-						}
-						description:      "The IPv4 subnet associated with the private network"
-						description_kind: "plain"
-					}
-				}
-				description: """
-					Books and manages Autoscaling Instance templates.
-
-					"""
-				description_kind: "plain"
-			}
-		}
 		scaleway_baremetal_server: {
 			version: 0
 			block: {
@@ -3108,6 +2675,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description:      "Cron format string, e.g. 0 * * * * or @hourly, as schedule time of its jobs to be created and executed."
 						description_kind: "plain"
 						required:         true
+					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the cron trigger"
+						description_kind: "plain"
+						computed:         true
 					}
 					status: {
 						type:             "string"
@@ -5318,6 +4891,13 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 					lb_backend_config: {
 						nesting_mode: "list"
 						block: {
+							attributes: health_check_mode: {
+								type:             "string"
+								description:      "Health check mode used to probe the Load Balancer to determine whether it is reachable (`tcp` or `http`)"
+								description_kind: "plain"
+								optional:         true
+								computed:         true
+							}
 							block_types: lb_config: {
 								nesting_mode: "list"
 								block: {
@@ -6329,6 +5909,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						type:             "string"
 						description_kind: "plain"
 						optional:         true
+						computed:         true
+					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the flexible IP"
+						description_kind: "plain"
 						computed:         true
 					}
 					status: {
@@ -7494,6 +7080,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 								description_kind: "plain"
 								optional:         true
 							}
+							deny: {
+								type:             "bool"
+								description:      "Select whether the rule should remove the permissions instead of granting them"
+								description_kind: "plain"
+								optional:         true
+							}
 							organization_id: {
 								type:             "string"
 								description:      "ID of organization scoped to the rule. Only one of project_ids and organization_id may be set."
@@ -8591,6 +8183,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description_kind: "plain"
 						computed:         true
 					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the IP"
+						description_kind: "plain"
+						computed:         true
+					}
 					tags: {
 						type:             ["list", "string"]
 						description:      "The tags associated with the ip"
@@ -8652,6 +8250,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description_kind: "plain"
 						required:         true
 					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the IP"
+						description_kind: "plain"
+						computed:         true
+					}
 					zone: {
 						type:             "string"
 						description:      "The zone you want to attach the resource to"
@@ -8691,7 +8295,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			}
 		}
 		scaleway_instance_placement_group: {
-			version: 0
+			version: 1
 			block: {
 				attributes: {
 					id: {
@@ -8707,18 +8311,10 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 						computed:         true
 					}
-					policy_mode: {
-						type:             "string"
-						description:      "One of the two policy_mode may be selected: enforced or optional."
-						description_kind: "plain"
-						deprecated:       true
-						optional:         true
-					}
 					policy_respected: {
 						type:             "bool"
 						description:      "Is true when the policy is respected."
 						description_kind: "plain"
-						deprecated:       true
 						computed:         true
 					}
 					policy_type: {
@@ -9141,6 +8737,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description:      "The security group associated with this volume"
 						description_kind: "plain"
 						required:         true
+					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the security group"
+						description_kind: "plain"
+						computed:         true
 					}
 				}
 				block_types: {
@@ -11242,6 +10844,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 						computed:         true
 					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the IP"
+						description_kind: "plain"
+						computed:         true
+					}
 				}
 				block_types: timeouts: {
 					nesting_mode: "single"
@@ -11351,6 +10959,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description:      "The region you want to attach the resource to"
 						description_kind: "plain"
 						optional:         true
+						computed:         true
+					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the job definition"
+						description_kind: "plain"
 						computed:         true
 					}
 					startup_command: {
@@ -12803,6 +12417,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description:      "Version number to track changes to the write-only salt. Increment this value to recreate the resource with new salt. Required when using 'salt_wo'."
 						description_kind: "markdown"
 						optional:         true
+					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the key"
+						description_kind: "markdown"
+						computed:         true
 					}
 				}
 				description: """
@@ -14678,6 +14298,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 						computed:         true
 					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the deployment"
+						description_kind: "markdown"
+						computed:         true
+					}
 					status: {
 						type:             "string"
 						description:      "The status of the deployment"
@@ -14787,6 +14413,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description:      "The region of the MessageQ deployment."
 						description_kind: "markdown"
 						optional:         true
+						computed:         true
+					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the user"
+						description_kind: "markdown"
 						computed:         true
 					}
 				}
@@ -17606,20 +17238,6 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description_kind: "plain"
 						optional:         true
 					}
-					endpoint_ip: {
-						type:             "string"
-						description:      "Endpoint IP of the database instance"
-						description_kind: "plain"
-						deprecated:       true
-						computed:         true
-					}
-					endpoint_port: {
-						type:             "number"
-						description:      "Endpoint port of the database instance"
-						description_kind: "plain"
-						deprecated:       true
-						computed:         true
-					}
 					engine: {
 						type:             "string"
 						description:      "Database's engine version name (e.g., 'PostgreSQL-16', 'MySQL-8'). Changing this value triggers a blue/green upgrade using MajorUpgradeWorkflow with automatic endpoint migration"
@@ -17708,6 +17326,19 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 					project_id: {
 						type:             "string"
 						description:      "The project_id you want to attach the resource to"
+						description_kind: "plain"
+						optional:         true
+						computed:         true
+					}
+					public_endpoint: {
+						type:             ["map", "string"]
+						description:      "Public endpoint of the database instance (hostname, ip and port), set when public_exposition is enabled"
+						description_kind: "plain"
+						computed:         true
+					}
+					public_exposition: {
+						type:             "bool"
+						description:      "Whether to expose the instance publicly. Defaults to false when a private_network block is configured and true otherwise, or when a load_balancer block is configured."
 						description_kind: "plain"
 						optional:         true
 						computed:         true
@@ -17831,6 +17462,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 							}
 							description:      "Load balancer of the database instance"
 							description_kind: "plain"
+							deprecated:       true
 						}
 						max_items: 1
 					}
@@ -18928,7 +18560,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 					}
 					enable_route_propagation: {
 						type:             "bool"
-						description:      "Defines whether route propagation is enabled or not"
+						description:      "Defines whether route propagation is enabled or not. Do not set it when managing route propagation with the `scaleway_s2s_vpn_connection_enable_route_propagation` / `scaleway_s2s_vpn_connection_disable_route_propagation` actions"
 						description_kind: "plain"
 						optional:         true
 						computed:         true
@@ -18982,7 +18614,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 					}
 					route_propagation_enabled: {
 						type:             "bool"
-						description:      "Defines whether route propagation is enabled or not"
+						description:      "Current route propagation state as reported by the API (read-only mirror of enable_route_propagation)"
 						description_kind: "plain"
 						computed:         true
 					}
@@ -20878,6 +20510,49 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 				description_kind: "plain"
 			}
 		}
+		scaleway_vpc_object_storage_private_access: {
+			version: 0
+			block: {
+				attributes: {
+					id: {
+						type:             "string"
+						description:      "The ID of the Object Storage private access, in the `{region}/{vpc_id}` format."
+						description_kind: "markdown"
+						computed:         true
+					}
+					private_network_ids: {
+						type:             ["set", "string"]
+						description:      "IDs of the Private Networks that can reach Object Storage over the private network."
+						description_kind: "markdown"
+						required:         true
+					}
+					region: {
+						type:             "string"
+						description:      "The region of the VPC. Defaults to the region configured on the provider."
+						description_kind: "markdown"
+						optional:         true
+						computed:         true
+					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the VPC"
+						description_kind: "markdown"
+						computed:         true
+					}
+					vpc_id: {
+						type:             "string"
+						description:      "The ID of the VPC for which Object Storage private access is enabled."
+						description_kind: "markdown"
+						required:         true
+					}
+				}
+				description: """
+					Object Storage private access lets resources attached to selected Private Networks reach Scaleway Object Storage over the private network, without using the public Internet. Access is regional: only buckets located in the same region as the VPC are reachable through private access.
+
+					"""
+				description_kind: "markdown"
+			}
+		}
 		scaleway_vpc_private_network: {
 			version: 1
 			block: {
@@ -21611,6 +21286,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description:      "The reverse DNS for this IP"
 						description_kind: "plain"
 						required:         true
+					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the IP"
+						description_kind: "plain"
+						computed:         true
 					}
 					zone: {
 						type:             "string"
@@ -22631,202 +22312,6 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 					The [`scaleway_audit_trail_event`](https://registry.terraform.io/providers/scaleway/scaleway/latest/docs/data-sources/audit_trail_event) data source is used to retrieve information about existing Audit Trail events.
 
 					Refer to the Audit Trail [documentation](https://www.scaleway.com/en/docs/audit-trail/) and [API documentation](https://www.scaleway.com/en/developers/api/audit-trail/) for more information.
-
-					"""
-				description_kind: "plain"
-			}
-		}
-		scaleway_autoscaling_instance_group: {
-			version: 0
-			block: {
-				attributes: {
-					capacity: {
-						type: [
-							"list",
-							[
-								"object",
-								{
-									cooldown_delay: "number"
-									max_replicas:   "number"
-									min_replicas:   "number"
-								}
-							]
-						]
-						description:      "The specification of the minimum and maximum replicas for the Instance group, and the cooldown interval between two scaling events"
-						description_kind: "plain"
-						computed:         true
-					}
-					created_at: {
-						type:             "string"
-						description:      "The date and time of the creation of the Instance group"
-						description_kind: "plain"
-						computed:         true
-					}
-					delete_servers_on_destroy: {
-						type:             "bool"
-						description:      "Whether to delete all instances in this group when the group is destroyed. Set to `true` to tear them down, `false` (the default) leaves them running"
-						description_kind: "plain"
-						computed:         true
-					}
-					id: {
-						type:             "string"
-						description_kind: "plain"
-						optional:         true
-						computed:         true
-					}
-					instance_group_id: {
-						type:             "string"
-						description:      "The ID of the instance group"
-						description_kind: "plain"
-						optional:         true
-					}
-					load_balancer: {
-						type: [
-							"list",
-							[
-								"object",
-								{
-									backend_ids:        ["list", "string"]
-									id:                 "string"
-									private_network_id: "string"
-								}
-							]
-						]
-						description:      "The specification of the Load Balancer to link to the Instance group"
-						description_kind: "plain"
-						computed:         true
-					}
-					name: {
-						type:             "string"
-						description:      "The Instance group name"
-						description_kind: "plain"
-						optional:         true
-					}
-					project_id: {
-						type:             "string"
-						description:      "The project_id you want to attach the resource to"
-						description_kind: "plain"
-						computed:         true
-					}
-					tags: {
-						type:             ["list", "string"]
-						description:      "The tags associated with the Instance group"
-						description_kind: "plain"
-						computed:         true
-					}
-					template_id: {
-						type:             "string"
-						description:      "ID of the Instance template to attach to the Instance group"
-						description_kind: "plain"
-						computed:         true
-					}
-					updated_at: {
-						type:             "string"
-						description:      "The date and time of the last update of the Instance group"
-						description_kind: "plain"
-						computed:         true
-					}
-					zone: {
-						type:             "string"
-						description:      "The zone you want to attach the resource to"
-						description_kind: "plain"
-						optional:         true
-					}
-				}
-				description: """
-					Gets information about an Autoscaling Instance group.
-
-					"""
-				description_kind: "plain"
-			}
-		}
-		scaleway_autoscaling_instance_policy: {
-			version: 0
-			block: {
-				attributes: {
-					action: {
-						type:             "string"
-						description:      "Action to execute when the metric-based condition is met"
-						description_kind: "plain"
-						computed:         true
-					}
-					id: {
-						type:             "string"
-						description_kind: "plain"
-						optional:         true
-						computed:         true
-					}
-					instance_group_id: {
-						type:             "string"
-						description:      "ID of the instance group related to this policy"
-						description_kind: "plain"
-						optional:         true
-					}
-					instance_policy_id: {
-						type:             "string"
-						description:      "The ID of the instance policy"
-						description_kind: "plain"
-						optional:         true
-					}
-					metric: {
-						type: [
-							"list",
-							[
-								"object",
-								{
-									aggregate:           "string"
-									cockpit_metric_name: "string"
-									managed_metric:      "string"
-									name:                "string"
-									operator:            "string"
-									sampling_range_min:  "number"
-									threshold:           "number"
-								}
-							]
-						]
-						description:      "Cockpit metric to use when determining whether to trigger a scale up/down action"
-						description_kind: "plain"
-						computed:         true
-					}
-					name: {
-						type:             "string"
-						description:      "The policy name"
-						description_kind: "plain"
-						optional:         true
-					}
-					priority: {
-						type:             "number"
-						description:      "Priority of this policy compared to all other scaling policies. This determines the processing order. The lower the number, the higher the priority"
-						description_kind: "plain"
-						computed:         true
-					}
-					project_id: {
-						type:             "string"
-						description:      "The project_id you want to attach the resource to"
-						description_kind: "plain"
-						computed:         true
-					}
-					type: {
-						type:             "string"
-						description:      "How to use the number defined in `value` when determining by how many Instances to scale up/down"
-						description_kind: "plain"
-						computed:         true
-					}
-					value: {
-						type:             "number"
-						description:      "Value representing the magnitude of the scaling action to take for the Instance group. Depending on the `type` parameter, this number could represent a total number of Instances in the group, a number of Instances to add, or a percentage to scale the group by"
-						description_kind: "plain"
-						computed:         true
-					}
-					zone: {
-						type:             "string"
-						description:      "The zone you want to attach the resource to"
-						description_kind: "plain"
-						optional:         true
-					}
-				}
-				description: """
-					Gets information about an Autoscaling Instance policy.
 
 					"""
 				description_kind: "plain"
@@ -26404,6 +25889,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 							[
 								"object",
 								{
+									health_check_mode: "string"
 									lb_config: [
 										"list",
 										[
@@ -27171,6 +26657,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 									organization_id: "string"
 									project_id:      "string"
 									reverse:         "string"
+									srn:             "string"
 									status:          "string"
 									tags:            ["list", "string"]
 									updated_at:      "string"
@@ -27805,6 +27292,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 								"object",
 								{
 									condition:            "string"
+									deny:                 "bool"
 									organization_id:      "string"
 									permission_set_names: ["set", "string"]
 									project_ids:          ["list", "string"]
@@ -28584,6 +28072,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description_kind: "plain"
 						computed:         true
 					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the IP"
+						description_kind: "plain"
+						computed:         true
+					}
 					tags: {
 						type:             ["list", "string"]
 						description:      "The tags associated with the ip"
@@ -28631,12 +28125,6 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description:      "The ID of the placementgroup"
 						description_kind: "plain"
 						optional:         true
-					}
-					policy_mode: {
-						type:             "string"
-						description:      "One of the two policy_mode may be selected: enforced or optional."
-						description_kind: "plain"
-						computed:         true
 					}
 					policy_respected: {
 						type:             "bool"
@@ -29368,6 +28856,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 										]
 									]
 									security_group_id: "string"
+									srn:               "string"
 									state:             "string"
 									tags:              ["list", "string"]
 									type:              "string"
@@ -30728,6 +30217,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 											}
 										]
 									]
+									srn:        "string"
 									tags:       ["list", "string"]
 									updated_at: "string"
 									zone:       "string"
@@ -33554,6 +33044,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 						computed:         true
 					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the deployment"
+						description_kind: "markdown"
+						computed:         true
+					}
 					status: {
 						type:             "string"
 						description:      "The status of the deployment"
@@ -33702,6 +33198,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 						computed:         true
 					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the node type"
+						description_kind: "markdown"
+						computed:         true
+					}
 					stock_status: {
 						type:             "string"
 						description:      "Stock status of the node type"
@@ -33762,6 +33264,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description:      "The region the MessageQ version is available in."
 						description_kind: "markdown"
 						optional:         true
+						computed:         true
+					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the version"
+						description_kind: "markdown"
 						computed:         true
 					}
 					version: {
@@ -34941,18 +34449,6 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description_kind: "plain"
 						computed:         true
 					}
-					endpoint_ip: {
-						type:             "string"
-						description:      "Endpoint IP of the database instance"
-						description_kind: "plain"
-						computed:         true
-					}
-					endpoint_port: {
-						type:             "number"
-						description:      "Endpoint port of the database instance"
-						description_kind: "plain"
-						computed:         true
-					}
 					engine: {
 						type:             "string"
 						description:      "Database's engine version name (e.g., 'PostgreSQL-16', 'MySQL-8'). Changing this value triggers a blue/green upgrade using MajorUpgradeWorkflow with automatic endpoint migration"
@@ -35115,6 +34611,18 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description:      "The project_id you want to attach the resource to"
 						description_kind: "plain"
 						optional:         true
+					}
+					public_endpoint: {
+						type:             ["map", "string"]
+						description:      "Public endpoint of the database instance (hostname, ip and port), set when public_exposition is enabled"
+						description_kind: "plain"
+						computed:         true
+					}
+					public_exposition: {
+						type:             "bool"
+						description:      "Whether to expose the instance publicly. Defaults to false when a private_network block is configured and true otherwise, or when a load_balancer block is configured."
+						description_kind: "plain"
+						computed:         true
 					}
 					read_replicas: {
 						type: [
@@ -36189,7 +35697,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 					}
 					enable_route_propagation: {
 						type:             "bool"
-						description:      "Defines whether route propagation is enabled or not"
+						description:      "Defines whether route propagation is enabled or not. Do not set it when managing route propagation with the `scaleway_s2s_vpn_connection_enable_route_propagation` / `scaleway_s2s_vpn_connection_disable_route_propagation` actions"
 						description_kind: "plain"
 						computed:         true
 					}
@@ -36269,7 +35777,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 					}
 					route_propagation_enabled: {
 						type:             "bool"
-						description:      "Defines whether route propagation is enabled or not"
+						description:      "Current route propagation state as reported by the API (read-only mirror of enable_route_propagation)"
 						description_kind: "plain"
 						computed:         true
 					}
@@ -38532,6 +38040,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 									nexthop_resource_id:        "string"
 									nexthop_resource_type:      "string"
 									region:                     "string"
+									srn:                        "string"
 									tags:                       ["list", "string"]
 									vpc_id:                     "string"
 								}
@@ -41280,51 +40789,6 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 				}
 			}
 		}
-		scaleway_autoscaling_instance_group: {
-			version: 0
-			attributes: {
-				id: {
-					type:                "string"
-					description:         "The id of the resource (UUID format)"
-					required_for_import: true
-				}
-				zone: {
-					type:                "string"
-					description:         "The zone of the resource"
-					required_for_import: true
-				}
-			}
-		}
-		scaleway_autoscaling_instance_policy: {
-			version: 0
-			attributes: {
-				id: {
-					type:                "string"
-					description:         "The id of the resource (UUID format)"
-					required_for_import: true
-				}
-				zone: {
-					type:                "string"
-					description:         "The zone of the resource"
-					required_for_import: true
-				}
-			}
-		}
-		scaleway_autoscaling_instance_template: {
-			version: 0
-			attributes: {
-				id: {
-					type:                "string"
-					description:         "The id of the resource (UUID format)"
-					required_for_import: true
-				}
-				zone: {
-					type:                "string"
-					description:         "The zone of the resource"
-					required_for_import: true
-				}
-			}
-		}
 		scaleway_billing_budget: {
 			version: 0
 			attributes: id: {
@@ -42881,6 +42345,19 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 				region: {
 					type:                "string"
 					description:         "The region of the resource"
+					required_for_import: true
+				}
+			}
+		}
+		scaleway_vpc_object_storage_private_access: {
+			version: 0
+			attributes: {
+				id: {
+					type:                "string"
+					required_for_import: true
+				}
+				region: {
+					type:                "string"
 					required_for_import: true
 				}
 			}

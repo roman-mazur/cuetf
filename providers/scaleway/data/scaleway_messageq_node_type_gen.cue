@@ -61,6 +61,9 @@ scaleway_messageq_node_type: {
 		// The region the node type is available in.
 		region?: string
 
+		// The Scaleway Resource Name (SRN) of the node type
+		srn?: string
+
 		// Stock status of the node type
 		stock_status?: string
 

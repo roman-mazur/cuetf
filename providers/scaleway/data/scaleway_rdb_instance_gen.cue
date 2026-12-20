@@ -27,12 +27,6 @@ scaleway_rdb_instance: {
 		// Enable or disable encryption at rest for the database instance
 		encryption_at_rest?: bool
 
-		// Endpoint IP of the database instance
-		endpoint_ip?: string
-
-		// Endpoint port of the database instance
-		endpoint_port?: number
-
 		// Database's engine version name (e.g., 'PostgreSQL-16', 'MySQL-8'). Changing
 		// this value triggers a blue/green upgrade using MajorUpgradeWorkflow with
 		// automatic endpoint migration
@@ -121,6 +115,15 @@ scaleway_rdb_instance: {
 
 		// The project_id you want to attach the resource to
 		project_id?: string
+
+		// Public endpoint of the database instance (hostname, ip and port), set when
+		// public_exposition is enabled
+		public_endpoint?: [string]: string
+
+		// Whether to expose the instance publicly. Defaults to false when a
+		// private_network block is configured and true otherwise, or when a
+		// load_balancer block is configured.
+		public_exposition?: bool
 
 		// Read replicas of the database instance
 		read_replicas?: [...close({

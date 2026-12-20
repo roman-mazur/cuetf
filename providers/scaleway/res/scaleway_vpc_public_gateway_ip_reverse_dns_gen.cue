@@ -13,6 +13,9 @@ scaleway_vpc_public_gateway_ip_reverse_dns: {
 		// The reverse DNS for this IP
 		reverse!: string
 
+		// The Scaleway Resource Name (SRN) of the IP
+		srn?: string
+
 		// The zone you want to attach the resource to
 		zone?: string
 	})

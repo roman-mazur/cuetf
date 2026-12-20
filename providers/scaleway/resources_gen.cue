@@ -165,6 +165,7 @@ import (
 	_#res: "\(#scalewayPrefix)_vpc_gateway_network": close({res.scaleway_vpc_gateway_network & cuetf.MetaArgs})
 	_#res: "\(#scalewayPrefix)_vpc": close({res.scaleway_vpc & cuetf.MetaArgs})
 	_#res: "\(#scalewayPrefix)_vpc_ingress_rule": close({res.scaleway_vpc_ingress_rule & cuetf.MetaArgs})
+	_#res: "\(#scalewayPrefix)_vpc_object_storage_private_access": close({res.scaleway_vpc_object_storage_private_access & cuetf.MetaArgs})
 	_#res: "\(#scalewayPrefix)_vpc_private_network": close({res.scaleway_vpc_private_network & cuetf.MetaArgs})
 	_#res: "\(#scalewayPrefix)_vpc_public_gateway_dhcp": close({res.scaleway_vpc_public_gateway_dhcp & cuetf.MetaArgs})
 	_#res: "\(#scalewayPrefix)_vpc_public_gateway_dhcp_reservation": close({res.scaleway_vpc_public_gateway_dhcp_reservation & cuetf.MetaArgs})

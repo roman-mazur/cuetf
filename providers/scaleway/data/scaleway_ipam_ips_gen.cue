@@ -25,6 +25,7 @@ scaleway_ipam_ips: {
 				name?:        string
 				type?:        string
 			})]
+			srn?:        string
 			tags?:       [...string]
 			updated_at?: string
 			zone?:       string

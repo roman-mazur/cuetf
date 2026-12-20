@@ -41,6 +41,7 @@ scaleway_instance_servers: {
 				provisioning_mode?: string
 			})]
 			security_group_id?: string
+			srn?:               string
 			state?:             string
 			tags?:              [...string]
 			type?:              string

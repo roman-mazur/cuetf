@@ -11,6 +11,9 @@ scaleway_instance_security_group_rules: {
 
 		// The security group associated with this volume
 		security_group_id!: string
+
+		// The Scaleway Resource Name (SRN) of the security group
+		srn?: string
 	})
 
 	#inbound_rule: close({
