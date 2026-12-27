@@ -8,12 +8,8 @@ elasticstack_kibana_synthetics_monitor: {
 
 		// Alert configuration. Default: `{ status: { enabled: true }, tls: { enabled: true } }`.
 		alert?: close({
-			status?: close({
-				enabled?: bool
-			})
-			tls?: close({
-				enabled?: bool
-			})
+			status?: close({enabled?: bool})
+			tls?:    close({enabled?: bool})
 		})
 
 		// Whether the monitor is enabled. Default: `true`

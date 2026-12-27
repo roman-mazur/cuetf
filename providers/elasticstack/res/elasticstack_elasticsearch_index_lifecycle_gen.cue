@@ -4,12 +4,12 @@ elasticstack_elasticsearch_index_lifecycle: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/elasticstack_elasticsearch_index_lifecycle")
 	close({
-		cold?:   #cold
-		delete?: #delete
+		cold?:                     #cold
+		delete?:                   #delete
 		elasticsearch_connection?: matchN(1, [#elasticsearch_connection, [...#elasticsearch_connection]])
-		frozen?: #frozen
-		hot?:    #hot
-		warm?:   #warm
+		frozen?:                   #frozen
+		hot?:                      #hot
+		warm?:                     #warm
 
 		// When true, the provider will clear index.lifecycle.name from any indices that
 		// reference this policy before deleting the policy.

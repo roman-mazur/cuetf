@@ -5,7 +5,7 @@ elasticstack_kibana_security_entity_store_entity: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/elasticstack_kibana_security_entity_store_entity")
 	close({
 		// Computed resource identifier in the format <space_id>/<entity_id>.
-		id?: string
+		id?:                string
 		kibana_connection?: matchN(1, [#kibana_connection, [...#kibana_connection]])
 
 		// Asset metadata associated with the entity.

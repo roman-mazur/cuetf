@@ -5,7 +5,7 @@ elasticstack_elasticsearch_ml_trained_model_deployment: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/elasticstack_elasticsearch_ml_trained_model_deployment")
 	close({
 		// A unique identifier for the deployment of the model. Defaults to the value of `model_id`.
-		deployment_id?: string
+		deployment_id?:            string
 		elasticsearch_connection?: matchN(1, [#elasticsearch_connection, [...#elasticsearch_connection]])
 
 		// Adaptive allocations configuration. When enabled, the number of allocations

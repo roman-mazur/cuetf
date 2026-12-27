@@ -4,10 +4,10 @@ elasticstack_elasticsearch_security_role: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/elasticstack_elasticsearch_security_role")
 	close({
-		applications?: matchN(1, [#applications, [...#applications]])
+		applications?:             matchN(1, [#applications, [...#applications]])
 		elasticsearch_connection?: matchN(1, [#elasticsearch_connection, [...#elasticsearch_connection]])
-		indices?: matchN(1, [#indices, [...#indices]])
-		remote_indices?: matchN(1, [#remote_indices, [...#remote_indices]])
+		indices?:                  matchN(1, [#indices, [...#indices]])
+		remote_indices?:           matchN(1, [#remote_indices, [...#remote_indices]])
 
 		// A list of cluster privileges. These privileges define the cluster level
 		// actions that users with this role are able to execute.

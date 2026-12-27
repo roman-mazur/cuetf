@@ -63,6 +63,7 @@ import (
 	_#ds: "\(#elasticstackPrefix)_fleet_enrollment_tokens": close({data.elasticstack_fleet_enrollment_tokens & cuetf.MetaArgs})
 	_#ds: "\(#elasticstackPrefix)_fleet_integration": close({data.elasticstack_fleet_integration & cuetf.MetaArgs})
 	_#ds: "\(#elasticstackPrefix)_fleet_output": close({data.elasticstack_fleet_output & cuetf.MetaArgs})
+	_#ds: "\(#elasticstackPrefix)_fleet_server_host": close({data.elasticstack_fleet_server_host & cuetf.MetaArgs})
 	_#ds: "\(#elasticstackPrefix)_kibana_action_connector": close({data.elasticstack_kibana_action_connector & cuetf.MetaArgs})
 	_#ds: "\(#elasticstackPrefix)_kibana_agentbuilder_agent": close({data.elasticstack_kibana_agentbuilder_agent & cuetf.MetaArgs})
 	_#ds: "\(#elasticstackPrefix)_kibana_agentbuilder_skill": close({data.elasticstack_kibana_agentbuilder_skill & cuetf.MetaArgs})

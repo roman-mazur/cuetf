@@ -67,6 +67,7 @@ import (
 	_#res: "\(#elasticstackPrefix)_kibana_agentbuilder_tool": close({res.elasticstack_kibana_agentbuilder_tool & cuetf.MetaArgs})
 	_#res: "\(#elasticstackPrefix)_kibana_agentbuilder_workflow": close({res.elasticstack_kibana_agentbuilder_workflow & cuetf.MetaArgs})
 	_#res: "\(#elasticstackPrefix)_kibana_alerting_rule": close({res.elasticstack_kibana_alerting_rule & cuetf.MetaArgs})
+	_#res: "\(#elasticstackPrefix)_kibana_alerting_v2_rule": close({res.elasticstack_kibana_alerting_v2_rule & cuetf.MetaArgs})
 	_#res: "\(#elasticstackPrefix)_kibana_case_field_definition": close({res.elasticstack_kibana_case_field_definition & cuetf.MetaArgs})
 	_#res: "\(#elasticstackPrefix)_kibana_case_template": close({res.elasticstack_kibana_case_template & cuetf.MetaArgs})
 	_#res: "\(#elasticstackPrefix)_kibana_dashboard": close({res.elasticstack_kibana_dashboard & cuetf.MetaArgs})

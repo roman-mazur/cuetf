@@ -4,13 +4,13 @@ elasticstack_elasticsearch_snapshot_repository: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/elasticstack_elasticsearch_snapshot_repository")
 	close({
-		azure?: #azure
+		azure?:                    #azure
 		elasticsearch_connection?: matchN(1, [#elasticsearch_connection, [...#elasticsearch_connection]])
-		fs?:   #fs
-		gcs?:  #gcs
-		hdfs?: #hdfs
-		s3?:   #s3
-		url?:  #url
+		fs?:                       #fs
+		gcs?:                      #gcs
+		hdfs?:                     #hdfs
+		s3?:                       #s3
+		url?:                      #url
 
 		// Internal identifier of the resource
 		id?: string

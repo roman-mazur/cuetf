@@ -5,7 +5,7 @@ elasticstack_elasticsearch_component_template: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/elasticstack_elasticsearch_component_template")
 	close({
 		elasticsearch_connection?: matchN(1, [#elasticsearch_connection, [...#elasticsearch_connection]])
-		template?: #template
+		template?:                 #template
 
 		// Internal identifier of the resource
 		id?: string
@@ -142,9 +142,9 @@ elasticstack_elasticsearch_component_template: {
 		search_routing?: string
 	})
 
-	_#defs: "/$defs/template/$defs/data_stream_options": close({
-		failure_store?: _#defs."/$defs/template/$defs/data_stream_options/$defs/failure_store"
-	})
+	_#defs: "/$defs/template/$defs/data_stream_options": close(
+		{failure_store?: _#defs."/$defs/template/$defs/data_stream_options/$defs/failure_store"},
+	)
 
 	_#defs: "/$defs/template/$defs/data_stream_options/$defs/failure_store": close({
 		lifecycle?: _#defs."/$defs/template/$defs/data_stream_options/$defs/failure_store/$defs/lifecycle"

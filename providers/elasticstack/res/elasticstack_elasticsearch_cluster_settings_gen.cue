@@ -5,8 +5,8 @@ elasticstack_elasticsearch_cluster_settings: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/elasticstack_elasticsearch_cluster_settings")
 	close({
 		elasticsearch_connection?: matchN(1, [#elasticsearch_connection, [...#elasticsearch_connection]])
-		persistent?: #persistent
-		transient?:  #transient
+		persistent?:               #persistent
+		transient?:                #transient
 
 		// Internal identifier of the resource.
 		id?: string
@@ -90,13 +90,13 @@ elasticstack_elasticsearch_cluster_settings: {
 		username?: string
 	})
 
-	#persistent: close({
-		setting?: matchN(1, [_#defs."/$defs/persistent/$defs/setting", [..._#defs."/$defs/persistent/$defs/setting"]])
-	})
+	#persistent: close(
+		{setting?: matchN(1, [_#defs."/$defs/persistent/$defs/setting", [..._#defs."/$defs/persistent/$defs/setting"]])},
+	)
 
-	#transient: close({
-		setting?: matchN(1, [_#defs."/$defs/transient/$defs/setting", [..._#defs."/$defs/transient/$defs/setting"]])
-	})
+	#transient: close(
+		{setting?: matchN(1, [_#defs."/$defs/transient/$defs/setting", [..._#defs."/$defs/transient/$defs/setting"]])},
+	)
 
 	_#defs: "/$defs/persistent/$defs/setting": close({
 		// The name of the setting to set and track.

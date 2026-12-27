@@ -5,25 +5,25 @@ elasticstack_kibana_slo: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/elasticstack_kibana_slo")
 	close({
 		apm_availability_indicator?: matchN(1, [#apm_availability_indicator, [...#apm_availability_indicator]])
-		apm_latency_indicator?: matchN(1, [#apm_latency_indicator, [...#apm_latency_indicator]])
+		apm_latency_indicator?:      matchN(1, [#apm_latency_indicator, [...#apm_latency_indicator]])
 
 		// Whether the SLO is enabled in Kibana.
 		enabled?: bool
 
 		// Optional group by fields to use to generate an SLO per distinct value.
-		group_by?: [...string]
+		group_by?:                   [...string]
 		histogram_custom_indicator?: matchN(1, [#histogram_custom_indicator, [...#histogram_custom_indicator]])
 
 		// Internal identifier of the resource.
-		id?: string
-		kibana_connection?: matchN(1, [#kibana_connection, [...#kibana_connection]])
-		kql_custom_indicator?: matchN(1, [#kql_custom_indicator, [...#kql_custom_indicator]])
+		id?:                      string
+		kibana_connection?:       matchN(1, [#kibana_connection, [...#kibana_connection]])
+		kql_custom_indicator?:    matchN(1, [#kql_custom_indicator, [...#kql_custom_indicator]])
 		metric_custom_indicator?: matchN(1, [#metric_custom_indicator, [...#metric_custom_indicator]])
 
 		// The name of the SLO.
-		name!: string
+		name!:      string
 		objective?: matchN(1, [#objective, [...#objective]])
-		settings?: #settings
+		settings?:  #settings
 
 		// An ID (8 to 48 characters) that contains only letters, numbers, hyphens, and
 		// underscores. If omitted, a UUIDv1 will be generated server-side.
@@ -33,8 +33,8 @@ elasticstack_kibana_slo: {
 		space_id?: string
 
 		// The tags for the SLO.
-		tags?: [...string]
-		time_window?: matchN(1, [#time_window, [...#time_window]])
+		tags?:                       [...string]
+		time_window?:                matchN(1, [#time_window, [...#time_window]])
 		timeslice_metric_indicator?: matchN(1, [#timeslice_metric_indicator, [...#timeslice_metric_indicator]])
 
 		// Links to related assets (for example dashboards) returned and managed with the SLO.
@@ -110,8 +110,14 @@ elasticstack_kibana_slo: {
 	})
 
 	#histogram_custom_indicator: close({
-		good?: matchN(1, [_#defs."/$defs/histogram_custom_indicator/$defs/good", [..._#defs."/$defs/histogram_custom_indicator/$defs/good"]])
-		total?: matchN(1, [_#defs."/$defs/histogram_custom_indicator/$defs/total", [..._#defs."/$defs/histogram_custom_indicator/$defs/total"]])
+		good?: matchN(1, [
+			_#defs."/$defs/histogram_custom_indicator/$defs/good",
+			[..._#defs."/$defs/histogram_custom_indicator/$defs/good"],
+		])
+		total?: matchN(1, [
+			_#defs."/$defs/histogram_custom_indicator/$defs/total",
+			[..._#defs."/$defs/histogram_custom_indicator/$defs/total"],
+		])
 
 		// Optional data view id to use for this indicator.
 		data_view_id?:    string
@@ -226,8 +232,14 @@ elasticstack_kibana_slo: {
 	})
 
 	#metric_custom_indicator: close({
-		good?: matchN(1, [_#defs."/$defs/metric_custom_indicator/$defs/good", [..._#defs."/$defs/metric_custom_indicator/$defs/good"]])
-		total?: matchN(1, [_#defs."/$defs/metric_custom_indicator/$defs/total", [..._#defs."/$defs/metric_custom_indicator/$defs/total"]])
+		good?: matchN(1, [
+			_#defs."/$defs/metric_custom_indicator/$defs/good",
+			[..._#defs."/$defs/metric_custom_indicator/$defs/good"],
+		])
+		total?: matchN(1, [
+			_#defs."/$defs/metric_custom_indicator/$defs/total",
+			[..._#defs."/$defs/metric_custom_indicator/$defs/total"],
+		])
 
 		// Optional data view id to use for this indicator.
 		data_view_id?:    string
@@ -262,7 +274,10 @@ elasticstack_kibana_slo: {
 	})
 
 	#timeslice_metric_indicator: close({
-		metric?: matchN(1, [_#defs."/$defs/timeslice_metric_indicator/$defs/metric", [..._#defs."/$defs/timeslice_metric_indicator/$defs/metric"]])
+		metric?: matchN(1, [
+			_#defs."/$defs/timeslice_metric_indicator/$defs/metric",
+			[..._#defs."/$defs/timeslice_metric_indicator/$defs/metric"],
+		])
 
 		// Optional data view id to use for this indicator.
 		data_view_id?:    string
@@ -288,7 +303,10 @@ elasticstack_kibana_slo: {
 	})
 
 	_#defs: "/$defs/metric_custom_indicator/$defs/good": close({
-		metrics?: matchN(1, [_#defs."/$defs/metric_custom_indicator/$defs/good/$defs/metrics", [..._#defs."/$defs/metric_custom_indicator/$defs/good/$defs/metrics"]])
+		metrics?: matchN(1, [
+			_#defs."/$defs/metric_custom_indicator/$defs/good/$defs/metrics",
+			[..._#defs."/$defs/metric_custom_indicator/$defs/good/$defs/metrics"],
+		])
 		equation!: string
 	})
 
@@ -303,7 +321,10 @@ elasticstack_kibana_slo: {
 	})
 
 	_#defs: "/$defs/metric_custom_indicator/$defs/total": close({
-		metrics?: matchN(1, [_#defs."/$defs/metric_custom_indicator/$defs/total/$defs/metrics", [..._#defs."/$defs/metric_custom_indicator/$defs/total/$defs/metrics"]])
+		metrics?: matchN(1, [
+			_#defs."/$defs/metric_custom_indicator/$defs/total/$defs/metrics",
+			[..._#defs."/$defs/metric_custom_indicator/$defs/total/$defs/metrics"],
+		])
 		equation!: string
 	})
 
@@ -318,7 +339,10 @@ elasticstack_kibana_slo: {
 	})
 
 	_#defs: "/$defs/timeslice_metric_indicator/$defs/metric": close({
-		metrics?: matchN(1, [_#defs."/$defs/timeslice_metric_indicator/$defs/metric/$defs/metrics", [..._#defs."/$defs/timeslice_metric_indicator/$defs/metric/$defs/metrics"]])
+		metrics?: matchN(1, [
+			_#defs."/$defs/timeslice_metric_indicator/$defs/metric/$defs/metrics",
+			[..._#defs."/$defs/timeslice_metric_indicator/$defs/metric/$defs/metrics"],
+		])
 		comparator!: string
 		equation!:   string
 		threshold!:  number

@@ -14,7 +14,7 @@ elasticstack_kibana_agentbuilder_agent: {
 		id?: string
 
 		// Optional system instructions that define the agent behavior.
-		instructions?: string
+		instructions?:      string
 		kibana_connection?: matchN(1, [#kibana_connection, [...#kibana_connection]])
 
 		// Access control for the agent. Requires Elastic Stack 9.5.0 or later when set.

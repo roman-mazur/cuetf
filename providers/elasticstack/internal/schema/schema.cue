@@ -55,7 +55,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -69,7 +69,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -131,7 +131,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Fleet server."
 								description_kind: "markdown"
 								optional:         true
@@ -139,6 +139,13 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							endpoint: {
 								type:             "string"
 								description:      "The Fleet server where the terraform provider will point to, this must include the http(s) schema and port number."
+								description_kind: "markdown"
+								optional:         true
+								sensitive:        true
+							}
+							headers: {
+								type:             ["map", "string"]
+								description:      "A map of headers to be sent with each request to Fleet. Fleet inherits `kibana.headers` unless an explicit Fleet endpoint (`fleet.endpoint` or `FLEET_ENDPOINT`) is set. When configured, `fleet.headers` replaces the inherited set rather than merging with it, and `{}` sends no custom headers. Credentials are still inherited when an explicit endpoint is set. Kibana API calls made by Fleet resources use `kibana.headers` only. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
@@ -186,20 +193,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -263,7 +270,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						required:         true
 					}
 					settings: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "Agent configuration settings."
 						description_kind: "plain"
 						required:         true
@@ -288,20 +295,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -411,7 +418,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					}
 					space_id: {
 						type:             "string"
-						description:      "The Kibana space ID in which to manage the source map. Omit or set to `\"default\"` for the default space. When set, all API operations are prefixed with `/s/{space_id}`."
+						description:      #"The Kibana space ID in which to manage the source map. Omit or set to `"default"` for the default space. When set, all API operations are prefixed with `/s/{space_id}`."#
 						description_kind: "markdown"
 						optional:         true
 					}
@@ -435,20 +442,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -506,14 +513,14 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					leader_index_exclusion_patterns: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Simple index patterns that exclude indices from being auto-followed even when they match `leader_index_patterns`."
 						description_kind: "markdown"
 						optional:         true
 						computed:         true
 					}
 					leader_index_patterns: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "One or more simple index patterns to match against indices in the remote cluster."
 						description_kind: "markdown"
 						required:         true
@@ -539,13 +546,13 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					}
 					max_read_request_size: {
 						type:             "string"
-						description:      "Maximum size in bytes per read batch from the remote cluster (e.g. `\"100mb\"`)."
+						description:      #"Maximum size in bytes per read batch from the remote cluster (e.g. `"100mb"`)."#
 						description_kind: "markdown"
 						optional:         true
 					}
 					max_retry_delay: {
 						type:             "string"
-						description:      "Maximum time to wait before retrying a failed operation (e.g. `\"10s\"`)."
+						description:      #"Maximum time to wait before retrying a failed operation (e.g. `"10s"`)."#
 						description_kind: "markdown"
 						optional:         true
 					}
@@ -557,7 +564,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					}
 					max_write_buffer_size: {
 						type:             "string"
-						description:      "Maximum total bytes of operations queued for writing (e.g. `\"100mb\"`)."
+						description:      #"Maximum total bytes of operations queued for writing (e.g. `"100mb"`)."#
 						description_kind: "markdown"
 						optional:         true
 					}
@@ -569,7 +576,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					}
 					max_write_request_size: {
 						type:             "string"
-						description:      "Maximum total bytes per bulk write request on the follower (e.g. `\"100mb\"`)."
+						description:      #"Maximum total bytes per bulk write request on the follower (e.g. `"100mb"`)."#
 						description_kind: "markdown"
 						optional:         true
 					}
@@ -581,7 +588,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					}
 					read_poll_timeout: {
 						type:             "string"
-						description:      "Maximum time to wait for new operations on the remote cluster when synchronized (e.g. `\"10m\"`)."
+						description:      #"Maximum time to wait for new operations on the remote cluster when synchronized (e.g. `"10m"`)."#
 						description_kind: "markdown"
 						optional:         true
 					}
@@ -602,25 +609,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -680,7 +687,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -694,7 +701,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -793,14 +800,14 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					}
 					max_read_request_size: {
 						type:             "string"
-						description:      "Maximum size in bytes per read batch from the remote cluster (e.g. `\"100mb\"`)."
+						description:      #"Maximum size in bytes per read batch from the remote cluster (e.g. `"100mb"`)."#
 						description_kind: "markdown"
 						optional:         true
 						computed:         true
 					}
 					max_retry_delay: {
 						type:             "string"
-						description:      "Maximum time to wait before retrying a failed operation (e.g. `\"10s\"`)."
+						description:      #"Maximum time to wait before retrying a failed operation (e.g. `"10s"`)."#
 						description_kind: "markdown"
 						optional:         true
 						computed:         true
@@ -814,7 +821,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					}
 					max_write_buffer_size: {
 						type:             "string"
-						description:      "Maximum total bytes of operations queued for writing (e.g. `\"100mb\"`)."
+						description:      #"Maximum total bytes of operations queued for writing (e.g. `"100mb"`)."#
 						description_kind: "markdown"
 						optional:         true
 						computed:         true
@@ -828,7 +835,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					}
 					max_write_request_size: {
 						type:             "string"
-						description:      "Maximum total bytes per bulk write request on the follower (e.g. `\"100mb\"`)."
+						description:      #"Maximum total bytes per bulk write request on the follower (e.g. `"100mb"`)."#
 						description_kind: "markdown"
 						optional:         true
 						computed:         true
@@ -841,7 +848,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					}
 					read_poll_timeout: {
 						type:             "string"
-						description:      "Maximum time to wait for new operations on the remote cluster when synchronized (e.g. `\"10m\"`)."
+						description:      #"Maximum time to wait for new operations on the remote cluster when synchronized (e.g. `"10m"`)."#
 						description_kind: "markdown"
 						optional:         true
 						computed:         true
@@ -870,25 +877,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -948,7 +955,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -962,7 +969,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -1024,25 +1031,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -1103,7 +1110,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									optional:         true
 								}
 								endpoints: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 									description_kind: "markdown"
 									optional:         true
@@ -1117,7 +1124,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									sensitive:        true
 								}
 								headers: {
-									type: ["map", "string"]
+									type:             ["map", "string"]
 									description:      "A list of headers to be sent with each request to Elasticsearch."
 									description_kind: "markdown"
 									optional:         true
@@ -1180,7 +1187,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 											optional:         true
 										}
 										value_list: {
-											type: ["list", "string"]
+											type:             ["list", "string"]
 											description:      "The list of values to be set for the key, where the list is required."
 											description_kind: "markdown"
 											optional:         true
@@ -1214,7 +1221,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 											optional:         true
 										}
 										value_list: {
-											type: ["list", "string"]
+											type:             ["list", "string"]
 											description:      "The list of values to be set for the key, where the list is required."
 											description_kind: "markdown"
 											optional:         true
@@ -1260,25 +1267,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -1345,7 +1352,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									optional:         true
 								}
 								endpoints: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 									description_kind: "markdown"
 									optional:         true
@@ -1359,7 +1366,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									sensitive:        true
 								}
 								headers: {
-									type: ["map", "string"]
+									type:             ["map", "string"]
 									description:      "A list of headers to be sent with each request to Elasticsearch."
 									description_kind: "markdown"
 									optional:         true
@@ -1493,7 +1500,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 													block: {
 														attributes: data_retention: {
 															type:             "string"
-															description:      "The retention period for failure store documents (e.g. \"30d\")."
+															description:      #"The retention period for failure store documents (e.g. "30d")."#
 															description_kind: "markdown"
 															optional:         true
 														}
@@ -1836,25 +1843,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -1914,7 +1921,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -1928,7 +1935,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -2085,25 +2092,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -2169,7 +2176,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -2183,7 +2190,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -2259,9 +2266,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							nesting_mode: "list"
 						}
 						description: """
-									Downsampling configuration objects, each defining an after interval representing when the backing index is meant to be downsampled and a fixed_interval representing the downsampling interval.
+							Downsampling configuration objects, each defining an after interval representing when the backing index is meant to be downsampled and a fixed_interval representing the downsampling interval.
 
-									"""
+							"""
 						description_kind: "plain"
 						optional:         true
 					}
@@ -2296,25 +2303,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -2374,7 +2381,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -2388,7 +2395,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -2440,7 +2447,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 			block: {
 				attributes: {
 					enrich_fields: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "Fields to add to matching incoming documents. These fields must be present in the source indices."
 						description_kind: "markdown"
 						required:         true
@@ -2459,7 +2466,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					indices: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "Array of one or more source indices used to create the enrich index."
 						description_kind: "markdown"
 						required:         true
@@ -2493,25 +2500,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -2571,7 +2578,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -2585,7 +2592,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -2769,9 +2776,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					codec: {
 						type: "string"
 						description: """
-									The `default` value compresses stored data with LZ4 compression, but this can be set to `best_compression` which uses DEFLATE for a higher compression ratio. This can be set only on creation.
+							The `default` value compresses stored data with LZ4 compression, but this can be set to `best_compression` which uses DEFLATE for a higher compression ratio. This can be set only on creation.
 
-									"""
+							"""
 						description_kind: "plain"
 						optional:         true
 					}
@@ -2790,14 +2797,14 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					deletion_protection: {
 						type: "bool"
 						description: """
-									Whether to allow Terraform to destroy the index. Unless this field is set to `false` in Terraform state, a `terraform destroy` or `terraform apply` command that deletes the index will fail.
+							Whether to allow Terraform to destroy the index. Unless this field is set to `false` in Terraform state, a `terraform destroy` or `terraform apply` command that deletes the index will fail.
 
-									Destroying (or replacing) a protected index is a **two-step process**: the check always runs against the index's last-applied state, not the new plan, so you cannot set `deletion_protection = false` in the same `terraform apply` that also destroys or replaces the index (for example, a configuration change that forces replacement).
+							Destroying (or replacing) a protected index is a **two-step process**: the check always runs against the index's last-applied state, not the new plan, so you cannot set `deletion_protection = false` in the same `terraform apply` that also destroys or replaces the index (for example, a configuration change that forces replacement).
 
-									1. Apply a change that sets `deletion_protection = false` on its own.
-									2. Only then run the `terraform apply` or `terraform destroy` that removes or replaces the index.
+							1. Apply a change that sets `deletion_protection = false` on its own.
+							2. Only then run the `terraform apply` or `terraform destroy` that removes or replaces the index.
 
-									"""
+							"""
 						description_kind: "plain"
 						optional:         true
 						computed:         true
@@ -2805,9 +2812,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					final_pipeline: {
 						type: "string"
 						description: """
-									Final ingest pipeline for the index. Indexing requests will fail if the final pipeline is set and the pipeline does not exist. The final pipeline always runs after the request pipeline (if specified) and the default pipeline (if it exists). The special pipeline name `_none` indicates no ingest pipeline will run.
+							Final ingest pipeline for the index. Indexing requests will fail if the final pipeline is set and the pipeline does not exist. The final pipeline always runs after the request pipeline (if specified) and the default pipeline (if it exists). The special pipeline name `_none` indicates no ingest pipeline will run.
 
-									"""
+							"""
 						description_kind: "plain"
 						optional:         true
 					}
@@ -2838,9 +2845,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					indexing_slowlog_source: {
 						type: "string"
 						description: """
-									Set the number of characters of the `_source` to include in the slowlog lines. `false` or `0` skips logging the source entirely; `true` logs the entire source regardless of size. The original `_source` is reformatted by default to make sure that it fits on a single log line.
+							Set the number of characters of the `_source` to include in the slowlog lines. `false` or `0` skips logging the source entirely; `true` logs the entire source regardless of size. The original `_source` is reformatted by default to make sure that it fits on a single log line.
 
-									"""
+							"""
 						description_kind: "plain"
 						optional:         true
 					}
@@ -2889,15 +2896,15 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					mappings: {
 						type: "string"
 						description: """
-									Mapping for fields in the index.
+							Mapping for fields in the index.
 
-									If specified, this mapping can include: field names, [field data types](https://www.elastic.co/guide/en/elasticsearch/reference/current/mapping-types.html), [mapping parameters](https://www.elastic.co/guide/en/elasticsearch/reference/current/mapping-params.html).
+							If specified, this mapping can include: field names, [field data types](https://www.elastic.co/guide/en/elasticsearch/reference/current/mapping-types.html), [mapping parameters](https://www.elastic.co/guide/en/elasticsearch/reference/current/mapping-params.html).
 
-									**NOTE:**
-									- Changing datatypes in the existing _mappings_ will force index to be re-created.
-									- Removing a field will be ignored by default (same as Elasticsearch). You need to recreate the index to remove the field completely.
+							**NOTE:**
+							- Changing datatypes in the existing _mappings_ will force index to be re-created.
+							- Removing a field will be ignored by default (same as Elasticsearch). You need to recreate the index to remove the field completely.
 
-									"""
+							"""
 						description_kind: "plain"
 						optional:         true
 						computed:         true
@@ -2905,9 +2912,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					master_timeout: {
 						type: "string"
 						description: """
-									Period to wait for a connection to the master node. If no response is received before the timeout expires, the request fails and returns an error. Defaults to `30s`. This value is ignored when running against Serverless projects.
+							Period to wait for a connection to the master node. If no response is received before the timeout expires, the request fails and returns an error. Defaults to `30s`. This value is ignored when running against Serverless projects.
 
-									"""
+							"""
 						description_kind: "plain"
 						optional:         true
 						computed:         true
@@ -2997,7 +3004,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						optional:         true
 					}
 					query_default_field: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "Wildcard (*) patterns matching one or more fields. Defaults to '*', which matches all fields eligible for term-level queries, excluding metadata fields."
 						description_kind: "plain"
 						optional:         true
@@ -3095,9 +3102,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					shard_check_on_startup: {
 						type: "string"
 						description: """
-									Whether or not shards should be checked for corruption before opening. When corruption is detected, it will prevent the shard from being opened. Accepts `false`, `true`, `checksum`.
+							Whether or not shards should be checked for corruption before opening. When corruption is detected, it will prevent the shard from being opened. Accepts `false`, `true`, `checksum`.
 
-									"""
+							"""
 						description_kind: "plain"
 						optional:         true
 					}
@@ -3136,14 +3143,14 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						optional:         true
 					}
 					sort_field: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "Deprecated: The field to sort documents within each shard segment by."
 						description_kind: "plain"
 						deprecated:       true
 						optional:         true
 					}
 					sort_order: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Deprecated: The direction to sort documents within each shard segment. Accepts `asc`, `desc`."
 						description_kind: "plain"
 						deprecated:       true
@@ -3161,25 +3168,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -3198,19 +3205,19 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					use_existing: {
 						type: "bool"
 						description: """
-									Opt-in flag for **create-time** adoption of an index that already exists when Terraform runs create (for example after a replacement race or when managing an index created out-of-band).
+							Opt-in flag for **create-time** adoption of an index that already exists when Terraform runs create (for example after a replacement race or when managing an index created out-of-band).
 
-									When `false` or unset (the default), the resource behaves as before and create always attempts a new index.
+							When `false` or unset (the default), the resource behaves as before and create always attempts a new index.
 
-									After a resource is already in state, this attribute has **no create-time effect**: toggling it only changes configuration; apply does not re-run create, so it is effectively a planning no-op for lifecycle behavior.
+							After a resource is already in state, this attribute has **no create-time effect**: toggling it only changes configuration; apply does not re-run create, so it is effectively a planning no-op for lifecycle behavior.
 
-									The adoption path runs only for **static** index `name` values. For date math index names, the provider emits a warning that `use_existing` does not apply and proceeds with the normal create flow.
+							The adoption path runs only for **static** index `name` values. For date math index names, the provider emits a warning that `use_existing` does not apply and proceeds with the normal create flow.
 
-									When adoption runs, every **static** index setting you **explicitly** set in configuration must match the existing index; any mismatch returns an error and the provider does not change the cluster.
+							When adoption runs, every **static** index setting you **explicitly** set in configuration must match the existing index; any mismatch returns an error and the provider does not change the cluster.
 
-									After a successful adopt, Terraform fully manages the index: subsequent reads, updates, and destroys follow the normal resource behavior.
+							After a successful adopt, Terraform fully manages the index: subsequent reads, updates, and destroys follow the normal resource behavior.
 
-									"""
+							"""
 						description_kind: "plain"
 						optional:         true
 						computed:         true
@@ -3218,9 +3225,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					wait_for_active_shards: {
 						type: "string"
 						description: """
-									The number of shard copies that must be active before proceeding with the operation. Set to `all` or any positive integer up to the total number of shards in the index (`number_of_replicas+1`). Default: `1`, the primary shard. This value is ignored when running against Serverless projects.
+							The number of shard copies that must be active before proceeding with the operation. Set to `all` or any positive integer up to the total number of shards in the index (`number_of_replicas+1`). Default: `1`, the primary shard. This value is ignored when running against Serverless projects.
 
-									"""
+							"""
 						description_kind: "plain"
 						optional:         true
 						computed:         true
@@ -3276,7 +3283,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									optional:         true
 								}
 								endpoints: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 									description_kind: "markdown"
 									optional:         true
@@ -3290,7 +3297,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									sensitive:        true
 								}
 								headers: {
-									type: ["map", "string"]
+									type:             ["map", "string"]
 									description:      "A list of headers to be sent with each request to Elasticsearch."
 									description_kind: "markdown"
 									optional:         true
@@ -3358,11 +3365,11 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								}
 							}
 							description: """
-										DEPRECATED: Please use dedicated setting field. Configuration options for the index. See, https://www.elastic.co/guide/en/elasticsearch/reference/current/index-modules.html#index-modules-settings.
+								DEPRECATED: Please use dedicated setting field. Configuration options for the index. See, https://www.elastic.co/guide/en/elasticsearch/reference/current/index-modules.html#index-modules-settings.
 
-										**NOTE:** Static index settings (see: https://www.elastic.co/guide/en/elasticsearch/reference/current/index-modules.html#_static_index_settings) can be only set on the index creation and later cannot be removed or updated - _apply_ will return error
+								**NOTE:** Static index settings (see: https://www.elastic.co/guide/en/elasticsearch/reference/current/index-modules.html#_static_index_settings) can be only set on the index creation and later cannot be removed or updated - _apply_ will return error
 
-										"""
+								"""
 							description_kind: "plain"
 							deprecated:       true
 						}
@@ -3399,7 +3406,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						nested_type: {
 							attributes: {
 								concrete_indices: {
-									type: ["set", "string"]
+									type:             ["set", "string"]
 									description:      "Concrete indices or data streams currently attached to the alias for this expression."
 									description_kind: "plain"
 									computed:         true
@@ -3453,25 +3460,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -3578,7 +3585,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -3592,7 +3599,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -3679,25 +3686,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -3807,7 +3814,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 											optional:         true
 											computed:         true
 										}
-										description:      "Moves the index to the data tier that corresponds to the current phase by updating the \"index.routing.allocation.include._tier_preference\" index setting."
+										description:      #"Moves the index to the data tier that corresponds to the current phase by updating the "index.routing.allocation.include._tier_preference" index setting."#
 										description_kind: "markdown"
 									}
 								}
@@ -3864,9 +3871,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 											optional:         true
 										}
 										description: """
-													Sets the priority of the index as soon as the policy enters the hot, warm, or cold phase. Higher priority indices are recovered before indices with lower priorities following a node restart. Default priority is 1.
+											Sets the priority of the index as soon as the policy enters the hot, warm, or cold phase. Higher priority indices are recovered before indices with lower priorities following a node restart. Default priority is 1.
 
-													"""
+											"""
 										description_kind: "markdown"
 									}
 								}
@@ -3981,7 +3988,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									optional:         true
 								}
 								endpoints: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 									description_kind: "markdown"
 									optional:         true
@@ -3995,7 +4002,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									sensitive:        true
 								}
 								headers: {
-									type: ["map", "string"]
+									type:             ["map", "string"]
 									description:      "A list of headers to be sent with each request to Elasticsearch."
 									description_kind: "markdown"
 									optional:         true
@@ -4257,9 +4264,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 											optional:         true
 										}
 										description: """
-													Sets the priority of the index as soon as the policy enters the hot, warm, or cold phase. Higher priority indices are recovered before indices with lower priorities following a node restart. Default priority is 1.
+											Sets the priority of the index as soon as the policy enters the hot, warm, or cold phase. Higher priority indices are recovered before indices with lower priorities following a node restart. Default priority is 1.
 
-													"""
+											"""
 										description_kind: "markdown"
 									}
 								}
@@ -4415,7 +4422,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 											optional:         true
 											computed:         true
 										}
-										description:      "Moves the index to the data tier that corresponds to the current phase by updating the \"index.routing.allocation.include._tier_preference\" index setting."
+										description:      #"Moves the index to the data tier that corresponds to the current phase by updating the "index.routing.allocation.include._tier_preference" index setting."#
 										description_kind: "markdown"
 									}
 								}
@@ -4443,9 +4450,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 											optional:         true
 										}
 										description: """
-													Sets the priority of the index as soon as the policy enters the hot, warm, or cold phase. Higher priority indices are recovered before indices with lower priorities following a node restart. Default priority is 1.
+											Sets the priority of the index as soon as the policy enters the hot, warm, or cold phase. Higher priority indices are recovered before indices with lower priorities following a node restart. Default priority is 1.
 
-													"""
+											"""
 										description_kind: "markdown"
 									}
 								}
@@ -4531,25 +4538,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -4609,7 +4616,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -4623,7 +4630,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -4725,9 +4732,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					final_pipeline: {
 						type: "string"
 						description: """
-									Final ingest pipeline for the index. Indexing requests will fail if the final pipeline is set and the pipeline does not exist. The final pipeline always runs after the request pipeline (if specified) and the default pipeline (if it exists). The special pipeline name `_none` indicates no ingest pipeline will run.
+							Final ingest pipeline for the index. Indexing requests will fail if the final pipeline is set and the pipeline does not exist. The final pipeline always runs after the request pipeline (if specified) and the default pipeline (if it exists). The special pipeline name `_none` indicates no ingest pipeline will run.
 
-									"""
+							"""
 						description_kind: "plain"
 						optional:         true
 					}
@@ -4764,9 +4771,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					indexing_slowlog_source: {
 						type: "string"
 						description: """
-									Set the number of characters of the `_source` to include in the slowlog lines. `false` or `0` skips logging the source entirely; `true` logs the entire source regardless of size. The original `_source` is reformatted by default to make sure that it fits on a single log line.
+							Set the number of characters of the `_source` to include in the slowlog lines. `false` or `0` skips logging the source entirely; `true` logs the entire source regardless of size. The original `_source` is reformatted by default to make sure that it fits on a single log line.
 
-									"""
+							"""
 						description_kind: "plain"
 						optional:         true
 					}
@@ -4867,7 +4874,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						optional:         true
 					}
 					query_default_field: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "Wildcard (*) patterns matching one or more fields. Defaults to '*', which matches all fields eligible for term-level queries, excluding metadata fields."
 						description_kind: "plain"
 						optional:         true
@@ -4952,7 +4959,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					}
 					settings_json: {
 						type:             "string"
-						description:      "Flat JSON object of dynamic index settings not covered by the typed attributes (e.g. `{\"max_result_window\": 20000}`). Use flat dotted setting keys; values are scalars or arrays of scalars (including empty arrays). Creation-time-only (static) settings, nested objects, explicit `null` values and object or null array elements are rejected. To reset a setting, omit it. Keys set here must not also be set via a typed attribute."
+						description:      #"Flat JSON object of dynamic index settings not covered by the typed attributes (e.g. `{"max_result_window": 20000}`). Use flat dotted setting keys; values are scalars or arrays of scalars (including empty arrays). Creation-time-only (static) settings, nested objects, explicit `null` values and object or null array elements are rejected. To reset a setting, omit it. Keys set here must not also be set via a typed attribute."#
 						description_kind: "markdown"
 						optional:         true
 					}
@@ -4961,25 +4968,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -5045,7 +5052,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -5059,7 +5066,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -5117,7 +5124,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						optional:         true
 					}
 					composed_of: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "An ordered list of component template names."
 						description_kind: "markdown"
 						optional:         true
@@ -5130,14 +5137,14 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					ignore_missing_component_templates: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "A list of component template names that are ignored if missing."
 						description_kind: "markdown"
 						optional:         true
 						computed:         true
 					}
 					index_patterns: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "Array of wildcard (*) expressions used to match the names of data streams and indices during creation."
 						description_kind: "markdown"
 						required:         true
@@ -5165,25 +5172,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -5273,7 +5280,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									optional:         true
 								}
 								endpoints: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 									description_kind: "markdown"
 									optional:         true
@@ -5287,7 +5294,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									sensitive:        true
 								}
 								headers: {
-									type: ["map", "string"]
+									type:             ["map", "string"]
 									description:      "A list of headers to be sent with each request to Elasticsearch."
 									description_kind: "markdown"
 									optional:         true
@@ -5421,7 +5428,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 													block: {
 														attributes: data_retention: {
 															type:             "string"
-															description:      "The retention period for failure store documents (e.g. \"30d\")."
+															description:      #"The retention period for failure store documents (e.g. "30d")."#
 															description_kind: "markdown"
 															optional:         true
 														}
@@ -5487,25 +5494,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -5565,7 +5572,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -5579,7 +5586,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -5725,25 +5732,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -5803,7 +5810,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -5817,7 +5824,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -5895,18 +5902,18 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					on_failure: {
 						type: ["list", "string"]
 						description: """
-									Processors to run immediately after a processor failure. Each processor supports a processor-level `on_failure` value. If a processor without an `on_failure` value fails, Elasticsearch uses this pipeline-level parameter as a fallback. The processors in this parameter run sequentially in the order specified. Elasticsearch will not attempt to run the pipeline’s remaining processors. See: https://www.elastic.co/guide/en/elasticsearch/reference/current/processors.html. Each record must be a valid JSON document
+							Processors to run immediately after a processor failure. Each processor supports a processor-level `on_failure` value. If a processor without an `on_failure` value fails, Elasticsearch uses this pipeline-level parameter as a fallback. The processors in this parameter run sequentially in the order specified. Elasticsearch will not attempt to run the pipeline’s remaining processors. See: https://www.elastic.co/guide/en/elasticsearch/reference/current/processors.html. Each record must be a valid JSON document
 
-									"""
+							"""
 						description_kind: "markdown"
 						optional:         true
 					}
 					processors: {
 						type: ["list", "string"]
 						description: """
-									Processors used to perform transformations on documents before indexing. Processors run sequentially in the order specified. See: https://www.elastic.co/guide/en/elasticsearch/reference/current/processors.html. Each record must be a valid JSON document.
+							Processors used to perform transformations on documents before indexing. Processors run sequentially in the order specified. See: https://www.elastic.co/guide/en/elasticsearch/reference/current/processors.html. Each record must be a valid JSON document.
 
-									"""
+							"""
 						description_kind: "markdown"
 						required:         true
 					}
@@ -5915,25 +5922,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -5993,7 +6000,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -6007,7 +6014,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -6206,25 +6213,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -6291,7 +6298,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -6305,7 +6312,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -6369,13 +6376,13 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								bucket_span: {
 									type: "string"
 									description: """
-												The size of the interval that the analysis is aggregated into, typically between 15m and 1h.
+										The size of the interval that the analysis is aggregated into, typically between 15m and 1h.
 
-												If the anomaly detector is expecting to see data at near real-time frequency, then the `bucket_span` should be set to a value around 10 times the time between ingested documents. For example, if data comes every second, `bucket_span` should be 10s; if data comes every 5 minutes, `bucket_span` should be 50m.
+										If the anomaly detector is expecting to see data at near real-time frequency, then the `bucket_span` should be set to a value around 10 times the time between ingested documents. For example, if data comes every second, `bucket_span` should be 10s; if data comes every 5 minutes, `bucket_span` should be 50m.
 
-												For sparse or batch data, use larger `bucket_span` values.
+										For sparse or batch data, use larger `bucket_span` values.
 
-												"""
+										"""
 									description_kind: "markdown"
 									optional:         true
 									computed:         true
@@ -6387,7 +6394,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									optional:         true
 								}
 								categorization_filters: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "For categorization jobs only. An array of regular expressions. A categorization message is matched against each regex in the order they are listed in the array."
 									description_kind: "markdown"
 									optional:         true
@@ -6398,11 +6405,11 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 											by_field_name: {
 												type: "string"
 												description: """
-															The field used to split the data.
+													The field used to split the data.
 
-															In particular, this property is used for analyzing the splits with respect to their own history. It is used for finding unusual values in the context of the split.
+													In particular, this property is used for analyzing the splits with respect to their own history. It is used for finding unusual values in the context of the split.
 
-															"""
+													"""
 												description_kind: "markdown"
 												optional:         true
 											}
@@ -6410,7 +6417,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 												nested_type: {
 													attributes: {
 														actions: {
-															type: ["list", "string"]
+															type:             ["list", "string"]
 															description:      "The set of actions to be triggered when the rule applies. If more than one action is specified the effects of all actions are combined."
 															description_kind: "markdown"
 															optional:         true
@@ -6499,11 +6506,11 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 											over_field_name: {
 												type: "string"
 												description: """
-															The field used to split the data.
+													The field used to split the data.
 
-															In particular, this property is used for analyzing the splits with respect to the history of all splits. It is used for finding unusual values in the population of all splits.
+													In particular, this property is used for analyzing the splits with respect to the history of all splits. It is used for finding unusual values in the population of all splits.
 
-															"""
+													"""
 												description_kind: "markdown"
 												optional:         true
 											}
@@ -6528,7 +6535,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									required:         true
 								}
 								influencers: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "A comma separated list of influencer field names. Typically these can be the by, over, or partition fields that are used in the detector configuration."
 									description_kind: "markdown"
 									optional:         true
@@ -6558,11 +6565,11 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 											enabled: {
 												type: "bool"
 												description: """
-															To enable this setting, you must also set the `partition_field_name` property to the same value in every detector that uses the keyword `mlcategory`.
+													To enable this setting, you must also set the `partition_field_name` property to the same value in every detector that uses the keyword `mlcategory`.
 
-															Otherwise, job creation fails.
+													Otherwise, job creation fails.
 
-															"""
+													"""
 												description_kind: "markdown"
 												optional:         true
 												computed:         true
@@ -6671,7 +6678,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						optional:         true
 					}
 					groups: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "A set of job groups. A job can belong to no groups or many."
 						description_kind: "markdown"
 						optional:         true
@@ -6685,11 +6692,11 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					job_id: {
 						type: "string"
 						description: """
-									The identifier for the anomaly detection job.
+							The identifier for the anomaly detection job.
 
-									This identifier can contain lowercase alphanumeric characters (a-z and 0-9), hyphens, and underscores. It must start and end with alphanumeric characters.
+							This identifier can contain lowercase alphanumeric characters (a-z and 0-9), hyphens, and underscores. It must start and end with alphanumeric characters.
 
-									"""
+							"""
 						description_kind: "markdown"
 						required:         true
 					}
@@ -6772,25 +6779,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -6850,7 +6857,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -6864,7 +6871,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -6944,25 +6951,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -7022,7 +7029,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -7036,7 +7043,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -7148,25 +7155,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -7226,7 +7233,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -7240,7 +7247,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -7314,25 +7321,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -7392,7 +7399,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -7406,7 +7413,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -7460,9 +7467,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					aggregations: {
 						type: "string"
 						description: """
-									If set, the datafeed performs aggregation searches. Support for aggregations is limited and should be used only with low cardinality data. This should be a JSON object representing the aggregations to be performed.
+							If set, the datafeed performs aggregation searches. Support for aggregations is limited and should be used only with low cardinality data. This should be a JSON object representing the aggregations to be performed.
 
-									"""
+							"""
 						description_kind: "markdown"
 						optional:         true
 					}
@@ -7472,9 +7479,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								mode: {
 									type: "string"
 									description: """
-												The chunking mode. Can be `auto`, `manual`, or `off`. In `auto` mode, the chunk size is dynamically calculated. In `manual` mode, chunking is applied according to the specified `time_span`. In `off` mode, no chunking is applied.
+										The chunking mode. Can be `auto`, `manual`, or `off`. In `auto` mode, the chunk size is dynamically calculated. In `manual` mode, chunking is applied according to the specified `time_span`. In `off` mode, no chunking is applied.
 
-												"""
+										"""
 									description_kind: "markdown"
 									required:         true
 								}
@@ -7489,9 +7496,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							nesting_mode: "single"
 						}
 						description: """
-									Datafeeds might search over long time periods, for several months or years. This search is split into time chunks in order to ensure the load on Elasticsearch is managed. Chunking configuration controls how the size of these time chunks are calculated; it is an advanced configuration option.
+							Datafeeds might search over long time periods, for several months or years. This search is split into time chunks in order to ensure the load on Elasticsearch is managed. Chunking configuration controls how the size of these time chunks are calculated; it is an advanced configuration option.
 
-									"""
+							"""
 						description_kind: "markdown"
 						optional:         true
 						computed:         true
@@ -7499,9 +7506,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					datafeed_id: {
 						type: "string"
 						description: """
-									A numerical character string that uniquely identifies the datafeed. This identifier can contain lowercase alphanumeric characters (a-z and 0-9), hyphens, and underscores. It must start and end with alphanumeric characters.
+							A numerical character string that uniquely identifies the datafeed. This identifier can contain lowercase alphanumeric characters (a-z and 0-9), hyphens, and underscores. It must start and end with alphanumeric characters.
 
-									"""
+							"""
 						description_kind: "markdown"
 						required:         true
 					}
@@ -7511,9 +7518,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								check_window: {
 									type: "string"
 									description: """
-												The window of time that is searched for late data. This window of time ends with the latest finalized bucket. It defaults to null, which causes an appropriate `check_window` to be calculated when the real-time datafeed runs.
+										The window of time that is searched for late data. This window of time ends with the latest finalized bucket. It defaults to null, which causes an appropriate `check_window` to be calculated when the real-time datafeed runs.
 
-												"""
+										"""
 									description_kind: "markdown"
 									optional:         true
 									computed:         true
@@ -7528,9 +7535,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							nesting_mode: "single"
 						}
 						description: """
-									Specifies whether the datafeed checks for missing data and the size of the window. The datafeed can optionally search over indices that have already been read in an effort to determine whether any data has subsequently been added to the index. If missing data is found, it is a good indication that the `query_delay` is set too low and the data is being indexed after the datafeed has passed that moment in time. This check runs only on real-time datafeeds.
+							Specifies whether the datafeed checks for missing data and the size of the window. The datafeed can optionally search over indices that have already been read in an effort to determine whether any data has subsequently been added to the index. If missing data is found, it is a good indication that the `query_delay` is set too low and the data is being indexed after the datafeed has passed that moment in time. This check runs only on real-time datafeeds.
 
-									"""
+							"""
 						description_kind: "markdown"
 						optional:         true
 						computed:         true
@@ -7538,9 +7545,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					frequency: {
 						type: "string"
 						description: """
-									The interval at which scheduled queries are made while the datafeed runs in real time. The default value is either the bucket span for short bucket spans, or, for longer bucket spans, a sensible fraction of the bucket span. When `frequency` is shorter than the bucket span, interim results for the last (partial) bucket are written then eventually overwritten by the full bucket results. If the datafeed uses aggregations, this value must be divisible by the interval of the date histogram aggregation.
+							The interval at which scheduled queries are made while the datafeed runs in real time. The default value is either the bucket span for short bucket spans, or, for longer bucket spans, a sensible fraction of the bucket span. When `frequency` is shorter than the bucket span, interim results for the last (partial) bucket are written then eventually overwritten by the full bucket results. If the datafeed uses aggregations, this value must be divisible by the interval of the date histogram aggregation.
 
-									"""
+							"""
 						description_kind: "markdown"
 						optional:         true
 						computed:         true
@@ -7552,7 +7559,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					indices: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "An array of index names. Wildcards are supported. If any of the indices are in remote clusters, the machine learning nodes must have the `remote_cluster_client` role."
 						description_kind: "markdown"
 						required:         true
@@ -7570,9 +7577,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								expand_wildcards: {
 									type: ["set", "string"]
 									description: """
-												Type of index that wildcard patterns can match. If the request can target data streams, this argument determines whether wildcard expressions match hidden data streams. Supports comma-separated values.
+										Type of index that wildcard patterns can match. If the request can target data streams, this argument determines whether wildcard expressions match hidden data streams. Supports comma-separated values.
 
-												"""
+										"""
 									description_kind: "markdown"
 									optional:         true
 									computed:         true
@@ -7609,18 +7616,18 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					max_empty_searches: {
 						type: "number"
 						description: """
-									If a real-time datafeed has never seen any data (including during any initial training period), it automatically stops and closes the associated job after this many real-time searches return no documents. In other words, it stops after `frequency` times `max_empty_searches` of real-time operation. If not set, a datafeed with no end time that sees no data remains started until it is explicitly stopped.
+							If a real-time datafeed has never seen any data (including during any initial training period), it automatically stops and closes the associated job after this many real-time searches return no documents. In other words, it stops after `frequency` times `max_empty_searches` of real-time operation. If not set, a datafeed with no end time that sees no data remains started until it is explicitly stopped.
 
-									"""
+							"""
 						description_kind: "markdown"
 						optional:         true
 					}
 					query: {
 						type: "string"
 						description: """
-									The Elasticsearch query domain-specific language (DSL). This value corresponds to the query object in an Elasticsearch search POST body. All the options that are supported by Elasticsearch can be used, as this object is passed verbatim to Elasticsearch. By default uses `{"match_all": {"boost": 1}}`.
+							The Elasticsearch query domain-specific language (DSL). This value corresponds to the query object in an Elasticsearch search POST body. All the options that are supported by Elasticsearch can be used, as this object is passed verbatim to Elasticsearch. By default uses `{"match_all": {"boost": 1}}`.
 
-									"""
+							"""
 						description_kind: "markdown"
 						optional:         true
 						computed:         true
@@ -7628,9 +7635,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					query_delay: {
 						type: "string"
 						description: """
-									The number of seconds behind real time that data is queried. For example, if data from 10:04 a.m. might not be searchable in Elasticsearch until 10:06 a.m., set this property to 120 seconds. The default value is randomly selected between `60s` and `120s`. This randomness improves the query performance when there are multiple jobs running on the same node.
+							The number of seconds behind real time that data is queried. For example, if data from 10:04 a.m. might not be searchable in Elasticsearch until 10:06 a.m., set this property to 120 seconds. The default value is randomly selected between `60s` and `120s`. This randomness improves the query performance when there are multiple jobs running on the same node.
 
-									"""
+							"""
 						description_kind: "markdown"
 						optional:         true
 						computed:         true
@@ -7644,18 +7651,18 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					script_fields: {
 						type: "string"
 						description: """
-									Specifies scripts that evaluate custom expressions and returns script fields to the datafeed. The detector configuration objects in a job can contain functions that use these script fields. This should be a JSON object representing the script fields.
+							Specifies scripts that evaluate custom expressions and returns script fields to the datafeed. The detector configuration objects in a job can contain functions that use these script fields. This should be a JSON object representing the script fields.
 
-									"""
+							"""
 						description_kind: "markdown"
 						optional:         true
 					}
 					scroll_size: {
 						type: "number"
 						description: """
-									The size parameter that is used in Elasticsearch searches when the datafeed does not use aggregations. The maximum value is the value of `index.max_result_window`, which is 10,000 by default.
+							The size parameter that is used in Elasticsearch searches when the datafeed does not use aggregations. The maximum value is the value of `index.max_result_window`, which is 10,000 by default.
 
-									"""
+							"""
 						description_kind: "markdown"
 						optional:         true
 						computed:         true
@@ -7665,25 +7672,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -7743,7 +7750,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -7757,7 +7764,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -7872,25 +7879,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -7950,7 +7957,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -7964,7 +7971,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -8043,7 +8050,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					items: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "The items of the filter. A wildcard `*` can be used at the beginning or the end of an item. Up to 10000 items are allowed in each filter."
 						description_kind: "markdown"
 						optional:         true
@@ -8053,25 +8060,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -8131,7 +8138,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -8145,7 +8152,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -8233,25 +8240,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -8311,7 +8318,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -8325,7 +8332,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -8423,25 +8430,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -8501,7 +8508,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -8515,7 +8522,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -8674,25 +8681,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -8759,7 +8766,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -8773,7 +8780,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -8865,7 +8872,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 												optional:         true
 											}
 											ids: {
-												type: ["list", "string"]
+												type:             ["list", "string"]
 												description:      "Document IDs to pin or exclude."
 												description_kind: "markdown"
 												optional:         true
@@ -8941,25 +8948,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -9019,7 +9026,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -9033,7 +9040,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -9101,7 +9108,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					indices: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "Concrete indices currently attached to `rollover_alias`, including members that do not match `prefix`."
 						description_kind: "markdown"
 						computed:         true
@@ -9123,25 +9130,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -9207,7 +9214,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -9221,7 +9228,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -9334,25 +9341,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -9412,7 +9419,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -9426,7 +9433,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -9486,7 +9493,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								replication: {
 									nested_type: {
 										attributes: names: {
-											type: ["list", "string"]
+											type:             ["list", "string"]
 											description:      "A list of index patterns for replication."
 											description_kind: "plain"
 											required:         true
@@ -9513,7 +9520,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 												optional:         true
 											}
 											names: {
-												type: ["list", "string"]
+												type:             ["list", "string"]
 												description:      "A list of index patterns for search."
 												description_kind: "plain"
 												required:         true
@@ -9601,25 +9608,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -9686,7 +9693,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -9700,7 +9707,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -9757,7 +9764,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 			block: {
 				attributes: {
 					cluster: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "A list of cluster privileges. These privileges define the cluster level actions that users with this role are able to execute."
 						description_kind: "markdown"
 						optional:         true
@@ -9794,7 +9801,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						required:         true
 					}
 					run_as: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "A list of users that the owners of this role can impersonate."
 						description_kind: "markdown"
 						optional:         true
@@ -9804,25 +9811,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -9845,13 +9852,13 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									required:         true
 								}
 								privileges: {
-									type: ["set", "string"]
+									type:             ["set", "string"]
 									description:      "A list of strings, where each element is the name of an application privilege or action."
 									description_kind: "markdown"
 									required:         true
 								}
 								resources: {
-									type: ["set", "string"]
+									type:             ["set", "string"]
 									description:      "A list resources to which the privileges are applied."
 									description_kind: "markdown"
 									required:         true
@@ -9910,7 +9917,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									optional:         true
 								}
 								endpoints: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 									description_kind: "markdown"
 									optional:         true
@@ -9924,7 +9931,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									sensitive:        true
 								}
 								headers: {
-									type: ["map", "string"]
+									type:             ["map", "string"]
 									description:      "A list of headers to be sent with each request to Elasticsearch."
 									description_kind: "markdown"
 									optional:         true
@@ -9974,21 +9981,21 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								allow_restricted_indices: {
 									type: "bool"
 									description: """
-												Include matching restricted indices in names parameter. Usage is strongly discouraged as it can grant unrestricted operations on critical data, make the entire system unstable or leak sensitive information.
+										Include matching restricted indices in names parameter. Usage is strongly discouraged as it can grant unrestricted operations on critical data, make the entire system unstable or leak sensitive information.
 
-												"""
+										"""
 									description_kind: "markdown"
 									optional:         true
 									computed:         true
 								}
 								names: {
-									type: ["set", "string"]
+									type:             ["set", "string"]
 									description:      "A list of indices (or index name patterns) to which the permissions in this entry apply."
 									description_kind: "markdown"
 									required:         true
 								}
 								privileges: {
-									type: ["set", "string"]
+									type:             ["set", "string"]
 									description:      "The index level privileges that the owners of the role have on the specified indices."
 									description_kind: "markdown"
 									required:         true
@@ -10005,14 +10012,14 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								block: {
 									attributes: {
 										except: {
-											type: ["set", "string"]
+											type:             ["set", "string"]
 											description:      "List of the fields to which the grants will not be applied."
 											description_kind: "markdown"
 											optional:         true
 											computed:         true
 										}
 										grant: {
-											type: ["set", "string"]
+											type:             ["set", "string"]
 											description:      "List of the fields to grant the access to."
 											description_kind: "markdown"
 											optional:         true
@@ -10033,27 +10040,27 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								allow_restricted_indices: {
 									type: "bool"
 									description: """
-												Include matching restricted indices in names parameter. Usage is strongly discouraged as it can grant unrestricted operations on critical data, make the entire system unstable or leak sensitive information.
+										Include matching restricted indices in names parameter. Usage is strongly discouraged as it can grant unrestricted operations on critical data, make the entire system unstable or leak sensitive information.
 
-												"""
+										"""
 									description_kind: "markdown"
 									optional:         true
 									computed:         true
 								}
 								clusters: {
-									type: ["set", "string"]
+									type:             ["set", "string"]
 									description:      "A list of cluster aliases to which the permissions in this entry apply."
 									description_kind: "markdown"
 									required:         true
 								}
 								names: {
-									type: ["set", "string"]
+									type:             ["set", "string"]
 									description:      "A list of indices (or index name patterns) to which the permissions in this entry apply."
 									description_kind: "markdown"
 									required:         true
 								}
 								privileges: {
-									type: ["set", "string"]
+									type:             ["set", "string"]
 									description:      "The index level privileges that the owners of the role have on the specified indices."
 									description_kind: "markdown"
 									required:         true
@@ -10070,14 +10077,14 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								block: {
 									attributes: {
 										except: {
-											type: ["set", "string"]
+											type:             ["set", "string"]
 											description:      "List of the fields to which the grants will not be applied."
 											description_kind: "markdown"
 											optional:         true
 											computed:         true
 										}
 										grant: {
-											type: ["set", "string"]
+											type:             ["set", "string"]
 											description:      "List of the fields to grant the access to."
 											description_kind: "markdown"
 											optional:         true
@@ -10088,9 +10095,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								}
 							}
 							description: """
-										A list of remote indices permissions entries. Remote indices are effective for remote clusters configured with the API key based model. They have no effect for remote clusters configured with the certificate based model.
+								A list of remote indices permissions entries. Remote indices are effective for remote clusters configured with the API key based model. They have no effect for remote clusters configured with the certificate based model.
 
-										"""
+								"""
 							description_kind: "markdown"
 						}
 					}
@@ -10136,7 +10143,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						optional:         true
 					}
 					roles: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "A list of role names that are granted to the users that match the role mapping rules."
 						description_kind: "markdown"
 						optional:         true
@@ -10152,25 +10159,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -10230,7 +10237,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -10244,7 +10251,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -10321,9 +10328,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					password_hash: {
 						type: "string"
 						description: """
-									A hash of the user's password. This must be produced using the same hashing algorithm as has been configured for password storage (see the [security settings documentation](https://www.elastic.co/guide/en/elasticsearch/reference/current/security-settings.html#hashing-settings)).
+							A hash of the user's password. This must be produced using the same hashing algorithm as has been configured for password storage (see the [security settings documentation](https://www.elastic.co/guide/en/elasticsearch/reference/current/security-settings.html#hashing-settings)).
 
-									"""
+							"""
 						description_kind: "markdown"
 						optional:         true
 						sensitive:        true
@@ -10333,25 +10340,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -10417,7 +10424,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -10431,7 +10438,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -10531,9 +10538,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					password_hash: {
 						type: "string"
 						description: """
-									A hash of the user's password. This must be produced using the same hashing algorithm as has been configured for password storage (see the [security settings documentation](https://www.elastic.co/guide/en/elasticsearch/reference/current/security-settings.html#hashing-settings)).
+							A hash of the user's password. This must be produced using the same hashing algorithm as has been configured for password storage (see the [security settings documentation](https://www.elastic.co/guide/en/elasticsearch/reference/current/security-settings.html#hashing-settings)).
 
-									"""
+							"""
 						description_kind: "markdown"
 						optional:         true
 						sensitive:        true
@@ -10541,9 +10548,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					password_wo: {
 						type: "string"
 						description: """
-									Write-only password attribute for use with ephemeral resources. Passwords must be at least 6 characters long. This attribute is designed for use with ephemeral resources like `vault_kv_secret_v2` to prevent secrets from being stored in the Terraform state. Must be used with `password_wo_version`.
+							Write-only password attribute for use with ephemeral resources. Passwords must be at least 6 characters long. This attribute is designed for use with ephemeral resources like `vault_kv_secret_v2` to prevent secrets from being stored in the Terraform state. Must be used with `password_wo_version`.
 
-									"""
+							"""
 						description_kind: "markdown"
 						optional:         true
 						sensitive:        true
@@ -10552,14 +10559,14 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					password_wo_version: {
 						type: "string"
 						description: """
-									Version identifier for the write-only password. This field is used to trigger updates when the password changes. Required when `password_wo` is set. Typically, you would use a hash of the password or a version identifier from your secret management system.
+							Version identifier for the write-only password. This field is used to trigger updates when the password changes. Required when `password_wo` is set. Typically, you would use a hash of the password or a version identifier from your secret management system.
 
-									"""
+							"""
 						description_kind: "markdown"
 						optional:         true
 					}
 					roles: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "A set of roles the user has. The roles determine the user's access permissions."
 						description_kind: "markdown"
 						required:         true
@@ -10569,25 +10576,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -10600,9 +10607,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					username: {
 						type: "string"
 						description: """
-									An identifier for the user (see the [security API put user documentation](https://www.elastic.co/guide/en/elasticsearch/reference/current/security-api-put-user.html#security-api-put-user-path-params) for more details).
+							An identifier for the user (see the [security API put user documentation](https://www.elastic.co/guide/en/elasticsearch/reference/current/security-api-put-user.html#security-api-put-user-path-params) for more details).
 
-									"""
+							"""
 						description_kind: "markdown"
 						required:         true
 					}
@@ -10656,7 +10663,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -10670,7 +10677,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -10739,7 +10746,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					feature_states: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "Feature states to include in the snapshot."
 						description_kind: "markdown"
 						optional:         true
@@ -10766,7 +10773,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					indices: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "List of data streams and indices to include in the snapshot."
 						description_kind: "markdown"
 						optional:         true
@@ -10830,25 +10837,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -10908,7 +10915,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -10922,7 +10929,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -10990,25 +10997,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -11148,7 +11155,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									optional:         true
 								}
 								endpoints: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 									description_kind: "markdown"
 									optional:         true
@@ -11162,7 +11169,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									sensitive:        true
 								}
 								headers: {
-									type: ["map", "string"]
+									type:             ["map", "string"]
 									description:      "A list of headers to be sent with each request to Elasticsearch."
 									description_kind: "markdown"
 									optional:         true
@@ -11383,7 +11390,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								}
 								uri: {
 									type:             "string"
-									description:      "The uri address for hdfs. ex: \"hdfs://<host>:<port>/\"."
+									description:      #"The uri address for hdfs. ex: "hdfs://<host>:<port>/"."#
 									description_kind: "markdown"
 									optional:         true
 									computed:         true
@@ -11619,7 +11626,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								}
 								synonyms: {
 									type:             "string"
-									description:      "The synonym rule in Solr format (e.g. `\"i-pod, i pod => ipod\"` or `\"universe, cosmos\"`)."
+									description:      #"The synonym rule in Solr format (e.g. `"i-pod, i pod => ipod"` or `"universe, cosmos"`)."#
 									description_kind: "markdown"
 									required:         true
 								}
@@ -11635,25 +11642,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -11713,7 +11720,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -11727,7 +11734,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -11802,9 +11809,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					defer_validation: {
 						type: "bool"
 						description: """
-									When true, deferrable validations are not run upon creation, but rather when the transform is started. This behavior may be desired if the source index does not exist until after the transform is created. Default is `false`
+							When true, deferrable validations are not run upon creation, but rather when the transform is started. This behavior may be desired if the source index does not exist until after the transform is created. Default is `false`
 
-									"""
+							"""
 						description_kind: "markdown"
 						optional:         true
 						computed:         true
@@ -11880,9 +11887,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					timeout: {
 						type: "string"
 						description: """
-									Period to wait for a response from Elasticsearch when performing any management operation. If no response is received before the timeout expires, the operation fails and returns an error. Defaults to `30s`.
+							Period to wait for a response from Elasticsearch when performing any management operation. If no response is received before the timeout expires, the operation fails and returns an error. Defaults to `30s`.
 
-									"""
+							"""
 						description_kind: "markdown"
 						optional:         true
 						computed:         true
@@ -11892,25 +11899,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -12020,7 +12027,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									optional:         true
 								}
 								endpoints: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 									description_kind: "markdown"
 									optional:         true
@@ -12034,7 +12041,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									sensitive:        true
 								}
 								headers: {
-									type: ["map", "string"]
+									type:             ["map", "string"]
 									description:      "A list of headers to be sent with each request to Elasticsearch."
 									description_kind: "markdown"
 									optional:         true
@@ -12110,7 +12117,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						block: {
 							attributes: {
 								indices: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "The source indices for the transform."
 									description_kind: "markdown"
 									required:         true
@@ -12178,7 +12185,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 				attributes: {
 					actions: {
 						type:             "string"
-						description:      "The list of actions that will be run if the condition matches. Elasticsearch-injected search-request defaults (`rest_total_hits_as_int`, `search_type`, `indices`), script `lang`, and logging-action `level` do not need to be set explicitly and will not cause spurious diffs."
+						description:      "The list of actions that will be run if the condition matches. Elasticsearch-injected search-request defaults (`rest_total_hits_as_int`, `search_type`, `indices`), script `lang`, logging-action `level`, and the `lang` and `options.content_type` of a webhook action or `http` input request `body` given as an object with a `source`, do not need to be set explicitly and will not cause spurious diffs."
 						description_kind: "markdown"
 						optional:         true
 						computed:         true
@@ -12192,7 +12199,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					}
 					condition: {
 						type:             "string"
-						description:      "The condition that defines if the actions should be run. Elasticsearch-injected search-request defaults (`rest_total_hits_as_int`, `search_type`, `indices`), script `lang`, and logging-action `level` do not need to be set explicitly and will not cause spurious diffs."
+						description:      "The condition that defines if the actions should be run. Elasticsearch-injected search-request defaults (`rest_total_hits_as_int`, `search_type`, `indices`), script `lang`, logging-action `level`, and the `lang` and `options.content_type` of a webhook action or `http` input request `body` given as an object with a `source`, do not need to be set explicitly and will not cause spurious diffs."
 						description_kind: "markdown"
 						optional:         true
 						computed:         true
@@ -12205,7 +12212,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					}
 					input: {
 						type:             "string"
-						description:      "The input that defines the input that loads the data for the watch. Elasticsearch-injected search-request defaults (`rest_total_hits_as_int`, `search_type`, `indices`), script `lang`, and logging-action `level` do not need to be set explicitly and will not cause spurious diffs."
+						description:      "The input that defines the input that loads the data for the watch. Elasticsearch-injected search-request defaults (`rest_total_hits_as_int`, `search_type`, `indices`), script `lang`, logging-action `level`, and the `lang` and `options.content_type` of a webhook action or `http` input request `body` given as an object with a `source`, do not need to be set explicitly and will not cause spurious diffs."
 						description_kind: "markdown"
 						optional:         true
 						computed:         true
@@ -12229,25 +12236,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -12259,7 +12266,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					}
 					transform: {
 						type:             "string"
-						description:      "Processes the watch payload to prepare it for the watch actions. Elasticsearch-injected search-request defaults (`rest_total_hits_as_int`, `search_type`, `indices`), script `lang`, and logging-action `level` do not need to be set explicitly and will not cause spurious diffs."
+						description:      "Processes the watch payload to prepare it for the watch actions. Elasticsearch-injected search-request defaults (`rest_total_hits_as_int`, `search_type`, `indices`), script `lang`, logging-action `level`, and the `lang` and `options.content_type` of a webhook action or `http` input request `body` given as an object with a `source`, do not need to be set explicitly and will not cause spurious diffs."
 						description_kind: "markdown"
 						optional:         true
 					}
@@ -12325,7 +12332,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -12339,7 +12346,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -12497,7 +12504,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					space_ids: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "The Kibana space IDs where this download source is available. When set, the download source will be created and managed within the specified space. Note: The order of space IDs does not matter as this is a set."
 						description_kind: "markdown"
 						optional:         true
@@ -12513,7 +12520,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									optional:         true
 								}
 								certificate_authorities: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "Server SSL certificate authorities trusted for the download source host."
 									description_kind: "plain"
 									optional:         true
@@ -12545,25 +12552,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -12593,20 +12600,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -12918,9 +12925,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					host_name_format: {
 						type: "string"
 						description: """
-									Determines the format of the host.name field in events. Can be 'hostname' (short hostname, e.g., 'myhost') or 'fqdn' (fully qualified domain name, e.g., 'myhost.example.com'). Defaults to 'hostname'.
+							Determines the format of the host.name field in events. Can be 'hostname' (short hostname, e.g., 'myhost') or 'fqdn' (fully qualified domain name, e.g., 'myhost.example.com'). Defaults to 'hostname'.
 
-									"""
+							"""
 						description_kind: "plain"
 						optional:         true
 						computed:         true
@@ -12934,9 +12941,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					inactivity_timeout: {
 						type: "string"
 						description: """
-									The inactivity timeout for the agent policy. If an agent does not report within this time period, it will be considered inactive. Supports duration strings (e.g., '30s', '2m', '1h').
+							The inactivity timeout for the agent policy. If an agent does not report within this time period, it will be considered inactive. Supports duration strings (e.g., '30s', '2m', '1h').
 
-									"""
+							"""
 						description_kind: "plain"
 						optional:         true
 						computed:         true
@@ -12983,15 +12990,15 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					policy_id: {
 						type: "string"
 						description: """
-									Unique identifier of the agent policy. When omitted, Fleet auto-generates a UUID. When set, the value must be 1-255 characters and must not contain path separators (`"/"`), traversal sequences (`".."`), or reserved keys (`"__proto__"`, `"constructor"`, `"prototype"`). Invalid explicit values fail at plan time.
+							Unique identifier of the agent policy. When omitted, Fleet auto-generates a UUID. When set, the value must be 1-255 characters and must not contain path separators (`"/"`), traversal sequences (`".."`), or reserved keys (`"__proto__"`, `"constructor"`, `"prototype"`). Invalid explicit values fail at plan time.
 
-									"""
+							"""
 						description_kind: "plain"
 						optional:         true
 						computed:         true
 					}
 					required_versions: {
-						type: ["map", "number"]
+						type:             ["map", "number"]
 						description:      "Map of agent versions to target percentages for automatic upgrade. The key is the target version and the value is the percentage of agents to upgrade to that version."
 						description_kind: "plain"
 						optional:         true
@@ -13004,8 +13011,8 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						optional:         true
 					}
 					space_ids: {
-						type: ["set", "string"]
-						description:      "The Kibana space IDs that this agent policy should be available in. When not specified, defaults to [\"default\"]. Note: The order of space IDs does not matter as this is a set."
+						type:             ["set", "string"]
+						description:      #"The Kibana space IDs that this agent policy should be available in. When not specified, defaults to ["default"]. Note: The order of space IDs does not matter as this is a set."#
 						description_kind: "markdown"
 						optional:         true
 						computed:         true
@@ -13049,20 +13056,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -13163,25 +13170,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -13211,20 +13218,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -13267,14 +13274,14 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 			block: {
 				attributes: {
 					additional_datastreams_permissions: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Additional data stream permissions granted to the integration policy, for example `logs-nginx-*`. Requires Elastic Stack >= 9.1.0. Removing this attribute from configuration does not revoke previously granted permissions on the server; set it to `[]` to clear them."
 						description_kind: "plain"
 						optional:         true
 						computed:         true
 					}
 					advanced_settings: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "Elastic Defend advanced settings as a map of setting name to value. Keys use Elastic's documented dot notation with OS prefix (for example `linux.advanced.artifacts.global.base_url`). See https://www.elastic.co/docs/reference/security/defend-advanced-settings for available settings."
 						description_kind: "plain"
 						optional:         true
@@ -13286,7 +13293,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						optional:         true
 					}
 					agent_policy_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "List of agent policy IDs. Requires Elastic Stack >= 8.15.0. Conflicts with agent_policy_id."
 						description_kind: "plain"
 						optional:         true
@@ -13345,7 +13352,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 													attributes: {
 														mode: {
 															type:             "string"
-															description:      "Protection mode. Valid values: `\"off\"`, `\"detect\"`, `\"prevent\"`."
+															description:      #"Protection mode. Valid values: `"off"`, `"detect"`, `"prevent"`."#
 															description_kind: "plain"
 															optional:         true
 															computed:         true
@@ -13422,7 +13429,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 												nested_type: {
 													attributes: file: {
 														type:             "string"
-														description:      "Log level for file logging. Valid values: `\"info\"`, `\"debug\"`, `\"warning\"`, `\"error\"`, `\"critical\"`."
+														description:      #"Log level for file logging. Valid values: `"info"`, `"debug"`, `"warning"`, `"error"`, `"critical"`."#
 														description_kind: "plain"
 														optional:         true
 													}
@@ -13443,7 +13450,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 														}
 														mode: {
 															type:             "string"
-															description:      "Malware protection mode. Valid values: `\"off\"`, `\"detect\"`, `\"prevent\"`."
+															description:      #"Malware protection mode. Valid values: `"off"`, `"detect"`, `"prevent"`."#
 															description_kind: "plain"
 															optional:         true
 														}
@@ -13471,7 +13478,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 														}
 														mode: {
 															type:             "string"
-															description:      "Protection mode. Valid values: `\"off\"`, `\"detect\"`, `\"prevent\"`."
+															description:      #"Protection mode. Valid values: `"off"`, `"detect"`, `"prevent"`."#
 															description_kind: "plain"
 															optional:         true
 															computed:         true
@@ -13588,7 +13595,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 													attributes: {
 														mode: {
 															type:             "string"
-															description:      "Protection mode. Valid values: `\"off\"`, `\"detect\"`, `\"prevent\"`."
+															description:      #"Protection mode. Valid values: `"off"`, `"detect"`, `"prevent"`."#
 															description_kind: "plain"
 															optional:         true
 															computed:         true
@@ -13626,7 +13633,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 														}
 														usb_storage: {
 															type:             "string"
-															description:      "Access level for USB storage devices. Valid values: `\"audit\"`, `\"read_only\"`, `\"no_execute\"`, `\"deny_all\"`."
+															description:      #"Access level for USB storage devices. Valid values: `"audit"`, `"read_only"`, `"no_execute"`, `"deny_all"`."#
 															description_kind: "plain"
 															optional:         true
 														}
@@ -13681,7 +13688,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 												nested_type: {
 													attributes: file: {
 														type:             "string"
-														description:      "Log level for file logging. Valid values: `\"info\"`, `\"debug\"`, `\"warning\"`, `\"error\"`, `\"critical\"`."
+														description:      #"Log level for file logging. Valid values: `"info"`, `"debug"`, `"warning"`, `"error"`, `"critical"`."#
 														description_kind: "plain"
 														optional:         true
 													}
@@ -13702,7 +13709,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 														}
 														mode: {
 															type:             "string"
-															description:      "Malware protection mode. Valid values: `\"off\"`, `\"detect\"`, `\"prevent\"`."
+															description:      #"Malware protection mode. Valid values: `"off"`, `"detect"`, `"prevent"`."#
 															description_kind: "plain"
 															optional:         true
 														}
@@ -13736,7 +13743,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 														}
 														mode: {
 															type:             "string"
-															description:      "Protection mode. Valid values: `\"off\"`, `\"detect\"`, `\"prevent\"`."
+															description:      #"Protection mode. Valid values: `"off"`, `"detect"`, `"prevent"`."#
 															description_kind: "plain"
 															optional:         true
 															computed:         true
@@ -13891,7 +13898,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 													attributes: {
 														mode: {
 															type:             "string"
-															description:      "Protection mode. Valid values: `\"off\"`, `\"detect\"`, `\"prevent\"`."
+															description:      #"Protection mode. Valid values: `"off"`, `"detect"`, `"prevent"`."#
 															description_kind: "plain"
 															optional:         true
 															computed:         true
@@ -13933,7 +13940,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 														}
 														mode: {
 															type:             "string"
-															description:      "Antivirus registration mode. Valid values: `\"enabled\"`, `\"disabled\"`, `\"sync_with_malware_prevent\"`."
+															description:      #"Antivirus registration mode. Valid values: `"enabled"`, `"disabled"`, `"sync_with_malware_prevent"`."#
 															description_kind: "plain"
 															optional:         true
 															computed:         true
@@ -13976,7 +13983,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 													attributes: {
 														mode: {
 															type:             "string"
-															description:      "Protection mode. Valid values: `\"off\"`, `\"detect\"`, `\"prevent\"`."
+															description:      #"Protection mode. Valid values: `"off"`, `"detect"`, `"prevent"`."#
 															description_kind: "plain"
 															optional:         true
 															computed:         true
@@ -14014,7 +14021,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 														}
 														usb_storage: {
 															type:             "string"
-															description:      "Access level for USB storage devices. Valid values: `\"audit\"`, `\"read_only\"`, `\"no_execute\"`, `\"deny_all\"`."
+															description:      #"Access level for USB storage devices. Valid values: `"audit"`, `"read_only"`, `"no_execute"`, `"deny_all"`."#
 															description_kind: "plain"
 															optional:         true
 														}
@@ -14093,7 +14100,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 												nested_type: {
 													attributes: file: {
 														type:             "string"
-														description:      "Log level for file logging. Valid values: `\"info\"`, `\"debug\"`, `\"warning\"`, `\"error\"`, `\"critical\"`."
+														description:      #"Log level for file logging. Valid values: `"info"`, `"debug"`, `"warning"`, `"error"`, `"critical"`."#
 														description_kind: "plain"
 														optional:         true
 													}
@@ -14114,7 +14121,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 														}
 														mode: {
 															type:             "string"
-															description:      "Malware protection mode. Valid values: `\"off\"`, `\"detect\"`, `\"prevent\"`."
+															description:      #"Malware protection mode. Valid values: `"off"`, `"detect"`, `"prevent"`."#
 															description_kind: "plain"
 															optional:         true
 														}
@@ -14148,7 +14155,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 														}
 														mode: {
 															type:             "string"
-															description:      "Protection mode. Valid values: `\"off\"`, `\"detect\"`, `\"prevent\"`."
+															description:      #"Protection mode. Valid values: `"off"`, `"detect"`, `"prevent"`."#
 															description_kind: "plain"
 															optional:         true
 															computed:         true
@@ -14304,7 +14311,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 													attributes: {
 														mode: {
 															type:             "string"
-															description:      "Protection mode. Valid values: `\"off\"`, `\"detect\"`, `\"prevent\"`."
+															description:      #"Protection mode. Valid values: `"off"`, `"detect"`, `"prevent"`."#
 															description_kind: "plain"
 															optional:         true
 															computed:         true
@@ -14347,12 +14354,12 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					}
 					preset: {
 						type:             "string"
-						description:      "Elastic Defend preset configuration. Maps to `endpointConfig.preset` in the Defend API. Common values include `\"NGAv1\"`, `\"NGAV\"`, `\"dataCollection\"`, `\"EDRComplete\"`, `\"EDREssential\"`."
+						description:      #"Elastic Defend preset configuration. Maps to `endpointConfig.preset` in the Defend API. Common values include `"NGAv1"`, `"NGAV"`, `"dataCollection"`, `"EDRComplete"`, `"EDREssential"`."#
 						description_kind: "plain"
 						optional:         true
 					}
 					space_ids: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "The Kibana space IDs where this integration policy is available. When set, must match the space_ids of the referenced agent policy. If not set, will be inherited from the agent policy."
 						description_kind: "markdown"
 						optional:         true
@@ -14378,20 +14385,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -14495,25 +14502,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -14549,20 +14556,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -14610,9 +14617,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					additional_datastreams_permissions: {
 						type: ["list", "string"]
 						description: """
-									Data streams the integration's Elasticsearch API key may write to in addition to those the integration package declares. Set this when a custom ingest pipeline uses a `reroute` processor whose destination lies outside the package's own data streams; without it, rerouted documents are rejected with a `security_exception`. In the Kibana UI this control appears as "Add a reroute processor permission" under the policy's advanced options. Entries may be exact data stream names (`metrics-elastic_agent.my_dataset-default`) or patterns (`logs-custom-*`), and Kibana validates them against the space's allowed namespace prefixes. Requires Elastic Stack 9.1.0 or above. To revoke previously granted permissions, remove this attribute; an empty list is not accepted.
+							Data streams the integration's Elasticsearch API key may write to in addition to those the integration package declares. Set this when a custom ingest pipeline uses a `reroute` processor whose destination lies outside the package's own data streams; without it, rerouted documents are rejected with a `security_exception`. In the Kibana UI this control appears as "Add a reroute processor permission" under the policy's advanced options. Entries may be exact data stream names (`metrics-elastic_agent.my_dataset-default`) or patterns (`logs-custom-*`), and Kibana validates them against the space's allowed namespace prefixes. Requires Elastic Stack 9.1.0 or above. To revoke previously granted permissions, remove this attribute; an empty list is not accepted.
 
-									"""
+							"""
 						description_kind: "plain"
 						optional:         true
 					}
@@ -14623,7 +14630,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						optional:         true
 					}
 					agent_policy_ids: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "List of agent policy IDs."
 						description_kind: "plain"
 						optional:         true
@@ -14771,7 +14778,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					}
 					output_id: {
 						type:             "string"
-						description:      "The ID of the output to send data to. When not specified, the default output of the agent policy will be used."
+						description:      "The ID of the output to send data to. When not specified, the default output of the agent policy will be used. When `output_id` is not configured it stays null in state, so an output assigned outside Terraform is not reported as drift. Removing `output_id` from the configuration only omits it from the update request, and the result depends on the Elastic Stack version: 9.0 and later keep the previously assigned output, while 8.x versions clear it on the next update."
 						description_kind: "plain"
 						optional:         true
 					}
@@ -14785,9 +14792,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					space_ids: {
 						type: ["set", "string"]
 						description: """
-									The Kibana space IDs where this integration policy is available. When set, must match the space_ids of the referenced agent policy. Note: The order of space IDs does not matter as this is a set.
+							The Kibana space IDs where this integration policy is available. When set, must match the space_ids of the referenced agent policy. Note: The order of space IDs does not matter as this is a set.
 
-									"""
+							"""
 						description_kind: "markdown"
 						optional:         true
 						computed:         true
@@ -14795,10 +14802,10 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					vars_json: {
 						type: "string"
 						description: """
-									Integration-level variables as JSON. Variables vary depending on the integration package.
+							Integration-level variables as JSON. Variables vary depending on the integration package.
 
-									The provider injects the '__tf_provider_context' property into this JSON object. In most cases this field will be ignored when computing the difference between the current and desired state. In some cases however, this property may be shown in the Terraform plan. Any changes to the '__tf_provider_context' property can be safely ignored. This property is used internally by the provider, and you should not set this property within your Terraform configuration.
-									"""
+							The provider injects the '__tf_provider_context' property into this JSON object. In most cases this field will be ignored when computing the difference between the current and desired state. In some cases however, this property may be shown in the Terraform plan. Any changes to the '__tf_provider_context' property can be safely ignored. This property is used internally by the provider, and you should not set this property within your Terraform configuration.
+							"""
 						description_kind: "plain"
 						optional:         true
 						computed:         true
@@ -14824,20 +14831,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -14884,7 +14891,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 			block: {
 				attributes: {
 					additional_datastreams_permissions: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Additional data stream permissions to grant beyond the package's defaults; updatable in-place."
 						description_kind: "markdown"
 						optional:         true
@@ -14937,7 +14944,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					}
 					description: {
 						type:             "string"
-						description:      "The description of the managed integration; updatable in-place. An explicit empty string is rejected: it is indistinguishable from \"unset\" once round-tripped through the API (Kibana returns an omitted/empty description as `\"\"`, which this provider folds back to null), so setting `description = \"\"` would otherwise produce a permanent, non-converging diff. Omit the attribute instead of setting it to `\"\"`."
+						description:      #"The description of the managed integration; updatable in-place. An explicit empty string is rejected: it is indistinguishable from "unset" once round-tripped through the API (Kibana returns an omitted/empty description as `""`, which this provider folds back to null), so setting `description = ""` would otherwise produce a permanent, non-converging diff. Omit the attribute instead of setting it to `""`."#
 						description_kind: "markdown"
 						optional:         true
 					}
@@ -15052,7 +15059,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					}
 					namespace: {
 						type:             "string"
-						description:      "The namespace of the managed integration; forces replacement on change. An explicit empty string is rejected for the same reason as `description`: it is indistinguishable from \"unset\" once round-tripped through the API."
+						description:      #"The namespace of the managed integration; forces replacement on change. An explicit empty string is rejected for the same reason as `description`: it is indistinguishable from "unset" once round-tripped through the API."#
 						description_kind: "markdown"
 						optional:         true
 						computed:         true
@@ -15106,8 +15113,8 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						optional:         true
 					}
 					space_ids: {
-						type: ["set", "string"]
-						description:      "The list of spaces the managed integration belongs to; defaults to `[\"default\"]`; forces replacement on change."
+						type:             ["set", "string"]
+						description:      #"The list of spaces the managed integration belongs to; defaults to `["default"]`; forces replacement on change."#
 						description_kind: "markdown"
 						optional:         true
 						computed:         true
@@ -15117,25 +15124,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -15152,7 +15159,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					var_group_selections: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "Top-level variable group selections, mapping group name to selected option; updatable in-place. Modeled at the top level only in v1; per-stream var_group_selections is deferred to a follow-up change."
 						description_kind: "markdown"
 						optional:         true
@@ -15160,10 +15167,10 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					vars_json: {
 						type: "string"
 						description: """
-									Integration-level variables as JSON. Variables vary depending on the integration package. Updatable in-place.
+							Integration-level variables as JSON. Variables vary depending on the integration package. Updatable in-place.
 
-									The provider injects the '__tf_provider_context' property into this JSON object. In most cases this field will be ignored when computing the difference between the current and desired state. In some cases however, this property may be shown in the Terraform plan. Any changes to the '__tf_provider_context' property can be safely ignored. This property is used internally by the provider, and you should not set this property within your Terraform configuration.
-									"""
+							The provider injects the '__tf_provider_context' property into this JSON object. In most cases this field will be ignored when computing the difference between the current and desired state. In some cases however, this property may be shown in the Terraform plan. Any changes to the '__tf_provider_context' property can be safely ignored. This property is used internally by the provider, and you should not set this property within your Terraform configuration.
+							"""
 						description_kind: "markdown"
 						optional:         true
 						computed:         true
@@ -15189,20 +15196,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -15254,7 +15261,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					}
 					config_yaml: {
 						type:             "string"
-						description:      "Advanced YAML configuration. YAML settings here will be added to the output section of each agent policy. Note: the Fleet API treats an omitted `config_yaml` in an update request as \"no change\" and does not clear the stored value. To clear a previously stored value, delete and re-create the output."
+						description:      #"Advanced YAML configuration. YAML settings here will be added to the output section of each agent policy. Note: the Fleet API treats an omitted `config_yaml` in an update request as "no change" and does not clear the stored value. To clear a previously stored value, delete and re-create the output."#
 						description_kind: "plain"
 						optional:         true
 						sensitive:        true
@@ -15274,7 +15281,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					hosts: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "A list of hosts."
 						description_kind: "plain"
 						required:         true
@@ -15486,7 +15493,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					}
 					output_id: {
 						type:             "string"
-						description:      "Unique identifier of the output. When omitted, Fleet auto-generates an ID. When set, the value must be 1-255 characters and must not contain path separators (\"/\"), traversal sequences (\"..\"), or reserved keys (\"__proto__\", \"constructor\", \"prototype\"). Invalid explicit values fail at plan time."
+						description:      #"Unique identifier of the output. When omitted, Fleet auto-generates an ID. When set, the value must be 1-255 characters and must not contain path separators ("/"), traversal sequences (".."), or reserved keys ("__proto__", "constructor", "prototype"). Invalid explicit values fail at plan time."#
 						description_kind: "plain"
 						optional:         true
 						computed:         true
@@ -15508,9 +15515,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					space_ids: {
 						type: ["set", "string"]
 						description: """
-									The Kibana space IDs where this output is available. When set, the output will be created and managed within the specified space. Note: The order of space IDs does not matter as this is a set.
+							The Kibana space IDs where this output is available. When set, the output will be created and managed within the specified space. Note: The order of space IDs does not matter as this is a set.
 
-									"""
+							"""
 						description_kind: "markdown"
 						optional:         true
 						computed:         true
@@ -15525,7 +15532,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									optional:         true
 								}
 								certificate_authorities: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "Server SSL certificate authorities."
 									description_kind: "plain"
 									optional:         true
@@ -15567,25 +15574,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -15627,20 +15634,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -15716,7 +15723,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						required:         true
 					}
 					proxy_headers: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "Additional headers to send to the proxy during CONNECT requests."
 						description_kind: "markdown"
 						optional:         true
@@ -15740,25 +15747,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -15794,20 +15801,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -15854,13 +15861,13 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					}
 					host_id: {
 						type:             "string"
-						description:      "Unique identifier of the Fleet server host. When omitted, Fleet auto-generates an ID. When set, the value must be 1-255 characters and must not contain path separators (\"/\"), traversal sequences (\"..\"), or reserved keys (\"__proto__\", \"constructor\", \"prototype\"). Invalid explicit values fail at plan time."
+						description:      #"Unique identifier of the Fleet server host. When omitted, Fleet auto-generates an ID. When set, the value must be 1-255 characters and must not contain path separators ("/"), traversal sequences (".."), or reserved keys ("__proto__", "constructor", "prototype"). Invalid explicit values fail at plan time."#
 						description_kind: "plain"
 						optional:         true
 						computed:         true
 					}
 					hosts: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "A list of hosts."
 						description_kind: "plain"
 						required:         true
@@ -15886,9 +15893,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					space_ids: {
 						type: ["set", "string"]
 						description: """
-									The Kibana space IDs where this server host is available. When set, the server host will be created and managed within the specified space. Note: The order of space IDs does not matter as this is a set.
+							The Kibana space IDs where this server host is available. When set, the server host will be created and managed within the specified space. Note: The order of space IDs does not matter as this is a set.
 
-									"""
+							"""
 						description_kind: "markdown"
 						optional:         true
 						computed:         true
@@ -15903,7 +15910,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									optional:         true
 								}
 								certificate_authorities: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "Certificate authorities used to validate Elastic Agent client certificates. Accepts 1-10 entries."
 									description_kind: "plain"
 									optional:         true
@@ -15933,25 +15940,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -15981,20 +15988,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -16033,7 +16040,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 			block: {
 				attributes: {
 					allowed_namespace_prefixes: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "Namespace prefixes that integration policies in the space are restricted to. At most 10 unique prefixes; an empty set lifts the restriction."
 						description_kind: "plain"
 						required:         true
@@ -16061,25 +16068,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -16109,20 +16116,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -16167,10 +16174,10 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					config: {
 						type: "string"
 						description: """
-									The configuration for the connector. Configuration properties vary depending on the connector type.
+							The configuration for the connector. Configuration properties vary depending on the connector type.
 
-									The provider injects the '__tf_provider_context' property into this JSON object. In most cases this field will be ignored when computing the difference between the current and desired state. In some cases however, this property may be shown in the Terraform plan. Any changes to the '__tf_provider_context' property can be safely ignored. This property is used internally by the provider, and you should not set this property within your Terraform configuration.
-									"""
+							The provider injects the '__tf_provider_context' property into this JSON object. In most cases this field will be ignored when computing the difference between the current and desired state. In some cases however, this property may be shown in the Terraform plan. Any changes to the '__tf_provider_context' property can be safely ignored. This property is used internally by the provider, and you should not set this property within your Terraform configuration.
+							"""
 						description_kind: "plain"
 						optional:         true
 						computed:         true
@@ -16251,25 +16258,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -16299,20 +16306,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -16404,7 +16411,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						optional:         true
 					}
 					labels: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "Set of labels for the agent."
 						description_kind: "markdown"
 						optional:         true
@@ -16416,7 +16423,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						required:         true
 					}
 					skill_ids: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "Set of skill IDs to assign to the agent. Requires Elastic Stack 9.4.0 or later."
 						description_kind: "markdown"
 						optional:         true
@@ -16433,25 +16440,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -16462,7 +16469,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						optional:         true
 					}
 					tools: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "Set of tool IDs that the agent can use."
 						description_kind: "markdown"
 						optional:         true
@@ -16487,20 +16494,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -16608,25 +16615,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -16637,7 +16644,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						optional:         true
 					}
 					tool_ids: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "Set of tool IDs from the tool registry that this skill references."
 						description_kind: "markdown"
 						optional:         true
@@ -16662,20 +16669,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -16739,7 +16746,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					tags: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "List of tags for the tool."
 						description_kind: "markdown"
 						optional:         true
@@ -16749,25 +16756,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -16809,20 +16816,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -16902,25 +16909,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -16963,20 +16970,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -17035,9 +17042,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 										nesting_mode: "list"
 									}
 									description: """
-												A list of Kibana dashboards linked to the rule, each referenced by its saved-object `id`. Links related dashboards alongside the alert configuration as code. Requires Elastic Stack 9.1 or higher to write; the linked ids round-trip from the API and `terraform import` populates them only on 9.5.0+ (elastic/kibana#247279). Order is significant (this is an ordered list).
+										A list of Kibana dashboards linked to the rule, each referenced by its saved-object `id`. Links related dashboards alongside the alert configuration as code. Requires Elastic Stack 9.1 or higher to write; the linked ids round-trip from the API and `terraform import` populates them only on 9.5.0+ (elastic/kibana#247279). Order is significant (this is an ordered list).
 
-												"""
+										"""
 									description_kind: "markdown"
 									optional:         true
 									computed:         true
@@ -17067,9 +17074,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 										nesting_mode: "single"
 									}
 									description: """
-												An investigation guide attached to the rule. Provide the guide either inline via `content`, or from a local file via `content_path` (in which case the provider tracks a SHA-256 `checksum` of the file to detect external changes). Exactly one of `content` or `content_path` must be set. Requires Elastic Stack 9.1 or higher to write; inline-`content` round-trips from the API and `terraform import` require 9.5.0+ (elastic/kibana#247279).
+										An investigation guide attached to the rule. Provide the guide either inline via `content`, or from a local file via `content_path` (in which case the provider tracks a SHA-256 `checksum` of the file to detect external changes). Exactly one of `content` or `content_path` must be set. Requires Elastic Stack 9.1 or higher to write; inline-`content` round-trips from the API and `terraform import` require 9.5.0+ (elastic/kibana#247279).
 
-												"""
+										"""
 									description_kind: "markdown"
 									optional:         true
 									computed:         true
@@ -17078,9 +17085,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							nesting_mode: "single"
 						}
 						description: """
-									Linked assets for the alerting rule: an investigation guide and/or references to related dashboards, so that runbooks and context are co-located with the alert configuration as code. At least one of `investigation_guide` or `dashboards` must be set. Requires Elastic Stack 9.1 or higher to write; on stacks older than 9.5.0 the Kibana GET API does not return artifacts (elastic/kibana#247279), so `terraform import` will not populate this attribute and external changes to artifacts made outside Terraform will not be detected by refresh. Omitting this attribute does not clear artifacts already stored on the rule in Kibana.
+							Linked assets for the alerting rule: an investigation guide and/or references to related dashboards, so that runbooks and context are co-located with the alert configuration as code. At least one of `investigation_guide` or `dashboards` must be set. Requires Elastic Stack 9.1 or higher to write; on stacks older than 9.5.0 the Kibana GET API does not return artifacts (elastic/kibana#247279), so `terraform import` will not populate this attribute and external changes to artifacts made outside Terraform will not be detected by refresh. Omitting this attribute does not clear artifacts already stored on the rule in Kibana.
 
-									"""
+							"""
 						description_kind: "markdown"
 						optional:         true
 						computed:         true
@@ -17123,9 +17130,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							nesting_mode: "single"
 						}
 						description: """
-									Rule-level [flapping detection](https://www.elastic.co/guide/en/kibana/master/alerting-settings.html) (Kibana **8.16** or higher). When this object is set in configuration, `look_back_window` and `status_change_threshold` are required. The optional `enabled` attribute is supported only from **Elastic Stack 9.3** onward; configuring it against an older stack returns an error. When `flapping` is omitted from configuration on update, Terraform retains the previous value, so existing server-side flapping settings are not cleared by that omission.
+							Rule-level [flapping detection](https://www.elastic.co/guide/en/kibana/master/alerting-settings.html) (Kibana **8.16** or higher). When this object is set in configuration, `look_back_window` and `status_change_threshold` are required. The optional `enabled` attribute is supported only from **Elastic Stack 9.3** onward; configuring it against an older stack returns an error. When `flapping` is omitted from configuration on update, Terraform retains the previous value, so existing server-side flapping settings are not cleared by that omission.
 
-									"""
+							"""
 						description_kind: "markdown"
 						optional:         true
 						computed:         true
@@ -17151,9 +17158,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					notify_when: {
 						type: "string"
 						description: """
-									Required until v8.6.0. Deprecated in v8.13.0. Use the `notify_when` property in the action `frequency` object instead. Defines how often alerts generate actions. Valid values include: `onActionGroupChange`: Actions run when the alert status changes; `onActiveAlert`: Actions run when the alert becomes active and at each check interval while the rule conditions are met; `onThrottleInterval`: Actions run when the alert becomes active and at the interval specified in the throttle property while the rule conditions are met. NOTE: This is a rule level property; if you update the rule in Kibana, it is automatically changed to use action-specific `notify_when` values.
+							Required until v8.6.0. Deprecated in v8.13.0. Use the `notify_when` property in the action `frequency` object instead. Defines how often alerts generate actions. Valid values include: `onActionGroupChange`: Actions run when the alert status changes; `onActiveAlert`: Actions run when the alert becomes active and at each check interval while the rule conditions are met; `onThrottleInterval`: Actions run when the alert becomes active and at the interval specified in the throttle property while the rule conditions are met. NOTE: This is a rule level property; if you update the rule in Kibana, it is automatically changed to use action-specific `notify_when` values.
 
-									"""
+							"""
 						description_kind: "plain"
 						optional:         true
 						computed:         true
@@ -17174,9 +17181,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					rule_type_id: {
 						type: "string"
 						description: """
-									The ID of the rule type that you want to call when the rule is scheduled to run. For more information about the valid values, list the rule types using [Get rule types API](https://www.elastic.co/guide/en/kibana/master/list-rule-types-api.html) or refer to the [Rule types documentation](https://www.elastic.co/guide/en/kibana/master/rule-types.html).
+							The ID of the rule type that you want to call when the rule is scheduled to run. For more information about the valid values, list the rule types using [Get rule types API](https://www.elastic.co/guide/en/kibana/master/list-rule-types-api.html) or refer to the [Rule types documentation](https://www.elastic.co/guide/en/kibana/master/rule-types.html).
 
-									"""
+							"""
 						description_kind: "plain"
 						required:         true
 					}
@@ -17194,7 +17201,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					tags: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "A list of tag names that are applied to the rule."
 						description_kind: "plain"
 						optional:         true
@@ -17202,11 +17209,11 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					throttle: {
 						type: "string"
 						description: """
-									Deprecated in 8.13.0. Defines how often an alert generates repeated actions. This custom action interval must be specified in seconds, minutes, hours, or days. For example, 10m or 1h. This property is applicable only if `notify_when` is `onThrottleInterval`. NOTE: This is a rule level property; if you update the rule in Kibana, it is automatically changed to use action-specific `throttle` values.
+							Deprecated in 8.13.0. Defines how often an alert generates repeated actions. This custom action interval must be specified in seconds, minutes, hours, or days. For example, 10m or 1h. This property is applicable only if `notify_when` is `onThrottleInterval`. NOTE: This is a rule level property; if you update the rule in Kibana, it is automatically changed to use action-specific `throttle` values.
 
-									Kibana cannot clear this deprecated rule-level value via the update API: once set, omitting or sending `null` in a subsequent PUT is preserved server-side. The provider therefore marks `throttle` as Computed with `UseStateForUnknown` so removing it from configuration does not surface a provider inconsistency error; the value persists in state until the rule is recreated. If you switch the rule to use per-action `frequency` instead, the provider plans `throttle` as unknown (via the shared `StringSetUnknownIf` plan modifier) so the stale value is not sent alongside per-action frequency; state will then reflect whatever Kibana returns. To fully drop a rule-level `throttle`, recreate the resource (for example with `terraform taint`).
+							Kibana cannot clear this deprecated rule-level value via the update API: once set, omitting or sending `null` in a subsequent PUT is preserved server-side. The provider therefore marks `throttle` as Computed with `UseStateForUnknown` so removing it from configuration does not surface a provider inconsistency error; the value persists in state until the rule is recreated. If you switch the rule to use per-action `frequency` instead, the provider plans `throttle` as unknown (via the shared `StringSetUnknownIf` plan modifier) so the stale value is not sent alongside per-action frequency; state will then reflect whatever Kibana returns. To fully drop a rule-level `throttle`, recreate the resource (for example with `terraform taint`).
 
-									"""
+							"""
 						description_kind: "plain"
 						optional:         true
 						computed:         true
@@ -17216,25 +17223,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -17253,9 +17260,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								group: {
 									type: "string"
 									description: """
-												The group name, which affects when the action runs (for example, when the threshold is met or when the alert is recovered). Each rule type has a list of valid action group names.
+										The group name, which affects when the action runs (for example, when the threshold is met or when the alert is recovered). Each rule type has a list of valid action group names.
 
-												"""
+										"""
 									description_kind: "plain"
 									optional:         true
 									computed:         true
@@ -17290,9 +17297,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 													days: {
 														type: ["list", "number"]
 														description: """
-																		Defines the days of the week that the action can run, represented as an array of numbers. For example, 1 represents Monday. An empty array is equivalent to specifying all the days of the week.
+															Defines the days of the week that the action can run, represented as an array of numbers. For example, 1 represents Monday. An empty array is equivalent to specifying all the days of the week.
 
-																		"""
+															"""
 														description_kind: "plain"
 														optional:         true
 													}
@@ -17320,9 +17327,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 											}
 										}
 										description: """
-													Conditions that affect whether the action runs. If you specify multiple conditions, all conditions must be met for the action to run. For example, if an alert occurs within the specified time frame and matches the query, the action runs.
+											Conditions that affect whether the action runs. If you specify multiple conditions, all conditions must be met for the action to run. For example, if an alert occurs within the specified time frame and matches the query, the action runs.
 
-													"""
+											"""
 										description_kind: "plain"
 									}
 								}
@@ -17333,9 +17340,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 											notify_when: {
 												type: "string"
 												description: """
-															Defines how often alerts generate actions. Valid values include: `onActionGroupChange`: Actions run when the alert status changes; `onActiveAlert`: Actions run when the alert becomes active and at each check interval while the rule conditions are met; `onThrottleInterval`: Actions run when the alert becomes active and at the interval specified in the throttle property while the rule conditions are met.
+													Defines how often alerts generate actions. Valid values include: `onActionGroupChange`: Actions run when the alert status changes; `onActiveAlert`: Actions run when the alert becomes active and at each check interval while the rule conditions are met; `onThrottleInterval`: Actions run when the alert becomes active and at the interval specified in the throttle property while the rule conditions are met.
 
-															"""
+													"""
 												description_kind: "plain"
 												optional:         true
 												computed:         true
@@ -17350,17 +17357,17 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 											throttle: {
 												type: "string"
 												description: """
-															Defines how often an alert generates repeated actions. This custom action interval must be specified in seconds, minutes, hours, or days. For example, 10m or 1h. This property is applicable only if `notify_when` is `onThrottleInterval`.
+													Defines how often an alert generates repeated actions. This custom action interval must be specified in seconds, minutes, hours, or days. For example, 10m or 1h. This property is applicable only if `notify_when` is `onThrottleInterval`.
 
-															"""
+													"""
 												description_kind: "plain"
 												optional:         true
 											}
 										}
 										description: """
-													The properties that affect how often actions are generated. If the rule type supports setting summary to true, the action can be a summary of alerts at the specified notification interval. Otherwise, an action runs for each alert at the specified notification interval. NOTE: You cannot specify these parameters when `notify_when` or `throttle` are defined at the rule level.
+											The properties that affect how often actions are generated. If the rule type supports setting summary to true, the action can be a summary of alerts at the specified notification interval. Otherwise, an action runs for each alert at the specified notification interval. NOTE: You cannot specify these parameters when `notify_when` or `throttle` are defined at the rule level.
 
-													"""
+											"""
 										description_kind: "plain"
 									}
 								}
@@ -17388,20 +17395,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									sensitive:        true
 								}
 								ca_certs: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 									description_kind: "markdown"
 									optional:         true
 								}
 								endpoints: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 									description_kind: "markdown"
 									optional:         true
 									sensitive:        true
 								}
 								headers: {
-									type: ["map", "string"]
+									type:             ["map", "string"]
 									description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 									description_kind: "markdown"
 									optional:         true
@@ -17447,6 +17454,423 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 				description_kind: "markdown"
 			}
 		}
+		elasticstack_kibana_alerting_v2_rule: {
+			version: 0
+			block: {
+				attributes: {
+					artifacts: {
+						nested_type: {
+							attributes: {
+								data: {
+									type:             "string"
+									description:      "Artifact payload as a JSON object string with at most 32 top-level keys. A `runbook` carries `content` and a `dashboard` carries `dashboard_id`. Semantically equal JSON produces no diff."
+									description_kind: "markdown"
+									required:         true
+								}
+								id: {
+									type:             "string"
+									description:      "Artifact identifier, unique within the rule. 1-150 characters."
+									description_kind: "markdown"
+									required:         true
+								}
+								type: {
+									type:             "string"
+									description:      "Artifact type, for example `runbook` or `dashboard`. 1-128 characters. Known types are validated server-side against their expected `data` shape."
+									description_kind: "markdown"
+									required:         true
+								}
+							}
+							nesting_mode: "list"
+						}
+						description:      "Objects attached to the rule, such as a runbook or a dashboard. 1-100 items. Each `id` must be unique within the rule. Known types are validated server-side against their `data` shape; unknown types are stored as given."
+						description_kind: "markdown"
+						optional:         true
+					}
+					created_at: {
+						type:             "string"
+						description:      "Timestamp of the rule's creation in ISO 8601 format."
+						description_kind: "markdown"
+						computed:         true
+					}
+					enabled: {
+						type:             "bool"
+						description:      "Whether the rule is enabled. Always sent, so a rule is created in or replaced into the configured state in one request."
+						description_kind: "markdown"
+						optional:         true
+						computed:         true
+					}
+					grouping: {
+						nested_type: {
+							attributes: fields: {
+								type:             ["list", "string"]
+								description:      #"Fields to group alerts by, for example `["host.name", "service.name"]`. Should match the `BY` fields of the ES|QL query. Stored in the configured order. 1-16 items of 1-256 characters."#
+								description_kind: "markdown"
+								required:         true
+							}
+							nesting_mode: "single"
+						}
+						description:      "Grouping configuration. When omitted, the rule is a single series: every row the query returns belongs to the same alert group."
+						description_kind: "markdown"
+						optional:         true
+					}
+					id: {
+						type:             "string"
+						description:      "Composite identifier of the rule in the form `<space_id>/<rule_id>`."
+						description_kind: "markdown"
+						computed:         true
+					}
+					kind: {
+						type:             "string"
+						description:      "Whether the rule creates alerts (`alert`) or only stores matching events (`signal`). Immutable: changing it forces a new resource, so Terraform destroys the rule and creates a new one."
+						description_kind: "markdown"
+						required:         true
+					}
+					metadata: {
+						nested_type: {
+							attributes: {
+								description: {
+									type:             "string"
+									description:      "Human-readable description of the rule. 1-1024 characters."
+									description_kind: "markdown"
+									optional:         true
+								}
+								name: {
+									type:             "string"
+									description:      "Rule name. 1-256 characters."
+									description_kind: "markdown"
+									required:         true
+								}
+								routing_tags: {
+									type:             ["list", "string"]
+									description:      "Routing tags that link alerts from this rule to action policies: a policy applies when its `matcher.tags` contains at least one of them. Only allowed when `kind` is `alert`. 1-20 items of 1-128 characters."
+									description_kind: "markdown"
+									optional:         true
+								}
+								tags: {
+									type:             ["list", "string"]
+									description:      #"Tags for categorisation, for example `["production", "infra"]`. Stored in the configured order. 1-20 items of 1-128 characters."#
+									description_kind: "markdown"
+									optional:         true
+								}
+							}
+							nesting_mode: "single"
+						}
+						description:      "Rule metadata."
+						description_kind: "markdown"
+						required:         true
+					}
+					no_data: {
+						nested_type: {
+							attributes: {
+								query: {
+									type:             "string"
+									description:      "Optional ES|QL query that checks whether a group has data. When omitted, `query.base` is used as the presence query, which then requires `query.breach`. Not allowed when `strategy` is `ignore`. 1-10000 characters."
+									description_kind: "markdown"
+									optional:         true
+								}
+								strategy: {
+									type:             "string"
+									description:      "No-data strategy: `ignore` does not check for missing data, `keep_last` holds the alert's current status, and `resolve` closes the alert the first time the rule finds no data."
+									description_kind: "markdown"
+									required:         true
+								}
+							}
+							nesting_mode: "single"
+						}
+						description:      "What the rule does when a group has no data. Required when `kind` is `alert` and not allowed when `kind` is `signal`. Any strategy other than `ignore` requires either `query.breach` or `no_data.query`, so a group with no data can be told apart from one that stopped breaching."
+						description_kind: "markdown"
+						optional:         true
+					}
+					query: {
+						nested_type: {
+							attributes: {
+								base: {
+									type:             "string"
+									description:      "ES|QL query that specifies the data to evaluate. Must include a `FROM` clause. Kibana applies the time filter from `schedule.lookback` using `time_field`. 1-10000 characters."
+									description_kind: "markdown"
+									required:         true
+								}
+								breach: {
+									nested_type: {
+										attributes: segment: {
+											type:             "string"
+											description:      "ES|QL clause appended to `query.base`, for example `WHERE avg_cpu > 0.85`. Must not include a `FROM` clause. 1-10000 characters."
+											description_kind: "markdown"
+											required:         true
+										}
+										nesting_mode: "single"
+									}
+									description:      "Optional ES|QL clause appended to `query.base` that decides which rows breach. When omitted, every row returned by `query.base` is a match, and a `no_data` strategy other than `ignore` then requires `no_data.query`."
+									description_kind: "markdown"
+									optional:         true
+								}
+							}
+							nesting_mode: "single"
+						}
+						description:      "ES|QL query the rule evaluates."
+						description_kind: "markdown"
+						required:         true
+					}
+					recovery: {
+						nested_type: {
+							attributes: {
+								query: {
+									type:             "string"
+									description:      "Independent ES|QL query, including its own `FROM` clause. Required when `strategy` is `query` and not allowed otherwise. 1-10000 characters."
+									description_kind: "markdown"
+									optional:         true
+								}
+								segment: {
+									type:             "string"
+									description:      "ES|QL clause appended to `query.base`, for example `WHERE avg_cpu < 0.60`. Required when `strategy` is `condition` and not allowed otherwise. 1-10000 characters."
+									description_kind: "markdown"
+									optional:         true
+								}
+								strategy: {
+									type:             "string"
+									description:      "Recovery strategy: `no_breach` recovers when the group no longer appears in the breach results, `condition` when `query.base` plus `segment` returns the group (requires `query.breach`), `query` when the separate `query` returns the group, and `manual` never recovers automatically (the alert is closed by a user action and `state_transition.recovering` has no effect)."
+									description_kind: "markdown"
+									required:         true
+								}
+							}
+							nesting_mode: "single"
+						}
+						description:      "When an alert recovers. Required when `kind` is `alert` and not allowed when `kind` is `signal`."
+						description_kind: "markdown"
+						optional:         true
+					}
+					rule_id: {
+						type:             "string"
+						description:      "Identifier of the rule within the space: 1-150 characters of letters, digits, underscores, or hyphens. A UUID is generated when omitted. Changing it forces a new resource. Re-using the id of a deleted rule is allowed but discouraged: execution history, change history, and alerts recorded under it are retained and attributed to the new rule. Ids appear in URLs and logs, so keep them free of sensitive data."
+						description_kind: "markdown"
+						optional:         true
+						computed:         true
+					}
+					schedule: {
+						nested_type: {
+							attributes: {
+								every: {
+									type:             "string"
+									description:      "Execution interval as an unsigned integer followed by `ms`, `s`, `m`, `h`, `d`, or `w` (for example `5m`). At least `5s` and at most `365d`. The deployment may enforce a higher minimum server-side."
+									description_kind: "markdown"
+									required:         true
+								}
+								lookback: {
+									type:             "string"
+									description:      "Lookback window for the query in the same duration grammar (for example `5m`). At most `365d`."
+									description_kind: "markdown"
+									optional:         true
+								}
+							}
+							nesting_mode: "single"
+						}
+						description:      "Execution schedule."
+						description_kind: "markdown"
+						required:         true
+					}
+					space_id: {
+						type:             "string"
+						description:      "An identifier for the space. If space_id is not provided, the default space is used."
+						description_kind: "markdown"
+						optional:         true
+						computed:         true
+					}
+					state_transition: {
+						nested_type: {
+							attributes: {
+								pending: {
+									nested_type: {
+										attributes: {
+											count: {
+												type:             "number"
+												description:      "Consecutive matches the alert spends in `pending` before it becomes `active` on the next one. `0` transitions on the first. 0-1000."
+												description_kind: "markdown"
+												optional:         true
+											}
+											operator: {
+												type:             "string"
+												description:      "How `count` and `timeframe` combine when both are set: `and` requires both, `or` requires either. Only allowed when both are set."
+												description_kind: "markdown"
+												optional:         true
+											}
+											timeframe: {
+												type:             "string"
+												description:      "Duration the condition must hold, for example `5m`, in the same duration grammar as `schedule.every`. At most `365d`."
+												description_kind: "markdown"
+												optional:         true
+											}
+										}
+										nesting_mode: "single"
+									}
+									description:      "How long an alert stays `pending` before it becomes `active`."
+									description_kind: "markdown"
+									optional:         true
+								}
+								recovering: {
+									nested_type: {
+										attributes: {
+											count: {
+												type:             "number"
+												description:      "Consecutive recoveries the alert spends in `recovering` before it becomes `inactive` on the next one. `0` transitions on the first. 0-1000."
+												description_kind: "markdown"
+												optional:         true
+											}
+											operator: {
+												type:             "string"
+												description:      "How `count` and `timeframe` combine when both are set: `and` requires both, `or` requires either. Only allowed when both are set."
+												description_kind: "markdown"
+												optional:         true
+											}
+											timeframe: {
+												type:             "string"
+												description:      "Duration the condition must hold, for example `5m`, in the same duration grammar as `schedule.every`. At most `365d`."
+												description_kind: "markdown"
+												optional:         true
+											}
+										}
+										nesting_mode: "single"
+									}
+									description:      "How long an alert stays `recovering` before it becomes `inactive`. Has no effect when `recovery.strategy` is `manual`."
+									description_kind: "markdown"
+									optional:         true
+								}
+							}
+							nesting_mode: "single"
+						}
+						description:      "How many consecutive matches, or how long a condition must hold, before an alert becomes `active` or `inactive`. Only allowed when `kind` is `alert`."
+						description_kind: "markdown"
+						optional:         true
+					}
+					time_field: {
+						type:             "string"
+						description:      "Document field Kibana uses with `schedule.lookback` to time-filter `query.base`. Defaults to `@timestamp`. 1-256 characters."
+						description_kind: "markdown"
+						optional:         true
+						computed:         true
+					}
+					timeouts: {
+						nested_type: {
+							attributes: {
+								create: {
+									type:             "string"
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
+									description_kind: "plain"
+									optional:         true
+								}
+								delete: {
+									type:             "string"
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
+									description_kind: "plain"
+									optional:         true
+								}
+								read: {
+									type:             "string"
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
+									description_kind: "plain"
+									optional:         true
+								}
+								update: {
+									type:             "string"
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
+									description_kind: "plain"
+									optional:         true
+								}
+							}
+							nesting_mode: "single"
+						}
+						description_kind: "plain"
+						optional:         true
+					}
+					updated_at: {
+						type:             "string"
+						description:      "Timestamp of the rule's last change in ISO 8601 format."
+						description_kind: "markdown"
+						computed:         true
+					}
+					version: {
+						type:             "number"
+						description:      "Monotonically increasing configuration revision, incremented by the server on every change and stamped on generated rule events as `rule.version`."
+						description_kind: "markdown"
+						computed:         true
+					}
+				}
+				block_types: kibana_connection: {
+					nesting_mode: "list"
+					block: {
+						attributes: {
+							api_key: {
+								type:             "string"
+								description:      "API Key to use for authentication to Kibana"
+								description_kind: "markdown"
+								optional:         true
+								sensitive:        true
+							}
+							bearer_token: {
+								type:             "string"
+								description:      "Bearer Token to use for authentication to Kibana"
+								description_kind: "markdown"
+								optional:         true
+								sensitive:        true
+							}
+							ca_certs: {
+								type:             ["list", "string"]
+								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
+								description_kind: "markdown"
+								optional:         true
+							}
+							endpoints: {
+								type:             ["list", "string"]
+								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
+								description_kind: "markdown"
+								optional:         true
+								sensitive:        true
+							}
+							headers: {
+								type:             ["map", "string"]
+								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
+								description_kind: "markdown"
+								optional:         true
+								sensitive:        true
+							}
+							insecure: {
+								type:             "bool"
+								description:      "Disable TLS certificate validation"
+								description_kind: "markdown"
+								optional:         true
+							}
+							password: {
+								type:             "string"
+								description:      "Password to use for API authentication to Kibana."
+								description_kind: "markdown"
+								optional:         true
+								sensitive:        true
+							}
+							username: {
+								type:             "string"
+								description:      "Username to use for API authentication to Kibana."
+								description_kind: "markdown"
+								optional:         true
+							}
+						}
+						description:      "Kibana connection configuration block."
+						description_kind: "markdown"
+					}
+				}
+				description: """
+					Creates and manages Kibana [Alerting v2 rules](https://www.elastic.co/docs/api/doc/kibana/group/endpoint-alerting-v2): ES|QL rules that create alerts (`kind = "alert"`) or only store matching events (`kind = "signal"`).
+
+					**Prerequisites.** The target Elastic Stack must be version 9.6.0 or later and the Alerting v2 engine must be enabled in the target space through the `alerting:v2:enabled` Kibana advanced setting. Requests against a space where the engine is disabled fail with a diagnostic naming that setting.
+
+					**Update semantics.** Create and update both issue a single `PUT` whose body is built entirely from the configuration, so every apply is a full replacement of the rule's configuration (last write wins): attributes removed from the configuration are removed server-side, and edits made in the Kibana UI between a refresh and an apply are overwritten. `kind` is immutable server-side, so changing it forces a new resource: Terraform destroys the rule and creates a new one.
+
+					**Lifecycle configuration.** An alert rule evaluates `query.base` on every `schedule.every`, with `query.breach.segment` deciding which rows breach, `recovery` deciding when an alert recovers, `no_data` deciding what happens to a group that stops returning rows, `state_transition` delaying the `pending` and `recovering` phases, `grouping` choosing the fields that identify an alert group, and `artifacts` attaching runbooks and dashboards. `metadata.routing_tags` link the rule's alerts to Alerting v2 action policies: a policy applies when its `matcher.tags` contains at least one of the rule's routing tags.
+
+					**Managed scope.** Terraform-managed rules are ES|QL rules. The resource does not expose `metadata.builder` (the Kibana UI form that authored a rule), the rule actors, or runtime state. Importing a rule that was built in the Kibana UI emits a warning on every refresh until the first write, which converts it to an ES|QL rule by clearing the builder.
+
+					"""
+				description_kind: "markdown"
+			}
+		}
 		elasticstack_kibana_case_field_definition: {
 			version: 0
 			block: {
@@ -17459,7 +17883,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					}
 					description: {
 						type:             "string"
-						description:      "Optional human-readable description of the field's purpose. The API preserves the stored value when the attribute is omitted, so removing it from configuration does not clear it; set it to an empty string (`\"\"`) to clear it."
+						description:      #"Optional human-readable description of the field's purpose. The API preserves the stored value when the attribute is omitted, so removing it from configuration does not clear it; set it to an empty string (`""`) to clear it."#
 						description_kind: "markdown"
 						optional:         true
 						computed:         true
@@ -17514,25 +17938,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -17562,20 +17986,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -17684,7 +18108,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Optional tags (at most 200, each between 1 and 256 characters). Order and duplicates are preserved. Removing the attribute from configuration clears the stored tags; an empty list is kept as an empty list."
 						description_kind: "markdown"
 						optional:         true
@@ -17706,25 +18130,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -17760,20 +18184,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -17854,18 +18278,18 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: filter_json: {
 								type: "string"
 								description: """
-												One dashboard saved filter as normalized JSON. Must be a JSON object matching the Kibana dashboard filters union (for example `operator`-based filters, groups, DSL, or spatial shapes) described in the dashboards OpenAPI specification—same union as chart-level `filter_json`.
+									One dashboard saved filter as normalized JSON. Must be a JSON object matching the Kibana dashboard filters union (for example `operator`-based filters, groups, DSL, or spatial shapes) described in the dashboards OpenAPI specification—same union as chart-level `filter_json`.
 
-												"""
+									"""
 								description_kind: "markdown"
 								required:         true
 							}
 							nesting_mode: "list"
 						}
 						description: """
-									Dashboard-level saved filter pills (`kbn-dashboard-data.filters` in the Kibana Dashboard API). Each element is one filter in display order. The JSON shape for each `filter_json` matches the dashboard filters discriminated union (including DSL and spatial variants), consistent with per-panel `filter_json` on Lens chart blocks.
+							Dashboard-level saved filter pills (`kbn-dashboard-data.filters` in the Kibana Dashboard API). Each element is one filter in display order. The JSON shape for each `filter_json` matches the dashboard filters discriminated union (including DSL and spatial variants), consistent with per-panel `filter_json` on Lens chart blocks.
 
-									"""
+							"""
 						description_kind: "markdown"
 						optional:         true
 					}
@@ -17976,7 +18400,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 												required:         true
 											}
 											partitions: {
-												type: ["set", "string"]
+												type:             ["set", "string"]
 												description:      "Optional split field values to include in the panel. Modelled as a set to prevent plan drift from API-returned ordering; duplicate entries are silently deduplicated. An empty set is not meaningful (omit the attribute to disable filtering); a non-null set must contain at least one entry."
 												description_kind: "markdown"
 												optional:         true
@@ -18198,19 +18622,19 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									nested_type: {
 										attributes: {
 											alert_status_filter: {
-												type: ["set", "string"]
+												type:             ["set", "string"]
 												description:      "Filter services by alert status."
 												description_kind: "markdown"
 												optional:         true
 											}
 											anomaly_severity_filter: {
-												type: ["set", "string"]
+												type:             ["set", "string"]
 												description:      "Filter services by anomaly severity."
 												description_kind: "markdown"
 												optional:         true
 											}
 											connection_filter: {
-												type: ["set", "string"]
+												type:             ["set", "string"]
 												description:      "Filter services by connection state."
 												description_kind: "markdown"
 												optional:         true
@@ -18264,7 +18688,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 												optional:         true
 											}
 											slo_status_filter: {
-												type: ["set", "string"]
+												type:             ["set", "string"]
 												description:      "Filter services by SLO status."
 												description_kind: "markdown"
 												optional:         true
@@ -18333,7 +18757,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 															nested_type: {
 																attributes: {
 																	column_order: {
-																		type: ["list", "string"]
+																		type:             ["list", "string"]
 																		description:      "Overrides column order relative to the referenced Discover session."
 																		description_kind: "markdown"
 																		optional:         true
@@ -18360,13 +18784,13 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																	}
 																	header_row_height: {
 																		type:             "string"
-																		description:      "Overrides header row height: numbers \"1\"–\"5\" or \"auto\"."
+																		description:      #"Overrides header row height: numbers "1"–"5" or "auto"."#
 																		description_kind: "markdown"
 																		optional:         true
 																	}
 																	row_height: {
 																		type:             "string"
-																		description:      "Overrides data row height: numbers \"1\"–\"20\" or \"auto\"."
+																		description:      #"Overrides data row height: numbers "1"–"20" or "auto"."#
 																		description_kind: "markdown"
 																		optional:         true
 																	}
@@ -18456,9 +18880,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 													nesting_mode: "single"
 												}
 												description: """
-															Reference an existing Discover session saved object via `ref_id`. Client-side `references` JSON is not modeled in v1 (see change design). Omit `selected_tab_id` to let Kibana pick the tab; after apply the resolved id is stored in state.
+													Reference an existing Discover session saved object via `ref_id`. Client-side `references` JSON is not modeled in v1 (see change design). Omit `selected_tab_id` to let Kibana pick the tab; after apply the resolved id is stored in state.
 
-															"""
+													"""
 												description_kind: "markdown"
 												optional:         true
 											}
@@ -18472,7 +18896,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																		nested_type: {
 																			attributes: {
 																				column_order: {
-																					type: ["list", "string"]
+																					type:             ["list", "string"]
 																					description:      "Ordered list of field names shown in the Discover grid."
 																					description_kind: "markdown"
 																					optional:         true
@@ -18494,11 +18918,11 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																				data_source_json: {
 																					type: "string"
 																					description: """
-																								Normalized JSON for the tab `data_source` field. Author an object that matches the **Kibana Dashboard API** schema for `kbn-dashboard-panel-type-discover_session` tabs: for `tab.dsl`, the polymorphic DSL data-source union (`data_view_reference`, `data_view_spec`, etc. — see the OpenAPI bundled with the [Kibana REST API reference](https://www.elastic.co/docs/api/doc/kibana)); for `tab.esql`, use the ES|QL data-source shape (`type = "esql"` plus query and related fields).
+																						Normalized JSON for the tab `data_source` field. Author an object that matches the **Kibana Dashboard API** schema for `kbn-dashboard-panel-type-discover_session` tabs: for `tab.dsl`, the polymorphic DSL data-source union (`data_view_reference`, `data_view_spec`, etc. — see the OpenAPI bundled with the [Kibana REST API reference](https://www.elastic.co/docs/api/doc/kibana)); for `tab.esql`, use the ES|QL data-source shape (`type = "esql"` plus query and related fields).
 
-																								Use **`ref_id`** for `data_view_reference` links (not `id`). Semantic JSON equality suppresses drift from key ordering or whitespace.
+																						Use **`ref_id`** for `data_view_reference` links (not `id`). Semantic JSON equality suppresses drift from key ordering or whitespace.
 
-																								"""
+																						"""
 																					description_kind: "markdown"
 																					required:         true
 																				}
@@ -18519,15 +18943,15 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																						nesting_mode: "list"
 																					}
 																					description: """
-																								Optional Discover filters for the DSL tab. Each element is API-shaped filter JSON (`filter_json`), matching dashboard-root `filters` and chart filters (REQ-037).
+																						Optional Discover filters for the DSL tab. Each element is API-shaped filter JSON (`filter_json`), matching dashboard-root `filters` and chart filters (REQ-037).
 
-																								"""
+																						"""
 																					description_kind: "markdown"
 																					optional:         true
 																				}
 																				header_row_height: {
 																					type:             "string"
-																					description:      "Header row height: numbers \"1\"–\"5\" (as decimal strings) or \"auto\"."
+																					description:      #"Header row height: numbers "1"–"5" (as decimal strings) or "auto"."#
 																					description_kind: "markdown"
 																					optional:         true
 																				}
@@ -18556,7 +18980,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																				}
 																				row_height: {
 																					type:             "string"
-																					description:      "Data row height: numbers \"1\"–\"20\" (as decimal strings) or \"auto\"."
+																					description:      #"Data row height: numbers "1"–"20" (as decimal strings) or "auto"."#
 																					description_kind: "markdown"
 																					optional:         true
 																				}
@@ -18597,9 +19021,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																				view_mode: {
 																					type: "string"
 																					description: """
-																								Discover view mode for the DSL tab: `documents` (hits), `patterns`, or `aggregated` (field statistics). Matches the Kibana Dashboard API enum values.
+																						Discover view mode for the DSL tab: `documents` (hits), `patterns`, or `aggregated` (field statistics). Matches the Kibana Dashboard API enum values.
 
-																								"""
+																						"""
 																					description_kind: "markdown"
 																					optional:         true
 																				}
@@ -18614,7 +19038,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																		nested_type: {
 																			attributes: {
 																				column_order: {
-																					type: ["list", "string"]
+																					type:             ["list", "string"]
 																					description:      "Ordered list of field names shown in the Discover grid."
 																					description_kind: "markdown"
 																					optional:         true
@@ -18636,11 +19060,11 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																				data_source_json: {
 																					type: "string"
 																					description: """
-																								Normalized JSON for the tab `data_source` field. Author an object that matches the **Kibana Dashboard API** schema for `kbn-dashboard-panel-type-discover_session` tabs: for `tab.dsl`, the polymorphic DSL data-source union (`data_view_reference`, `data_view_spec`, etc. — see the OpenAPI bundled with the [Kibana REST API reference](https://www.elastic.co/docs/api/doc/kibana)); for `tab.esql`, use the ES|QL data-source shape (`type = "esql"` plus query and related fields).
+																						Normalized JSON for the tab `data_source` field. Author an object that matches the **Kibana Dashboard API** schema for `kbn-dashboard-panel-type-discover_session` tabs: for `tab.dsl`, the polymorphic DSL data-source union (`data_view_reference`, `data_view_spec`, etc. — see the OpenAPI bundled with the [Kibana REST API reference](https://www.elastic.co/docs/api/doc/kibana)); for `tab.esql`, use the ES|QL data-source shape (`type = "esql"` plus query and related fields).
 
-																								Use **`ref_id`** for `data_view_reference` links (not `id`). Semantic JSON equality suppresses drift from key ordering or whitespace.
+																						Use **`ref_id`** for `data_view_reference` links (not `id`). Semantic JSON equality suppresses drift from key ordering or whitespace.
 
-																								"""
+																						"""
 																					description_kind: "markdown"
 																					required:         true
 																				}
@@ -18652,13 +19076,13 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																				}
 																				header_row_height: {
 																					type:             "string"
-																					description:      "Header row height: numbers \"1\"–\"5\" (as decimal strings) or \"auto\"."
+																					description:      #"Header row height: numbers "1"–"5" (as decimal strings) or "auto"."#
 																					description_kind: "markdown"
 																					optional:         true
 																				}
 																				row_height: {
 																					type:             "string"
-																					description:      "Data row height: numbers \"1\"–\"20\" (as decimal strings) or \"auto\"."
+																					description:      #"Data row height: numbers "1"–"20" (as decimal strings) or "auto"."#
 																					description_kind: "markdown"
 																					optional:         true
 																				}
@@ -18730,9 +19154,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 													nesting_mode: "single"
 												}
 												description: """
-															Inline Discover session configuration (`kbn-dashboard-panel-type-discover_session` config branch `0`). Set `tab` with exactly one of `dsl` (data view + query) or `esql`. The API currently restricts Discover tabs to **one** entry, so Terraform exposes a single `tab` object (not `tabs = [...]`); if Kibana raises that limit, a list-based shape could be added later without breaking existing configurations. Omit `time_range` to inherit the dashboard root time range at write time while keeping this block null in Terraform state.
+													Inline Discover session configuration (`kbn-dashboard-panel-type-discover_session` config branch `0`). Set `tab` with exactly one of `dsl` (data view + query) or `esql`. The API currently restricts Discover tabs to **one** entry, so Terraform exposes a single `tab` object (not `tabs = [...]`); if Kibana raises that limit, a list-based shape could be added later without breaking existing configurations. Omit `time_range` to inherit the dashboard root time range at write time while keeping this block null in Terraform state.
 
-															"""
+													"""
 												description_kind: "markdown"
 												optional:         true
 											}
@@ -18773,9 +19197,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 													nesting_mode: "list"
 												}
 												description: """
-															Typed URL drilldowns for this panel. The API only supports `url_drilldown` with trigger `on_open_panel_menu`; those values are set automatically when writing to Kibana.
+													Typed URL drilldowns for this panel. The API only supports `url_drilldown` with trigger `on_open_panel_menu`; those values are set automatically when writing to Kibana.
 
-															"""
+													"""
 												description_kind: "markdown"
 												optional:         true
 											}
@@ -18808,7 +19232,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									nested_type: {
 										attributes: {
 											available_options: {
-												type: ["list", "string"]
+												type:             ["list", "string"]
 												description:      "Pre-populated list of available options shown before the query executes."
 												description_kind: "markdown"
 												optional:         true
@@ -18866,7 +19290,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 												required:         true
 											}
 											selected_options: {
-												type: ["list", "string"]
+												type:             ["list", "string"]
 												description:      "List of currently selected option values for the control."
 												description_kind: "markdown"
 												required:         true
@@ -18976,11 +19400,11 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 													nesting_mode: "single"
 												}
 												description: """
-															Field statistics backed by a Kibana data view (`view_type = "dataview"` on the wire).
+													Field statistics backed by a Kibana data view (`view_type = "dataview"` on the wire).
 
-															Requires `data_view_id`. Optional presentation fields and `show_distributions` apply to this branch only.
+													Requires `data_view_id`. Optional presentation fields and `show_distributions` apply to this branch only.
 
-															"""
+													"""
 												description_kind: "markdown"
 												optional:         true
 											}
@@ -19055,11 +19479,11 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 													nesting_mode: "single"
 												}
 												description: """
-															Field statistics backed by an ES|QL query (`view_type = "esql"` on the wire).
+													Field statistics backed by an ES|QL query (`view_type = "esql"` on the wire).
 
-															Requires `query` (mapped to `query.esql` in the API). Optional presentation fields and `show_distributions` apply to this branch only.
+													Requires `query` (mapped to `query.esql` in the API). Optional presentation fields and `show_distributions` apply to this branch only.
 
-															"""
+													"""
 												description_kind: "markdown"
 												optional:         true
 											}
@@ -19067,11 +19491,11 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 										nesting_mode: "single"
 									}
 									description: """
-												Configuration for a `field_stats_table` panel (Data Visualizer field-statistics table).
+										Configuration for a `field_stats_table` panel (Data Visualizer field-statistics table).
 
-												Set exactly one of `by_dataview` or `by_esql`. The active branch determines the API `view_type` discriminator (`dataview` or `esql`); practitioners do not set `view_type` directly.
-												 Mutually exclusive with `config_json`, `apm_service_map_config`, `slo_burn_rate_config`, `slo_error_budget_config`, `slo_overview_config`, `synthetics_monitors_config`, `synthetics_stats_overview_config`, `time_slider_control_config`, `options_list_control_config`, `range_slider_control_config`, `esql_control_config`, `markdown_config`, `ml_anomaly_swimlane_config`, `ml_anomaly_charts_config`, `ml_single_metric_viewer_config`, `image_config`, `slo_alerts_config`, `vis_config`, `discover_session_config`, `aiops_log_rate_analysis_config`, `links_config`, `aiops_pattern_analysis_config`, `aiops_change_point_chart_config`.
-												"""
+										Set exactly one of `by_dataview` or `by_esql`. The active branch determines the API `view_type` discriminator (`dataview` or `esql`); practitioners do not set `view_type` directly.
+										 Mutually exclusive with `config_json`, `apm_service_map_config`, `slo_burn_rate_config`, `slo_error_budget_config`, `slo_overview_config`, `synthetics_monitors_config`, `synthetics_stats_overview_config`, `time_slider_control_config`, `options_list_control_config`, `range_slider_control_config`, `esql_control_config`, `markdown_config`, `ml_anomaly_swimlane_config`, `ml_anomaly_charts_config`, `ml_single_metric_viewer_config`, `image_config`, `slo_alerts_config`, `vis_config`, `discover_session_config`, `aiops_log_rate_analysis_config`, `links_config`, `aiops_pattern_analysis_config`, `aiops_change_point_chart_config`.
+										"""
 									description_kind: "markdown"
 									optional:         true
 								}
@@ -19216,9 +19640,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																	url: {
 																		type: "string"
 																		description: """
-																					Templated URL for the drilldown. Variables are documented in the [Kibana drilldown URL template variables](https://www.elastic.co/docs/explore-analyze/dashboards/drilldowns#url-template-variable) section of the Elastic docs.
+																			Templated URL for the drilldown. Variables are documented in the [Kibana drilldown URL template variables](https://www.elastic.co/docs/explore-analyze/dashboards/drilldowns#url-template-variable) section of the Elastic docs.
 
-																					"""
+																			"""
 																		description_kind: "markdown"
 																		required:         true
 																	}
@@ -19233,9 +19657,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 													nesting_mode: "list"
 												}
 												description: """
-															Optional drilldown actions for the image panel (max 100 entries). Each element sets exactly one of `dashboard_drilldown` or `url_drilldown`, matching the Kibana `kbn-dashboard-panel-type-image` `config.drilldowns` discriminated union.
+													Optional drilldown actions for the image panel (max 100 entries). Each element sets exactly one of `dashboard_drilldown` or `url_drilldown`, matching the Kibana `kbn-dashboard-panel-type-image` `config.drilldowns` discriminated union.
 
-															"""
+													"""
 												description_kind: "markdown"
 												optional:         true
 											}
@@ -19292,11 +19716,11 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 													nesting_mode: "single"
 												}
 												description: """
-															Image source for the panel. Set exactly one nested branch: `file` (uploaded Kibana file id) or `url` (external image URL). Matches the Kibana Dashboard API `kbn-dashboard-panel-type-image` `config.image_config.src` union.
+													Image source for the panel. Set exactly one nested branch: `file` (uploaded Kibana file id) or `url` (external image URL). Matches the Kibana Dashboard API `kbn-dashboard-panel-type-image` `config.image_config.src` union.
 
-															For `file.file_id`, Terraform accepts only the string id returned by Kibana after an upload; creating or deleting the uploaded file is **not** handled by this resource today (use the UI, Saved Objects, or HTTP APIs). A dedicated `elasticstack_kibana_file` resource may be introduced later if practitioners need uploads as code.
+													For `file.file_id`, Terraform accepts only the string id returned by Kibana after an upload; creating or deleting the uploaded file is **not** handled by this resource today (use the UI, Saved Objects, or HTTP APIs). A dedicated `elasticstack_kibana_file` resource may be introduced later if practitioners need uploads as code.
 
-															"""
+													"""
 												description_kind: "markdown"
 												required:         true
 											}
@@ -19581,7 +20005,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 												optional:         true
 											}
 											job_ids: {
-												type: ["list", "string"]
+												type:             ["list", "string"]
 												description:      "Anomaly detection job IDs or group IDs whose results appear in the charts. At least one entry is required."
 												description_kind: "markdown"
 												required:         true
@@ -19683,7 +20107,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 												optional:         true
 											}
 											job_ids: {
-												type: ["list", "string"]
+												type:             ["list", "string"]
 												description:      "IDs of anomaly detection jobs or groups whose results appear in the swim lane. At least one entry is required."
 												description_kind: "markdown"
 												required:         true
@@ -19781,7 +20205,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 												optional:         true
 											}
 											job_ids: {
-												type: ["list", "string"]
+												type:             ["list", "string"]
 												description:      "Anomaly detection job ID whose results appear in the single metric viewer. Exactly one entry is required."
 												description_kind: "markdown"
 												required:         true
@@ -19938,7 +20362,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 															optional:         true
 														}
 														selected_options: {
-															type: ["list", "string"]
+															type:             ["list", "string"]
 															description:      "The initially or persistently selected option values. All values are represented as strings."
 															description_kind: "markdown"
 															optional:         true
@@ -20082,7 +20506,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 															optional:         true
 														}
 														selected_options: {
-															type: ["list", "string"]
+															type:             ["list", "string"]
 															description:      "The initially or persistently selected option values. All values are represented as strings."
 															description_kind: "markdown"
 															optional:         true
@@ -20178,7 +20602,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 															optional:         true
 														}
 														value: {
-															type: ["list", "string"]
+															type:             ["list", "string"]
 															description:      "Initial range as a list of exactly 2 strings: [min, max]."
 															description_kind: "markdown"
 															optional:         true
@@ -20236,7 +20660,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 															optional:         true
 														}
 														value: {
-															type: ["list", "string"]
+															type:             ["list", "string"]
 															description:      "Initial range as a list of exactly 2 strings: [min, max]."
 															description_kind: "markdown"
 															optional:         true
@@ -20295,9 +20719,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 													nesting_mode: "list"
 												}
 												description: """
-															Optional URL drilldown links (at most 100). The embeddable fixes `trigger` to `on_open_panel_menu` and `type` to `url_drilldown` when writing to the Kibana API.
+													Optional URL drilldown links (at most 100). The embeddable fixes `trigger` to `on_open_panel_menu` and `type` to `url_drilldown` when writing to the Kibana API.
 
-															"""
+													"""
 												description_kind: "markdown"
 												optional:         true
 											}
@@ -20324,7 +20748,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 														}
 														slo_instance_id: {
 															type:             "string"
-															description:      "SLO instance ID when the SLO uses grouping. Omit for all instances (API default `\"*\"`). Unset values stay null when the API echoes that default (REQ-009)."
+															description:      #"SLO instance ID when the SLO uses grouping. Omit for all instances (API default `"*"`). Unset values stay null when the API echoes that default (REQ-009)."#
 															description_kind: "markdown"
 															optional:         true
 														}
@@ -20332,9 +20756,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 													nesting_mode: "list"
 												}
 												description: """
-															SLO entries whose alerts this panel displays (at least one, at most 100). Each entry references an SLO by `slo_id`; set `slo_instance_id` only when the SLO is grouped and you need a specific instance.
+													SLO entries whose alerts this panel displays (at least one, at most 100). Each entry references an SLO by `slo_id`; set `slo_instance_id` only when the SLO is grouped and you need a specific instance.
 
-															"""
+													"""
 												description_kind: "markdown"
 												required:         true
 											}
@@ -20420,7 +20844,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 											}
 											slo_instance_id: {
 												type:             "string"
-												description:      "ID of the SLO instance. Set when the SLO uses `group_by`; identifies which instance to show. Omit to show all instances (API default `\"*\"`)."
+												description:      #"ID of the SLO instance. Set when the SLO uses `group_by`; identifies which instance to show. Omit to show all instances (API default `"*"`)."#
 												description_kind: "markdown"
 												optional:         true
 											}
@@ -20579,7 +21003,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																		optional:         true
 																	}
 																	groups: {
-																		type: ["list", "string"]
+																		type:             ["list", "string"]
 																		description:      "List of group values to include (maximum 100)."
 																		description_kind: "markdown"
 																		optional:         true
@@ -23624,7 +24048,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																				}
 																				format_json: {
 																					type:             "string"
-																					description:      "Column format as JSON (e.g. `{\"type\":\"number\"}`). Defaults to numeric format when omitted."
+																					description:      #"Column format as JSON (e.g. `{"type":"number"}`). Defaults to numeric format when omitted."#
 																					description_kind: "markdown"
 																					optional:         true
 																				}
@@ -24975,7 +25399,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																				}
 																				format_json: {
 																					type:             "string"
-																					description:      "Column format as JSON (e.g. `{\"type\":\"number\"}`). Defaults to numeric format when omitted."
+																					description:      #"Column format as JSON (e.g. `{"type":"number"}`). Defaults to numeric format when omitted."#
 																					description_kind: "markdown"
 																					optional:         true
 																				}
@@ -25388,7 +25812,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																				}
 																				format_json: {
 																					type:             "string"
-																					description:      "Column format as JSON (e.g. `{\"type\":\"number\"}`). Defaults to numeric format when omitted."
+																					description:      #"Column format as JSON (e.g. `{"type":"number"}`). Defaults to numeric format when omitted."#
 																					description_kind: "markdown"
 																					optional:         true
 																				}
@@ -25518,7 +25942,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																					optional:         true
 																				}
 																				values: {
-																					type: ["list", "string"]
+																					type:             ["list", "string"]
 																					description:      "Legend value display modes. For example `absolute` shows raw metric values in the legend."
 																					description_kind: "markdown"
 																					optional:         true
@@ -26142,7 +26566,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																								nested_type: {
 																									attributes: config_json: {
 																										type:             "string"
-																										description:      "Y-axis metric configuration as JSON. For ES|QL: axis, color, column, and operation. For standard: axis, color, and metric definition. A format with type \"duration\" that also sets decimals and/or compact requires Elastic Stack 9.5.2 or later."
+																										description:      #"Y-axis metric configuration as JSON. For ES|QL: axis, color, column, and operation. For standard: axis, color, and metric definition. A format with type "duration" that also sets decimals and/or compact requires Elastic Stack 9.5.2 or later."#
 																										description_kind: "markdown"
 																										required:         true
 																									}
@@ -26309,7 +26733,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																					computed:         true
 																				}
 																				statistics: {
-																					type: ["list", "string"]
+																					type:             ["list", "string"]
 																					description:      "Statistics to display in legend (maximum 17)."
 																					description_kind: "markdown"
 																					optional:         true
@@ -26407,14 +26831,14 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 													}
 													nesting_mode: "single"
 												}
-												description:      "Inline by-value Lens visualization configuration for `type = \"vis\"` panels (`vis_config`). Exactly one typed chart kind must be set (no raw JSON here — use panel-level `config_json` for that)."
+												description:      #"Inline by-value Lens visualization configuration for `type = "vis"` panels (`vis_config`). Exactly one typed chart kind must be set (no raw JSON here — use panel-level `config_json` for that)."#
 												description_kind: "markdown"
 												optional:         true
 											}
 										}
 										nesting_mode: "single"
 									}
-									description:      "Configuration for a `vis` panel (`type = \"vis\"`). Typed alternative to panel-level `config_json`: set exactly one of `by_value` (exactly one of 12 Lens chart kinds) or `by_reference`. With `by_reference`, use structured `drilldowns` and optional `time_range`. Mutually exclusive with `config_json`, `apm_service_map_config`, `slo_burn_rate_config`, `slo_error_budget_config`, `slo_overview_config`, `synthetics_monitors_config`, `synthetics_stats_overview_config`, `time_slider_control_config`, `options_list_control_config`, `range_slider_control_config`, `esql_control_config`, `markdown_config`, `ml_anomaly_swimlane_config`, `ml_anomaly_charts_config`, `ml_single_metric_viewer_config`, `image_config`, `slo_alerts_config`, `discover_session_config`, `field_stats_table_config`, `aiops_log_rate_analysis_config`, `links_config`, `aiops_pattern_analysis_config`, `aiops_change_point_chart_config`."
+									description:      #"Configuration for a `vis` panel (`type = "vis"`). Typed alternative to panel-level `config_json`: set exactly one of `by_value` (exactly one of 12 Lens chart kinds) or `by_reference`. With `by_reference`, use structured `drilldowns` and optional `time_range`. Mutually exclusive with `config_json`, `apm_service_map_config`, `slo_burn_rate_config`, `slo_error_budget_config`, `slo_overview_config`, `synthetics_monitors_config`, `synthetics_stats_overview_config`, `time_slider_control_config`, `options_list_control_config`, `range_slider_control_config`, `esql_control_config`, `markdown_config`, `ml_anomaly_swimlane_config`, `ml_anomaly_charts_config`, `ml_single_metric_viewer_config`, `image_config`, `slo_alerts_config`, `discover_session_config`, `field_stats_table_config`, `aiops_log_rate_analysis_config`, `links_config`, `aiops_pattern_analysis_config`, `aiops_change_point_chart_config`."#
 									description_kind: "markdown"
 									optional:         true
 								}
@@ -26432,7 +26856,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									nested_type: {
 										attributes: {
 											available_options: {
-												type: ["list", "string"]
+												type:             ["list", "string"]
 												description:      "Pre-populated list of available options shown before the query executes."
 												description_kind: "markdown"
 												optional:         true
@@ -26490,7 +26914,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 												required:         true
 											}
 											selected_options: {
-												type: ["list", "string"]
+												type:             ["list", "string"]
 												description:      "List of currently selected option values for the control."
 												description_kind: "markdown"
 												required:         true
@@ -26523,10 +26947,10 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 										nesting_mode: "single"
 									}
 									description: """
-												These blocks apply to the dashboard pinned control bar rather than an in-grid panel. Attribute definitions match the corresponding `panels[]` control configs for the same block names.
+										These blocks apply to the dashboard pinned control bar rather than an in-grid panel. Attribute definitions match the corresponding `panels[]` control configs for the same block names.
 
-												Configuration for an ES|QL control. Binds ES|QL variables for the dashboard. Mutually exclusive with `time_slider_control_config`, `options_list_control_config`, `range_slider_control_config`.
-												"""
+										Configuration for an ES|QL control. Binds ES|QL variables for the dashboard. Mutually exclusive with `time_slider_control_config`, `options_list_control_config`, `range_slider_control_config`.
+										"""
 									description_kind: "markdown"
 									optional:         true
 								}
@@ -26619,7 +27043,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 															optional:         true
 														}
 														selected_options: {
-															type: ["list", "string"]
+															type:             ["list", "string"]
 															description:      "The initially or persistently selected option values. All values are represented as strings."
 															description_kind: "markdown"
 															optional:         true
@@ -26763,7 +27187,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 															optional:         true
 														}
 														selected_options: {
-															type: ["list", "string"]
+															type:             ["list", "string"]
 															description:      "The initially or persistently selected option values. All values are represented as strings."
 															description_kind: "markdown"
 															optional:         true
@@ -26819,10 +27243,10 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 										nesting_mode: "single"
 									}
 									description: """
-												These blocks apply to the dashboard pinned control bar rather than an in-grid panel. Attribute definitions match the corresponding `panels[]` control configs for the same block names.
+										These blocks apply to the dashboard pinned control bar rather than an in-grid panel. Attribute definitions match the corresponding `panels[]` control configs for the same block names.
 
-												Configuration for an options list control. Provides a dropdown or multi-select filter based on a field in a data view (`by_field`) or an ES|QL query (`by_esql`). Exactly one of `by_field` or `by_esql` must be set. Mutually exclusive with `time_slider_control_config`, `esql_control_config`, `range_slider_control_config`.
-												"""
+										Configuration for an options list control. Provides a dropdown or multi-select filter based on a field in a data view (`by_field`) or an ES|QL query (`by_esql`). Exactly one of `by_field` or `by_esql` must be set. Mutually exclusive with `time_slider_control_config`, `esql_control_config`, `range_slider_control_config`.
+										"""
 									description_kind: "markdown"
 									optional:         true
 								}
@@ -26863,7 +27287,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 															optional:         true
 														}
 														value: {
-															type: ["list", "string"]
+															type:             ["list", "string"]
 															description:      "Initial range as a list of exactly 2 strings: [min, max]."
 															description_kind: "markdown"
 															optional:         true
@@ -26921,7 +27345,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 															optional:         true
 														}
 														value: {
-															type: ["list", "string"]
+															type:             ["list", "string"]
 															description:      "Initial range as a list of exactly 2 strings: [min, max]."
 															description_kind: "markdown"
 															optional:         true
@@ -26937,10 +27361,10 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 										nesting_mode: "single"
 									}
 									description: """
-												These blocks apply to the dashboard pinned control bar rather than an in-grid panel. Attribute definitions match the corresponding `panels[]` control configs for the same block names.
+										These blocks apply to the dashboard pinned control bar rather than an in-grid panel. Attribute definitions match the corresponding `panels[]` control configs for the same block names.
 
-												Configuration for a range slider control. Provides a min/max range filter sourced from either a data view field (`by_field`) or an ES|QL query (`by_esql`). Exactly one of the two must be set. Mutually exclusive with `time_slider_control_config`, `esql_control_config`, `options_list_control_config`.
-												"""
+										Configuration for a range slider control. Provides a min/max range filter sourced from either a data view field (`by_field`) or an ES|QL query (`by_esql`). Exactly one of the two must be set. Mutually exclusive with `time_slider_control_config`, `esql_control_config`, `options_list_control_config`.
+										"""
 									description_kind: "markdown"
 									optional:         true
 								}
@@ -26969,10 +27393,10 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 										nesting_mode: "single"
 									}
 									description: """
-												These blocks apply to the dashboard pinned control bar rather than an in-grid panel. Attribute definitions match the corresponding `panels[]` control configs for the same block names.
+										These blocks apply to the dashboard pinned control bar rather than an in-grid panel. Attribute definitions match the corresponding `panels[]` control configs for the same block names.
 
-												Configuration for a time slider control. Controls the visible time window within the dashboard's global time range. Mutually exclusive with `esql_control_config`, `options_list_control_config`, `range_slider_control_config`.
-												"""
+										Configuration for a time slider control. Controls the visible time window within the dashboard's global time range. Mutually exclusive with `esql_control_config`, `options_list_control_config`, `range_slider_control_config`.
+										"""
 									description_kind: "markdown"
 									optional:         true
 								}
@@ -26992,10 +27416,10 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							nesting_mode: "list"
 						}
 						description: """
-									Ordered dashboard-level pinned controls (Kibana’s control bar above the grid). Each element uses the same typed `*_control_config` shapes as `panels[]` for these control kinds, without a `grid` block.
+							Ordered dashboard-level pinned controls (Kibana’s control bar above the grid). Each element uses the same typed `*_control_config` shapes as `panels[]` for these control kinds, without a `grid` block.
 
-									When omitted from configuration and Kibana returns an empty list, Terraform keeps this attribute unset (see dashboard resource unset-vs-empty semantics). When set, order is preserved for API requests and read back in API order.
-									"""
+							When omitted from configuration and Kibana returns an empty list, Terraform keeps this attribute unset (see dashboard resource unset-vs-empty semantics). When set, order is preserved for API requests and read back in API order.
+							"""
 						description_kind: "markdown"
 						optional:         true
 					}
@@ -27122,7 +27546,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 															required:         true
 														}
 														partitions: {
-															type: ["set", "string"]
+															type:             ["set", "string"]
 															description:      "Optional split field values to include in the panel. Modelled as a set to prevent plan drift from API-returned ordering; duplicate entries are silently deduplicated. An empty set is not meaningful (omit the attribute to disable filtering); a non-null set must contain at least one entry."
 															description_kind: "markdown"
 															optional:         true
@@ -27344,19 +27768,19 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 												nested_type: {
 													attributes: {
 														alert_status_filter: {
-															type: ["set", "string"]
+															type:             ["set", "string"]
 															description:      "Filter services by alert status."
 															description_kind: "markdown"
 															optional:         true
 														}
 														anomaly_severity_filter: {
-															type: ["set", "string"]
+															type:             ["set", "string"]
 															description:      "Filter services by anomaly severity."
 															description_kind: "markdown"
 															optional:         true
 														}
 														connection_filter: {
-															type: ["set", "string"]
+															type:             ["set", "string"]
 															description:      "Filter services by connection state."
 															description_kind: "markdown"
 															optional:         true
@@ -27410,7 +27834,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 															optional:         true
 														}
 														slo_status_filter: {
-															type: ["set", "string"]
+															type:             ["set", "string"]
 															description:      "Filter services by SLO status."
 															description_kind: "markdown"
 															optional:         true
@@ -27479,7 +27903,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																		nested_type: {
 																			attributes: {
 																				column_order: {
-																					type: ["list", "string"]
+																					type:             ["list", "string"]
 																					description:      "Overrides column order relative to the referenced Discover session."
 																					description_kind: "markdown"
 																					optional:         true
@@ -27506,13 +27930,13 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																				}
 																				header_row_height: {
 																					type:             "string"
-																					description:      "Overrides header row height: numbers \"1\"–\"5\" or \"auto\"."
+																					description:      #"Overrides header row height: numbers "1"–"5" or "auto"."#
 																					description_kind: "markdown"
 																					optional:         true
 																				}
 																				row_height: {
 																					type:             "string"
-																					description:      "Overrides data row height: numbers \"1\"–\"20\" or \"auto\"."
+																					description:      #"Overrides data row height: numbers "1"–"20" or "auto"."#
 																					description_kind: "markdown"
 																					optional:         true
 																				}
@@ -27602,9 +28026,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																nesting_mode: "single"
 															}
 															description: """
-																		Reference an existing Discover session saved object via `ref_id`. Client-side `references` JSON is not modeled in v1 (see change design). Omit `selected_tab_id` to let Kibana pick the tab; after apply the resolved id is stored in state.
+																Reference an existing Discover session saved object via `ref_id`. Client-side `references` JSON is not modeled in v1 (see change design). Omit `selected_tab_id` to let Kibana pick the tab; after apply the resolved id is stored in state.
 
-																		"""
+																"""
 															description_kind: "markdown"
 															optional:         true
 														}
@@ -27640,11 +28064,11 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																							data_source_json: {
 																								type: "string"
 																								description: """
-																											Normalized JSON for the tab `data_source` field. Author an object that matches the **Kibana Dashboard API** schema for `kbn-dashboard-panel-type-discover_session` tabs: for `tab.dsl`, the polymorphic DSL data-source union (`data_view_reference`, `data_view_spec`, etc. — see the OpenAPI bundled with the [Kibana REST API reference](https://www.elastic.co/docs/api/doc/kibana)); for `tab.esql`, use the ES|QL data-source shape (`type = "esql"` plus query and related fields).
+																									Normalized JSON for the tab `data_source` field. Author an object that matches the **Kibana Dashboard API** schema for `kbn-dashboard-panel-type-discover_session` tabs: for `tab.dsl`, the polymorphic DSL data-source union (`data_view_reference`, `data_view_spec`, etc. — see the OpenAPI bundled with the [Kibana REST API reference](https://www.elastic.co/docs/api/doc/kibana)); for `tab.esql`, use the ES|QL data-source shape (`type = "esql"` plus query and related fields).
 
-																											Use **`ref_id`** for `data_view_reference` links (not `id`). Semantic JSON equality suppresses drift from key ordering or whitespace.
+																									Use **`ref_id`** for `data_view_reference` links (not `id`). Semantic JSON equality suppresses drift from key ordering or whitespace.
 
-																											"""
+																									"""
 																								description_kind: "markdown"
 																								required:         true
 																							}
@@ -27665,15 +28089,15 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																									nesting_mode: "list"
 																								}
 																								description: """
-																											Optional Discover filters for the DSL tab. Each element is API-shaped filter JSON (`filter_json`), matching dashboard-root `filters` and chart filters (REQ-037).
+																									Optional Discover filters for the DSL tab. Each element is API-shaped filter JSON (`filter_json`), matching dashboard-root `filters` and chart filters (REQ-037).
 
-																											"""
+																									"""
 																								description_kind: "markdown"
 																								optional:         true
 																							}
 																							header_row_height: {
 																								type:             "string"
-																								description:      "Header row height: numbers \"1\"–\"5\" (as decimal strings) or \"auto\"."
+																								description:      #"Header row height: numbers "1"–"5" (as decimal strings) or "auto"."#
 																								description_kind: "markdown"
 																								optional:         true
 																							}
@@ -27702,7 +28126,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																							}
 																							row_height: {
 																								type:             "string"
-																								description:      "Data row height: numbers \"1\"–\"20\" (as decimal strings) or \"auto\"."
+																								description:      #"Data row height: numbers "1"–"20" (as decimal strings) or "auto"."#
 																								description_kind: "markdown"
 																								optional:         true
 																							}
@@ -27743,9 +28167,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																							view_mode: {
 																								type: "string"
 																								description: """
-																											Discover view mode for the DSL tab: `documents` (hits), `patterns`, or `aggregated` (field statistics). Matches the Kibana Dashboard API enum values.
+																									Discover view mode for the DSL tab: `documents` (hits), `patterns`, or `aggregated` (field statistics). Matches the Kibana Dashboard API enum values.
 
-																											"""
+																									"""
 																								description_kind: "markdown"
 																								optional:         true
 																							}
@@ -27782,11 +28206,11 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																							data_source_json: {
 																								type: "string"
 																								description: """
-																											Normalized JSON for the tab `data_source` field. Author an object that matches the **Kibana Dashboard API** schema for `kbn-dashboard-panel-type-discover_session` tabs: for `tab.dsl`, the polymorphic DSL data-source union (`data_view_reference`, `data_view_spec`, etc. — see the OpenAPI bundled with the [Kibana REST API reference](https://www.elastic.co/docs/api/doc/kibana)); for `tab.esql`, use the ES|QL data-source shape (`type = "esql"` plus query and related fields).
+																									Normalized JSON for the tab `data_source` field. Author an object that matches the **Kibana Dashboard API** schema for `kbn-dashboard-panel-type-discover_session` tabs: for `tab.dsl`, the polymorphic DSL data-source union (`data_view_reference`, `data_view_spec`, etc. — see the OpenAPI bundled with the [Kibana REST API reference](https://www.elastic.co/docs/api/doc/kibana)); for `tab.esql`, use the ES|QL data-source shape (`type = "esql"` plus query and related fields).
 
-																											Use **`ref_id`** for `data_view_reference` links (not `id`). Semantic JSON equality suppresses drift from key ordering or whitespace.
+																									Use **`ref_id`** for `data_view_reference` links (not `id`). Semantic JSON equality suppresses drift from key ordering or whitespace.
 
-																											"""
+																									"""
 																								description_kind: "markdown"
 																								required:         true
 																							}
@@ -27798,13 +28222,13 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																							}
 																							header_row_height: {
 																								type:             "string"
-																								description:      "Header row height: numbers \"1\"–\"5\" (as decimal strings) or \"auto\"."
+																								description:      #"Header row height: numbers "1"–"5" (as decimal strings) or "auto"."#
 																								description_kind: "markdown"
 																								optional:         true
 																							}
 																							row_height: {
 																								type:             "string"
-																								description:      "Data row height: numbers \"1\"–\"20\" (as decimal strings) or \"auto\"."
+																								description:      #"Data row height: numbers "1"–"20" (as decimal strings) or "auto"."#
 																								description_kind: "markdown"
 																								optional:         true
 																							}
@@ -27876,9 +28300,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																nesting_mode: "single"
 															}
 															description: """
-																		Inline Discover session configuration (`kbn-dashboard-panel-type-discover_session` config branch `0`). Set `tab` with exactly one of `dsl` (data view + query) or `esql`. The API currently restricts Discover tabs to **one** entry, so Terraform exposes a single `tab` object (not `tabs = [...]`); if Kibana raises that limit, a list-based shape could be added later without breaking existing configurations. Omit `time_range` to inherit the dashboard root time range at write time while keeping this block null in Terraform state.
+																Inline Discover session configuration (`kbn-dashboard-panel-type-discover_session` config branch `0`). Set `tab` with exactly one of `dsl` (data view + query) or `esql`. The API currently restricts Discover tabs to **one** entry, so Terraform exposes a single `tab` object (not `tabs = [...]`); if Kibana raises that limit, a list-based shape could be added later without breaking existing configurations. Omit `time_range` to inherit the dashboard root time range at write time while keeping this block null in Terraform state.
 
-																		"""
+																"""
 															description_kind: "markdown"
 															optional:         true
 														}
@@ -27919,9 +28343,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																nesting_mode: "list"
 															}
 															description: """
-																		Typed URL drilldowns for this panel. The API only supports `url_drilldown` with trigger `on_open_panel_menu`; those values are set automatically when writing to Kibana.
+																Typed URL drilldowns for this panel. The API only supports `url_drilldown` with trigger `on_open_panel_menu`; those values are set automatically when writing to Kibana.
 
-																		"""
+																"""
 															description_kind: "markdown"
 															optional:         true
 														}
@@ -27954,7 +28378,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 												nested_type: {
 													attributes: {
 														available_options: {
-															type: ["list", "string"]
+															type:             ["list", "string"]
 															description:      "Pre-populated list of available options shown before the query executes."
 															description_kind: "markdown"
 															optional:         true
@@ -28012,7 +28436,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 															required:         true
 														}
 														selected_options: {
-															type: ["list", "string"]
+															type:             ["list", "string"]
 															description:      "List of currently selected option values for the control."
 															description_kind: "markdown"
 															required:         true
@@ -28122,11 +28546,11 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																nesting_mode: "single"
 															}
 															description: """
-																		Field statistics backed by a Kibana data view (`view_type = "dataview"` on the wire).
+																Field statistics backed by a Kibana data view (`view_type = "dataview"` on the wire).
 
-																		Requires `data_view_id`. Optional presentation fields and `show_distributions` apply to this branch only.
+																Requires `data_view_id`. Optional presentation fields and `show_distributions` apply to this branch only.
 
-																		"""
+																"""
 															description_kind: "markdown"
 															optional:         true
 														}
@@ -28201,11 +28625,11 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																nesting_mode: "single"
 															}
 															description: """
-																		Field statistics backed by an ES|QL query (`view_type = "esql"` on the wire).
+																Field statistics backed by an ES|QL query (`view_type = "esql"` on the wire).
 
-																		Requires `query` (mapped to `query.esql` in the API). Optional presentation fields and `show_distributions` apply to this branch only.
+																Requires `query` (mapped to `query.esql` in the API). Optional presentation fields and `show_distributions` apply to this branch only.
 
-																		"""
+																"""
 															description_kind: "markdown"
 															optional:         true
 														}
@@ -28213,11 +28637,11 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 													nesting_mode: "single"
 												}
 												description: """
-															Configuration for a `field_stats_table` panel (Data Visualizer field-statistics table).
+													Configuration for a `field_stats_table` panel (Data Visualizer field-statistics table).
 
-															Set exactly one of `by_dataview` or `by_esql`. The active branch determines the API `view_type` discriminator (`dataview` or `esql`); practitioners do not set `view_type` directly.
-															 Mutually exclusive with `config_json`, `apm_service_map_config`, `slo_burn_rate_config`, `slo_error_budget_config`, `slo_overview_config`, `synthetics_monitors_config`, `synthetics_stats_overview_config`, `time_slider_control_config`, `options_list_control_config`, `range_slider_control_config`, `esql_control_config`, `markdown_config`, `ml_anomaly_swimlane_config`, `ml_anomaly_charts_config`, `ml_single_metric_viewer_config`, `image_config`, `slo_alerts_config`, `vis_config`, `discover_session_config`, `aiops_log_rate_analysis_config`, `links_config`, `aiops_pattern_analysis_config`, `aiops_change_point_chart_config`.
-															"""
+													Set exactly one of `by_dataview` or `by_esql`. The active branch determines the API `view_type` discriminator (`dataview` or `esql`); practitioners do not set `view_type` directly.
+													 Mutually exclusive with `config_json`, `apm_service_map_config`, `slo_burn_rate_config`, `slo_error_budget_config`, `slo_overview_config`, `synthetics_monitors_config`, `synthetics_stats_overview_config`, `time_slider_control_config`, `options_list_control_config`, `range_slider_control_config`, `esql_control_config`, `markdown_config`, `ml_anomaly_swimlane_config`, `ml_anomaly_charts_config`, `ml_single_metric_viewer_config`, `image_config`, `slo_alerts_config`, `vis_config`, `discover_session_config`, `aiops_log_rate_analysis_config`, `links_config`, `aiops_pattern_analysis_config`, `aiops_change_point_chart_config`.
+													"""
 												description_kind: "markdown"
 												optional:         true
 											}
@@ -28362,9 +28786,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																				url: {
 																					type: "string"
 																					description: """
-																								Templated URL for the drilldown. Variables are documented in the [Kibana drilldown URL template variables](https://www.elastic.co/docs/explore-analyze/dashboards/drilldowns#url-template-variable) section of the Elastic docs.
+																						Templated URL for the drilldown. Variables are documented in the [Kibana drilldown URL template variables](https://www.elastic.co/docs/explore-analyze/dashboards/drilldowns#url-template-variable) section of the Elastic docs.
 
-																								"""
+																						"""
 																					description_kind: "markdown"
 																					required:         true
 																				}
@@ -28379,9 +28803,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																nesting_mode: "list"
 															}
 															description: """
-																		Optional drilldown actions for the image panel (max 100 entries). Each element sets exactly one of `dashboard_drilldown` or `url_drilldown`, matching the Kibana `kbn-dashboard-panel-type-image` `config.drilldowns` discriminated union.
+																Optional drilldown actions for the image panel (max 100 entries). Each element sets exactly one of `dashboard_drilldown` or `url_drilldown`, matching the Kibana `kbn-dashboard-panel-type-image` `config.drilldowns` discriminated union.
 
-																		"""
+																"""
 															description_kind: "markdown"
 															optional:         true
 														}
@@ -28438,11 +28862,11 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																nesting_mode: "single"
 															}
 															description: """
-																		Image source for the panel. Set exactly one nested branch: `file` (uploaded Kibana file id) or `url` (external image URL). Matches the Kibana Dashboard API `kbn-dashboard-panel-type-image` `config.image_config.src` union.
+																Image source for the panel. Set exactly one nested branch: `file` (uploaded Kibana file id) or `url` (external image URL). Matches the Kibana Dashboard API `kbn-dashboard-panel-type-image` `config.image_config.src` union.
 
-																		For `file.file_id`, Terraform accepts only the string id returned by Kibana after an upload; creating or deleting the uploaded file is **not** handled by this resource today (use the UI, Saved Objects, or HTTP APIs). A dedicated `elasticstack_kibana_file` resource may be introduced later if practitioners need uploads as code.
+																For `file.file_id`, Terraform accepts only the string id returned by Kibana after an upload; creating or deleting the uploaded file is **not** handled by this resource today (use the UI, Saved Objects, or HTTP APIs). A dedicated `elasticstack_kibana_file` resource may be introduced later if practitioners need uploads as code.
 
-																		"""
+																"""
 															description_kind: "markdown"
 															required:         true
 														}
@@ -28727,7 +29151,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 															optional:         true
 														}
 														job_ids: {
-															type: ["list", "string"]
+															type:             ["list", "string"]
 															description:      "Anomaly detection job IDs or group IDs whose results appear in the charts. At least one entry is required."
 															description_kind: "markdown"
 															required:         true
@@ -28829,7 +29253,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 															optional:         true
 														}
 														job_ids: {
-															type: ["list", "string"]
+															type:             ["list", "string"]
 															description:      "IDs of anomaly detection jobs or groups whose results appear in the swim lane. At least one entry is required."
 															description_kind: "markdown"
 															required:         true
@@ -28927,7 +29351,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 															optional:         true
 														}
 														job_ids: {
-															type: ["list", "string"]
+															type:             ["list", "string"]
 															description:      "Anomaly detection job ID whose results appear in the single metric viewer. Exactly one entry is required."
 															description_kind: "markdown"
 															required:         true
@@ -29084,7 +29508,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																		optional:         true
 																	}
 																	selected_options: {
-																		type: ["list", "string"]
+																		type:             ["list", "string"]
 																		description:      "The initially or persistently selected option values. All values are represented as strings."
 																		description_kind: "markdown"
 																		optional:         true
@@ -29228,7 +29652,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																		optional:         true
 																	}
 																	selected_options: {
-																		type: ["list", "string"]
+																		type:             ["list", "string"]
 																		description:      "The initially or persistently selected option values. All values are represented as strings."
 																		description_kind: "markdown"
 																		optional:         true
@@ -29324,7 +29748,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																		optional:         true
 																	}
 																	value: {
-																		type: ["list", "string"]
+																		type:             ["list", "string"]
 																		description:      "Initial range as a list of exactly 2 strings: [min, max]."
 																		description_kind: "markdown"
 																		optional:         true
@@ -29382,7 +29806,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																		optional:         true
 																	}
 																	value: {
-																		type: ["list", "string"]
+																		type:             ["list", "string"]
 																		description:      "Initial range as a list of exactly 2 strings: [min, max]."
 																		description_kind: "markdown"
 																		optional:         true
@@ -29441,9 +29865,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																nesting_mode: "list"
 															}
 															description: """
-																		Optional URL drilldown links (at most 100). The embeddable fixes `trigger` to `on_open_panel_menu` and `type` to `url_drilldown` when writing to the Kibana API.
+																Optional URL drilldown links (at most 100). The embeddable fixes `trigger` to `on_open_panel_menu` and `type` to `url_drilldown` when writing to the Kibana API.
 
-																		"""
+																"""
 															description_kind: "markdown"
 															optional:         true
 														}
@@ -29470,7 +29894,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																	}
 																	slo_instance_id: {
 																		type:             "string"
-																		description:      "SLO instance ID when the SLO uses grouping. Omit for all instances (API default `\"*\"`). Unset values stay null when the API echoes that default (REQ-009)."
+																		description:      #"SLO instance ID when the SLO uses grouping. Omit for all instances (API default `"*"`). Unset values stay null when the API echoes that default (REQ-009)."#
 																		description_kind: "markdown"
 																		optional:         true
 																	}
@@ -29478,9 +29902,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																nesting_mode: "list"
 															}
 															description: """
-																		SLO entries whose alerts this panel displays (at least one, at most 100). Each entry references an SLO by `slo_id`; set `slo_instance_id` only when the SLO is grouped and you need a specific instance.
+																SLO entries whose alerts this panel displays (at least one, at most 100). Each entry references an SLO by `slo_id`; set `slo_instance_id` only when the SLO is grouped and you need a specific instance.
 
-																		"""
+																"""
 															description_kind: "markdown"
 															required:         true
 														}
@@ -29566,7 +29990,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 														}
 														slo_instance_id: {
 															type:             "string"
-															description:      "ID of the SLO instance. Set when the SLO uses `group_by`; identifies which instance to show. Omit to show all instances (API default `\"*\"`)."
+															description:      #"ID of the SLO instance. Set when the SLO uses `group_by`; identifies which instance to show. Omit to show all instances (API default `"*"`)."#
 															description_kind: "markdown"
 															optional:         true
 														}
@@ -29725,7 +30149,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																					optional:         true
 																				}
 																				groups: {
-																					type: ["list", "string"]
+																					type:             ["list", "string"]
 																					description:      "List of group values to include (maximum 100)."
 																					description_kind: "markdown"
 																					optional:         true
@@ -32770,7 +33194,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																							}
 																							format_json: {
 																								type:             "string"
-																								description:      "Column format as JSON (e.g. `{\"type\":\"number\"}`). Defaults to numeric format when omitted."
+																								description:      #"Column format as JSON (e.g. `{"type":"number"}`). Defaults to numeric format when omitted."#
 																								description_kind: "markdown"
 																								optional:         true
 																							}
@@ -34121,7 +34545,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																							}
 																							format_json: {
 																								type:             "string"
-																								description:      "Column format as JSON (e.g. `{\"type\":\"number\"}`). Defaults to numeric format when omitted."
+																								description:      #"Column format as JSON (e.g. `{"type":"number"}`). Defaults to numeric format when omitted."#
 																								description_kind: "markdown"
 																								optional:         true
 																							}
@@ -34534,7 +34958,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																							}
 																							format_json: {
 																								type:             "string"
-																								description:      "Column format as JSON (e.g. `{\"type\":\"number\"}`). Defaults to numeric format when omitted."
+																								description:      #"Column format as JSON (e.g. `{"type":"number"}`). Defaults to numeric format when omitted."#
 																								description_kind: "markdown"
 																								optional:         true
 																							}
@@ -35288,7 +35712,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																											nested_type: {
 																												attributes: config_json: {
 																													type:             "string"
-																													description:      "Y-axis metric configuration as JSON. For ES|QL: axis, color, column, and operation. For standard: axis, color, and metric definition. A format with type \"duration\" that also sets decimals and/or compact requires Elastic Stack 9.5.2 or later."
+																													description:      #"Y-axis metric configuration as JSON. For ES|QL: axis, color, column, and operation. For standard: axis, color, and metric definition. A format with type "duration" that also sets decimals and/or compact requires Elastic Stack 9.5.2 or later."#
 																													description_kind: "markdown"
 																													required:         true
 																												}
@@ -35553,14 +35977,14 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 																}
 																nesting_mode: "single"
 															}
-															description:      "Inline by-value Lens visualization configuration for `type = \"vis\"` panels (`vis_config`). Exactly one typed chart kind must be set (no raw JSON here — use panel-level `config_json` for that)."
+															description:      #"Inline by-value Lens visualization configuration for `type = "vis"` panels (`vis_config`). Exactly one typed chart kind must be set (no raw JSON here — use panel-level `config_json` for that)."#
 															description_kind: "markdown"
 															optional:         true
 														}
 													}
 													nesting_mode: "single"
 												}
-												description:      "Configuration for a `vis` panel (`type = \"vis\"`). Typed alternative to panel-level `config_json`: set exactly one of `by_value` (exactly one of 12 Lens chart kinds) or `by_reference`. With `by_reference`, use structured `drilldowns` and optional `time_range`. Mutually exclusive with `config_json`, `apm_service_map_config`, `slo_burn_rate_config`, `slo_error_budget_config`, `slo_overview_config`, `synthetics_monitors_config`, `synthetics_stats_overview_config`, `time_slider_control_config`, `options_list_control_config`, `range_slider_control_config`, `esql_control_config`, `markdown_config`, `ml_anomaly_swimlane_config`, `ml_anomaly_charts_config`, `ml_single_metric_viewer_config`, `image_config`, `slo_alerts_config`, `discover_session_config`, `field_stats_table_config`, `aiops_log_rate_analysis_config`, `links_config`, `aiops_pattern_analysis_config`, `aiops_change_point_chart_config`."
+												description:      #"Configuration for a `vis` panel (`type = "vis"`). Typed alternative to panel-level `config_json`: set exactly one of `by_value` (exactly one of 12 Lens chart kinds) or `by_reference`. With `by_reference`, use structured `drilldowns` and optional `time_range`. Mutually exclusive with `config_json`, `apm_service_map_config`, `slo_burn_rate_config`, `slo_error_budget_config`, `slo_overview_config`, `synthetics_monitors_config`, `synthetics_stats_overview_config`, `time_slider_control_config`, `options_list_control_config`, `range_slider_control_config`, `esql_control_config`, `markdown_config`, `ml_anomaly_swimlane_config`, `ml_anomaly_charts_config`, `ml_single_metric_viewer_config`, `image_config`, `slo_alerts_config`, `discover_session_config`, `field_stats_table_config`, `aiops_log_rate_analysis_config`, `links_config`, `aiops_pattern_analysis_config`, `aiops_change_point_chart_config`."#
 												description_kind: "markdown"
 												optional:         true
 											}
@@ -35592,7 +36016,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "An array of tag IDs applied to this dashboard."
 						description_kind: "markdown"
 						optional:         true
@@ -35630,25 +36054,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -35684,20 +36108,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -35782,9 +36206,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 											id: {
 												type: "string"
 												description: """
-															The ID of the field format. Valid values include: `boolean`, `color`, `date`, `duration`, `number`, `percent`, `relative_date`, `static_lookup`, `string`, `truncate`, `url`.
+													The ID of the field format. Valid values include: `boolean`, `color`, `date`, `duration`, `number`, `percent`, `relative_date`, `static_lookup`, `string`, `truncate`, `url`.
 
-															"""
+													"""
 												description_kind: "markdown"
 												required:         true
 											}
@@ -35973,7 +36397,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									computed:         true
 								}
 								namespaces: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "Array of space IDs for sharing the Data view between multiple spaces."
 									description_kind: "plain"
 									optional:         true
@@ -36002,7 +36426,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									computed:         true
 								}
 								source_filters: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "List of field names you want to filter out in Discover."
 									description_kind: "plain"
 									optional:         true
@@ -36052,25 +36476,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -36100,20 +36524,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -36154,9 +36578,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					data_view_id: {
 						type: "string"
 						description: """
-									The data view identifier to set as default. NOTE: The API does not validate whether it is a valid identifier. Leave this unset (or explicitly `null`) to unset the default data view.
+							The data view identifier to set as default. NOTE: The API does not validate whether it is a valid identifier. Leave this unset (or explicitly `null`) to unset the default data view.
 
-									"""
+							"""
 						description_kind: "markdown"
 						optional:         true
 					}
@@ -36191,25 +36615,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -36239,20 +36663,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -36306,18 +36730,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						optional:         true
 					}
 					errors: {
-						type: ["list", ["object", {
-							error: ["object", {
-								type: "string"
-							}]
-							id: "string"
-							meta: ["object", {
-								icon:  "string"
-								title: "string"
-							}]
-							title: "string"
-							type:  "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									error: ["object", {type: "string"}]
+									id:    "string"
+									meta: [
+										"object",
+										{
+											icon:  "string"
+											title: "string"
+										}
+									]
+									title: "string"
+									type:  "string"
+								}
+							]
+						]
 						description_kind: "plain"
 						computed:         true
 					}
@@ -36355,9 +36786,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					success: {
 						type: "bool"
 						description: """
-									Indicates when the import was successfully completed. When set to false, some objects may not have been created. For additional information, refer to the errors and success_results properties.
+							Indicates when the import was successfully completed. When set to false, some objects may not have been created. For additional information, refer to the errors and success_results properties.
 
-									"""
+							"""
 						description_kind: "plain"
 						computed:         true
 					}
@@ -36368,15 +36799,24 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					success_results: {
-						type: ["list", ["object", {
-							destination_id: "string"
-							id:             "string"
-							meta: ["object", {
-								icon:  "string"
-								title: "string"
-							}]
-							type: "string"
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									destination_id: "string"
+									id:             "string"
+									meta: [
+										"object",
+										{
+											icon:  "string"
+											title: "string"
+										}
+									]
+									type: "string"
+								}
+							]
+						]
 						description_kind: "plain"
 						computed:         true
 					}
@@ -36400,20 +36840,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -36505,25 +36945,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -36553,20 +36993,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -36613,9 +37053,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								duration: {
 									type: "string"
 									description: """
-												The duration of the schedule. It allows values in `<integer><unit>` format. `<unit>` is one of `d`, `h`, `m`, or `s` for days, hours, minutes, seconds. For example: `1d`, `5h`, `30m`, `5000s`.
+										The duration of the schedule. It allows values in `<integer><unit>` format. `<unit>` is one of `d`, `h`, `m`, or `s` for days, hours, minutes, seconds. For example: `1d`, `5h`, `30m`, `5000s`.
 
-												"""
+										"""
 									description_kind: "plain"
 									required:         true
 								}
@@ -36631,9 +37071,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 											every: {
 												type: "string"
 												description: """
-															The duration of the schedule. It allows values in `<integer><unit>` format. `<unit>` is one of `d`, `h`, `m`, or `s` for days, hours, minutes, seconds. For example: `1d`, `5h`, `30m`, `5000s`.
+													The duration of the schedule. It allows values in `<integer><unit>` format. `<unit>` is one of `d`, `h`, `m`, or `s` for days, hours, minutes, seconds. For example: `1d`, `5h`, `30m`, `5000s`.
 
-															"""
+													"""
 												description_kind: "plain"
 												optional:         true
 											}
@@ -36644,19 +37084,19 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 												optional:         true
 											}
 											on_month: {
-												type: ["list", "number"]
+												type:             ["list", "number"]
 												description:      "The specific months for a recurring schedule. Valid values are 1-12."
 												description_kind: "plain"
 												optional:         true
 											}
 											on_month_day: {
-												type: ["list", "number"]
+												type:             ["list", "number"]
 												description:      "The specific days of the month for a recurring schedule. Valid values are 1-31."
 												description_kind: "plain"
 												optional:         true
 											}
 											on_week_day: {
-												type: ["list", "string"]
+												type:             ["list", "string"]
 												description:      "The specific days of the week (`[MO,TU,WE,TH,FR,SA,SU]`) or nth day of month (`[+1MO, -3FR, +2WE, -4SA, -5SU]`) for a recurring schedule."
 												description_kind: "plain"
 												optional:         true
@@ -36735,25 +37175,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -36789,20 +37229,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -36872,7 +37312,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					policy_ids: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "Fleet agent policy IDs this pack is deployed to."
 						description_kind: "markdown"
 						optional:         true
@@ -36896,7 +37336,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 												optional:         true
 											}
 											values: {
-												type: ["set", "string"]
+												type:             ["set", "string"]
 												description:      "Static array ECS mapping values."
 												description_kind: "markdown"
 												optional:         true
@@ -36909,7 +37349,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									optional:         true
 								}
 								platform: {
-									type: ["set", "string"]
+									type:             ["set", "string"]
 									description:      "Target platforms for the query. Allowed values: `linux`, `darwin`, `windows`."
 									description_kind: "markdown"
 									optional:         true
@@ -36954,7 +37394,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						required:         true
 					}
 					shards: {
-						type: ["map", "number"]
+						type:             ["map", "number"]
 						description:      "Percent (1-100) of hosts per policy ID that receive the pack."
 						description_kind: "markdown"
 						optional:         true
@@ -36971,25 +37411,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -37019,20 +37459,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -37092,7 +37532,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									optional:         true
 								}
 								values: {
-									type: ["set", "string"]
+									type:             ["set", "string"]
 									description:      "Static array ECS mapping values."
 									description_kind: "markdown"
 									optional:         true
@@ -37117,7 +37557,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						required:         true
 					}
 					platform: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "Target platforms for the query. Allowed values: `linux`, `darwin`, `windows`."
 						description_kind: "markdown"
 						optional:         true
@@ -37166,25 +37606,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -37220,20 +37660,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -37312,9 +37752,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 														days: {
 															type: ["list", "number"]
 															description: """
-																		Defines the days of the week that the action can run, represented as an array of numbers. For example, 1 represents Monday. An empty array is equivalent to specifying all the days of the week.
+																Defines the days of the week that the action can run, represented as an array of numbers. For example, 1 represents Monday. An empty array is equivalent to specifying all the days of the week.
 
-																		"""
+																"""
 															description_kind: "markdown"
 															optional:         true
 														}
@@ -37347,11 +37787,11 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 										nesting_mode: "single"
 									}
 									description: """
-												Conditions that affect whether the action runs. If you specify multiple conditions, all conditions must be met for the action to run.
+										Conditions that affect whether the action runs. If you specify multiple conditions, all conditions must be met for the action to run.
 
-												The `query` attribute accepts a KQL string and a JSON array of Kibana filter objects. Use `filters_json = jsonencode([])` when no filters are required. Example: `alerts_filter = { query = { kql = "event.action : \\"test\\"" filters_json = jsonencode([]) } }`.
+										The `query` attribute accepts a KQL string and a JSON array of Kibana filter objects. Use `filters_json = jsonencode([])` when no filters are required. Example: `alerts_filter = { query = { kql = "event.action : \\"test\\"" filters_json = jsonencode([]) } }`.
 
-												"""
+										"""
 									description_kind: "markdown"
 									optional:         true
 								}
@@ -37426,7 +37866,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									optional:         true
 								}
 								group_by: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "Array of field names to group alerts by for suppression."
 									description_kind: "markdown"
 									optional:         true
@@ -37434,9 +37874,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								missing_fields_strategy: {
 									type: "string"
 									description: """
-												Strategy for handling missing fields in suppression grouping: 'suppress' - only one alert will be created per suppress by bucket, 'doNotSuppress' - per each document a separate alert will be created.
+										Strategy for handling missing fields in suppression grouping: 'suppress' - only one alert will be created per suppress by bucket, 'doNotSuppress' - per each document a separate alert will be created.
 
-												"""
+										"""
 									description_kind: "markdown"
 									optional:         true
 								}
@@ -37454,7 +37894,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						optional:         true
 					}
 					author: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The rule's author."
 						description_kind: "markdown"
 						optional:         true
@@ -37463,9 +37903,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					building_block_type: {
 						type: "string"
 						description: """
-									Determines if the rule acts as a building block. If set, value must be `default`. Building-block alerts are not displayed in the UI by default and are used as a foundation for other rules.
+							Determines if the rule acts as a building block. If set, value must be `default`. Building-block alerts are not displayed in the UI by default and are used as a foundation for other rules.
 
-									"""
+							"""
 						description_kind: "markdown"
 						optional:         true
 					}
@@ -37506,6 +37946,12 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						optional:         true
 						computed:         true
 					}
+					event_category_override: {
+						type:             "string"
+						description:      "Field containing the event classification, such as `process`, `file`, or `network`, that the event category of the EQL query is matched against. Kibana uses `event.category` when unset. Optional for eql rules."
+						description_kind: "markdown"
+						optional:         true
+					}
 					exceptions_list: {
 						nested_type: {
 							attributes: {
@@ -37541,7 +37987,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						optional:         true
 					}
 					false_positives: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "String array used to describe common reasons why the rule may issue false-positive alerts."
 						description_kind: "markdown"
 						optional:         true
@@ -37550,9 +37996,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					filters: {
 						type: "string"
 						description: """
-									Query and filter context array to define alert conditions as JSON. Supports complex filter structures including bool queries, term filters, range filters, etc. Available for all rule types.
+							Query and filter context array to define alert conditions as JSON. Supports complex filter structures including bool queries, term filters, range filters, etc. Available for all rule types.
 
-									"""
+							"""
 						description_kind: "markdown"
 						optional:         true
 					}
@@ -37576,7 +38022,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					index: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Indices on which the rule functions."
 						description_kind: "markdown"
 						optional:         true
@@ -37590,7 +38036,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					investigation_fields: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Array of field names to include in alert investigation. Available for all rule types."
 						description_kind: "markdown"
 						optional:         true
@@ -37615,7 +38061,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						optional:         true
 					}
 					machine_learning_job_id: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Machine learning job ID(s) the rule monitors for anomaly scores. Required for machine_learning rules."
 						description_kind: "markdown"
 						optional:         true
@@ -37640,7 +38086,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						optional:         true
 					}
 					new_terms_fields: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Field names containing the new terms. Required for new_terms rules."
 						description_kind: "markdown"
 						optional:         true
@@ -37659,7 +38105,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					references: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "String array containing references and URLs to sources of additional information."
 						description_kind: "markdown"
 						optional:         true
@@ -37769,7 +38215,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 												optional:         true
 											}
 											ecs_mapping: {
-												type: ["map", "string"]
+												type:             ["map", "string"]
 												description:      "Map Osquery results columns to ECS fields (osquery only)."
 												description_kind: "markdown"
 												optional:         true
@@ -37784,7 +38230,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 												nested_type: {
 													attributes: {
 														ecs_mapping: {
-															type: ["map", "string"]
+															type:             ["map", "string"]
 															description:      "ECS field mappings for this query."
 															description_kind: "markdown"
 															optional:         true
@@ -37985,7 +38431,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "String array containing words and phrases to help categorize, filter, and search rules."
 						description_kind: "markdown"
 						optional:         true
@@ -38092,13 +38538,13 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						optional:         true
 					}
 					threat_filters: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Additional filters for threat intelligence data. Optional for threat_match rules."
 						description_kind: "markdown"
 						optional:         true
 					}
 					threat_index: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Array of index patterns for the threat intelligence indices. Required for threat_match rules."
 						description_kind: "markdown"
 						optional:         true
@@ -38179,7 +38625,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									optional:         true
 								}
 								field: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "Field(s) to use for threshold aggregation."
 									description_kind: "markdown"
 									optional:         true
@@ -38220,25 +38666,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -38246,6 +38692,12 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							nesting_mode: "single"
 						}
 						description_kind: "plain"
+						optional:         true
+					}
+					timestamp_field: {
+						type:             "string"
+						description:      "Field containing the event timestamp used to sort a sequence of events in the EQL query. Kibana uses `@timestamp` when unset. This differs from `timestamp_override`, which sets the time field used to query events within the rule's time range. Optional for eql rules."
+						description_kind: "markdown"
 						optional:         true
 					}
 					timestamp_override: {
@@ -38312,20 +38764,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -38403,25 +38855,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -38457,20 +38909,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -38524,7 +38976,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					entity_types: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "Entity types to install and manage. Valid values are user, host, service, and generic."
 						description_kind: "plain"
 						optional:         true
@@ -38554,7 +39006,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						nested_type: {
 							attributes: {
 								additional_index_patterns: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description_kind: "plain"
 									optional:         true
 									computed:         true
@@ -38572,7 +39024,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									computed:         true
 								}
 								excluded_index_patterns: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description_kind: "plain"
 									optional:         true
 									computed:         true
@@ -38652,25 +39104,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -38700,20 +39152,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -39041,70 +39493,70 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									nested_type: {
 										attributes: {
 											accessed_frequently_by: {
-												type: ["set", "string"]
+												type:             ["set", "string"]
 												description:      "Entity IDs that frequently access this entity."
 												description_kind: "plain"
 												optional:         true
 												computed:         true
 											}
 											accesses_frequently: {
-												type: ["set", "string"]
+												type:             ["set", "string"]
 												description:      "Entity IDs this entity accesses frequently."
 												description_kind: "plain"
 												optional:         true
 												computed:         true
 											}
 											accesses_infrequently: {
-												type: ["set", "string"]
+												type:             ["set", "string"]
 												description:      "Entity IDs this entity accesses infrequently."
 												description_kind: "plain"
 												optional:         true
 												computed:         true
 											}
 											communicates_with: {
-												type: ["set", "string"]
+												type:             ["set", "string"]
 												description:      "Entity IDs this entity communicates with."
 												description_kind: "plain"
 												optional:         true
 												computed:         true
 											}
 											dependent_of: {
-												type: ["set", "string"]
+												type:             ["set", "string"]
 												description:      "Entity IDs that depend on this entity."
 												description_kind: "plain"
 												optional:         true
 												computed:         true
 											}
 											depends_on: {
-												type: ["set", "string"]
+												type:             ["set", "string"]
 												description:      "Entity IDs this entity depends on."
 												description_kind: "plain"
 												optional:         true
 												computed:         true
 											}
 											owned_by: {
-												type: ["set", "string"]
+												type:             ["set", "string"]
 												description:      "Entity IDs that own this entity."
 												description_kind: "plain"
 												optional:         true
 												computed:         true
 											}
 											owns: {
-												type: ["set", "string"]
+												type:             ["set", "string"]
 												description:      "Entity IDs owned by this entity."
 												description_kind: "plain"
 												optional:         true
 												computed:         true
 											}
 											supervised_by: {
-												type: ["set", "string"]
+												type:             ["set", "string"]
 												description:      "Entity IDs that supervise this entity."
 												description_kind: "plain"
 												optional:         true
 												computed:         true
 											}
 											supervises: {
-												type: ["set", "string"]
+												type:             ["set", "string"]
 												description:      "Entity IDs supervised by this entity."
 												description_kind: "plain"
 												optional:         true
@@ -39151,7 +39603,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									computed:         true
 								}
 								source: {
-									type: ["set", "string"]
+									type:             ["set", "string"]
 									description:      "The sources that produced this entity record."
 									description_kind: "plain"
 									optional:         true
@@ -39323,42 +39775,42 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						nested_type: {
 							attributes: {
 								architecture: {
-									type: ["set", "string"]
+									type:             ["set", "string"]
 									description:      "Observed CPU architectures."
 									description_kind: "plain"
 									optional:         true
 									computed:         true
 								}
 								domain: {
-									type: ["set", "string"]
+									type:             ["set", "string"]
 									description:      "Observed host domains."
 									description_kind: "plain"
 									optional:         true
 									computed:         true
 								}
 								hostname: {
-									type: ["set", "string"]
+									type:             ["set", "string"]
 									description:      "Observed hostnames."
 									description_kind: "plain"
 									optional:         true
 									computed:         true
 								}
 								id: {
-									type: ["set", "string"]
+									type:             ["set", "string"]
 									description:      "Observed host IDs."
 									description_kind: "plain"
 									optional:         true
 									computed:         true
 								}
 								ip: {
-									type: ["set", "string"]
+									type:             ["set", "string"]
 									description:      "Observed IP addresses."
 									description_kind: "plain"
 									optional:         true
 									computed:         true
 								}
 								mac: {
-									type: ["set", "string"]
+									type:             ["set", "string"]
 									description:      "Observed MAC addresses."
 									description_kind: "plain"
 									optional:         true
@@ -39463,7 +39915,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									computed:         true
 								}
 								type: {
-									type: ["set", "string"]
+									type:             ["set", "string"]
 									description:      "Observed host types."
 									description_kind: "plain"
 									optional:         true
@@ -39490,7 +39942,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					labels: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "Labels associated with the entity as a map of string to string."
 						description_kind: "plain"
 						optional:         true
@@ -39651,7 +40103,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					tags: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "Tags associated with the entity."
 						description_kind: "plain"
 						optional:         true
@@ -39662,25 +40114,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -39701,35 +40153,35 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						nested_type: {
 							attributes: {
 								domain: {
-									type: ["set", "string"]
+									type:             ["set", "string"]
 									description:      "Observed user domains."
 									description_kind: "plain"
 									optional:         true
 									computed:         true
 								}
 								email: {
-									type: ["set", "string"]
+									type:             ["set", "string"]
 									description:      "Observed email addresses."
 									description_kind: "plain"
 									optional:         true
 									computed:         true
 								}
 								full_name: {
-									type: ["set", "string"]
+									type:             ["set", "string"]
 									description:      "Observed full names of the user."
 									description_kind: "plain"
 									optional:         true
 									computed:         true
 								}
 								hash: {
-									type: ["set", "string"]
+									type:             ["set", "string"]
 									description:      "Observed user hashes."
 									description_kind: "plain"
 									optional:         true
 									computed:         true
 								}
 								id: {
-									type: ["set", "string"]
+									type:             ["set", "string"]
 									description:      "Observed user IDs."
 									description_kind: "plain"
 									optional:         true
@@ -39774,7 +40226,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									computed:         true
 								}
 								roles: {
-									type: ["set", "string"]
+									type:             ["set", "string"]
 									description:      "Observed roles assigned to the user."
 									description_kind: "plain"
 									optional:         true
@@ -39814,20 +40266,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -39866,7 +40318,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 			block: {
 				attributes: {
 					entity_ids: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "The set of alias entity identifiers to link to the target entity. Must contain between 1 and 1000 items."
 						description_kind: "markdown"
 						required:         true
@@ -39901,25 +40353,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -39949,20 +40401,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -40083,7 +40535,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 												optional:         true
 											}
 											values: {
-												type: ["list", "string"]
+												type:             ["list", "string"]
 												description:      "Array of values to match (for `match_any` type)."
 												description_kind: "markdown"
 												optional:         true
@@ -40142,7 +40594,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									optional:         true
 								}
 								values: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "Array of values to match (for `match_any` type)."
 									description_kind: "markdown"
 									optional:         true
@@ -40200,13 +40652,13 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					os_types: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "Array of OS types for which the exceptions apply. Valid values: `linux`, `macos`, `windows`."
 						description_kind: "markdown"
 						optional:         true
 					}
 					required_comments: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Comment texts that must be present in the item's comment log. The provider appends any missing text in configuration order; it never edits, reorders, or deletes stored comments. Texts are matched exactly and must not be empty, whitespace-only, or repeated."
 						description_kind: "markdown"
 						optional:         true
@@ -40219,7 +40671,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					tags: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "String array containing words and phrases to help categorize exception items."
 						description_kind: "markdown"
 						optional:         true
@@ -40235,25 +40687,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -40301,20 +40753,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -40414,7 +40866,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					os_types: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "Array of OS types for which the exceptions apply. Valid values: `linux`, `macos`, `windows`."
 						description_kind: "markdown"
 						optional:         true
@@ -40427,7 +40879,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					tags: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "String array containing words and phrases to help categorize exception containers."
 						description_kind: "markdown"
 						optional:         true
@@ -40443,25 +40895,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -40509,20 +40961,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -40633,25 +41085,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -40664,9 +41116,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					type: {
 						type: "string"
 						description: """
-									Specifies the Elasticsearch data type of values the list contains. Valid values include: `binary`, `boolean`, `byte`, `date`, `date_nanos`, `date_range`, `double`, `double_range`, `float`, `float_range`, `geo_point`, `geo_shape`, `half_float`, `integer`, `integer_range`, `ip`, `ip_range`, `keyword`, `long`, `long_range`, `shape`, `short`, `text`.
+							Specifies the Elasticsearch data type of values the list contains. Valid values include: `binary`, `boolean`, `byte`, `date`, `date_nanos`, `date_range`, `double`, `double_range`, `float`, `float_range`, `geo_point`, `geo_shape`, `half_float`, `integer`, `integer_range`, `ip`, `ip_range`, `keyword`, `long`, `long_range`, `shape`, `short`, `text`.
 
-									"""
+							"""
 						description_kind: "markdown"
 						required:         true
 					}
@@ -40715,20 +41167,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -40808,25 +41260,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -40856,20 +41308,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -40960,25 +41412,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -41032,20 +41484,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -41119,25 +41571,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -41154,13 +41606,13 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						block: {
 							attributes: {
 								cluster: {
-									type: ["set", "string"]
+									type:             ["set", "string"]
 									description:      "List of the cluster privileges."
 									description_kind: "plain"
 									optional:         true
 								}
 								run_as: {
-									type: ["set", "string"]
+									type:             ["set", "string"]
 									description:      "A list of usernames the owners of this role can impersonate."
 									description_kind: "plain"
 									optional:         true
@@ -41172,13 +41624,13 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									block: {
 										attributes: {
 											names: {
-												type: ["set", "string"]
+												type:             ["set", "string"]
 												description:      "A list of indices (or index name patterns) to which the permissions in this entry apply."
 												description_kind: "plain"
 												required:         true
 											}
 											privileges: {
-												type: ["set", "string"]
+												type:             ["set", "string"]
 												description:      "The index level privileges that the owners of the role have on the specified indices."
 												description_kind: "plain"
 												required:         true
@@ -41195,13 +41647,13 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 											block: {
 												attributes: {
 													except: {
-														type: ["set", "string"]
+														type:             ["set", "string"]
 														description:      "List of the fields to which the grants will not be applied."
 														description_kind: "plain"
 														optional:         true
 													}
 													grant: {
-														type: ["set", "string"]
+														type:             ["set", "string"]
 														description:      "List of the fields to grant the access to."
 														description_kind: "plain"
 														optional:         true
@@ -41222,26 +41674,26 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 											allow_restricted_indices: {
 												type: "bool"
 												description: """
-															Include matching restricted indices in names parameter. Usage is strongly discouraged as it can grant unrestricted operations on critical data, make the entire system unstable or leak sensitive information.
+													Include matching restricted indices in names parameter. Usage is strongly discouraged as it can grant unrestricted operations on critical data, make the entire system unstable or leak sensitive information.
 
-															"""
+													"""
 												description_kind: "plain"
 												optional:         true
 											}
 											clusters: {
-												type: ["set", "string"]
+												type:             ["set", "string"]
 												description:      "A list of cluster aliases to which the permissions in this entry apply."
 												description_kind: "plain"
 												required:         true
 											}
 											names: {
-												type: ["set", "string"]
+												type:             ["set", "string"]
 												description:      "A list of indices (or index name patterns) to which the permissions in this entry apply."
 												description_kind: "plain"
 												required:         true
 											}
 											privileges: {
-												type: ["set", "string"]
+												type:             ["set", "string"]
 												description:      "The index level privileges that the owners of the role have on the specified indices."
 												description_kind: "plain"
 												required:         true
@@ -41258,13 +41710,13 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 											block: {
 												attributes: {
 													except: {
-														type: ["set", "string"]
+														type:             ["set", "string"]
 														description:      "List of the fields to which the grants will not be applied."
 														description_kind: "plain"
 														optional:         true
 													}
 													grant: {
-														type: ["set", "string"]
+														type:             ["set", "string"]
 														description:      "List of the fields to grant the access to."
 														description_kind: "plain"
 														optional:         true
@@ -41275,9 +41727,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 											}
 										}
 										description: """
-													A list of remote indices permissions entries. Remote indices are effective for remote clusters configured with the API key based model. They have no effect for remote clusters configured with the certificate based model.
+											A list of remote indices permissions entries. Remote indices are effective for remote clusters configured with the API key based model. They have no effect for remote clusters configured with the certificate based model.
 
-													"""
+											"""
 										description_kind: "plain"
 									}
 								}
@@ -41291,14 +41743,14 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						block: {
 							attributes: {
 								base: {
-									type: ["set", "string"]
-									description:      "A base privilege. When specified, the base must be [\"all\"] or [\"read\"]. When the base privileges are specified, you are unable to use the \"feature\" section."
+									type:             ["set", "string"]
+									description:      #"A base privilege. When specified, the base must be ["all"] or ["read"]. When the base privileges are specified, you are unable to use the "feature" section."#
 									description_kind: "plain"
 									optional:         true
 								}
 								spaces: {
-									type: ["set", "string"]
-									description:      "The spaces to apply the privileges to. To grant access to all spaces, set to [\"*\"], or omit the value."
+									type:             ["set", "string"]
+									description:      #"The spaces to apply the privileges to. To grant access to all spaces, set to ["*"], or omit the value."#
 									description_kind: "plain"
 									required:         true
 								}
@@ -41314,13 +41766,13 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 											required:         true
 										}
 										privileges: {
-											type: ["set", "string"]
+											type:             ["set", "string"]
 											description:      "Feature privileges."
 											description_kind: "plain"
 											required:         true
 										}
 									}
-									description:      "List of privileges for specific features. When the feature privileges are specified, you are unable to use the \"base\" section."
+									description:      #"List of privileges for specific features. When the feature privileges are specified, you are unable to use the "base" section."#
 									description_kind: "plain"
 								}
 							}
@@ -41347,20 +41799,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									sensitive:        true
 								}
 								ca_certs: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 									description_kind: "markdown"
 									optional:         true
 								}
 								endpoints: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 									description_kind: "markdown"
 									optional:         true
 									sensitive:        true
 								}
 								headers: {
-									type: ["map", "string"]
+									type:             ["map", "string"]
 									description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 									description_kind: "markdown"
 									optional:         true
@@ -41433,9 +41885,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					budgeting_method: {
 						type: "string"
 						description: """
-									An `occurrences` budgeting method uses the number of good and total events during the time window. A `timeslices` budgeting method uses the number of good slices and total slices during the time window. A slice is an arbitrary time window (smaller than the overall SLO time window) that is either considered good or bad, calculated from the timeslice threshold and the ratio of good over total events that happened during the slice window. A budgeting method is required and must be either occurrences or timeslices.
+							An `occurrences` budgeting method uses the number of good and total events during the time window. A `timeslices` budgeting method uses the number of good slices and total slices during the time window. A slice is an arbitrary time window (smaller than the overall SLO time window) that is either considered good or bad, calculated from the timeslice threshold and the ratio of good over total events that happened during the slice window. A budgeting method is required and must be either occurrences or timeslices.
 
-									"""
+							"""
 						description_kind: "plain"
 						required:         true
 					}
@@ -41453,7 +41905,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					group_by: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Optional group by fields to use to generate an SLO per distinct value."
 						description_kind: "plain"
 						optional:         true
@@ -41486,7 +41938,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The tags for the SLO."
 						description_kind: "plain"
 						optional:         true
@@ -41496,25 +41948,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -41724,20 +42176,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									sensitive:        true
 								}
 								ca_certs: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 									description_kind: "markdown"
 									optional:         true
 								}
 								endpoints: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 									description_kind: "markdown"
 									optional:         true
 									sensitive:        true
 								}
 								headers: {
-									type: ["map", "string"]
+									type:             ["map", "string"]
 									description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 									description_kind: "markdown"
 									optional:         true
@@ -41811,7 +42263,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 										}
 										nesting_mode: "single"
 									}
-									description:      "Object-form KQL (kqlQuery and filters). Mutually exclusive with the legacy string attribute for the same logical field. Use the attribute form in Terraform (e.g. `filter_kql = { kql_query = \"...\" }`), not a nested `filter_kql { ... }` block."
+									description:      #"Object-form KQL (kqlQuery and filters). Mutually exclusive with the legacy string attribute for the same logical field. Use the attribute form in Terraform (e.g. `filter_kql = { kql_query = "..." }`), not a nested `filter_kql { ... }` block."#
 									description_kind: "plain"
 									optional:         true
 									computed:         true
@@ -41851,7 +42303,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 										}
 										nesting_mode: "single"
 									}
-									description:      "Object-form KQL (kqlQuery and filters). Mutually exclusive with the legacy string attribute for the same logical field. Use the attribute form in Terraform (e.g. `good_kql = { kql_query = \"...\" }`), not a nested `good_kql { ... }` block."
+									description:      #"Object-form KQL (kqlQuery and filters). Mutually exclusive with the legacy string attribute for the same logical field. Use the attribute form in Terraform (e.g. `good_kql = { kql_query = "..." }`), not a nested `good_kql { ... }` block."#
 									description_kind: "plain"
 									optional:         true
 									computed:         true
@@ -41902,7 +42354,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 										}
 										nesting_mode: "single"
 									}
-									description:      "Object-form KQL (kqlQuery and filters). Mutually exclusive with the legacy string attribute for the same logical field. Use the attribute form in Terraform (e.g. `total_kql = { kql_query = \"...\" }`), not a nested `total_kql { ... }` block."
+									description:      #"Object-form KQL (kqlQuery and filters). Mutually exclusive with the legacy string attribute for the same logical field. Use the attribute form in Terraform (e.g. `total_kql = { kql_query = "..." }`), not a nested `total_kql { ... }` block."#
 									description_kind: "plain"
 									optional:         true
 									computed:         true
@@ -42044,9 +42496,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								}
 							}
 							description: """
-										The target objective is the value the SLO needs to meet during the time window. If a timeslices budgeting method is used, we also need to define the timesliceTarget which can be different than the overall SLO target.
+								The target objective is the value the SLO needs to meet during the time window. If a timeslices budgeting method is used, we also need to define the timesliceTarget which can be different than the overall SLO target.
 
-										"""
+								"""
 							description_kind: "plain"
 						}
 					}
@@ -42101,9 +42553,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								}
 							}
 							description: """
-										Currently supports `calendarAligned` and `rolling` time windows. For `type = "rolling"`, duration must be one of `7d` (7 days), `30d` (30 days), or `90d` (90 days). For `type = "calendarAligned"`, duration must be either `1w` (weekly) or `1M` (monthly). Rolling time window SLOs only consider SLI data from the last duration period as a moving window. Calendar aligned time windows align to calendar boundaries.
+								Currently supports `calendarAligned` and `rolling` time windows. For `type = "rolling"`, duration must be one of `7d` (7 days), `30d` (30 days), or `90d` (90 days). For `type = "calendarAligned"`, duration must be either `1w` (weekly) or `1M` (monthly). Rolling time window SLOs only consider SLI data from the last duration period as a moving window. Calendar aligned time windows align to calendar boundaries.
 
-										"""
+								"""
 							description_kind: "plain"
 						}
 					}
@@ -42226,7 +42678,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						optional:         true
 					}
 					disabled_features: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "The list of disabled features for the space. To get a list of available feature IDs, use the Features API (https://www.elastic.co/guide/en/kibana/master/features-api-get.html)."
 						description_kind: "plain"
 						optional:         true
@@ -42275,25 +42727,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -42323,20 +42775,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -42379,7 +42831,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								failure_store_json: {
 									type:             "string"
-									description:      "Failure store configuration as a JSON object. When not set, defaults to `{\"disabled\":{}}` and the server value is stored in state."
+									description:      #"Failure store configuration as a JSON object. When not set, defaults to `{"disabled":{}}` and the server value is stored in state."#
 									description_kind: "markdown"
 									optional:         true
 									computed:         true
@@ -42416,7 +42868,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									computed:         true
 								}
 								processing_steps: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "Processing pipeline steps in streamlang format. Each element is a JSON-encoded step object. Steps are applied in order during ingest."
 									description_kind: "markdown"
 									optional:         true
@@ -42429,7 +42881,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						optional:         true
 					}
 					dashboards: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "List of dashboard IDs to link to this stream."
 						description_kind: "markdown"
 						optional:         true
@@ -42470,7 +42922,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									required:         true
 								}
 								evidence: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "Optional list of evidence field names for the query."
 									description_kind: "markdown"
 									optional:         true
@@ -42534,25 +42986,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -42567,14 +43019,14 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								failure_store_json: {
 									type:             "string"
-									description:      "Failure store configuration as a JSON object. Controls where failed ingest documents are stored. Supports `{\"inherit\": {}}`, `{\"disabled\": {}}`, or a lifecycle-enabled configuration. When not set, defaults to `{\"disabled\":{}}` and the server value is stored in state."
+									description:      #"Failure store configuration as a JSON object. Controls where failed ingest documents are stored. Supports `{"inherit": {}}`, `{"disabled": {}}`, or a lifecycle-enabled configuration. When not set, defaults to `{"disabled":{}}` and the server value is stored in state."#
 									description_kind: "markdown"
 									optional:         true
 									computed:         true
 								}
 								fields_json: {
 									type:             "string"
-									description:      "Field type mappings as a JSON object. Maps field names to their type definitions (e.g. `{\"host.name\": {\"type\": \"keyword\"}}`). Wired streams enforce these mappings across routed data."
+									description:      #"Field type mappings as a JSON object. Maps field names to their type definitions (e.g. `{"host.name": {"type": "keyword"}}`). Wired streams enforce these mappings across routed data."#
 									description_kind: "markdown"
 									optional:         true
 								}
@@ -42598,20 +43050,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								}
 								lifecycle_json: {
 									type:             "string"
-									description:      "Lifecycle configuration as a JSON object. Supports DSL (`{\"dsl\": {\"data_retention\": \"30d\"}}`), ILM (`{\"ilm\": {\"policy\": \"my-policy\"}}`), or inherited lifecycle (`{\"inherit\": {}}`). When not set, the previous state value is preserved on update; on first create defaults to `{\"inherit\":{}}` and the server value is stored in state."
+									description:      #"Lifecycle configuration as a JSON object. Supports DSL (`{"dsl": {"data_retention": "30d"}}`), ILM (`{"ilm": {"policy": "my-policy"}}`), or inherited lifecycle (`{"inherit": {}}`). When not set, the previous state value is preserved on update; on first create defaults to `{"inherit":{}}` and the server value is stored in state."#
 									description_kind: "markdown"
 									optional:         true
 									computed:         true
 								}
 								processing_steps: {
-									type: ["list", "string"]
-									description:      "Processing pipeline steps in streamlang format. Each element is a JSON-encoded step object (e.g. `jsonencode({ action = \"grok\", from = \"message\", patterns = [\"...\"] })`). Steps are applied in order during ingest. Storing each step as a separate list element gives granular per-step diffs in Terraform plans. Conditions and nested steps are supported by embedding the full streamlang object as JSON."
+									type:             ["list", "string"]
+									description:      #"Processing pipeline steps in streamlang format. Each element is a JSON-encoded step object (e.g. `jsonencode({ action = "grok", from = "message", patterns = ["..."] })`). Steps are applied in order during ingest. Storing each step as a separate list element gives granular per-step diffs in Terraform plans. Conditions and nested steps are supported by embedding the full streamlang object as JSON."#
 									description_kind: "markdown"
 									optional:         true
 								}
 								routing_json: {
 									type:             "string"
-									description:      "Routing rules as a JSON array. Each rule defines a destination child stream and a filter condition (`where`) that determines which documents are routed there. Example: `[{\"destination\": \"logs.nginx.errors\", \"where\": {\"field\": \"http.response.status_code\", \"gte\": 400}}]`."
+									description:      #"Routing rules as a JSON array. Each rule defines a destination child stream and a filter condition (`where`) that determines which documents are routed there. Example: `[{"destination": "logs.nginx.errors", "where": {"field": "http.response.status_code", "gte": 400}}]`."#
 									description_kind: "markdown"
 									optional:         true
 								}
@@ -42642,20 +43094,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -42767,7 +43219,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									computed:         true
 								}
 								synthetics_args: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "Synthetics agent CLI arguments."
 									description_kind: "markdown"
 									optional:         true
@@ -42818,7 +43270,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								}
 								mode: {
 									type:             "string"
-									description:      "The mode of the monitor. Can be \"all\" or \"any\". If you're using a DNS-load balancer and want to ping every IP address for the specified hostname, you should use all."
+									description:      #"The mode of the monitor. Can be "all" or "any". If you're using a DNS-load balancer and want to ping every IP address for the specified hostname, you should use all."#
 									description_kind: "markdown"
 									optional:         true
 									computed:         true
@@ -42859,7 +43311,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									computed:         true
 								}
 								ssl_certificate_authorities: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "The list of root certificates for verifications is required."
 									description_kind: "markdown"
 									optional:         true
@@ -42881,7 +43333,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									sensitive:        true
 								}
 								ssl_supported_protocols: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "List of allowed SSL/TLS versions."
 									description_kind: "markdown"
 									optional:         true
@@ -42944,13 +43396,13 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					labels: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "Key-value pairs of labels to associate with the monitor. Labels can be used for filtering and grouping monitors."
 						description_kind: "markdown"
 						optional:         true
 					}
 					locations: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Where to deploy the monitor. Monitors can be deployed in multiple locations so that you can detect differences in availability and response times across those locations."
 						description_kind: "markdown"
 						optional:         true
@@ -42964,9 +43416,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					namespace: {
 						type: "string"
 						description: """
-									The data stream namespace. Note: if you change its value, kibana creates new datastream. A user needs permissions for new/old datastream in update case to be able to see full monitor history. The `namespace` field should be lowercase and not contain spaces. The namespace must not include any of the following characters: *, \\\\, /, ?, ", <, >, |, whitespace, ,, #, :, or -. Default: `default`
+							The data stream namespace. Note: if you change its value, kibana creates new datastream. A user needs permissions for new/old datastream in update case to be able to see full monitor history. The `namespace` field should be lowercase and not contain spaces. The namespace must not include any of the following characters: *, \\\\, /, ?, ", <, >, |, whitespace, ,, #, :, or -. Default: `default`
 
-									"""
+							"""
 						description_kind: "markdown"
 						optional:         true
 						computed:         true
@@ -42978,7 +43430,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						optional:         true
 					}
 					private_locations: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "These Private Locations refer to locations hosted and managed by you, whereas locations are hosted by Elastic. You can specify a Private Location using the location's name."
 						description_kind: "markdown"
 						optional:         true
@@ -42986,9 +43438,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					retest_on_failure: {
 						type: "bool"
 						description: """
-									Enable or disable retesting when a monitor fails. By default, monitors are automatically retested if the monitor goes from "up" to "down". If the result of the retest is also "down", an error will be created, and if configured, an alert sent. Then the monitor will resume running according to the defined schedule. Using retest_on_failure can reduce noise related to transient problems. Default: `true`.
+							Enable or disable retesting when a monitor fails. By default, monitors are automatically retested if the monitor goes from "up" to "down". If the result of the retest is also "down", an error will be created, and if configured, an alert sent. Then the monitor will resume running according to the defined schedule. Using retest_on_failure can reduce noise related to transient problems. Default: `true`.
 
-									"""
+							"""
 						description_kind: "markdown"
 						optional:         true
 					}
@@ -43009,15 +43461,15 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					space_id: {
 						type: "string"
 						description: """
-									Kibana space. The space ID that is part of the Kibana URL when inside the space. Space IDs are limited to lowercase alphanumeric, underscore, and hyphen characters (a-z, 0-9, _, and -). You are cannot change the ID with the update operation.
+							Kibana space. The space ID that is part of the Kibana URL when inside the space. Space IDs are limited to lowercase alphanumeric, underscore, and hyphen characters (a-z, 0-9, _, and -). You are cannot change the ID with the update operation.
 
-									"""
+							"""
 						description_kind: "markdown"
 						optional:         true
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "An array of tags."
 						description_kind: "markdown"
 						optional:         true
@@ -43041,16 +43493,16 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								}
 								host: {
 									type:             "string"
-									description:      "The host to monitor; it can be an IP address or a hostname. The host can include the port using a colon (e.g., \"example.com:9200\")."
+									description:      #"The host to monitor; it can be an IP address or a hostname. The host can include the port using a colon (e.g., "example.com:9200")."#
 									description_kind: "markdown"
 									required:         true
 								}
 								proxy_url: {
 									type: "string"
 									description: """
-												The URL of the SOCKS5 proxy to use when connecting to the server. The value must be a URL with a scheme of `socks5://`. If the SOCKS5 proxy server requires client authentication, then a username and password can be embedded in the URL. When using a proxy, hostnames are resolved on the proxy server instead of on the client. You can change this behavior by setting the `proxy_use_local_resolver` option.
+										The URL of the SOCKS5 proxy to use when connecting to the server. The value must be a URL with a scheme of `socks5://`. If the SOCKS5 proxy server requires client authentication, then a username and password can be embedded in the URL. When using a proxy, hostnames are resolved on the proxy server instead of on the client. You can change this behavior by setting the `proxy_use_local_resolver` option.
 
-												"""
+										"""
 									description_kind: "markdown"
 									optional:         true
 									computed:         true
@@ -43058,9 +43510,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								proxy_use_local_resolver: {
 									type: "bool"
 									description: """
-												A Boolean value that determines whether hostnames are resolved locally instead of being resolved on the proxy server. The default value is false, which means that name resolution occurs on the proxy server.
+										A Boolean value that determines whether hostnames are resolved locally instead of being resolved on the proxy server. The default value is false, which means that name resolution occurs on the proxy server.
 
-												"""
+										"""
 									description_kind: "markdown"
 									optional:         true
 									computed:         true
@@ -43073,7 +43525,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									computed:         true
 								}
 								ssl_certificate_authorities: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "The list of root certificates for verifications is required."
 									description_kind: "markdown"
 									optional:         true
@@ -43095,7 +43547,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									sensitive:        true
 								}
 								ssl_supported_protocols: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "List of allowed SSL/TLS versions."
 									description_kind: "markdown"
 									optional:         true
@@ -43127,25 +43579,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -43175,20 +43627,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -43273,7 +43725,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "An array of tags to categorize the parameter."
 						description_kind: "markdown"
 						optional:         true
@@ -43284,25 +43736,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -43339,20 +43791,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -43422,9 +43874,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					agent_policy_id: {
 						type: "string"
 						description: """
-									The ID of the agent policy associated with the private location. To create a private location for synthetics monitor you need to create an agent policy in fleet and use its agentPolicyId
+							The ID of the agent policy associated with the private location. To create a private location for synthetics monitor you need to create an agent policy in fleet and use its agentPolicyId
 
-									"""
+							"""
 						description_kind: "markdown"
 						required:         true
 					}
@@ -43465,17 +43917,17 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					space_id: {
 						type: "string"
 						description: """
-									Kibana space. The space ID that is part of the Kibana URL when inside the space. Space IDs are limited to lowercase alphanumeric, underscore, and hyphen characters (a-z, 0-9, _, and -). You cannot change the ID using the update operation.
+							Kibana space. The space ID that is part of the Kibana URL when inside the space. Space IDs are limited to lowercase alphanumeric, underscore, and hyphen characters (a-z, 0-9, _, and -). You cannot change the ID using the update operation.
 
-									Using a **non-default** space (any non-empty `space_id`) requires **Elastic Stack 9.4.0-SNAPSHOT** or later. Leave unset or empty to use the default space on older stacks.
+							Using a **non-default** space (any non-empty `space_id`) requires **Elastic Stack 9.4.0-SNAPSHOT** or later. Leave unset or empty to use the default space on older stacks.
 
-									"""
+							"""
 						description_kind: "markdown"
 						optional:         true
 						computed:         true
 					}
 					tags: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "An array of tags to categorize the private location."
 						description_kind: "markdown"
 						optional:         true
@@ -43485,25 +43937,25 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							attributes: {
 								create: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
 								delete: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."#
 									description_kind: "plain"
 									optional:         true
 								}
 								read: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled."#
 									description_kind: "plain"
 									optional:         true
 								}
 								update: {
 									type:             "string"
-									description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+									description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 									description_kind: "plain"
 									optional:         true
 								}
@@ -43533,20 +43985,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -44010,7 +44462,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -44024,7 +44476,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -44079,7 +44531,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 			block: {
 				attributes: {
 					enrich_fields: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "Fields to add to matching incoming documents. These fields must be present in the source indices."
 						description_kind: "markdown"
 						computed:         true
@@ -44091,7 +44543,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					indices: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "Array of one or more source indices used to create the enrich index."
 						description_kind: "markdown"
 						computed:         true
@@ -44170,7 +44622,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -44184,7 +44636,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -44245,7 +44697,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					composed_of: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "An ordered list of component template names."
 						description_kind: "markdown"
 						computed:         true
@@ -44257,13 +44709,13 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					ignore_missing_component_templates: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "A list of component template names that are ignored if missing."
 						description_kind: "markdown"
 						computed:         true
 					}
 					index_patterns: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "Array of wildcard (*) expressions used to match the names of data streams and indices during creation."
 						description_kind: "markdown"
 						computed:         true
@@ -44364,7 +44816,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									optional:         true
 								}
 								endpoints: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 									description_kind: "markdown"
 									optional:         true
@@ -44378,7 +44830,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									sensitive:        true
 								}
 								headers: {
-									type: ["map", "string"]
+									type:             ["map", "string"]
 									description:      "A list of headers to be sent with each request to Elasticsearch."
 									description_kind: "markdown"
 									optional:         true
@@ -44507,7 +44959,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 													block: {
 														attributes: data_retention: {
 															type:             "string"
-															description:      "The retention period for failure store documents (e.g. \"30d\")."
+															description:      #"The retention period for failure store documents (e.g. "30d")."#
 															description_kind: "markdown"
 															computed:         true
 														}
@@ -44691,9 +45143,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								codec: {
 									type: "string"
 									description: """
-												The `default` value compresses stored data with LZ4 compression, but this can be set to `best_compression` which uses DEFLATE for a higher compression ratio. This can be set only on creation.
+										The `default` value compresses stored data with LZ4 compression, but this can be set to `best_compression` which uses DEFLATE for a higher compression ratio. This can be set only on creation.
 
-												"""
+										"""
 									description_kind: "plain"
 									optional:         true
 								}
@@ -44706,9 +45158,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								deletion_protection: {
 									type: "bool"
 									description: """
-												Whether to allow Terraform to destroy the index. Unless this field is set to false in Terraform state, a terraform destroy or terraform apply command that deletes the instance will fail.
+										Whether to allow Terraform to destroy the index. Unless this field is set to false in Terraform state, a terraform destroy or terraform apply command that deletes the instance will fail.
 
-												"""
+										"""
 									description_kind: "plain"
 									optional:         true
 									computed:         true
@@ -44716,9 +45168,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								final_pipeline: {
 									type: "string"
 									description: """
-												Final ingest pipeline for the index. Indexing requests will fail if the final pipeline is set and the pipeline does not exist. The final pipeline always runs after the request pipeline (if specified) and the default pipeline (if it exists). The special pipeline name `_none` indicates no ingest pipeline will run.
+										Final ingest pipeline for the index. Indexing requests will fail if the final pipeline is set and the pipeline does not exist. The final pipeline always runs after the request pipeline (if specified) and the default pipeline (if it exists). The special pipeline name `_none` indicates no ingest pipeline will run.
 
-												"""
+										"""
 									description_kind: "plain"
 									optional:         true
 								}
@@ -44749,9 +45201,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								indexing_slowlog_source: {
 									type: "string"
 									description: """
-												Set the number of characters of the `_source` to include in the slowlog lines. `false` or `0` skips logging the source entirely; `true` logs the entire source regardless of size. The original `_source` is reformatted by default to make sure that it fits on a single log line.
+										Set the number of characters of the `_source` to include in the slowlog lines. `false` or `0` skips logging the source entirely; `true` logs the entire source regardless of size. The original `_source` is reformatted by default to make sure that it fits on a single log line.
 
-												"""
+										"""
 									description_kind: "plain"
 									optional:         true
 								}
@@ -44794,15 +45246,15 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								mappings: {
 									type: "string"
 									description: """
-												Mapping for fields in the index.
+										Mapping for fields in the index.
 
-												If specified, this mapping can include: field names, [field data types](https://www.elastic.co/guide/en/elasticsearch/reference/current/mapping-types.html), [mapping parameters](https://www.elastic.co/guide/en/elasticsearch/reference/current/mapping-params.html).
+										If specified, this mapping can include: field names, [field data types](https://www.elastic.co/guide/en/elasticsearch/reference/current/mapping-types.html), [mapping parameters](https://www.elastic.co/guide/en/elasticsearch/reference/current/mapping-params.html).
 
-												**NOTE:**
-												- Changing datatypes in the existing _mappings_ will force index to be re-created.
-												- Removing a field will be ignored by default (same as Elasticsearch). You need to recreate the index to remove the field completely.
+										**NOTE:**
+										- Changing datatypes in the existing _mappings_ will force index to be re-created.
+										- Removing a field will be ignored by default (same as Elasticsearch). You need to recreate the index to remove the field completely.
 
-												"""
+										"""
 									description_kind: "plain"
 									optional:         true
 									computed:         true
@@ -44810,9 +45262,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								master_timeout: {
 									type: "string"
 									description: """
-												Period to wait for a connection to the master node. If no response is received before the timeout expires, the request fails and returns an error. Defaults to `30s`. This value is ignored when running against Serverless projects.
+										Period to wait for a connection to the master node. If no response is received before the timeout expires, the request fails and returns an error. Defaults to `30s`. This value is ignored when running against Serverless projects.
 
-												"""
+										"""
 									description_kind: "plain"
 									optional:         true
 									computed:         true
@@ -44903,7 +45355,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									optional:         true
 								}
 								query_default_field: {
-									type: ["set", "string"]
+									type:             ["set", "string"]
 									description:      "Wildcard (*) patterns matching one or more fields. Defaults to '*', which matches all fields eligible for term-level queries, excluding metadata fields."
 									description_kind: "plain"
 									optional:         true
@@ -45001,20 +45453,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								shard_check_on_startup: {
 									type: "string"
 									description: """
-												Whether or not shards should be checked for corruption before opening. When corruption is detected, it will prevent the shard from being opened. Accepts `false`, `true`, `checksum`.
+										Whether or not shards should be checked for corruption before opening. When corruption is detected, it will prevent the shard from being opened. Accepts `false`, `true`, `checksum`.
 
-												"""
+										"""
 									description_kind: "plain"
 									optional:         true
 								}
 								sort_field: {
-									type: ["set", "string"]
+									type:             ["set", "string"]
 									description:      "The field to sort shards in this index by."
 									description_kind: "plain"
 									optional:         true
 								}
 								sort_order: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "The direction to sort shards in. Accepts `asc`, `desc`."
 									description_kind: "plain"
 									optional:         true
@@ -45035,9 +45487,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								wait_for_active_shards: {
 									type: "string"
 									description: """
-												The number of shard copies that must be active before proceeding with the operation. Set to `all` or any positive integer up to the total number of shards in the index (`number_of_replicas+1`). Default: `1`, the primary shard. This value is ignored when running against Serverless projects.
+										The number of shard copies that must be active before proceeding with the operation. Set to `all` or any positive integer up to the total number of shards in the index (`number_of_replicas+1`). Default: `1`, the primary shard. This value is ignored when running against Serverless projects.
 
-												"""
+										"""
 									description_kind: "plain"
 									optional:         true
 									computed:         true
@@ -45052,11 +45504,11 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					target: {
 						type: "string"
 						description: """
-									Comma-separated list of data streams, indices, and aliases used to limit the request. Supports wildcards (*).
+							Comma-separated list of data streams, indices, and aliases used to limit the request. Supports wildcards (*).
 
-									To target all data streams and indices, omit this attribute or use `*` or `_all`.
+							To target all data streams and indices, omit this attribute or use `*` or `_all`.
 
-									"""
+							"""
 						description_kind: "plain"
 						optional:         true
 					}
@@ -45110,7 +45562,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -45124,7 +45576,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -45319,7 +45771,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -45333,7 +45785,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -45431,14 +45883,14 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					media_type: {
 						type: "string"
 						description: """
-									The media type for encoding value. Applies only when value is a template snippet. Must be one of `application/json`, `text/plain`, or `application/x-www-form-urlencoded`.
+							The media type for encoding value. Applies only when value is a template snippet. Must be one of `application/json`, `text/plain`, or `application/x-www-form-urlencoded`.
 
-									"""
+							"""
 						description_kind: "plain"
 						optional:         true
 					}
 					on_failure: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Handle failures for the processor."
 						description_kind: "plain"
 						optional:         true
@@ -45450,7 +45902,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						optional:         true
 					}
 					value: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The value to be appended."
 						description_kind: "plain"
 						required:         true
@@ -45512,7 +45964,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					on_failure: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Handle failures for the processor."
 						description_kind: "plain"
 						optional:         true
@@ -45595,7 +46047,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					on_failure: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Handle failures for the processor."
 						description_kind: "plain"
 						optional:         true
@@ -45699,7 +46151,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					on_failure: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Handle failures for the processor."
 						description_kind: "plain"
 						optional:         true
@@ -45707,9 +46159,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					seed: {
 						type: "number"
 						description: """
-									Seed for the community ID hash. Must be between 0 and 65535 (inclusive). The seed can prevent hash collisions between network domains, such as a staging and production network that use the same addressing scheme.
+							Seed for the community ID hash. Must be between 0 and 65535 (inclusive). The seed can prevent hash collisions between network domains, such as a staging and production network that use the same addressing scheme.
 
-									"""
+							"""
 						description_kind: "plain"
 						optional:         true
 						computed:         true
@@ -45804,7 +46256,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					on_failure: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Handle failures for the processor."
 						description_kind: "plain"
 						optional:         true
@@ -45905,7 +46357,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					on_failure: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Handle failures for the processor."
 						description_kind: "plain"
 						optional:         true
@@ -45931,7 +46383,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						optional:         true
 					}
 					target_fields: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "The array of fields to assign extracted values to."
 						description_kind: "plain"
 						required:         true
@@ -45970,7 +46422,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						required:         true
 					}
 					formats: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "An array of the expected date formats."
 						description_kind: "plain"
 						required:         true
@@ -46008,7 +46460,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					on_failure: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Handle failures for the processor."
 						description_kind: "plain"
 						optional:         true
@@ -46055,7 +46507,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 			block: {
 				attributes: {
 					date_formats: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "An array of the expected date formats for parsing dates / timestamps in the document being preprocessed."
 						description_kind: "plain"
 						optional:         true
@@ -46124,7 +46576,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					on_failure: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Handle failures for the processor."
 						description_kind: "plain"
 						optional:         true
@@ -46210,7 +46662,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					on_failure: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Handle failures for the processor."
 						description_kind: "plain"
 						optional:         true
@@ -46280,7 +46732,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					on_failure: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Handle failures for the processor."
 						description_kind: "plain"
 						optional:         true
@@ -46348,7 +46800,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					on_failure: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Handle failures for the processor."
 						description_kind: "plain"
 						optional:         true
@@ -46423,7 +46875,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					on_failure: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Handle failures for the processor."
 						description_kind: "plain"
 						optional:         true
@@ -46509,7 +46961,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						required:         true
 					}
 					on_failure: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Handle failures for the processor."
 						description_kind: "plain"
 						optional:         true
@@ -46539,7 +46991,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						optional:         true
 					}
 					fields: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Array of fields to include in the fingerprint."
 						description_kind: "plain"
 						required:         true
@@ -46584,7 +47036,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					on_failure: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Handle failures for the processor."
 						description_kind: "plain"
 						optional:         true
@@ -46665,7 +47117,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					on_failure: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Handle failures for the processor."
 						description_kind: "plain"
 						optional:         true
@@ -46708,9 +47160,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					database_file: {
 						type: "string"
 						description: """
-									The database filename referring to a database the module ships with (GeoLite2-City.mmdb, GeoLite2-Country.mmdb, or GeoLite2-ASN.mmdb) or a custom database in the `ingest-geoip` config directory.
+							The database filename referring to a database the module ships with (GeoLite2-City.mmdb, GeoLite2-Country.mmdb, or GeoLite2-ASN.mmdb) or a custom database in the `ingest-geoip` config directory.
 
-									"""
+							"""
 						description_kind: "plain"
 						optional:         true
 					}
@@ -46766,13 +47218,13 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					on_failure: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Handle failures for the processor."
 						description_kind: "plain"
 						optional:         true
 					}
 					properties: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "Controls what properties are added to the `target_field` based on the geoip lookup."
 						description_kind: "plain"
 						optional:         true
@@ -46859,19 +47311,19 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					on_failure: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Handle failures for the processor."
 						description_kind: "plain"
 						optional:         true
 					}
 					pattern_definitions: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "A map of pattern-name and pattern tuples defining custom patterns to be used by the current processor. Patterns matching existing names will override the pre-existing definition."
 						description_kind: "plain"
 						optional:         true
 					}
 					patterns: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "An ordered list of grok expression to match and extract named captures with. Returns on the first expression in the list that matches."
 						description_kind: "plain"
 						required:         true
@@ -46949,7 +47401,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					on_failure: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Handle failures for the processor."
 						description_kind: "plain"
 						optional:         true
@@ -47035,7 +47487,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					on_failure: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Handle failures for the processor."
 						description_kind: "plain"
 						optional:         true
@@ -47071,7 +47523,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						optional:         true
 					}
 					field_map: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "Maps the document field names to the known field names of the model. Maps the document fields to the model's expected input fields."
 						description_kind: "plain"
 						optional:         true
@@ -47108,7 +47560,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						required:         true
 					}
 					on_failure: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Handle failures for the processor."
 						description_kind: "plain"
 						optional:         true
@@ -47196,7 +47648,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					on_failure: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Handle failures for the processor."
 						description_kind: "plain"
 						optional:         true
@@ -47240,9 +47692,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					add_to_root_conflict_strategy: {
 						type: "string"
 						description: """
-									When set to `replace`, root fields that conflict with fields from the parsed JSON will be overridden. When set to `merge`, conflicting fields will be merged. Only applicable if `add_to_root` is set to `true`.
+							When set to `replace`, root fields that conflict with fields from the parsed JSON will be overridden. When set to `merge`, conflicting fields will be merged. Only applicable if `add_to_root` is set to `true`.
 
-									"""
+							"""
 						description_kind: "plain"
 						optional:         true
 					}
@@ -47290,7 +47742,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					on_failure: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Handle failures for the processor."
 						description_kind: "plain"
 						optional:         true
@@ -47326,7 +47778,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						optional:         true
 					}
 					exclude_keys: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "List of keys to exclude from document"
 						description_kind: "plain"
 						optional:         true
@@ -47370,7 +47822,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					include_keys: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "List of keys to filter and insert into document. Defaults to including all keys"
 						description_kind: "plain"
 						optional:         true
@@ -47382,7 +47834,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					on_failure: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Handle failures for the processor."
 						description_kind: "plain"
 						optional:         true
@@ -47395,7 +47847,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					}
 					strip_brackets: {
 						type:             "bool"
-						description:      "If `true` strip brackets `()`, `<>`, `[]` as well as quotes `'` and `\"` from extracted values."
+						description:      #"If `true` strip brackets `()`, `<>`, `[]` as well as quotes `'` and `"` from extracted values."#
 						description_kind: "plain"
 						optional:         true
 						computed:         true
@@ -47487,7 +47939,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					on_failure: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Handle failures for the processor."
 						description_kind: "plain"
 						optional:         true
@@ -47555,7 +48007,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					internal_networks: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "List of internal networks."
 						description_kind: "plain"
 						optional:         true
@@ -47573,7 +48025,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					on_failure: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Handle failures for the processor."
 						description_kind: "plain"
 						optional:         true
@@ -47663,7 +48115,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						required:         true
 					}
 					on_failure: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Handle failures for the processor."
 						description_kind: "plain"
 						optional:         true
@@ -47731,7 +48183,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					on_failure: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Handle failures for the processor."
 						description_kind: "plain"
 						optional:         true
@@ -47767,7 +48219,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						optional:         true
 					}
 					field: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "Fields to be removed."
 						description_kind: "plain"
 						required:         true
@@ -47805,7 +48257,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					on_failure: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Handle failures for the processor."
 						description_kind: "plain"
 						optional:         true
@@ -47873,7 +48325,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					on_failure: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Handle failures for the processor."
 						description_kind: "plain"
 						optional:         true
@@ -47952,7 +48404,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						optional:         true
 					}
 					on_failure: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Handle failures for the processor."
 						description_kind: "plain"
 						optional:         true
@@ -48013,7 +48465,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						optional:         true
 					}
 					on_failure: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Handle failures for the processor."
 						description_kind: "plain"
 						optional:         true
@@ -48112,7 +48564,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					on_failure: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Handle failures for the processor."
 						description_kind: "plain"
 						optional:         true
@@ -48186,13 +48638,13 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					on_failure: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Handle failures for the processor."
 						description_kind: "plain"
 						optional:         true
 					}
 					properties: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "Controls what user related properties are added to the `field`."
 						description_kind: "plain"
 						optional:         true
@@ -48253,7 +48705,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					on_failure: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Handle failures for the processor."
 						description_kind: "plain"
 						optional:         true
@@ -48334,7 +48786,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					on_failure: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Handle failures for the processor."
 						description_kind: "plain"
 						optional:         true
@@ -48348,7 +48800,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					}
 					separator: {
 						type:             "string"
-						description:      "A regex which matches the separator, eg `,` or `\\s+`"
+						description:      #"A regex which matches the separator, eg `,` or `\s+`"#
 						description_kind: "plain"
 						required:         true
 					}
@@ -48421,7 +48873,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					on_failure: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Handle failures for the processor."
 						description_kind: "plain"
 						optional:         true
@@ -48495,7 +48947,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					on_failure: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Handle failures for the processor."
 						description_kind: "plain"
 						optional:         true
@@ -48569,7 +49021,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					on_failure: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Handle failures for the processor."
 						description_kind: "plain"
 						optional:         true
@@ -48650,7 +49102,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					on_failure: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Handle failures for the processor."
 						description_kind: "plain"
 						optional:         true
@@ -48730,13 +49182,13 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					on_failure: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Handle failures for the processor."
 						description_kind: "plain"
 						optional:         true
 					}
 					properties: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "Controls what properties are added to `target_field`."
 						description_kind: "plain"
 						optional:         true
@@ -48784,7 +49236,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					default_field_map: {
-						type: ["map", "string"]
+						type:             ["map", "string"]
 						description:      "Any field map described in the inference configuration takes precedence."
 						description_kind: "markdown"
 						computed:         true
@@ -48856,7 +49308,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					tags: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "A set of tags for the trained model."
 						description_kind: "markdown"
 						computed:         true
@@ -48917,7 +49369,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -48931,7 +49383,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -49017,7 +49469,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 												computed:         true
 											}
 											ids: {
-												type: ["list", "string"]
+												type:             ["list", "string"]
 												description:      "Document IDs pinned or excluded."
 												description_kind: "markdown"
 												computed:         true
@@ -49138,7 +49590,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -49152,7 +49604,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -49216,13 +49668,13 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									computed:         true
 								}
 								privileges: {
-									type: ["set", "string"]
+									type:             ["set", "string"]
 									description:      "A list of strings, where each element is the name of an application privilege or action."
 									description_kind: "markdown"
 									computed:         true
 								}
 								resources: {
-									type: ["set", "string"]
+									type:             ["set", "string"]
 									description:      "A list resources to which the privileges are applied."
 									description_kind: "markdown"
 									computed:         true
@@ -49235,7 +49687,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					cluster: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "A list of cluster privileges. These privileges define the cluster level actions that users with this role are able to execute."
 						description_kind: "markdown"
 						computed:         true
@@ -49264,9 +49716,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								allow_restricted_indices: {
 									type: "bool"
 									description: """
-												Include matching restricted indices in names parameter. Usage is strongly discouraged as it can grant unrestricted operations on critical data, make the entire system unstable or leak sensitive information.
+										Include matching restricted indices in names parameter. Usage is strongly discouraged as it can grant unrestricted operations on critical data, make the entire system unstable or leak sensitive information.
 
-												"""
+										"""
 									description_kind: "markdown"
 									computed:         true
 								}
@@ -49274,13 +49726,13 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									nested_type: {
 										attributes: {
 											except: {
-												type: ["set", "string"]
+												type:             ["set", "string"]
 												description:      "List of the fields to which the grants will not be applied."
 												description_kind: "markdown"
 												computed:         true
 											}
 											grant: {
-												type: ["set", "string"]
+												type:             ["set", "string"]
 												description:      "List of the fields to grant the access to."
 												description_kind: "markdown"
 												computed:         true
@@ -49293,13 +49745,13 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									computed:         true
 								}
 								names: {
-									type: ["set", "string"]
+									type:             ["set", "string"]
 									description:      "A list of indices (or index name patterns) to which the permissions in this entry apply."
 									description_kind: "markdown"
 									computed:         true
 								}
 								privileges: {
-									type: ["set", "string"]
+									type:             ["set", "string"]
 									description:      "The index level privileges that the owners of the role have on the specified indices."
 									description_kind: "markdown"
 									computed:         true
@@ -49335,14 +49787,14 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								allow_restricted_indices: {
 									type: "bool"
 									description: """
-												Include matching restricted indices in names parameter. Usage is strongly discouraged as it can grant unrestricted operations on critical data, make the entire system unstable or leak sensitive information.
+										Include matching restricted indices in names parameter. Usage is strongly discouraged as it can grant unrestricted operations on critical data, make the entire system unstable or leak sensitive information.
 
-												"""
+										"""
 									description_kind: "markdown"
 									computed:         true
 								}
 								clusters: {
-									type: ["set", "string"]
+									type:             ["set", "string"]
 									description:      "A list of cluster aliases to which the permissions in this entry apply."
 									description_kind: "markdown"
 									computed:         true
@@ -49351,13 +49803,13 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									nested_type: {
 										attributes: {
 											except: {
-												type: ["set", "string"]
+												type:             ["set", "string"]
 												description:      "List of the fields to which the grants will not be applied."
 												description_kind: "markdown"
 												computed:         true
 											}
 											grant: {
-												type: ["set", "string"]
+												type:             ["set", "string"]
 												description:      "List of the fields to grant the access to."
 												description_kind: "markdown"
 												computed:         true
@@ -49370,13 +49822,13 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									computed:         true
 								}
 								names: {
-									type: ["set", "string"]
+									type:             ["set", "string"]
 									description:      "A list of indices (or index name patterns) to which the permissions in this entry apply."
 									description_kind: "markdown"
 									computed:         true
 								}
 								privileges: {
-									type: ["set", "string"]
+									type:             ["set", "string"]
 									description:      "The index level privileges that the owners of the role have on the specified indices."
 									description_kind: "markdown"
 									computed:         true
@@ -49391,14 +49843,14 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							nesting_mode: "set"
 						}
 						description: """
-									A list of remote indices permissions entries. Remote indices are effective for remote clusters configured with the API key based model. They have no effect for remote clusters configured with the certificate based model.
+							A list of remote indices permissions entries. Remote indices are effective for remote clusters configured with the API key based model. They have no effect for remote clusters configured with the certificate based model.
 
-									"""
+							"""
 						description_kind: "markdown"
 						computed:         true
 					}
 					run_as: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "A list of users that the owners of this role can impersonate."
 						description_kind: "markdown"
 						computed:         true
@@ -49453,7 +49905,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -49467,7 +49919,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -49549,7 +50001,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					roles: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "A list of role names that are granted to the users that match the role mapping rules."
 						description_kind: "markdown"
 						computed:         true
@@ -49610,7 +50062,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -49624,7 +50076,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -49706,7 +50158,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					roles: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "A set of roles the user has. The roles determine the user's access permissions. Default is []."
 						description_kind: "markdown"
 						computed:         true
@@ -49767,7 +50219,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -49781,7 +50233,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -49873,9 +50325,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								location_mode: {
 									type: "string"
 									description: """
-												Location mode. `primary_only` or `secondary_only`. See the [Azure storage redundancy documentation](https://docs.microsoft.com/en-us/azure/storage/common/storage-redundancy) for more details.
+										Location mode. `primary_only` or `secondary_only`. See the [Azure storage redundancy documentation](https://docs.microsoft.com/en-us/azure/storage/common/storage-redundancy) for more details.
 
-												"""
+										"""
 									description_kind: "markdown"
 									computed:         true
 								}
@@ -50061,7 +50513,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								}
 								uri: {
 									type:             "string"
-									description:      "The uri address for hdfs. ex: \"hdfs://<host>:<port>/\"."
+									description:      #"The uri address for hdfs. ex: "hdfs://<host>:<port>/"."#
 									description_kind: "markdown"
 									computed:         true
 								}
@@ -50304,7 +50756,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -50318,7 +50770,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -50392,7 +50844,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								}
 								synonyms: {
 									type:             "string"
-									description:      "The synonym rule in Solr format (e.g. `\"i-pod, i pod => ipod\"` or `\"universe, cosmos\"`)."
+									description:      #"The synonym rule in Solr format (e.g. `"i-pod, i pod => ipod"` or `"universe, cosmos"`)."#
 									description_kind: "markdown"
 									computed:         true
 								}
@@ -50453,7 +50905,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -50467,7 +50919,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -50828,7 +51280,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					required_versions: {
-						type: ["map", "number"]
+						type:             ["map", "number"]
 						description:      "Map of agent versions to target percentages for automatic upgrade. The key is the target version and the value is the percentage of agents to upgrade to that version."
 						description_kind: "plain"
 						computed:         true
@@ -50841,7 +51293,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					space_ids: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "The Kibana space IDs that this agent policy is available in."
 						description_kind: "plain"
 						computed:         true
@@ -50878,20 +51330,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -50938,9 +51390,9 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					policy_id: {
 						type: "string"
 						description: """
-									The identifier of the target agent policy. When provided, only the enrollment tokens associated with this agent policy will be selected. Omit this value to select all enrollment tokens.
+							The identifier of the target agent policy. When provided, only the enrollment tokens associated with this agent policy will be selected. Omit this value to select all enrollment tokens.
 
-									"""
+							"""
 						description_kind: "plain"
 						optional:         true
 					}
@@ -51024,20 +51476,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -51128,20 +51580,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -51231,7 +51683,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									computed:         true
 								}
 								hosts: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "A list of hosts."
 									description_kind: "plain"
 									computed:         true
@@ -51288,20 +51740,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -51332,6 +51784,151 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					}
 				}
 				description:      "Returns information about a Fleet output. See the [Fleet output API documentation](https://www.elastic.co/docs/api/doc/kibana/v9/group/endpoint-fleet-outputs) for more details."
+				description_kind: "plain"
+			}
+		}
+		elasticstack_fleet_server_host: {
+			version: 0
+			block: {
+				attributes: {
+					default: {
+						type:             "bool"
+						description:      "Set to `true` to look up the default Fleet server host; `false` is not a valid selector. When `host_id` or `name` is the selector, this reports whether the matched host is the default one. Set exactly one of `host_id`, `name` or `default`; the others are populated from the API response."
+						description_kind: "plain"
+						optional:         true
+						computed:         true
+					}
+					host_id: {
+						type:             "string"
+						description:      "The identifier of the Fleet server host. Set exactly one of `host_id`, `name` or `default`; the others are populated from the API response."
+						description_kind: "plain"
+						optional:         true
+						computed:         true
+					}
+					hosts: {
+						type:             ["list", "string"]
+						description:      "The URLs of the Fleet server host."
+						description_kind: "plain"
+						computed:         true
+					}
+					id: {
+						type:             "string"
+						description:      "The ID of this Fleet server host."
+						description_kind: "plain"
+						computed:         true
+					}
+					name: {
+						type:             "string"
+						description:      "The name of the Fleet server host. Set exactly one of `host_id`, `name` or `default`; the others are populated from the API response."
+						description_kind: "plain"
+						optional:         true
+						computed:         true
+					}
+					proxy_id: {
+						type:             "string"
+						description:      "The ID of the Fleet proxy used by this Fleet server host."
+						description_kind: "plain"
+						computed:         true
+					}
+					space_id: {
+						type:             "string"
+						description:      "The Kibana space the Fleet API request is sent through. Fleet server hosts are shared by all spaces, so `space_id` does not filter the lookup. If `space_id` is not provided, the default space is used."
+						description_kind: "markdown"
+						optional:         true
+						computed:         true
+					}
+					ssl: {
+						nested_type: {
+							attributes: {
+								certificate: {
+									type:             "string"
+									description:      "The TLS certificate Fleet Server presents to Elastic Agents."
+									description_kind: "plain"
+									computed:         true
+								}
+								certificate_authorities: {
+									type:             ["list", "string"]
+									description:      "Certificate authorities used to validate Elastic Agent client certificates."
+									description_kind: "plain"
+									computed:         true
+								}
+								client_auth: {
+									type:             "string"
+									description:      "Whether Fleet Server requests client certificates from Elastic Agents: `none`, `optional` or `required`."
+									description_kind: "plain"
+									computed:         true
+								}
+							}
+							nesting_mode: "single"
+						}
+						description:      "TLS configuration Fleet Server presents to Elastic Agents. The private key is not exposed."
+						description_kind: "plain"
+						computed:         true
+					}
+				}
+				block_types: kibana_connection: {
+					nesting_mode: "list"
+					block: {
+						attributes: {
+							api_key: {
+								type:             "string"
+								description:      "API Key to use for authentication to Kibana"
+								description_kind: "markdown"
+								optional:         true
+								sensitive:        true
+							}
+							bearer_token: {
+								type:             "string"
+								description:      "Bearer Token to use for authentication to Kibana"
+								description_kind: "markdown"
+								optional:         true
+								sensitive:        true
+							}
+							ca_certs: {
+								type:             ["list", "string"]
+								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
+								description_kind: "markdown"
+								optional:         true
+							}
+							endpoints: {
+								type:             ["list", "string"]
+								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
+								description_kind: "markdown"
+								optional:         true
+								sensitive:        true
+							}
+							headers: {
+								type:             ["map", "string"]
+								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
+								description_kind: "markdown"
+								optional:         true
+								sensitive:        true
+							}
+							insecure: {
+								type:             "bool"
+								description:      "Disable TLS certificate validation"
+								description_kind: "markdown"
+								optional:         true
+							}
+							password: {
+								type:             "string"
+								description:      "Password to use for API authentication to Kibana."
+								description_kind: "markdown"
+								optional:         true
+								sensitive:        true
+							}
+							username: {
+								type:             "string"
+								description:      "Username to use for API authentication to Kibana."
+								description_kind: "markdown"
+								optional:         true
+							}
+						}
+						description:      "Kibana connection configuration block."
+						description_kind: "markdown"
+					}
+				}
+				description:      "Returns a Fleet server host looked up by `host_id`, by `name`, or as the default Fleet server host (`default = true`)."
 				description_kind: "plain"
 			}
 		}
@@ -51415,20 +52012,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -51509,7 +52106,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					labels: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "List of labels for the agent."
 						description_kind: "markdown"
 						computed:         true
@@ -51521,7 +52118,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					skill_ids: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "Set of skill IDs assigned to the agent. Requires Elastic Stack 9.4.0 or later."
 						description_kind: "markdown"
 						computed:         true
@@ -51567,7 +52164,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									computed:         true
 								}
 								tags: {
-									type: ["set", "string"]
+									type:             ["set", "string"]
 									description:      "Tags for categorizing and organizing tools."
 									description_kind: "plain"
 									computed:         true
@@ -51623,20 +52220,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -51740,7 +52337,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					tool_ids: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "Set of tool IDs from the tool registry that this skill references."
 						description_kind: "markdown"
 						computed:         true
@@ -51765,20 +52362,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -51854,7 +52451,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					tags: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "Tags for categorizing and organizing tools."
 						description_kind: "plain"
 						computed:         true
@@ -51903,20 +52500,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -51999,20 +52596,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -52120,7 +52717,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									computed:         true
 								}
 								tags: {
-									type: ["set", "string"]
+									type:             ["set", "string"]
 									description:      "Tags on the rule. An empty set when the rule has no tags."
 									description_kind: "markdown"
 									computed:         true
@@ -52159,20 +52756,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -52283,20 +52880,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -52365,7 +52962,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						required:         true
 					}
 					policy_ids: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "Fleet agent policy IDs this pack is deployed to."
 						description_kind: "markdown"
 						computed:         true
@@ -52389,7 +52986,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 												computed:         true
 											}
 											values: {
-												type: ["set", "string"]
+												type:             ["set", "string"]
 												description:      "Static array ECS mapping values."
 												description_kind: "markdown"
 												computed:         true
@@ -52402,7 +52999,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									computed:         true
 								}
 								platform: {
-									type: ["set", "string"]
+									type:             ["set", "string"]
 									description:      "Target platforms for the query. Allowed values: `linux`, `darwin`, `windows`."
 									description_kind: "markdown"
 									computed:         true
@@ -52451,7 +53048,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					shards: {
-						type: ["map", "number"]
+						type:             ["map", "number"]
 						description:      "Percent (1-100) of hosts per policy ID that receive the pack."
 						description_kind: "markdown"
 						computed:         true
@@ -52482,20 +53079,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -52555,7 +53152,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									computed:         true
 								}
 								values: {
-									type: ["set", "string"]
+									type:             ["set", "string"]
 									description:      "Static array ECS mapping values."
 									description_kind: "markdown"
 									computed:         true
@@ -52580,7 +53177,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					platform: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "Target platforms for the query."
 						description_kind: "markdown"
 						computed:         true
@@ -52654,20 +53251,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -52712,13 +53309,13 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						optional:         true
 					}
 					entity_types: {
-						type: ["set", "string"]
+						type:             ["set", "string"]
 						description:      "Entity types to include in the results. Valid values are user, host, service, generic."
 						description_kind: "plain"
 						optional:         true
 					}
 					fields: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Fields to include in response fields."
 						description_kind: "plain"
 						optional:         true
@@ -52742,148 +53339,211 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						computed:         true
 					}
 					items: {
-						type: ["list", ["object", {
-							"@timestamp": "string"
-							asset: ["object", {
-								criticality: "string"
-								criticality_feedback: ["object", {
-									notes:  "string"
-									reason: "string"
-								}]
-								owner: ["object", {
-									department: "string"
-									email:      "string"
-									ext:        "string"
-									name:       "string"
-								}]
-								value: "number"
-							}]
-							cloud: ["object", {
-								account_id:   "string"
-								account_name: "string"
-								project_id:   "string"
-								project_name: "string"
-								provider:     "string"
-								region:       "string"
-								service_name: "string"
-							}]
-							document_json: "string"
-							entity: ["object", {
-								attributes: ["object", {
-									asset:       "bool"
-									managed:     "bool"
-									mfa_enabled: "bool"
-									privileged:  "bool"
-								}]
-								behaviors: ["object", {
-									brute_force_victim: "bool"
-									new_country_login:  "bool"
-									used_usb_device:    "bool"
-								}]
-								id: "string"
-								lifecycle: ["object", {
-									first_seen:    "string"
-									last_activity: "string"
-									last_seen:     "string"
-								}]
-								name: "string"
-								relationships: ["object", {
-									accessed_frequently_by: ["set", "string"]
-									accesses_frequently: ["set", "string"]
-									accesses_infrequently: ["set", "string"]
-									communicates_with: ["set", "string"]
-									dependent_of: ["set", "string"]
-									depends_on: ["set", "string"]
-									owned_by: ["set", "string"]
-									owns: ["set", "string"]
-									supervised_by: ["set", "string"]
-									supervises: ["set", "string"]
-								}]
-								risk: ["object", {
-									calculated_level:      "string"
-									calculated_score:      "number"
-									calculated_score_norm: "number"
-								}]
-								source: ["set", "string"]
-								sub_type: "string"
-								type:     "string"
-							}]
-							event: ["object", {
-								action:    "string"
-								category:  "string"
-								code:      "string"
-								dataset:   "string"
-								ingested:  "string"
-								kind:      "string"
-								outcome:   "string"
-								provider:  "string"
-								reason:    "string"
-								reference: "string"
-								severity:  "string"
-								timezone:  "string"
-								type:      "string"
-								url:       "string"
-							}]
-							host: ["object", {
-								architecture: ["set", "string"]
-								domain: ["set", "string"]
-								hostname: ["set", "string"]
-								id: ["set", "string"]
-								ip: ["set", "string"]
-								mac: ["set", "string"]
-								name: "string"
-								os: ["object", {
-									family:   "string"
-									full:     "string"
-									kernel:   "string"
-									name:     "string"
-									platform: "string"
-									type:     "string"
-									version:  "string"
-								}]
-								risk: ["object", {
-									calculated_level:      "string"
-									calculated_score:      "number"
-									calculated_score_norm: "number"
-								}]
-								type: ["set", "string"]
-							}]
-							labels: ["map", "string"]
-							orchestrator: ["object", {
-								cluster_id:      "string"
-								cluster_name:    "string"
-								cluster_version: "string"
-								name:            "string"
-								namespace:       "string"
-								resource_id:     "string"
-								resource_name:   "string"
-								resource_type:   "string"
-								type:            "string"
-							}]
-							service: ["object", {
-								name: "string"
-								risk: ["object", {
-									calculated_level:      "string"
-									calculated_score:      "number"
-									calculated_score_norm: "number"
-								}]
-							}]
-							tags: ["set", "string"]
-							user: ["object", {
-								domain: ["set", "string"]
-								email: ["set", "string"]
-								full_name: ["set", "string"]
-								hash: ["set", "string"]
-								id: ["set", "string"]
-								name: "string"
-								risk: ["object", {
-									calculated_level:      "string"
-									calculated_score:      "number"
-									calculated_score_norm: "number"
-								}]
-								roles: ["set", "string"]
-							}]
-						}]]
+						type: [
+							"list",
+							[
+								"object",
+								{
+									"@timestamp": "string"
+									asset: [
+										"object",
+										{
+											criticality: "string"
+											criticality_feedback: [
+												"object",
+												{
+													notes:  "string"
+													reason: "string"
+												}
+											]
+											owner: [
+												"object",
+												{
+													department: "string"
+													email:      "string"
+													ext:        "string"
+													name:       "string"
+												}
+											]
+											value: "number"
+										}
+									]
+									cloud: [
+										"object",
+										{
+											account_id:   "string"
+											account_name: "string"
+											project_id:   "string"
+											project_name: "string"
+											provider:     "string"
+											region:       "string"
+											service_name: "string"
+										}
+									]
+									document_json: "string"
+									entity: [
+										"object",
+										{
+											attributes: [
+												"object",
+												{
+													asset:       "bool"
+													managed:     "bool"
+													mfa_enabled: "bool"
+													privileged:  "bool"
+												}
+											]
+											behaviors: [
+												"object",
+												{
+													brute_force_victim: "bool"
+													new_country_login:  "bool"
+													used_usb_device:    "bool"
+												}
+											]
+											id: "string"
+											lifecycle: [
+												"object",
+												{
+													first_seen:    "string"
+													last_activity: "string"
+													last_seen:     "string"
+												}
+											]
+											name: "string"
+											relationships: [
+												"object",
+												{
+													accessed_frequently_by: ["set", "string"]
+													accesses_frequently:    ["set", "string"]
+													accesses_infrequently:  ["set", "string"]
+													communicates_with:      ["set", "string"]
+													dependent_of:           ["set", "string"]
+													depends_on:             ["set", "string"]
+													owned_by:               ["set", "string"]
+													owns:                   ["set", "string"]
+													supervised_by:          ["set", "string"]
+													supervises:             ["set", "string"]
+												}
+											]
+											risk: [
+												"object",
+												{
+													calculated_level:      "string"
+													calculated_score:      "number"
+													calculated_score_norm: "number"
+												}
+											]
+											source:   ["set", "string"]
+											sub_type: "string"
+											type:     "string"
+										}
+									]
+									event: [
+										"object",
+										{
+											action:    "string"
+											category:  "string"
+											code:      "string"
+											dataset:   "string"
+											ingested:  "string"
+											kind:      "string"
+											outcome:   "string"
+											provider:  "string"
+											reason:    "string"
+											reference: "string"
+											severity:  "string"
+											timezone:  "string"
+											type:      "string"
+											url:       "string"
+										}
+									]
+									host: [
+										"object",
+										{
+											architecture: ["set", "string"]
+											domain:       ["set", "string"]
+											hostname:     ["set", "string"]
+											id:           ["set", "string"]
+											ip:           ["set", "string"]
+											mac:          ["set", "string"]
+											name:         "string"
+											os: [
+												"object",
+												{
+													family:   "string"
+													full:     "string"
+													kernel:   "string"
+													name:     "string"
+													platform: "string"
+													type:     "string"
+													version:  "string"
+												}
+											]
+											risk: [
+												"object",
+												{
+													calculated_level:      "string"
+													calculated_score:      "number"
+													calculated_score_norm: "number"
+												}
+											]
+											type: ["set", "string"]
+										}
+									]
+									labels: ["map", "string"]
+									orchestrator: [
+										"object",
+										{
+											cluster_id:      "string"
+											cluster_name:    "string"
+											cluster_version: "string"
+											name:            "string"
+											namespace:       "string"
+											resource_id:     "string"
+											resource_name:   "string"
+											resource_type:   "string"
+											type:            "string"
+										}
+									]
+									service: [
+										"object",
+										{
+											name: "string"
+											risk: [
+												"object",
+												{
+													calculated_level:      "string"
+													calculated_score:      "number"
+													calculated_score_norm: "number"
+												}
+											]
+										}
+									]
+									tags: ["set", "string"]
+									user: [
+										"object",
+										{
+											domain:    ["set", "string"]
+											email:     ["set", "string"]
+											full_name: ["set", "string"]
+											hash:      ["set", "string"]
+											id:        ["set", "string"]
+											name:      "string"
+											risk: [
+												"object",
+												{
+													calculated_level:      "string"
+													calculated_score:      "number"
+													calculated_score_norm: "number"
+												}
+											]
+											roles: ["set", "string"]
+										}
+									]
+								}
+							]
+						]
 						description:      "List of entity records with typed attributes matching the resource schema."
 						description_kind: "plain"
 						computed:         true
@@ -52931,7 +53591,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						optional:         true
 					}
 					source: {
-						type: ["list", "string"]
+						type:             ["list", "string"]
 						description:      "Fields to include in response _source."
 						description_kind: "plain"
 						optional:         true
@@ -52963,20 +53623,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -53059,20 +53719,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -53277,20 +53937,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -53339,7 +53999,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						nested_type: {
 							attributes: {
 								cluster: {
-									type: ["set", "string"]
+									type:             ["set", "string"]
 									description:      "List of the cluster privileges."
 									description_kind: "plain"
 									computed:         true
@@ -53351,13 +54011,13 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 												nested_type: {
 													attributes: {
 														except: {
-															type: ["set", "string"]
+															type:             ["set", "string"]
 															description:      "List of the fields to which the grants will not be applied."
 															description_kind: "plain"
 															computed:         true
 														}
 														grant: {
-															type: ["set", "string"]
+															type:             ["set", "string"]
 															description:      "List of the fields to grant the access to."
 															description_kind: "plain"
 															computed:         true
@@ -53370,13 +54030,13 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 												computed:         true
 											}
 											names: {
-												type: ["set", "string"]
+												type:             ["set", "string"]
 												description:      "A list of indices (or index name patterns) to which the permissions in this entry apply."
 												description_kind: "plain"
 												computed:         true
 											}
 											privileges: {
-												type: ["set", "string"]
+												type:             ["set", "string"]
 												description:      "The index level privileges that the owners of the role have on the specified indices."
 												description_kind: "plain"
 												computed:         true
@@ -53400,14 +54060,14 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 											allow_restricted_indices: {
 												type: "bool"
 												description: """
-															Include matching restricted indices in names parameter. Usage is strongly discouraged as it can grant unrestricted operations on critical data, make the entire system unstable or leak sensitive information.
+													Include matching restricted indices in names parameter. Usage is strongly discouraged as it can grant unrestricted operations on critical data, make the entire system unstable or leak sensitive information.
 
-															"""
+													"""
 												description_kind: "plain"
 												computed:         true
 											}
 											clusters: {
-												type: ["set", "string"]
+												type:             ["set", "string"]
 												description:      "A list of cluster aliases to which the permissions in this entry apply."
 												description_kind: "plain"
 												computed:         true
@@ -53416,13 +54076,13 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 												nested_type: {
 													attributes: {
 														except: {
-															type: ["set", "string"]
+															type:             ["set", "string"]
 															description:      "List of the fields to which the grants will not be applied."
 															description_kind: "plain"
 															computed:         true
 														}
 														grant: {
-															type: ["set", "string"]
+															type:             ["set", "string"]
 															description:      "List of the fields to grant the access to."
 															description_kind: "plain"
 															computed:         true
@@ -53435,13 +54095,13 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 												computed:         true
 											}
 											names: {
-												type: ["set", "string"]
+												type:             ["set", "string"]
 												description:      "A list of indices (or index name patterns) to which the permissions in this entry apply."
 												description_kind: "plain"
 												computed:         true
 											}
 											privileges: {
-												type: ["set", "string"]
+												type:             ["set", "string"]
 												description:      "The index level privileges that the owners of the role have on the specified indices."
 												description_kind: "plain"
 												computed:         true
@@ -53456,14 +54116,14 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 										nesting_mode: "set"
 									}
 									description: """
-												A list of remote indices permissions entries. Remote indices are effective for remote clusters configured with the API key based model. They have no effect for remote clusters configured with the certificate based model.
+										A list of remote indices permissions entries. Remote indices are effective for remote clusters configured with the API key based model. They have no effect for remote clusters configured with the certificate based model.
 
-												"""
+										"""
 									description_kind: "plain"
 									computed:         true
 								}
 								run_as: {
-									type: ["set", "string"]
+									type:             ["set", "string"]
 									description:      "A list of usernames the owners of this role can impersonate."
 									description_kind: "plain"
 									computed:         true
@@ -53479,8 +54139,8 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 						nested_type: {
 							attributes: {
 								base: {
-									type: ["set", "string"]
-									description:      "A base privilege. When specified, the base must be [\"all\"] or [\"read\"]."
+									type:             ["set", "string"]
+									description:      #"A base privilege. When specified, the base must be ["all"] or ["read"]."#
 									description_kind: "plain"
 									computed:         true
 								}
@@ -53494,7 +54154,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 												computed:         true
 											}
 											privileges: {
-												type: ["set", "string"]
+												type:             ["set", "string"]
 												description:      "Feature privileges."
 												description_kind: "plain"
 												computed:         true
@@ -53507,8 +54167,8 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									computed:         true
 								}
 								spaces: {
-									type: ["set", "string"]
-									description:      "The spaces to apply the privileges to. To grant access to all spaces, set to [\"*\"], or omit the value."
+									type:             ["set", "string"]
+									description:      #"The spaces to apply the privileges to. To grant access to all spaces, set to ["*"], or omit the value."#
 									description_kind: "plain"
 									computed:         true
 								}
@@ -53552,20 +54212,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -53625,7 +54285,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 									optional:         true
 								}
 								disabled_features: {
-									type: ["list", "string"]
+									type:             ["list", "string"]
 									description:      "The list of disabled features for the space. To get a list of available feature IDs, use the Features API (https://www.elastic.co/guide/en/kibana/master/features-api-get.html)."
 									description_kind: "plain"
 									computed:         true
@@ -53687,20 +54347,20 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								sensitive:        true
 							}
 							ca_certs: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of paths to CA certificates to validate the certificate presented by the Kibana server."
 								description_kind: "markdown"
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A comma-separated list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
 								sensitive:        true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A map of headers to be sent with each request to Kibana. Custom header values may appear in provider debug logs: Authorization is masked, but arbitrary custom proxy-token headers are not generally redacted."
 								description_kind: "markdown"
 								optional:         true
@@ -53745,7 +54405,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							replication: {
 								nested_type: {
 									attributes: names: {
-										type: ["list", "string"]
+										type:             ["list", "string"]
 										description:      "A list of index patterns for replication."
 										description_kind: "plain"
 										required:         true
@@ -53772,7 +54432,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 											optional:         true
 										}
 										names: {
-											type: ["list", "string"]
+											type:             ["list", "string"]
 											description:      "A list of index patterns for search."
 											description_kind: "plain"
 											required:         true
@@ -53909,7 +54569,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							optional:         true
 						}
 						endpoints: {
-							type: ["list", "string"]
+							type:             ["list", "string"]
 							description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 							description_kind: "markdown"
 							optional:         true
@@ -53923,7 +54583,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 							sensitive:        true
 						}
 						headers: {
-							type: ["map", "string"]
+							type:             ["map", "string"]
 							description:      "A list of headers to be sent with each request to Elasticsearch."
 							description_kind: "markdown"
 							optional:         true
@@ -54055,7 +54715,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -54068,7 +54728,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								write_only:       true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -54116,7 +54776,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					block: {
 						attributes: invoke: {
 							type:             "string"
-							description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+							description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 							description_kind: "plain"
 							optional:         true
 						}
@@ -54140,7 +54800,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					optional:         true
 				}
 				feature_states: {
-					type: ["list", "string"]
+					type:             ["list", "string"]
 					description:      "Feature states to include in the snapshot."
 					description_kind: "markdown"
 					optional:         true
@@ -54158,7 +54818,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					optional:         true
 				}
 				indices: {
-					type: ["list", "string"]
+					type:             ["list", "string"]
 					description:      "Index patterns to include in the snapshot. All indices are included when omitted."
 					description_kind: "markdown"
 					optional:         true
@@ -54244,7 +54904,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -54257,7 +54917,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								write_only:       true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -54305,7 +54965,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					block: {
 						attributes: invoke: {
 							type:             "string"
-							description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+							description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 							description_kind: "plain"
 							optional:         true
 						}
@@ -54323,13 +54983,13 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 		elasticstack_elasticsearch_snapshot_restore: block: {
 			attributes: {
 				feature_states: {
-					type: ["list", "string"]
+					type:             ["list", "string"]
 					description:      "Feature states to restore."
 					description_kind: "markdown"
 					optional:         true
 				}
 				ignore_index_settings: {
-					type: ["list", "string"]
+					type:             ["list", "string"]
 					description:      "Index settings to ignore during restore."
 					description_kind: "markdown"
 					optional:         true
@@ -54359,7 +55019,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					optional:         true
 				}
 				indices: {
-					type: ["list", "string"]
+					type:             ["list", "string"]
 					description:      "Index patterns to restore. All indices in the snapshot are restored when omitted."
 					description_kind: "markdown"
 					optional:         true
@@ -54451,7 +55111,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								optional:         true
 							}
 							endpoints: {
-								type: ["list", "string"]
+								type:             ["list", "string"]
 								description:      "A list of endpoints where the terraform provider will point to, this must include the http(s) schema and port number."
 								description_kind: "markdown"
 								optional:         true
@@ -54464,7 +55124,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 								write_only:       true
 							}
 							headers: {
-								type: ["map", "string"]
+								type:             ["map", "string"]
 								description:      "A list of headers to be sent with each request to Elasticsearch."
 								description_kind: "markdown"
 								optional:         true
@@ -54512,7 +55172,7 @@ provider_schemas: "registry.terraform.io/elastic/elasticstack": {
 					block: {
 						attributes: invoke: {
 							type:             "string"
-							description:      "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+							description:      #"A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours)."#
 							description_kind: "plain"
 							optional:         true
 						}
