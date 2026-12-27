@@ -24,6 +24,9 @@ scaleway_iot_route: {
 		// The region you want to attach the resource to
 		region?: string
 
+		// The Scaleway Resource Name (SRN) of the IoT Route
+		srn?: string
+
 		// The Topic the route subscribes to (wildcards allowed)
 		topic!: string
 	})

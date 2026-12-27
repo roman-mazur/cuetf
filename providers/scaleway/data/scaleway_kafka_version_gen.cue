@@ -126,5 +126,8 @@ scaleway_kafka_version: {
 
 		// The region the Kafka version is available in.
 		region?: string
+
+		// The Scaleway Resource Name (SRN) of the version
+		srn?: string
 	})
 }

@@ -29,6 +29,9 @@ scaleway_lb_route: {
 		// If true, all subdomains will match
 		match_subdomains?: bool
 
+		// The Scaleway Resource Name (SRN) of the route
+		srn?: string
+
 		// The date at which the route was last updated (RFC 3339 format)
 		updated_at?: string
 	})

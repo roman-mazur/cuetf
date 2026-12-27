@@ -68,6 +68,9 @@ scaleway_lb_frontend: {
 		// The name of the frontend
 		name?: string
 
+		// The Scaleway Resource Name (SRN) of the frontend
+		srn?: string
+
 		// Set the maximum inactivity time on the client side
 		timeout_client?: string
 

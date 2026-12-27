@@ -31,6 +31,9 @@ scaleway_mongodb_snapshot: {
 		// Size of the snapshot in bytes
 		size?: number
 
+		// The Scaleway Resource Name (SRN) of the MongoDB snapshot
+		srn?: string
+
 		// The date and time of the last update of the snapshot
 		updated_at?: string
 

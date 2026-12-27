@@ -28,6 +28,9 @@ scaleway_lb_ip: {
 		// The reverse domain name for this IP
 		reverse?: string
 
+		// The Scaleway Resource Name (SRN) of the IP
+		srn?: string
+
 		// The tags associated with the flexible IP
 		tags?: [...string]
 

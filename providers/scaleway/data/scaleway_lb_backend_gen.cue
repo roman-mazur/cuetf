@@ -99,6 +99,9 @@ scaleway_lb_backend: {
 		// Backend server IP addresses list (IPv4 or IPv6)
 		server_ips?: [...string]
 
+		// The Scaleway Resource Name (SRN) of the backend
+		srn?: string
+
 		// Enables SSL between load balancer and backend servers
 		ssl_bridging?: bool
 

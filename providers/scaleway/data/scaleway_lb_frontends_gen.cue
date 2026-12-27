@@ -16,6 +16,7 @@ scaleway_lb_frontends: {
 			inbound_port?:          number
 			lb_id?:                 string
 			name?:                  string
+			srn?:                   string
 			timeout_client?:        string
 			update_at?:             string
 		})]

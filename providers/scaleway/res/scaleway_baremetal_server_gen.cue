@@ -120,6 +120,9 @@ scaleway_baremetal_server: {
 		// User used for the service to install.
 		service_user?: string
 
+		// The Scaleway Resource Name (SRN) of the server
+		srn?: string
+
 		// Array of SSH key IDs allowed to SSH to the server
 		//
 		// **NOTE** : If you are attempting to update your SSH key IDs, it will induce

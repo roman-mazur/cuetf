@@ -30,6 +30,9 @@ scaleway_lb_route: {
 		// The ID of the route
 		route_id!: string
 
+		// The Scaleway Resource Name (SRN) of the route
+		srn?: string
+
 		// The date at which the route was last updated (RFC 3339 format)
 		updated_at?: string
 	})

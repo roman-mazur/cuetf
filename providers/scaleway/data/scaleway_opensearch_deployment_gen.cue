@@ -51,6 +51,9 @@ scaleway_opensearch_deployment: {
 		// The region you want to attach the resource to
 		region?: string
 
+		// The Scaleway Resource Name (SRN) of the deployment
+		srn?: string
+
 		// The status of the deployment
 		status?: string
 

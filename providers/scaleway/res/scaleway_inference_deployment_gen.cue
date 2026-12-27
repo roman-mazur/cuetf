@@ -48,6 +48,9 @@ scaleway_inference_deployment: {
 		// The size of the pool
 		size?: number
 
+		// The Scaleway Resource Name (SRN) of the deployment
+		srn?: string
+
 		// The status of the deployment
 		status?: string
 

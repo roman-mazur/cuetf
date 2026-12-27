@@ -26,6 +26,9 @@ scaleway_lb_acl: {
 		// The ACL name
 		name?: string
 
+		// The Scaleway Resource Name (SRN) of the ACL
+		srn?: string
+
 		// IsDate and time of ACL's update (RFC 3339 format)
 		updated_at?: string
 	})

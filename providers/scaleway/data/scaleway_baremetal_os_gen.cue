@@ -12,6 +12,9 @@ scaleway_baremetal_os: {
 		// The ID of the os
 		os_id?: string
 
+		// The Scaleway Resource Name (SRN) of the os
+		srn?: string
+
 		// Version string of the desired OS
 		version?: string
 
