@@ -17,10 +17,8 @@ elasticstack_kibana_import_saved_objects: {
 		// with overwrite or compatibility_mode.
 		create_new_copies?: bool
 		errors?: [...close({
-			error?: close({
-				type?: string
-			})
-			id?: string
+			error?: close({type?: string})
+			id?:    string
 			meta?: close({
 				icon?:  string
 				title?: string

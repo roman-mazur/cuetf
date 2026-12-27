@@ -23,7 +23,7 @@ elasticstack_fleet_agent_policy: {
 		// Enable tamper protection for this agent policy (Fleet API `is_protected`).
 		// When true, agents use uninstall tokens. Requires Elastic Stack 8.10.0 or
 		// later.
-		is_protected?: bool
+		is_protected?:      bool
 		kibana_connection?: matchN(1, [#kibana_connection, [...#kibana_connection]])
 
 		// Advanced monitoring options for the agent policy. Includes HTTP monitoring

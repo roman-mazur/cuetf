@@ -4,7 +4,7 @@ elasticstack_kibana_alerting_rule: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/elasticstack_kibana_alerting_rule")
 	close({
-		actions?: matchN(1, [#actions, [...#actions]])
+		actions?:           matchN(1, [#actions, [...#actions]])
 		kibana_connection?: matchN(1, [#kibana_connection, [...#kibana_connection]])
 
 		// A number that indicates how many consecutive runs need to meet the rule

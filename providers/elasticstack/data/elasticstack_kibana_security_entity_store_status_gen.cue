@@ -5,7 +5,7 @@ elasticstack_kibana_security_entity_store_status: {
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/elasticstack_kibana_security_entity_store_status")
 	close({
 		// True when the Entity Store is installed.
-		installed?: bool
+		installed?:         bool
 		kibana_connection?: matchN(1, [#kibana_connection, [...#kibana_connection]])
 
 		// Per-engine status details.

@@ -12,7 +12,7 @@ elasticstack_kibana_security_exception_item: {
 		id?: string
 
 		// The exception item's human readable string identifier.
-		item_id?: string
+		item_id?:           string
 		kibana_connection?: matchN(1, [#kibana_connection, [...#kibana_connection]])
 
 		// The full comment log stored in Kibana, including comments created outside

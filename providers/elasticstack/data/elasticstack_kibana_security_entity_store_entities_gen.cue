@@ -73,22 +73,22 @@ elasticstack_kibana_security_entity_store_entities: {
 				name?: string
 				relationships?: close({
 					accessed_frequently_by?: [...string]
-					accesses_frequently?: [...string]
-					accesses_infrequently?: [...string]
-					communicates_with?: [...string]
-					dependent_of?: [...string]
-					depends_on?: [...string]
-					owned_by?: [...string]
-					owns?: [...string]
-					supervised_by?: [...string]
-					supervises?: [...string]
+					accesses_frequently?:    [...string]
+					accesses_infrequently?:  [...string]
+					communicates_with?:      [...string]
+					dependent_of?:           [...string]
+					depends_on?:             [...string]
+					owned_by?:               [...string]
+					owns?:                   [...string]
+					supervised_by?:          [...string]
+					supervises?:             [...string]
 				})
 				risk?: close({
 					calculated_level?:      string
 					calculated_score?:      number
 					calculated_score_norm?: number
 				})
-				source?: [...string]
+				source?:   [...string]
 				sub_type?: string
 				type?:     string
 			})
@@ -110,12 +110,12 @@ elasticstack_kibana_security_entity_store_entities: {
 			})
 			host?: close({
 				architecture?: [...string]
-				domain?: [...string]
-				hostname?: [...string]
-				id?: [...string]
-				ip?: [...string]
-				mac?: [...string]
-				name?: string
+				domain?:       [...string]
+				hostname?:     [...string]
+				id?:           [...string]
+				ip?:           [...string]
+				mac?:          [...string]
+				name?:         string
 				os?: close({
 					family?:   string
 					full?:     string
@@ -154,12 +154,12 @@ elasticstack_kibana_security_entity_store_entities: {
 			})
 			tags?: [...string]
 			user?: close({
-				domain?: [...string]
-				email?: [...string]
+				domain?:    [...string]
+				email?:     [...string]
 				full_name?: [...string]
-				hash?: [...string]
-				id?: [...string]
-				name?: string
+				hash?:      [...string]
+				id?:        [...string]
+				name?:      string
 				risk?: close({
 					calculated_level?:      string
 					calculated_score?:      number

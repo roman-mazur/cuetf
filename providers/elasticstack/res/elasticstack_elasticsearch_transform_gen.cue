@@ -4,11 +4,11 @@ elasticstack_elasticsearch_transform: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/elasticstack_elasticsearch_transform")
 	close({
-		destination?: #destination
+		destination?:              #destination
 		elasticsearch_connection?: matchN(1, [#elasticsearch_connection, [...#elasticsearch_connection]])
-		retention_policy?: #retention_policy
-		source?:           #source
-		sync?:             #sync
+		retention_policy?:         #retention_policy
+		source?:                   #source
+		sync?:                     #sync
 
 		// Specifies whether the transform checkpoint ranges should be optimized for performance.
 		align_checkpoints?: bool
@@ -165,9 +165,7 @@ elasticstack_elasticsearch_transform: {
 		username?: string
 	})
 
-	#retention_policy: close({
-		time?: _#defs."/$defs/retention_policy/$defs/time"
-	})
+	#retention_policy: close({time?: _#defs."/$defs/retention_policy/$defs/time"})
 
 	#source: close({
 		// The source indices for the transform.
@@ -180,9 +178,7 @@ elasticstack_elasticsearch_transform: {
 		runtime_mappings?: string
 	})
 
-	#sync: close({
-		time?: _#defs."/$defs/sync/$defs/time"
-	})
+	#sync: close({time?: _#defs."/$defs/sync/$defs/time"})
 
 	_#defs: "/$defs/destination/$defs/aliases": close({
 		// The name of the alias.

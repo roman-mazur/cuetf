@@ -61,7 +61,7 @@ elasticstack_elasticsearch_index: {
 		//
 		// 1. Apply a change that sets `deletion_protection = false` on its own.
 		// 2. Only then run the `terraform apply` or `terraform destroy` that removes or replaces the index.
-		deletion_protection?: bool
+		deletion_protection?:      bool
 		elasticsearch_connection?: matchN(1, [#elasticsearch_connection, [...#elasticsearch_connection]])
 
 		// Final ingest pipeline for the index. Indexing requests will fail if the final
@@ -239,7 +239,7 @@ elasticstack_elasticsearch_index: {
 		// Set the cutoff for shard level slow search logging of slow searches in the
 		// query phase, in time units, e.g. `10s`
 		search_slowlog_threshold_query_warn?: string
-		settings?: matchN(1, [#settings, [...#settings]])
+		settings?:                            matchN(1, [#settings, [...#settings]])
 
 		// Aliases for the index.
 		alias?: matchN(1, [close({
@@ -451,9 +451,9 @@ elasticstack_elasticsearch_index: {
 		username?: string
 	})
 
-	#settings: close({
-		setting?: matchN(1, [_#defs."/$defs/settings/$defs/setting", [..._#defs."/$defs/settings/$defs/setting"]])
-	})
+	#settings: close(
+		{setting?: matchN(1, [_#defs."/$defs/settings/$defs/setting", [..._#defs."/$defs/settings/$defs/setting"]])},
+	)
 
 	_#defs: "/$defs/settings/$defs/setting": close({
 		// The name of the setting to set and track.

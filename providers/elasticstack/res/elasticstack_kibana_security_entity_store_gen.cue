@@ -22,10 +22,10 @@ elasticstack_kibana_security_entity_store: {
 
 		// Optional log extraction settings for the entity store.
 		log_extraction?: close({
-			additional_index_patterns?: [...string]
-			delay?:      string
-			docs_limit?: number
-			excluded_index_patterns?: [...string]
+			additional_index_patterns?:        [...string]
+			delay?:                            string
+			docs_limit?:                       number
+			excluded_index_patterns?:          [...string]
 			field_history_length?:             number
 			frequency?:                        string
 			lookback_period?:                  string

@@ -4,9 +4,9 @@ elasticstack_elasticsearch_index_template: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/data/elasticstack_elasticsearch_index_template")
 	close({
-		data_stream?: #data_stream
+		data_stream?:              #data_stream
 		elasticsearch_connection?: matchN(1, [#elasticsearch_connection, [...#elasticsearch_connection]])
-		template?: #template
+		template?:                 #template
 
 		// If true, index auto-creation is allowed for matching indices. If false,
 		// auto-creation is disabled for matching indices. When unset, the
@@ -139,9 +139,9 @@ elasticstack_elasticsearch_index_template: {
 		search_routing?: string
 	})
 
-	_#defs: "/$defs/template/$defs/data_stream_options": close({
-		failure_store?: _#defs."/$defs/template/$defs/data_stream_options/$defs/failure_store"
-	})
+	_#defs: "/$defs/template/$defs/data_stream_options": close(
+		{failure_store?: _#defs."/$defs/template/$defs/data_stream_options/$defs/failure_store"},
+	)
 
 	_#defs: "/$defs/template/$defs/data_stream_options/$defs/failure_store": close({
 		lifecycle?: _#defs."/$defs/template/$defs/data_stream_options/$defs/failure_store/$defs/lifecycle"

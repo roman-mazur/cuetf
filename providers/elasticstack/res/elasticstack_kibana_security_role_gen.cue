@@ -4,8 +4,8 @@ elasticstack_kibana_security_role: {
 	@jsonschema(schema="https://json-schema.org/draft/2020-12/schema")
 	@jsonschema(id="https://github.com/roman-mazur/cuetf/schema/res/elasticstack_kibana_security_role")
 	close({
-		elasticsearch?: #elasticsearch
-		kibana?: matchN(1, [#kibana, [...#kibana]])
+		elasticsearch?:     #elasticsearch
+		kibana?:            matchN(1, [#kibana, [...#kibana]])
 		kibana_connection?: matchN(1, [#kibana_connection, [...#kibana_connection]])
 
 		// Optional description for the role
@@ -50,8 +50,14 @@ elasticstack_kibana_security_role: {
 	})
 
 	#elasticsearch: close({
-		indices?: matchN(1, [_#defs."/$defs/elasticsearch/$defs/indices", [..._#defs."/$defs/elasticsearch/$defs/indices"]])
-		remote_indices?: matchN(1, [_#defs."/$defs/elasticsearch/$defs/remote_indices", [..._#defs."/$defs/elasticsearch/$defs/remote_indices"]])
+		indices?: matchN(1, [
+			_#defs."/$defs/elasticsearch/$defs/indices",
+			[..._#defs."/$defs/elasticsearch/$defs/indices"],
+		])
+		remote_indices?: matchN(1, [
+			_#defs."/$defs/elasticsearch/$defs/remote_indices",
+			[..._#defs."/$defs/elasticsearch/$defs/remote_indices"],
+		])
 
 		// List of the cluster privileges.
 		cluster?: [...string]
