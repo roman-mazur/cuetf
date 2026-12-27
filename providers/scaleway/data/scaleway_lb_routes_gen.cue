@@ -23,6 +23,7 @@ scaleway_lb_routes: {
 			match_host_header?: string
 			match_sni?:         string
 			match_subdomains?:  bool
+			srn?:               string
 			update_at?:         string
 		})]
 

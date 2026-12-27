@@ -53,6 +53,9 @@ scaleway_iot_device: {
 		// The region you want to attach the resource to
 		region?: string
 
+		// The Scaleway Resource Name (SRN) of the IoT Device
+		srn?: string
+
 		// The status of the device
 		status?: string
 

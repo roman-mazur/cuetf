@@ -20,6 +20,7 @@ scaleway_lb_ips: {
 			organization_id?: string
 			project_id?:      string
 			reverse?:         string
+			srn?:             string
 			tags?:            [...string]
 			zone?:            string
 		})]

@@ -30,6 +30,7 @@ scaleway_vpcs: {
 			organization_id?: string
 			project_id?:      string
 			region?:          string
+			srn?:             string
 			tags?:            [...string]
 			update_at?:       string
 		})]

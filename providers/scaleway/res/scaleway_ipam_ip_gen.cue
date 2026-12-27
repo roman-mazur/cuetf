@@ -67,6 +67,9 @@ scaleway_ipam_ip: {
 		// Private Network the IP lives in if the IP is a private IP
 		private_network_id?: string
 
+		// Book the IP in the regional public pool
+		regional?: bool
+
 		// Private Network subnet the IP lives in if the IP is a private IP in a Private Network
 		subnet_id?: string
 

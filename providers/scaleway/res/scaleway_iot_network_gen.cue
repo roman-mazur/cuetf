@@ -25,6 +25,9 @@ scaleway_iot_network: {
 		// The endpoint key to keep secret
 		secret?: string
 
+		// The Scaleway Resource Name (SRN) of the IoT Network
+		srn?: string
+
 		// The prefix that will be prepended to all topics for this Network
 		topic_prefix?: string
 

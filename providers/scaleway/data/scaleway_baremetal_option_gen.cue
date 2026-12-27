@@ -15,6 +15,9 @@ scaleway_baremetal_option: {
 		// The ID of the option
 		option_id?: string
 
+		// The Scaleway Resource Name (SRN) of the option
+		srn?: string
+
 		// The zone you want to attach the resource to
 		zone?: string
 	})

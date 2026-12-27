@@ -42,6 +42,9 @@ scaleway_baremetal_offer: {
 		// ID of the desired offer
 		offer_id?: string
 
+		// The Scaleway Resource Name (SRN) of the offer
+		srn?: string
+
 		// Stock status for this offer
 		stock?: string
 

@@ -37,6 +37,7 @@ scaleway_lb_backends: {
 			on_marked_down_action?:       string
 			proxy_protocol?:              string
 			server_ips?:                  [...string]
+			srn?:                         string
 			ssl_bridging?:                bool
 			sticky_sessions?:             string
 			sticky_sessions_cookie_name?: string

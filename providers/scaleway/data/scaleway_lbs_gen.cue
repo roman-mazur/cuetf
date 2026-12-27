@@ -21,6 +21,7 @@ scaleway_lbs: {
 				updated_at?: string
 				zone?:       string
 			})]
+			ipam_ip_ids?: [...string]
 			ips?: [...close({
 				id?:              string
 				ip_address?:      string
@@ -35,6 +36,7 @@ scaleway_lbs: {
 			private_network_count?:   number
 			project_id?:              string
 			route_count?:             number
+			srn?:                     string
 			ssl_compatibility_level?: string
 			status?:                  string
 			subscriber?:              string

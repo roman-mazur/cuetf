@@ -51,6 +51,9 @@ scaleway_kafka_cluster: {
 		// The region you want to attach the resource to
 		region?: string
 
+		// The Scaleway Resource Name (SRN) of the Kafka cluster
+		srn?: string
+
 		// The status of the cluster
 		status?: string
 

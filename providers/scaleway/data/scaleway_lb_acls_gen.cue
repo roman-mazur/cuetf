@@ -28,6 +28,7 @@ scaleway_lb_acls: {
 				ips_edge_services?:  bool
 			})]
 			name?:      string
+			srn?:       string
 			update_at?: string
 		})]
 

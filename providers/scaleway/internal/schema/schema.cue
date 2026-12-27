@@ -686,6 +686,56 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 				description_kind: "plain"
 			}
 		}
+		scaleway_audit_trail_trail: {
+			version: 0
+			block: {
+				attributes: {
+					cockpit: {
+						nested_type: {
+							attributes: target_project_id: {
+								type:             "string"
+								description:      "The ID of the target project to which Audit Trail events are forwarded."
+								description_kind: "markdown"
+								required:         true
+							}
+							nesting_mode: "single"
+						}
+						description:      "The Cockpit destination of the Audit Trail events. When the block is set, Audit Trail events are pushed to Cockpit in the targeted project."
+						description_kind: "markdown"
+						required:         true
+					}
+					id: {
+						type:             "string"
+						description:      "The ID of the trail, in the `{region}/{organization_id}` format."
+						description_kind: "markdown"
+						computed:         true
+					}
+					organization_id: {
+						type:             "string"
+						description:      "The organization ID. If not provided, the default organization configured in the provider is used."
+						description_kind: "markdown"
+						optional:         true
+						computed:         true
+					}
+					region: {
+						type:             "string"
+						description:      "The region used to access the API. The trail is an organization-level resource and is not scoped to a region."
+						description_kind: "plain"
+						optional:         true
+						computed:         true
+					}
+				}
+				description: """
+					Manages the Audit Trail trail of a Scaleway Organization. The trail defines the Cockpit destination to which Audit Trail events are forwarded.
+
+					Audit Trail is an Organization-level resource: a single trail exists per Organization. Refer to the Audit Trail [documentation](https://www.scaleway.com/en/docs/audit-trail/) and [API documentation](https://www.scaleway.com/en/developers/api/audit-trail/) for more information.
+
+					Destroying this resource only removes the `cockpit` destination through an update, which disables the forwarding of Audit Trail events (the trail itself remains in the Organization).
+
+					"""
+				description_kind: "markdown"
+			}
+		}
 		scaleway_autoscaling_group: {
 			version: 0
 			block: {
@@ -1101,6 +1151,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description:      "User used for the service to install."
 						description_kind: "plain"
 						optional:         true
+						computed:         true
+					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the server"
+						description_kind: "plain"
 						computed:         true
 					}
 					ssh_key_ids: {
@@ -7653,6 +7709,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description_kind: "plain"
 						computed:         true
 					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the deployment"
+						description_kind: "plain"
+						computed:         true
+					}
 					status: {
 						type:             "string"
 						description:      "The status of the deployment"
@@ -7906,6 +7968,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 					size_bytes: {
 						type:             "number"
 						description:      "Total size, in bytes, of the model files"
+						description_kind: "plain"
+						computed:         true
+					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the model"
 						description_kind: "plain"
 						computed:         true
 					}
@@ -10132,6 +10200,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 						computed:         true
 					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the IoT Device"
+						description_kind: "plain"
+						computed:         true
+					}
 					status: {
 						type:             "string"
 						description:      "The status of the device"
@@ -10347,6 +10421,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 						computed:         true
 					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the IoT Hub"
+						description_kind: "plain"
+						computed:         true
+					}
 					status: {
 						type:             "string"
 						description:      "The status of the hub"
@@ -10426,6 +10506,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						computed:         true
 						sensitive:        true
 					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the IoT Network"
+						description_kind: "plain"
+						computed:         true
+					}
 					topic_prefix: {
 						type:             "string"
 						description:      "The prefix that will be prepended to all topics for this Network"
@@ -10497,6 +10583,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description:      "The region you want to attach the resource to"
 						description_kind: "plain"
 						optional:         true
+						computed:         true
+					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the IoT Route"
+						description_kind: "plain"
 						computed:         true
 					}
 					topic: {
@@ -10777,6 +10869,13 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 								private_network_id: {
 									type:             "string"
 									description:      "Private Network the IP lives in if the IP is a private IP"
+									description_kind: "plain"
+									optional:         true
+									computed:         true
+								}
+								regional: {
+									type:             "bool"
+									description:      "Book the IP in the regional public pool"
 									description_kind: "plain"
 									optional:         true
 									computed:         true
@@ -12076,6 +12175,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 						computed:         true
 					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the Kafka cluster"
+						description_kind: "plain"
+						computed:         true
+					}
 					status: {
 						type:             "string"
 						description:      "The status of the cluster"
@@ -12492,6 +12597,13 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 						computed:         true
 					}
+					ipam_ip_ids: {
+						type:             ["list", "string"]
+						description:      "List of IPAM public IP IDs to attach to the Load Balancer. A regional IPAM IP can be shared between Load Balancers in different zones (multi-AZ)"
+						description_kind: "plain"
+						optional:         true
+						computed:         true
+					}
 					ipv6_address: {
 						type:             "string"
 						description:      "The load-balance public IPv6 address"
@@ -12545,6 +12657,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description_kind: "plain"
 						deprecated:       true
 						optional:         true
+					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the load balancer"
+						description_kind: "plain"
+						computed:         true
 					}
 					ssl_compatibility_level: {
 						type:             "string"
@@ -12702,6 +12820,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description:      "The ACL name"
 						description_kind: "plain"
 						optional:         true
+						computed:         true
+					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the ACL"
+						description_kind: "plain"
 						computed:         true
 					}
 					updated_at: {
@@ -12964,6 +13088,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description_kind: "plain"
 						optional:         true
 					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the backend"
+						description_kind: "plain"
+						computed:         true
+					}
 					ssl_bridging: {
 						type:             "bool"
 						description:      "Enables SSL between load balancer and backend servers"
@@ -13178,6 +13308,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description_kind: "plain"
 						computed:         true
 					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the certificate"
+						description_kind: "plain"
+						computed:         true
+					}
 					status: {
 						type:             "string"
 						description:      "The status of certificate"
@@ -13346,6 +13482,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description:      "The name of the frontend"
 						description_kind: "plain"
 						optional:         true
+						computed:         true
+					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the frontend"
+						description_kind: "plain"
 						computed:         true
 					}
 					timeout_client: {
@@ -13577,6 +13719,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 						computed:         true
 					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the IP"
+						description_kind: "plain"
+						computed:         true
+					}
 					tags: {
 						type:             ["list", "string"]
 						description:      "The tags associated with the flexible IP"
@@ -13769,6 +13917,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description:      "If true, all subdomains will match"
 						description_kind: "plain"
 						optional:         true
+					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the route"
+						description_kind: "plain"
+						computed:         true
 					}
 					updated_at: {
 						type:             "string"
@@ -15234,6 +15388,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 						computed:         true
 					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the MongoDB instance"
+						description_kind: "plain"
+						computed:         true
+					}
 					tags: {
 						type:             ["list", "string"]
 						description:      #"List of tags ["tag1", "tag2", ...] attached to a MongoDB instance"#
@@ -15469,6 +15629,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 					size: {
 						type:             "number"
 						description:      "Size of the snapshot in bytes"
+						description_kind: "plain"
+						computed:         true
+					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the MongoDB snapshot"
 						description_kind: "plain"
 						computed:         true
 					}
@@ -16588,6 +16754,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						optional:         true
 						computed:         true
 					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the deployment"
+						description_kind: "plain"
+						computed:         true
+					}
 					status: {
 						type:             "string"
 						description:      "The status of the deployment"
@@ -16740,6 +16912,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description:      "The region you want to attach the resource to"
 						description_kind: "plain"
 						optional:         true
+						computed:         true
+					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the user"
+						description_kind: "plain"
 						computed:         true
 					}
 				}
@@ -22317,6 +22495,54 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 				description_kind: "plain"
 			}
 		}
+		scaleway_audit_trail_trail: {
+			version: 0
+			block: {
+				attributes: {
+					cockpit: {
+						nested_type: {
+							attributes: target_project_id: {
+								type:             "string"
+								description:      "The ID of the target project to which Audit Trail events are forwarded."
+								description_kind: "markdown"
+								computed:         true
+							}
+							nesting_mode: "single"
+						}
+						description:      "The Cockpit destination of the Audit Trail events."
+						description_kind: "markdown"
+						computed:         true
+					}
+					id: {
+						type:             "string"
+						description:      "The ID of the trail, in the `{region}/{organization_id}` format."
+						description_kind: "markdown"
+						computed:         true
+					}
+					organization_id: {
+						type:             "string"
+						description:      "The organization ID. If not provided, the default organization configured in the provider is used."
+						description_kind: "markdown"
+						optional:         true
+						computed:         true
+					}
+					region: {
+						type:             "string"
+						description:      "The region used to access the API. The trail is an organization-level resource and is not scoped to a region. Defaults to the region specified in the provider configuration."
+						description_kind: "markdown"
+						optional:         true
+						computed:         true
+					}
+				}
+				description: """
+					The [`scaleway_audit_trail_trail`](https://registry.terraform.io/providers/scaleway/scaleway/latest/docs/data-sources/audit_trail_trail) data source is used to retrieve the Audit Trail trail configuration of a Scaleway Organization, including the Cockpit destination to which Audit Trail events are pushed.
+
+					Refer to the Audit Trail [documentation](https://www.scaleway.com/en/docs/audit-trail/) and [API documentation](https://www.scaleway.com/en/developers/api/audit-trail/) for more information.
+
+					"""
+				description_kind: "markdown"
+			}
+		}
 		scaleway_availability_zones: {
 			version: 0
 			block: {
@@ -22447,6 +22673,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description_kind: "plain"
 						optional:         true
 					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the offer"
+						description_kind: "plain"
+						computed:         true
+					}
 					stock: {
 						type:             "string"
 						description:      "Stock status for this offer"
@@ -22502,6 +22734,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description_kind: "plain"
 						optional:         true
 					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the option"
+						description_kind: "plain"
+						computed:         true
+					}
 					zone: {
 						type:             "string"
 						description:      "The zone you want to attach the resource to"
@@ -22539,6 +22777,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description:      "The ID of the os"
 						description_kind: "plain"
 						optional:         true
+					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the os"
+						description_kind: "plain"
+						computed:         true
 					}
 					version: {
 						type:             "string"
@@ -22871,6 +23115,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 					service_user: {
 						type:             "string"
 						description:      "User used for the service to install."
+						description_kind: "plain"
+						computed:         true
+					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the server"
 						description_kind: "plain"
 						computed:         true
 					}
@@ -23713,6 +23963,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 			version: 0
 			block: {
 				attributes: {
+					grafana_org_id: {
+						type:             "number"
+						description:      "The ID of the Grafana organization of the project"
+						description_kind: "plain"
+						computed:         true
+					}
 					grafana_url: {
 						type:             "string"
 						description:      "The URL to access the Grafana dashboard"
@@ -27884,6 +28140,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description_kind: "plain"
 						computed:         true
 					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the model"
+						description_kind: "plain"
+						computed:         true
+					}
 					status: {
 						type:             "string"
 						description:      "The status of the model"
@@ -29893,6 +30155,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description_kind: "plain"
 						optional:         true
 					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the IoT Device"
+						description_kind: "plain"
+						computed:         true
+					}
 					status: {
 						type:             "string"
 						description:      "The status of the device"
@@ -30030,6 +30298,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description:      "The region you want to attach the resource to"
 						description_kind: "plain"
 						optional:         true
+					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the IoT Hub"
+						description_kind: "plain"
+						computed:         true
 					}
 					status: {
 						type:             "string"
@@ -31003,6 +31277,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description_kind: "plain"
 						optional:         true
 					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the Kafka cluster"
+						description_kind: "plain"
+						computed:         true
+					}
 					status: {
 						type:             "string"
 						description:      "The status of the cluster"
@@ -31215,6 +31495,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description:      "The region the Kafka version is available in."
 						description_kind: "markdown"
 						optional:         true
+						computed:         true
+					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the version"
+						description_kind: "markdown"
 						computed:         true
 					}
 				}
@@ -31475,6 +31761,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description_kind: "plain"
 						computed:         true
 					}
+					ipam_ip_ids: {
+						type:             ["list", "string"]
+						description:      "List of IPAM public IP IDs to attach to the Load Balancer. A regional IPAM IP can be shared between Load Balancers in different zones (multi-AZ)"
+						description_kind: "plain"
+						computed:         true
+					}
 					ipv6_address: {
 						type:             "string"
 						description:      "The load-balance public IPv6 address"
@@ -31550,6 +31842,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description:      "Release the IPs related to this load-balancer"
 						description_kind: "plain"
 						optional:         true
+					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the load balancer"
+						description_kind: "plain"
+						computed:         true
 					}
 					ssl_compatibility_level: {
 						type:             "string"
@@ -31633,6 +31931,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 										]
 									]
 									name:      "string"
+									srn:       "string"
 									update_at: "string"
 								}
 							]
@@ -31875,6 +32174,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description_kind: "plain"
 						computed:         true
 					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the backend"
+						description_kind: "plain"
+						computed:         true
+					}
 					ssl_bridging: {
 						type:             "bool"
 						description:      "Enables SSL between load balancer and backend servers"
@@ -31978,6 +32283,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 									on_marked_down_action:       "string"
 									proxy_protocol:              "string"
 									server_ips:                  ["list", "string"]
+									srn:                         "string"
 									ssl_bridging:                "bool"
 									sticky_sessions:             "string"
 									sticky_sessions_cookie_name: "string"
@@ -32108,6 +32414,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 					not_valid_before: {
 						type:             "string"
 						description:      "The not valid before validity bound timestamp"
+						description_kind: "plain"
+						computed:         true
+					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the certificate"
 						description_kind: "plain"
 						computed:         true
 					}
@@ -32264,6 +32576,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description_kind: "plain"
 						optional:         true
 					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the frontend"
+						description_kind: "plain"
+						computed:         true
+					}
 					timeout_client: {
 						type:             "string"
 						description:      "Set the maximum inactivity time on the client side"
@@ -32304,6 +32622,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 									inbound_port:          "number"
 									lb_id:                 "string"
 									name:                  "string"
+									srn:                   "string"
 									timeout_client:        "string"
 									update_at:             "string"
 								}
@@ -32417,6 +32736,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description_kind: "plain"
 						computed:         true
 					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the IP"
+						description_kind: "plain"
+						computed:         true
+					}
 					tags: {
 						type:             ["list", "string"]
 						description:      "The tags associated with the flexible IP"
@@ -32471,6 +32796,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 									organization_id: "string"
 									project_id:      "string"
 									reverse:         "string"
+									srn:             "string"
 									tags:            ["list", "string"]
 									zone:            "string"
 								}
@@ -32572,6 +32898,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description_kind: "plain"
 						required:         true
 					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the route"
+						description_kind: "plain"
+						computed:         true
+					}
 					updated_at: {
 						type:             "string"
 						description:      "The date at which the route was last updated (RFC 3339 format)"
@@ -32628,6 +32960,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 									match_host_header: "string"
 									match_sni:         "string"
 									match_subdomains:  "bool"
+									srn:               "string"
 									update_at:         "string"
 								}
 							]
@@ -32686,6 +33019,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 											}
 										]
 									]
+									ipam_ip_ids: ["list", "string"]
 									ips: [
 										"list",
 										[
@@ -32706,6 +33040,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 									private_network_count:   "number"
 									project_id:              "string"
 									route_count:             "number"
+									srn:                     "string"
 									ssl_compatibility_level: "string"
 									status:                  "string"
 									subscriber:              "string"
@@ -33549,6 +33884,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description_kind: "plain"
 						computed:         true
 					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the MongoDB instance"
+						description_kind: "plain"
+						computed:         true
+					}
 					tags: {
 						type:             ["list", "string"]
 						description:      #"List of tags ["tag1", "tag2", ...] attached to a MongoDB instance"#
@@ -34074,6 +34415,12 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 						description:      "The region you want to attach the resource to"
 						description_kind: "plain"
 						optional:         true
+					}
+					srn: {
+						type:             "string"
+						description:      "The Scaleway Resource Name (SRN) of the deployment"
+						description_kind: "plain"
+						computed:         true
 					}
 					status: {
 						type:             "string"
@@ -38125,6 +38472,7 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 									organization_id: "string"
 									project_id:      "string"
 									region:          "string"
+									srn:             "string"
 									tags:            ["list", "string"]
 									update_at:       "string"
 								}
@@ -40785,6 +41133,19 @@ provider_schemas: "registry.terraform.io/scaleway/scaleway": {
 				zone: {
 					type:                "string"
 					description:         "The zone of the resource"
+					required_for_import: true
+				}
+			}
+		}
+		scaleway_audit_trail_trail: {
+			version: 0
+			attributes: {
+				id: {
+					type:                "string"
+					required_for_import: true
+				}
+				region: {
+					type:                "string"
 					required_for_import: true
 				}
 			}

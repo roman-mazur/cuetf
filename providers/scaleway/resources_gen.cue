@@ -14,6 +14,7 @@ import (
 	_#res: "\(#scalewayPrefix)_annotations_value": close({res.scaleway_annotations_value & cuetf.MetaArgs})
 	_#res: "\(#scalewayPrefix)_apple_silicon_runner": close({res.scaleway_apple_silicon_runner & cuetf.MetaArgs})
 	_#res: "\(#scalewayPrefix)_apple_silicon_server": close({res.scaleway_apple_silicon_server & cuetf.MetaArgs})
+	_#res: "\(#scalewayPrefix)_audit_trail_trail": close({res.scaleway_audit_trail_trail & cuetf.MetaArgs})
 	_#res: "\(#scalewayPrefix)_autoscaling_group": close({res.scaleway_autoscaling_group & cuetf.MetaArgs})
 	_#res: "\(#scalewayPrefix)_autoscaling_instance_group": close({res.scaleway_autoscaling_instance_group & cuetf.MetaArgs})
 	_#res: "\(#scalewayPrefix)_autoscaling_instance_policy": close({res.scaleway_autoscaling_instance_policy & cuetf.MetaArgs})

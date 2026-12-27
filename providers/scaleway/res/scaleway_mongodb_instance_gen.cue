@@ -61,6 +61,9 @@ scaleway_mongodb_instance: {
 		// Snapshot schedule retention in days
 		snapshot_schedule_retention_days?: number
 
+		// The Scaleway Resource Name (SRN) of the MongoDB instance
+		srn?: string
+
 		// List of tags ["tag1", "tag2", ...] attached to a MongoDB instance
 		tags?: [...string]
 

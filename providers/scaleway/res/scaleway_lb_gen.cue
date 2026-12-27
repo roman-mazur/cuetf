@@ -30,6 +30,10 @@ scaleway_lb: {
 		// List of IP IDs to attach to the Load Balancer
 		ip_ids?: [...string]
 
+		// List of IPAM public IP IDs to attach to the Load Balancer. A regional IPAM IP
+		// can be shared between Load Balancers in different zones (multi-AZ)
+		ipam_ip_ids?: [...string]
+
 		// The load-balance public IPv6 address
 		ipv6_address?: string
 
@@ -50,6 +54,9 @@ scaleway_lb: {
 
 		// The region of the resource
 		region?: string
+
+		// The Scaleway Resource Name (SRN) of the load balancer
+		srn?: string
 
 		// Enforces minimal SSL version (in SSL/TLS offloading context)
 		ssl_compatibility_level?: string

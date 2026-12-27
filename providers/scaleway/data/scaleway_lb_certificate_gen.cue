@@ -35,6 +35,9 @@ scaleway_lb_certificate: {
 		// The not valid before validity bound timestamp
 		not_valid_before?: string
 
+		// The Scaleway Resource Name (SRN) of the certificate
+		srn?: string
+
 		// The status of certificate
 		status?: string
 

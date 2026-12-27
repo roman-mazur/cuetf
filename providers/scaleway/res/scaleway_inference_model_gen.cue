@@ -60,6 +60,9 @@ scaleway_inference_model: {
 		// Total size, in bytes, of the model files
 		size_bytes?: number
 
+		// The Scaleway Resource Name (SRN) of the model
+		srn?: string
+
 		// The status of the model
 		status?: string
 
