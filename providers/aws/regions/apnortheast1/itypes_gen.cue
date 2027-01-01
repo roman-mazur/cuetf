@@ -29164,7 +29164,7 @@ InstanceTypes: [{
             Count:            4
             LogicalGpuCount:  4
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 16384
         }]
         TotalGpuMemoryInMiB: 65536
@@ -29266,7 +29266,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 16384
         }]
         TotalGpuMemoryInMiB: 16384
@@ -29367,7 +29367,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 16384
         }]
         TotalGpuMemoryInMiB: 16384
@@ -29468,7 +29468,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 16384
         }]
         TotalGpuMemoryInMiB: 16384
@@ -29570,7 +29570,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 16384
         }]
         TotalGpuMemoryInMiB: 16384
@@ -29669,7 +29669,7 @@ InstanceTypes: [{
             Count:            8
             LogicalGpuCount:  8
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 16384
         }]
         TotalGpuMemoryInMiB: 131072
@@ -29769,7 +29769,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 16384
         }]
         TotalGpuMemoryInMiB: 16384
@@ -29869,7 +29869,7 @@ InstanceTypes: [{
             Count:            4
             LogicalGpuCount:  4
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 22888
         }]
         TotalGpuMemoryInMiB: 91552
@@ -29969,7 +29969,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 22888
         }]
         TotalGpuMemoryInMiB: 22888
@@ -30069,7 +30069,7 @@ InstanceTypes: [{
             Count:            4
             LogicalGpuCount:  4
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 22888
         }]
         TotalGpuMemoryInMiB: 91552
@@ -30168,7 +30168,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 22888
         }]
         TotalGpuMemoryInMiB: 22888
@@ -30268,7 +30268,7 @@ InstanceTypes: [{
             Count:            8
             LogicalGpuCount:  8
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 22888
         }]
         TotalGpuMemoryInMiB: 183104
@@ -30367,7 +30367,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 22888
         }]
         TotalGpuMemoryInMiB: 22888
@@ -30467,7 +30467,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 22888
         }]
         TotalGpuMemoryInMiB: 22888
@@ -30566,7 +30566,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 22888
         }]
         TotalGpuMemoryInMiB: 22888
@@ -30722,7 +30722,7 @@ InstanceTypes: [{
             Count:            2
             LogicalGpuCount:  2
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 16384
         }]
         TotalGpuMemoryInMiB: 32768
@@ -30813,7 +30813,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 16384
         }]
         TotalGpuMemoryInMiB: 16384
@@ -30904,7 +30904,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 16384
         }]
         TotalGpuMemoryInMiB: 16384
@@ -31028,7 +31028,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 16384
         }]
         TotalGpuMemoryInMiB: 16384
@@ -31116,7 +31116,7 @@ InstanceTypes: [{
             Count:            2
             LogicalGpuCount:  2
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 16384
         }]
         TotalGpuMemoryInMiB: 32768
@@ -31206,7 +31206,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 16384
         }]
         TotalGpuMemoryInMiB: 16384
@@ -31309,7 +31309,7 @@ InstanceTypes: [{
             Count:            4
             LogicalGpuCount:  4
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 22888
         }]
         TotalGpuMemoryInMiB: 91552
@@ -31412,7 +31412,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 22888
         }]
         TotalGpuMemoryInMiB: 22888
@@ -31515,7 +31515,7 @@ InstanceTypes: [{
             Count:            4
             LogicalGpuCount:  4
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 22888
         }]
         TotalGpuMemoryInMiB: 91552
@@ -31617,7 +31617,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 22888
         }]
         TotalGpuMemoryInMiB: 22888
@@ -31720,7 +31720,7 @@ InstanceTypes: [{
             Count:            8
             LogicalGpuCount:  8
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 22888
         }]
         TotalGpuMemoryInMiB: 183104
@@ -31822,7 +31822,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 22888
         }]
         TotalGpuMemoryInMiB: 22888
@@ -31925,7 +31925,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 22888
         }]
         TotalGpuMemoryInMiB: 22888
@@ -32027,7 +32027,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 22888
         }]
         TotalGpuMemoryInMiB: 22888
@@ -32130,7 +32130,7 @@ InstanceTypes: [{
             Count:            4
             LogicalGpuCount:  4
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 45776
         }]
         TotalGpuMemoryInMiB: 183104
@@ -32233,7 +32233,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 45776
         }]
         TotalGpuMemoryInMiB: 45776
@@ -32344,7 +32344,7 @@ InstanceTypes: [{
             Count:            4
             LogicalGpuCount:  4
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 45776
         }]
         TotalGpuMemoryInMiB: 183104
@@ -32446,7 +32446,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 45776
         }]
         TotalGpuMemoryInMiB: 45776
@@ -32573,7 +32573,7 @@ InstanceTypes: [{
             Count:            8
             LogicalGpuCount:  8
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 45776
         }]
         TotalGpuMemoryInMiB: 366208
@@ -32675,7 +32675,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 45776
         }]
         TotalGpuMemoryInMiB: 45776
@@ -32778,7 +32778,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 45776
         }]
         TotalGpuMemoryInMiB: 45776
@@ -32880,7 +32880,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 45776
         }]
         TotalGpuMemoryInMiB: 45776
@@ -32982,7 +32982,7 @@ InstanceTypes: [{
             Count:            0
             LogicalGpuCount:  1
             GpuPartitionSize: 0.25
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 5722
         }]
         TotalGpuMemoryInMiB: 5722
@@ -33084,7 +33084,7 @@ InstanceTypes: [{
             Count:            0
             LogicalGpuCount:  1
             GpuPartitionSize: 0.5
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 11444
         }]
         TotalGpuMemoryInMiB: 11444
@@ -33186,7 +33186,7 @@ InstanceTypes: [{
             Count:            0
             LogicalGpuCount:  1
             GpuPartitionSize: 0.125
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 2861
         }]
         TotalGpuMemoryInMiB: 2861
@@ -33288,7 +33288,7 @@ InstanceTypes: [{
             Count:            0
             LogicalGpuCount:  1
             GpuPartitionSize: 0.125
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 2861
         }]
         TotalGpuMemoryInMiB: 2861
@@ -33443,7 +33443,7 @@ InstanceTypes: [{
             Count:            2
             LogicalGpuCount:  2
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 32768
         }]
         TotalGpuMemoryInMiB: 65536
@@ -33646,7 +33646,7 @@ InstanceTypes: [{
             Count:            4
             LogicalGpuCount:  4
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 32768
         }]
         TotalGpuMemoryInMiB: 131072
@@ -33751,7 +33751,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 32768
         }]
         TotalGpuMemoryInMiB: 32768
@@ -33982,7 +33982,7 @@ InstanceTypes: [{
             Count:            8
             LogicalGpuCount:  8
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 32768
         }]
         TotalGpuMemoryInMiB: 262144
@@ -34087,7 +34087,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 32768
         }]
         TotalGpuMemoryInMiB: 32768
@@ -34226,7 +34226,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 32768
         }]
         TotalGpuMemoryInMiB: 32768
@@ -34329,7 +34329,7 @@ InstanceTypes: [{
             Count:            2
             LogicalGpuCount:  2
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 98304
         }]
         TotalGpuMemoryInMiB: 196608
@@ -34489,7 +34489,7 @@ InstanceTypes: [{
             Count:            4
             LogicalGpuCount:  4
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 98304
         }]
         TotalGpuMemoryInMiB: 393216
@@ -34591,7 +34591,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 98304
         }]
         TotalGpuMemoryInMiB: 98304
@@ -34766,7 +34766,7 @@ InstanceTypes: [{
             Count:            8
             LogicalGpuCount:  8
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 98304
         }]
         TotalGpuMemoryInMiB: 786432
@@ -34868,7 +34868,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 98304
         }]
         TotalGpuMemoryInMiB: 98304
@@ -34971,7 +34971,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 98304
         }]
         TotalGpuMemoryInMiB: 98304
@@ -35073,7 +35073,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 22888
         }]
         TotalGpuMemoryInMiB: 22888
@@ -35176,7 +35176,7 @@ InstanceTypes: [{
             Count:            1
             LogicalGpuCount:  1
             GpuPartitionSize: 1.0
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 22888
         }]
         TotalGpuMemoryInMiB: 22888
@@ -35278,7 +35278,7 @@ InstanceTypes: [{
             Count:            0
             LogicalGpuCount:  1
             GpuPartitionSize: 0.5
-            Workloads:        ["graphics", "ml-ai"]
+            Workloads:        ["ml-ai", "graphics"]
             MemoryInfo: SizeInMiB: 11444
         }]
         TotalGpuMemoryInMiB: 11444
