@@ -6,7 +6,7 @@ tool cuelang.org/go/cmd/cue
 
 require (
 	cuelang.org/go v0.18.1
-	github.com/hashicorp/hcl/v2 v2.25.0
+	github.com/hashicorp/hcl/v2 v2.26.0
 	github.com/rogpeppe/go-internal v1.16.1-0.20261005065351-38c169d642f5
 )
 
